@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Design my kitchen · Kitchen cost calculator | Decora Interior Design Studio</title>
+<meta name="claude:search" content="Decora Interior Design Studio's kitchen cost calculator page. White, calm design with maroon accents and watercolour illustrations. Visitors go step by step: their space (upload a floor plan or enter wall sizes), appliances from six brand options each, cabinets, finishes, then see an estimate and a live 3D of their kitchen. An illustrated AI design assistant called Amwi answers questions. Also a before and after case study of a real kitchen, benefits and FAQs. Like a premium kitchen configurator or quote builder.">
+<meta name="description" content="Find out what your kitchen will cost. Enter your sizes, choose appliances, cabinets and finishes, and get an itemised estimate with a live 3D view. Decora Interior Design Studio, UAE and India.">
+<link rel="icon" href="assets/favicon.png">
+<style>
+@font-face{font-family:Amwi;src:url(assets/kitchen/amwi.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:DecoraSerif;src:url(assets/kitchen/serif.woff2) format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:DecoraSans;src:url(assets/kitchen/Mont-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:DecoraSans;src:url(assets/kitchen/Mont-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:DecoraSans;src:url(assets/kitchen/Mont-SemiBold.woff2) format("woff2");font-weight:600 700;font-display:swap}
+:root{--m:#5C1A2E;--m2:#71243a;--ink:#2B1B20;--mute:#6B5558;--line:rgba(92,26,46,.14);--tint:#FBF5F6;--tint2:#F4E6E9;--rose:#B8697D;--cream:#F6EFE6;--dark:#2a1016;--ok:#2f7a4f;--warn:#a8481c;--serif:DecoraSerif,"Noto Serif",Georgia,DecoraSans,serif;--sans:DecoraSans,Montserrat,Arial,sans-serif;color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:var(--sans);color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased;line-height:1.6;overflow-x:clip;font-size:15px}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+.sec{padding:96px 0}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.32em;text-transform:uppercase;color:var(--m)}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:500;line-height:1.08}
+h2.title{font-size:clamp(32px,4.2vw,52px);margin-top:12px}
+.lead{font-size:15.5px;line-height:1.65;color:var(--mute);max-width:600px;margin-top:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 26px;border-radius:6px;font:600 13px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;cursor:pointer;border:1.5px solid var(--m);background:var(--m);color:#fff;transition:background .2s,transform .2s}
+.btn:hover{background:var(--m2);transform:translateY(-1px)}
+.btn.o{background:#fff;color:var(--m)}
+.btn.o:hover{background:var(--tint)}
+.btn.w{background:#fff;color:var(--m);border-color:#fff}
+.btn.gh{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
+.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+.amwi{font-family:Amwi,cursive;font-weight:400;letter-spacing:0;text-transform:none;font-size:1.75em;line-height:.9;color:var(--m)}
+.btn .amwi{color:inherit;font-size:2.1em;line-height:.6;margin-left:4px;vertical-align:-.12em}
+.drawer header .amwi{color:#fff;font-family:Amwi,cursive;font-size:36px;line-height:1;font-weight:400}
+.tipb .amwi{font-size:24px;line-height:1}
+.faq .amwi{margin-left:5px}
+.fab .amwi{font-size:1.9em;line-height:.6;vertical-align:-.1em}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* top bar + header: same as the main website */
+.topbar{background:var(--m);color:var(--cream);font-size:12.5px;letter-spacing:.08em;text-align:center;padding:9px 16px}
+.topbar a{color:#fff;font-weight:700;margin-left:8px}
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;justify-content:space-between;height:76px}
+.hd .logo img{height:64px;width:auto;margin-left:-14px}
+nav.main{display:flex;gap:28px}
+nav.main a{text-decoration:none;font-size:13px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
+nav.main a:hover,nav.main a[aria-current]{color:var(--m)}
+nav.main a[aria-current]{border-bottom:2px solid var(--m);padding-bottom:4px}
+.hd-r{display:flex;align-items:center;gap:14px}
+.hd-r .wa{width:42px;height:42px;border-radius:6px;display:grid;place-items:center;border:1px solid var(--line);color:var(--m)}
+.hd-r .wa svg{width:20px;height:20px}
+.hd-r .btn{min-height:44px;padding:0 18px;font-size:12px}
+.burger{display:none;width:42px;height:42px;border:1px solid var(--line);border-radius:6px;background:#fff;cursor:pointer;place-items:center}
+.burger span,.burger span::before,.burger span::after{display:block;width:18px;height:1.5px;background:var(--ink);position:relative;content:""}
+.burger span::before{position:absolute;top:-6px}.burger span::after{position:absolute;top:6px}
+.mnav{display:none;flex-direction:column;padding:8px 32px 24px;border-top:1px solid var(--line)}
+.mnav a{padding:14px 0;border-bottom:1px solid var(--line);text-decoration:none;font-size:14px;letter-spacing:.12em;text-transform:uppercase}
+.mnav.open{display:flex}
+@media(max-width:1100px){nav.main{display:none}.burger{display:grid}}
+@media(max-width:640px){body{font-size:14.5px}.lead{font-size:14.5px}h2.title{font-size:clamp(21px,6vw,26px)}.facts b{font-size:13.5px}.wrap{padding:0 20px}.sec{padding:72px 0}.topbar{font-size:11.5px}.hd{height:66px}.hd .logo img{height:54px;margin-left:-10px}.hd-r .btn{display:none}}
+
+/* hero */
+.hero{padding:56px 0 28px;background:linear-gradient(180deg,#fff 0%,var(--tint) 100%)}
+.hero .wrap{display:block}
+.hero h1{font-size:clamp(25px,3.6vw,46px);margin-top:14px;color:var(--ink);white-space:nowrap}
+@media(max-width:400px){.hero h1{font-size:6.6vw}}
+.hero h1 b{font-weight:600;color:var(--m)}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.hero .meta{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:22px;font-size:12.5px;color:var(--mute)}
+.hero .meta span::before{content:"";display:inline-block;width:6px;height:6px;background:var(--rose);margin-right:8px;vertical-align:2px}
+.amw{position:relative;justify-self:center;width:min(420px,100%)}
+.amw img{width:100%;height:auto}
+.amw .card{position:relative;margin:-36px auto 0;width:88%;background:#fff;border:1px solid var(--line);border-radius:8px;padding:16px 18px;box-shadow:0 18px 40px -22px rgba(92,26,46,.35)}
+.amw .card b{font-family:var(--serif);font-size:22px;font-weight:600;display:block;line-height:1.1}
+.amw .card small{display:block;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--m);margin-top:4px}
+.amw .card p{font-size:14px;color:var(--mute);margin-top:8px}
+.amw .card button{margin-top:12px;width:100%}
+@media(max-width:900px){.hero{padding:32px 0 12px}.how{padding-top:20px!important}}
+
+/* how it works (icons) */
+.how{padding:56px 0 64px;background:var(--tint)}
+.icons{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;margin-top:34px;counter-reset:n}
+.icons div{aspect-ratio:1/1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px}
+.icons img{width:78%;max-width:170px;margin:0 auto;aspect-ratio:400/340;object-fit:contain}
+.icons b{display:block;font-family:var(--serif);font-size:clamp(17px,1.6vw,21px);font-weight:600;margin-top:2px;line-height:1.15}
+.icons span{display:block;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--rose);font-weight:600}
+@media(max-width:820px){.icons{grid-template-columns:repeat(5,150px);margin-top:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}.icons div{scroll-snap-align:start}}
+
+/* calculator wizard */
+.calc{padding:80px 0 96px}
+.prog{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:30px 0 22px}
+.prog li{border-top:4px solid var(--tint2);padding-top:10px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);font-weight:600}
+.prog li b{display:block;font-family:var(--serif);letter-spacing:0;text-transform:none;font-size:17px;font-weight:600;color:var(--ink)}
+.prog li.done{border-color:var(--rose)}
+.prog li.on{border-color:var(--m);color:var(--m)}
+.prog li button{all:unset;cursor:pointer;display:block}
+@media(max-width:640px){.prog li b{display:none}.prog li{font-size:10.5px;letter-spacing:.08em}}
+.wiz{border:1px solid var(--line);border-radius:10px;background:#fff;padding:clamp(20px,3.4vw,40px);box-shadow:0 30px 60px -40px rgba(92,26,46,.35)}
+.shead{display:grid;grid-template-columns:110px minmax(0,1fr);gap:18px;align-items:center;margin-bottom:22px}
+.shead img{width:110px}
+.shead span{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--rose);font-weight:600}
+.shead h3{font-size:clamp(28px,3vw,38px);margin-top:2px}
+.shead p{color:var(--mute);font-size:14px;margin-top:4px}
+@media(max-width:560px){.shead{grid-template-columns:76px minmax(0,1fr);gap:12px}.shead img{width:76px}}
+.lab{font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--m);margin:26px 0 12px}
+.drop{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;border:1.5px dashed var(--rose);border-radius:8px;padding:16px 18px;background:var(--tint);cursor:pointer}
+.drop svg{width:40px;height:40px;color:var(--m)}
+.drop b{font-family:var(--serif);font-size:20px;font-weight:600;display:block}
+.drop small{color:var(--mute);font-size:13px}
+.msg2{font-size:14px;color:var(--m);margin-top:8px;min-height:1em}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.opt{position:relative;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:6px;padding:14px;cursor:pointer;min-height:48px;transition:border-color .15s,background .15s}
+.opt:hover{border-color:var(--rose)}
+.opt[aria-pressed=true]{border-color:var(--m);background:var(--tint)}
+.opt[aria-pressed=true]::after{content:"";position:absolute;top:10px;right:10px;width:16px;height:16px;border-radius:3px;background:var(--m) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' stroke='%23fff' stroke-width='2' fill='none'/%3E%3C/svg%3E")}
+.opt b{display:block;font-size:14px;font-weight:600;padding-right:20px;line-height:1.35}
+.opt span{font-size:12.5px!important}
+.opt span{display:block;font-size:13px;color:var(--mute)}
+.opt .pr{color:var(--ink);font-weight:600;margin-top:4px}
+.opt svg.mini{width:64px;height:48px;margin-bottom:8px}
+.opt>img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px;margin-bottom:10px;background:#fff}
+.opts.lg{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+.tgc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}@media(max-width:820px){.tgc{grid-template-columns:repeat(2,minmax(0,1fr))}.opts.lg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.imgnote{font-size:12px;color:var(--mute);margin-top:8px}
+.mk{display:inline-flex;border:1.5px solid var(--line);border-radius:6px;overflow:hidden}
+.mk button{border:0;background:#fff;min-height:44px;padding:0 18px;cursor:pointer;font-weight:600;font-size:14px}
+.mk button[aria-pressed=true]{background:var(--m);color:#fff}
+.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.field{display:grid;gap:6px}
+.field label{font-size:13px;font-weight:500;color:var(--mute)}
+.field{min-width:0}
+.field input{width:100%;min-width:0;min-height:50px;border-radius:6px;border:1.5px solid #DDD2C6;background:#fff;padding:0 44px 0 14px;font-size:16px}
+.field input:focus{border-color:var(--m);outline:0}
+.unit{position:relative}.unit::after{content:"mm";position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:13px;color:var(--mute)}
+.unit.pc::after{content:"%"}
+@media(max-width:640px){.fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}.field label{min-height:2.6em;display:flex;align-items:flex-end;line-height:1.3}}
+.plan{margin-top:16px;border:1px solid var(--line);border-radius:8px;background:var(--tint);padding:10px}
+.plan svg{width:100%;height:auto;max-height:280px;color:var(--ink)}
+.cats{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px}
+.cats button{flex:none;min-height:42px;padding:0 16px;border-radius:6px;border:1.5px solid var(--line);background:#fff;cursor:pointer;font-size:14px;font-weight:500}
+.cats button[aria-pressed=true]{background:var(--m);border-color:var(--m);color:#fff}
+.cats button small{display:block;font-size:10.5px;opacity:.75;font-weight:400;line-height:1.1}
+.prods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:10px}
+@media(max-width:820px){.prods{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}.prod{flex:0 0 min(240px,76%);scroll-snap-align:start}}
+.prod{border:1.5px solid var(--line);background:#fff;border-radius:8px;padding:12px;display:flex;flex-direction:column;gap:6px;text-align:left;cursor:pointer;position:relative}
+.prod:hover{border-color:var(--rose)}
+.prod[aria-pressed=true]{border-color:var(--m);background:var(--tint)}
+.prod svg{width:100%;height:auto;aspect-ratio:4/3;background:#faf7f4;border-radius:6px;color:var(--ink)}
+.prod>img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px;background:#fff}
+.brand{align-self:flex-start;font-weight:700;font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:4px 8px;border-radius:4px;border:1px solid var(--ink)}
+.prod b{font-size:14px;line-height:1.3}
+.prod span{font-size:12.5px}
+.prod span{font-size:13px;color:var(--mute)}
+.prod .pr{font-family:var(--serif);font-size:22px;color:var(--ink);font-weight:600}
+.fit{font-size:11.5px;font-weight:600;padding:3px 8px;border-radius:4px;align-self:flex-start}
+.fit.y{background:#e5f1e9;color:var(--ok)}.fit.n{background:#fbe9df;color:var(--warn)}
+.pal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media(max-width:640px){.pal{grid-template-columns:1fr 1fr}}
+.pal .opt i{display:flex;height:14px;border-radius:3px;overflow:hidden;margin-bottom:8px}
+.pal .opt i s{flex:1}
+.tg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:560px){.tg{grid-template-columns:1fr}}
+.tg label{display:flex;align-items:center;gap:12px;min-height:52px;border:1.5px solid var(--line);border-radius:6px;padding:10px 14px;cursor:pointer;font-size:15px}
+.tg input{width:20px;height:20px;accent-color:var(--m)}
+.opt,.prod{transition:border-color .15s,background .15s,transform .12s,box-shadow .2s}
+.opt:active,.prod:active{transform:scale(.98)}
+@media(hover:hover){.opt:hover,.prod:hover{box-shadow:0 10px 24px -16px rgba(92,26,46,.45);transform:translateY(-2px)}}
+.opt[aria-pressed=true]::after{animation:tick .3s ease-out}
+@keyframes tick{from{transform:scale(.3);opacity:0}}
+#panel.enter{animation:slin .35s ease-out}
+@keyframes slin{from{opacity:0;transform:translateX(18px)}}
+.rng{width:100%;margin-top:10px;accent-color:var(--m);height:24px;cursor:pointer}
+.tray{display:flex;gap:8px;align-items:center;overflow-x:auto;padding:4px 2px 14px;margin-bottom:6px;scrollbar-width:none}
+.tray::-webkit-scrollbar{display:none}
+.tray .tl{flex:none;font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--m);margin-right:4px;line-height:1.3}
+.tray .tl small{display:block;letter-spacing:0;text-transform:none;font-weight:400;color:var(--mute);font-size:12px}
+.slot{flex:none;width:62px;border:0;background:none;padding:0;cursor:pointer;text-align:center}
+.slot i{display:block;width:62px;height:50px;border-radius:6px;border:1.5px dashed #DCCFD2;background:#fff center/cover no-repeat}
+.slot.f i{border:1.5px solid var(--line)}
+.slot span{display:block;font-size:10.5px;color:var(--mute);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.slot.pop i{animation:pop2 .5s ease-out}
+@keyframes pop2{0%{transform:scale(.6);box-shadow:0 0 0 0 rgba(184,105,125,.6)}60%{transform:scale(1.08)}100%{transform:none;box-shadow:0 0 0 10px rgba(184,105,125,0)}}
+.tipb{position:fixed;z-index:46;right:18px;bottom:100px;max-width:min(330px,calc(100vw - 36px));background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 38px 12px 12px;box-shadow:0 18px 40px -16px rgba(92,26,46,.45);display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.45;animation:tipin .3s ease-out;cursor:pointer}
+.tipb img{width:34px;height:34px;border-radius:50%;flex:none}
+.tipb b{display:block;font-size:12px;color:var(--m);letter-spacing:.04em}
+.tipb button{position:absolute;top:6px;right:6px;width:28px;height:28px;border:0;background:none;font-size:18px;color:var(--mute);cursor:pointer}
+.tipb::after{content:"";position:absolute;right:30px;bottom:-7px;width:12px;height:12px;background:#fff;border-right:1px solid var(--line);border-bottom:1px solid var(--line);transform:rotate(45deg)}
+@keyframes tipin{from{opacity:0;transform:translateY(8px)}}
+@media(max-width:820px){.tipb{bottom:166px;right:12px;max-width:270px;font-size:12.5px;padding:10px 34px 10px 10px}.tipb img{width:28px;height:28px}}
+.navw{display:flex;justify-content:space-between;gap:10px;margin-top:30px;padding-top:22px;border-top:1px solid var(--line);flex-wrap:wrap}
+.navw .btn{min-width:140px}
+.note{font-size:12.5px;color:var(--mute);margin-top:10px}
+
+/* loader + result lightbox */
+.loader{position:fixed;inset:0;z-index:80;background:rgba(42,16,22,.72);backdrop-filter:blur(6px);display:grid;place-items:center;padding:20px}
+.loader[hidden],.result[hidden],.tipb[hidden]{display:none}
+.lbox{background:#fff;border-radius:10px;padding:28px 26px;width:min(420px,100%);text-align:center}
+.lbox img{width:84px;height:84px;border-radius:50%;margin:0 auto 12px;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-5px)}}
+.lbox b{font-family:var(--serif);font-size:24px;font-weight:600;display:block}
+.lbox ul{list-style:none;text-align:left;margin:18px 0 16px;display:grid;gap:8px;font-size:14.5px;color:var(--mute)}
+.lbox li{display:flex;gap:10px;align-items:center;opacity:.45;transition:opacity .3s}
+.lbox li::before{content:"";width:18px;height:18px;border-radius:4px;border:1.5px solid var(--line);flex:none}
+.lbox li.on,.lbox li.ok{opacity:1;color:var(--ink)}
+.lbox li.ok::before{background:var(--m) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' stroke='%23fff' stroke-width='2' fill='none'/%3E%3C/svg%3E") center/14px no-repeat;border-color:var(--m)}
+.lbar{height:4px;background:var(--tint2);border-radius:2px;overflow:hidden}.lbar s{display:block;height:100%;width:0;background:var(--m);transition:width .5s}
+.result{position:fixed;inset:0;z-index:85;background:rgba(20,8,11,.78);backdrop-filter:blur(6px);overflow-y:auto;padding:28px 16px;display:grid;place-items:start center}
+.rbox{position:relative;background:var(--dark);color:#F3E7E3;border-radius:12px;width:min(1180px,100%);padding:clamp(22px,3.4vw,44px);box-shadow:0 40px 80px -20px rgba(0,0,0,.6);animation:pop .35s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.98)}}
+.rx{position:absolute;top:14px;right:14px;width:42px;height:42px;border-radius:6px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;font-size:24px;cursor:pointer;z-index:2}
+.rgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:36px;align-items:start}
+.result .eyebrow{color:#E7B9C5}
+.result h2{font-size:clamp(26px,3vw,38px);color:#fff;margin-top:10px;padding-right:44px}
+.big{font-family:var(--serif);font-weight:600;font-size:clamp(34px,4.2vw,50px);color:#fff;line-height:1.05;margin-top:16px}
+.rsub{font-size:14px;color:#D9C4B8;margin-top:6px}
+.brk{display:grid;gap:12px;margin-top:26px}
+.brk div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;font-size:14px}
+.brk div span small{color:#C9AFA6}
+.brk .bar{grid-column:1/-1;height:4px;background:rgba(255,255,255,.1);border-radius:2px;overflow:hidden}
+.brk .bar s{display:block;height:100%;background:#E7B9C5}
+.view{position:relative;border-radius:10px;overflow:hidden;aspect-ratio:4/3;background:#efe9e2}
+.view canvas{display:block;width:100%;height:100%;touch-action:none}
+.view .vt{position:absolute;left:12px;bottom:12px;background:rgba(42,16,22,.8);color:#fff;font-size:12.5px;padding:6px 10px;border-radius:4px}
+.view .ld{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:14px}
+.warns{list-style:none;display:grid;gap:8px;margin-top:14px}
+.warns li{font-size:14px;padding:10px 12px;border-radius:6px;background:rgba(255,255,255,.06);border-left:3px solid #8fc4a3}
+.warns li.bad{border-left-color:#f0a37c}
+.send{margin-top:26px;padding-top:22px;border-top:1px solid rgba(255,255,255,.14)}
+.send .fields{grid-template-columns:1fr 1fr}
+.send .field label{color:#D9C4B8}
+.send .field input{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.22);color:#fff}
+.send .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.send p{font-size:12.5px;color:#C9AFA6;margin-top:12px}
+@media(max-width:900px){.rgrid{grid-template-columns:minmax(0,1fr)}.result{padding:10px}}
+
+/* case study */
+.case{background:#F3F1EE;border-top:1px solid #E6E1DB;border-bottom:1px solid #E6E1DB}
+.cs-m{display:none}
+@media(max-width:900px){.cs-m{display:block;margin-bottom:6px}.cs-d{display:none}.case.sec{padding-top:48px}}
+.case .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.ba{position:relative;border-radius:8px;overflow:hidden;aspect-ratio:3/2;background:#000}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ba .after{clip-path:inset(0 0 0 var(--x,50%))}
+.ba .line{position:absolute;top:0;bottom:0;left:var(--x,50%);width:3px;background:#fff;box-shadow:0 0 10px rgba(0,0,0,.4)}
+.ba .line::after{content:"";position:absolute;top:50%;left:50%;width:38px;height:38px;border-radius:6px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6l-5 6 5 6M15 6l5 6-5 6' stroke='%235C1A2E' stroke-width='2' fill='none'/%3E%3C/svg%3E") center/22px no-repeat;transform:translate(-50%,-50%)}
+.ba .lb{position:absolute;top:12px;padding:5px 10px;border-radius:4px;background:rgba(0,0,0,.55);color:#fff;font-size:11px;letter-spacing:.2em;text-transform:uppercase}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.thumbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+.thumbs img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:20px 0}
+.facts div{background:#E8E4DF;border-radius:6px;padding:10px 12px}
+.facts b{display:block;font-family:var(--sans);font-size:14px;font-weight:600;line-height:1.2;color:var(--ink)}
+.facts span{display:block;font-size:11.5px;color:var(--mute);line-height:1.35;margin-top:2px}
+@media(max-width:1100px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.case video{width:100%;border-radius:8px;background:#000;display:block;margin-top:8px}
+@media(max-width:900px){.case .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* benefits */
+.ben{background:var(--tint)}
+.bgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:36px}
+.bgrid div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:22px}
+.bgrid img{width:150px;margin:-6px 0 6px -10px}
+.bgrid h4{font-size:24px;font-weight:600}
+.bgrid p{font-size:13.5px;color:var(--mute);margin-top:8px}
+@media(max-width:980px){.bgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.bgrid{grid-template-columns:minmax(0,1fr)}.bgrid div{display:grid;grid-template-columns:96px minmax(0,1fr);gap:4px 14px;align-items:start}.bgrid img{width:96px;grid-row:span 2;margin:0}}
+
+/* faq */
+.faq .list{margin-top:30px;display:grid;gap:10px;max-width:880px}
+.faq details{border:1px solid var(--line);border-radius:8px;background:#fff}
+.faq summary{list-style:none;cursor:pointer;padding:18px 22px;font-weight:600;font-size:15px;display:flex;justify-content:space-between;gap:20px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:22px;color:var(--m);line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq details p{padding:0 22px 18px;color:var(--mute);font-size:14px}
+
+/* footer: same as the main website */
+footer{background:#2a1016;color:#CDB8B0;font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding-top:30px;padding-bottom:30px}
+footer img{height:56px;width:auto}
+
+/* sticky mobile step bar */
+.sbar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:none;align-items:center;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:#fff;border-top:1px solid var(--line);box-shadow:0 -10px 30px -12px rgba(92,26,46,.3)}
+.sbar .t{font-size:12px;color:var(--mute);line-height:1.3}
+.sbar .t b{display:block;font-family:var(--serif);font-size:18px;color:var(--ink)}
+.sbar .btn{margin-left:auto;min-height:46px;padding:0 18px}
+@media(max-width:820px){.sbar.on{display:flex}}
+
+/* Amwi chat */
+.fab{position:fixed;z-index:45;right:20px;bottom:22px;display:flex;align-items:center;gap:10px;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.fav{position:relative;width:64px;height:64px;flex:none;animation:bob 3.2s ease-in-out infinite}
+.fav img{width:64px;height:64px;border-radius:50%;border:3px solid #fff;box-shadow:0 12px 28px -8px rgba(92,26,46,.55);display:block}
+.fav::before{content:"";position:absolute;inset:-3px;border-radius:50%;border:2px solid rgba(184,105,125,.55);animation:ring 2.6s ease-out infinite}
+@keyframes ring{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.45);opacity:0}}
+.hand{position:absolute;left:-14px;bottom:-4px;width:32px;height:32px;transform-origin:60% 95%;animation:wave 8s ease-in-out infinite;filter:drop-shadow(0 3px 4px rgba(0,0,0,.2))}
+@keyframes wave{0%,40%,100%{transform:rotate(0)}4%{transform:rotate(-24deg)}8%{transform:rotate(18deg)}12%{transform:rotate(-24deg)}16%{transform:rotate(18deg)}20%{transform:rotate(-20deg)}24%{transform:rotate(12deg)}28%{transform:rotate(0)}}
+.hi{position:relative;background:#fff;color:var(--ink);font:700 14px Chat,DecoraSans,sans-serif;padding:9px 14px;border-radius:18px 18px 4px 18px;box-shadow:0 12px 28px -12px rgba(92,26,46,.45);white-space:nowrap;animation:hi 8s ease-in-out infinite;transform-origin:right bottom}
+@keyframes hi{0%{opacity:0;transform:scale(.6)}4%,36%{opacity:1;transform:none}42%,100%{opacity:0;transform:scale(.8)}}
+.fab:hover .hi{animation:none;opacity:1}
+body.tipping .hi{display:none}
+@media(max-width:820px){.fab{right:14px;bottom:96px}.fav,.fav img{width:56px;height:56px}.hi{font-size:13px;padding:8px 12px}}
+@media(prefers-reduced-motion:reduce){.fav,.fav::before,.hand{animation:none}.hi{animation:none;opacity:1}}
+@font-face{font-family:Chat;src:url(assets/kitchen/chat-600.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:Chat;src:url(assets/kitchen/chat-800.woff2) format("woff2");font-weight:800;font-display:swap}
+.drawer{position:fixed;z-index:60;right:20px;bottom:20px;width:min(400px,calc(100vw - 24px));height:min(660px,calc(100vh - 100px));background:#fff;border-radius:28px;box-shadow:0 40px 90px -20px rgba(42,16,22,.45),0 0 0 1px rgba(92,26,46,.06);display:none;flex-direction:column;overflow:hidden;font-family:Chat,DecoraSans,sans-serif;font-weight:600;transform-origin:bottom right}
+.drawer.on{display:flex;animation:chatin .35s cubic-bezier(.2,1.3,.4,1)}
+@keyframes chatin{from{opacity:0;transform:scale(.85) translateY(20px)}}
+.drawer header{position:static;display:flex;gap:12px;align-items:center;padding:16px 16px 14px 18px;background:linear-gradient(180deg,#FBF1F3,#fff);border-bottom:1px solid #F0E4E7;backdrop-filter:none}
+.drawer header .avw{position:relative;flex:none}
+.drawer header img{width:50px;height:50px;border-radius:50%;box-shadow:0 6px 14px -6px rgba(92,26,46,.5)}
+.drawer header .avw::after{content:"";position:absolute;right:1px;bottom:2px;width:12px;height:12px;border-radius:50%;background:#34C759;border:2.5px solid #fff}
+.drawer header .amwi{color:var(--m)!important;font-size:38px!important;line-height:.8!important;display:block}
+.drawer header small{display:block;font-size:12.5px;color:#8a7b7f;margin-top:4px;font-weight:600}
+.drawer header button{margin-left:auto;background:#F3E8EB;border:0;border-radius:50%;color:var(--m);font-size:22px;width:38px;height:38px;cursor:pointer;line-height:1;transition:transform .2s}
+.drawer header button:hover{transform:rotate(90deg)}
+.msgs{flex:1;overflow-y:auto;padding:18px 14px 10px;display:flex;flex-direction:column;gap:4px;background:#fff}
+.row{display:flex;align-items:flex-end;gap:8px;animation:bub .3s cubic-bezier(.2,1.4,.4,1)}
+@keyframes bub{from{opacity:0;transform:translateY(10px) scale(.92)}}
+.row.u{justify-content:flex-end}
+.row .av{width:28px;height:28px;border-radius:50%;flex:none;visibility:hidden}
+.row.a.last .av{visibility:visible}
+.row+.row.u,.row.a+.row.u,.row.u+.row.a{margin-top:10px}
+.msg{max-width:78%;padding:10px 15px;border-radius:20px;font-size:15.5px;line-height:1.4;white-space:pre-wrap;word-wrap:break-word;position:relative;font-weight:600}
+.msg.a{background:#E9E9EB;color:#1c1c1e;border-bottom-left-radius:6px}
+.msg.u{background:linear-gradient(160deg,#8a2f4a,#5C1A2E);color:#fff;border-bottom-right-radius:6px}
+.msg:empty{padding:13px 16px;min-width:62px}
+.msg:empty::before{content:"";display:block;width:34px;height:8px;background:radial-gradient(circle,#9a9a9f 3.5px,transparent 4px) 0 0/12px 8px repeat-x;animation:dots 1s steps(3) infinite}
+@keyframes dots{0%{clip-path:inset(0 66% 0 0)}33%{clip-path:inset(0 33% 0 0)}66%{clip-path:inset(0 0 0 0)}}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:8px 14px 4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;border:1.5px solid #E7D3D9;background:#fff;color:var(--m);border-radius:999px;min-height:36px;padding:0 14px;font:700 13px Chat,sans-serif;cursor:pointer;transition:background .15s,transform .12s}
+.chips button:hover{background:#FBF1F3}.chips button:active{transform:scale(.95)}
+.drawer form{display:flex;gap:8px;align-items:center;margin:8px 12px 14px;padding:5px 5px 5px 16px;border-radius:999px;background:#F4F2F3;border:1.5px solid transparent;transition:border-color .2s}
+.drawer form:focus-within{border-color:#E2C7CF;background:#fff}
+.drawer input{flex:1;min-height:40px;border:0;background:transparent;font:600 16px Chat,sans-serif;outline:0;padding:0}
+.drawer input::placeholder{color:#9b9095}
+.drawer form .sendb{flex:none;width:40px;height:40px;border-radius:50%;border:0;background:var(--m);color:#fff;display:grid;place-items:center;cursor:pointer;transition:transform .15s}
+.drawer form .sendb:active{transform:scale(.9)}
+.drawer form .sendb svg{width:18px;height:18px}
+.stamp{align-self:center;font-size:11.5px;color:#a2989b;margin:2px 0 8px;font-weight:600}
+@media(max-width:820px){.drawer{left:0;right:0;bottom:0;width:100%;height:92svh;border-radius:26px 26px 0 0;transform-origin:bottom center}.drawer::before{content:"";position:absolute;top:7px;left:50%;width:40px;height:4px;margin-left:-20px;border-radius:2px;background:#E5D9DC}}
+</style>
+</head>
+<body>
+
+<div class="topbar">Complimentary design consultation · Kitchens from AED 45,000<a href="index.html#contact">Book now →</a></div>
+
+<header>
+  <div class="wrap hd">
+    <a class="logo" href="index.html"><img src="assets/logo-maroon.svg" alt="Decora Interior Design Studio"></a>
+    <nav class="main">
+      <a href="index.html#services">Services</a><a href="design-my-kitchen.html" aria-current="page">Design my Kitchen</a><a href="index.html#projects">Projects</a><a href="index.html#process">Process</a><a href="index.html#faq">FAQs</a><a href="index.html#contact">Contact</a>
+    </nav>
+    <div class="hd-r">
+      <a class="wa" href="https://wa.me/971502933886" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.2-.2-.2-.4-.3z"/></svg></a>
+      <a class="btn" href="index.html#contact">Book Consultation</a>
+      <button class="burger" type="button" aria-label="Menu" id="burger"><span></span></button>
+    </div>
+  </div>
+  <div class="mnav" id="mnav">
+    <a href="index.html#services">Services</a><a href="design-my-kitchen.html">Design my Kitchen</a><a href="index.html#projects">Projects</a><a href="index.html#process">Process</a><a href="index.html#faq">FAQs</a><a href="index.html#contact">Contact</a>
+  </div>
+</header>
+
+<main>
+<section class="hero"><div class="wrap">
+  <div class="eyebrow">Kitchen cost calculator</div>
+  <h1>Are you ready to find out<br>what <b>your kitchen</b> will cost?</h1>
+  <p class="lead">Four simple steps about your space, appliances, cabinets and finishes. At the end you get an itemised estimate and a 3D view of your own kitchen.</p>
+  <div class="ctas"><a class="btn" href="#calculator">Start step 1</a><button class="btn o" type="button" data-amwal>Ask <span class="amwi">Amwi</span></button></div>
+  <div class="meta"><span>Takes about 3 minutes</span><span>UAE and India prices</span><span>Checked by a Decora designer</span></div>
+</div></section>
+
+<section class="how"><div class="wrap">
+  <div class="eyebrow">How it works</div>
+  <div class="icons">
+    <div><img src="assets/kitchen/i-space.webp" alt="" width="400" height="340"><span>Step 1</span><b>Your space</b></div>
+    <div><img src="assets/kitchen/i-appliances.webp" alt="" width="400" height="340"><span>Step 2</span><b>Appliances</b></div>
+    <div><img src="assets/kitchen/i-cabinets.webp" alt="" width="400" height="340"><span>Step 3</span><b>Cabinets</b></div>
+    <div><img src="assets/kitchen/i-finishes.webp" alt="" width="400" height="340"><span>Step 4</span><b>Finishes</b></div>
+    <div><img src="assets/kitchen/i-estimate.webp" alt="" width="400" height="340"><span>Result</span><b>Your estimate</b></div>
+  </div>
+</div></section>
+
+<section class="calc" id="calculator"><div class="wrap">
+  <div class="eyebrow">Kitchen cost calculator</div>
+  <h2 class="title">Four steps to your kitchen estimate</h2>
+  <ol class="prog" id="prog"></ol>
+  <div class="tray" id="tray" aria-label="Your kitchen so far"></div>
+  <div class="wiz" id="panel"></div>
+  <p class="note">Prices in this calculator are sample figures for budgeting. Your final quotation comes after a Decora designer checks your site.</p>
+</div></section>
+
+
+
+<section class="sec case" id="work"><div class="wrap">
+  <div class="cs-m"><div class="eyebrow">Case study · Bhatkal</div><h2 class="title">A 10 × 8 ft kitchen, planned to the millimetre</h2></div>
+  <div>
+    <div class="ba" id="ba"><img src="assets/kitchen/before.jpg" alt="The old red and grey kitchen before the redesign" loading="lazy"><img class="after" src="assets/kitchen/after.jpg" alt="The new sage and ivory kitchen after the redesign" loading="lazy"><span class="lb" style="left:12px">Before</span><span class="lb" style="right:12px">After</span><div class="line"></div><input type="range" id="baR" min="0" max="100" value="50" aria-label="Drag to compare before and after"></div>
+    <div class="thumbs"><img src="assets/kitchen/drawing.jpg" alt="Fridge wall elevation drawing with dimensions" loading="lazy"><img src="assets/kitchen/pantry.jpg" alt="Recessed pantry with fluted glass" loading="lazy"><img src="assets/kitchen/fridgewall.jpg" alt="Fridge wall with oven tower and glass cabinet" loading="lazy"></div>
+  </div>
+  <div>
+    <div class="cs-d"><div class="eyebrow">Case study · Bhatkal</div>
+    <h2 class="title">A 10 × 8 ft kitchen, planned to the millimetre</h2></div>
+    <p class="lead">The old kitchen never worked for the family. We started with the plan, moved the hob to free the counter, and drew every cabinet before choosing a single appliance.</p>
+    <div class="facts">
+      <div><b>3048 × 2438 mm</b><span>Room size</span></div>
+      <div><b>660 mm</b><span>Tall unit depth</span></div>
+      <div><b>2298 mm</b><span>Fridge wall top line</span></div>
+      <div><b>22 sheets</b><span>Drawing set</span></div>
+    </div>
+    <video src="assets/kitchen/story.mp4" poster="assets/kitchen/poster.jpg" controls playsinline preload="none"></video>
+  </div>
+</div></section>
+
+<section class="sec ben"><div class="wrap">
+  <div class="eyebrow">Why Decora</div>
+  <h2 class="title">The benefits of working with us</h2>
+  <div class="bgrid">
+    <div><img src="assets/kitchen/b-team.webp" alt="" width="400" height="340" loading="lazy"><h4>Free home visit</h4><p>A designer measures your kitchen and talks through how you cook before anything is drawn.</p></div>
+    <div><img src="assets/kitchen/b-3d.webp" alt="" width="400" height="340" loading="lazy"><h4>3D design first</h4><p>You see your kitchen in 3D and approve it before a single board is cut.</p></div>
+    <div><img src="assets/kitchen/b-drawings.webp" alt="" width="400" height="340" loading="lazy"><h4>Drawn to the millimetre</h4><p>Every cabinet, gap and clearance is dimensioned, so the kitchen fits the first time.</p></div>
+    <div><img src="assets/kitchen/b-time.webp" alt="" width="400" height="340" loading="lazy"><h4>45-day delivery</h4><p>A clear timeline from approval to handover, backed by a 10-year warranty.</p></div>
+  </div>
+</div></section>
+
+<section class="sec faq" id="faq"><div class="wrap">
+  <div class="eyebrow">FAQs</div>
+  <h2 class="title">Questions people ask</h2>
+  <div class="list">
+    <details><summary>Is the estimate a final quotation?</summary><p>No. It is a realistic range based on your sizes and choices. After a Decora designer checks your site, you receive a fixed quotation.</p></details>
+    <details><summary>Do I need exact measurements?</summary><p>Approximate sizes are enough to start. Before anything is made, we measure on site or guide you through measuring wall by wall.</p></details>
+    <details><summary><span>Who is <span class="amwi">Amwi</span>?</span></summary><p>Amwi is Decora's AI design assistant. Amwi answers questions, explains options and can fill in the calculator for you. Every design is then checked by a Decora designer.</p></details>
+    <details><summary>Can you work with my own carpenter?</summary><p>Yes. Our drawing sets are made for carpenters: every cabinet, height and clearance is dimensioned.</p></details>
+    <details><summary>Do you work in the UAE and India?</summary><p>Yes. We design for both, with prices shown in AED or Indian rupees.</p></details>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><img src="assets/logo-white.svg" alt="Decora"><p>© 2026 Decora Interior Design Studio · decorastudio.space</p></div></footer>
+
+<div class="loader" id="loader" hidden><div class="lbox"><img src="assets/kitchen/amwal-ai-lg.webp" alt=""><b><span class="amwi">Amwi</span> is working out your kitchen</b><ul id="lsteps"><li>Checking your walls and clearances</li><li>Fitting your appliances</li><li>Measuring cabinets and worktop</li><li>Pricing your finishes</li><li>Building your 3D kitchen</li></ul><div class="lbar"><s></s></div></div></div>
+<div class="result" id="result" hidden role="dialog" aria-modal="true" aria-label="Your kitchen estimate"><div class="rbox"><button class="rx" type="button" id="rClose" aria-label="Close">×</button><div class="rgrid">
+  <div>
+    <div class="eyebrow">Your estimate</div>
+    <h2>Here is what your kitchen is likely to cost</h2>
+    <div class="big" id="rBig"></div>
+    <div class="rsub" id="rSub"></div>
+    <div class="brk" id="rBrk"></div>
+    <div class="send">
+      <div class="fields"><div class="field"><label for="cName">Your name</label><input id="cName" autocomplete="name"></div><div class="field"><label for="cCity">City</label><input id="cCity" autocomplete="address-level2"></div></div>
+      <div class="row"><a class="btn w" id="waBtn" href="https://wa.me/971502933886">Send to Decora on WhatsApp</a><button class="btn gh" type="button" id="copyBtn">Copy my brief</button><button class="btn gh" type="button" id="editBtn">Edit my choices</button></div>
+      <p>UAE +971 50 293 3886 · India +91 96067 31496</p>
+    </div>
+  </div>
+  <div class="vcol">
+    <div class="view" id="viewer"><div class="ld" id="vload">Building your kitchen…</div><span class="vt" id="vtag">Your kitchen</span></div>
+    <ul class="warns" id="warns"></ul>
+  </div>
+</div></div></div>
+<div class="tipb" id="tipb" hidden role="status"><img src="assets/kitchen/amwal-ai.webp" alt=""><div><b class="amwi">Amwi</b><span id="tipT"></span></div><button type="button" id="tipX" aria-label="Close tip">×</button></div>
+<div class="sbar" id="sbar"><div class="t" id="sbT"></div><button class="btn" type="button" id="sbN">Next</button></div>
+
+<button class="fab" type="button" id="fab" data-amwal aria-label="Chat with Amwi, Decora's AI kitchen designer"><span class="hi">Hi, I'm <span class="amwi">Amwi</span>!</span><span class="fav"><img src="assets/kitchen/amwal-ai-lg.webp" alt=""><svg class="hand" viewBox="0 0 64 64" aria-hidden="true"><g fill="#EBB896" stroke="#9a5a44" stroke-width="2.2" stroke-linejoin="round"><rect x="15" y="10" width="8.5" height="28" rx="4.25" transform="rotate(-12 19 24)"/><rect x="24" y="5" width="8.5" height="32" rx="4.25" transform="rotate(-4 28 21)"/><rect x="33" y="6" width="8.5" height="31" rx="4.25" transform="rotate(5 37 21)"/><rect x="41" y="12" width="8" height="26" rx="4" transform="rotate(14 45 25)"/><path d="M14 34c-1-6 4-8 7-6l3 4c2-1 22-2 25 0 3 6 1 17-6 22-6 4-16 4-22-1-4-3-6-10-7-19z"/><path d="M14 36c-5-3-9 0-7 5 2 4 7 8 10 12" /></g></svg></span></button>
+<div class="drawer" id="drawer" role="dialog" aria-label="Chat with Amwi">
+  <header><span class="avw"><img src="assets/kitchen/amwal-ai.webp" alt=""></span><div><b class="amwi">Amwi</b><small>Decora's AI kitchen designer · online</small></div><button type="button" id="dClose" aria-label="Close chat">×</button></header>
+  <div class="msgs" id="msgs"></div>
+  <div class="chips" id="chips"></div>
+  <form id="chatF"><input id="chatI" autocomplete="off" placeholder="Message Amwi" aria-label="Message to Amwi"><button class="sendb" type="submit" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></form>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js" defer></script>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+/* ---------------- catalogue (sample prices) ---------------- */
+const CAT={
+hob:{label:'Hob',items:[
+ {id:'h1',brand:'Faber',name:'4-burner glass hob, brass burners',spec:'60 cm · auto-ignition',w:600,aed:1650,inr:24500,v:{burners:4,col:'#151515',brass:1}},
+ {id:'h2',brand:'Elica',name:'3-burner glass hob',spec:'60 cm · flame failure safety',w:600,aed:1250,inr:17900,v:{burners:3,col:'#1a1a1a'}},
+ {id:'h3',brand:'Bosch',name:'5-burner gas hob, steel trims',spec:'75 cm · cast-iron supports',w:750,aed:2600,inr:39500,v:{burners:5,col:'#202020'}},
+ {id:'h4',brand:'Glen',name:'4-burner built-in hob',spec:'78 cm · toughened glass',w:780,aed:1100,inr:15900,v:{burners:4,col:'#111'}},
+ {id:'h5',brand:'Siemens',name:'Induction hob, 4 zones',spec:'60 cm · touch control',w:600,aed:2900,inr:52000,v:{burners:0,col:'#0e0e0e'}},
+ {id:'h6',brand:'Hafele',name:'2-burner domino hob',spec:'38 cm · compact',w:380,aed:900,inr:13500,v:{burners:2,col:'#161616'}}]},
+chimney:{label:'Chimney',items:[
+ {id:'c1',brand:'Elica',name:'Slim built-under hood, black glass',spec:'90 cm · touch control',w:900,aed:1900,inr:26900,v:{t:'slim'}},
+ {id:'c2',brand:'Faber',name:'Hidden hood, cabinet-integrated',spec:'80 cm · baffle filters',w:800,aed:2300,inr:32900,v:{t:'hidden'}},
+ {id:'c3',brand:'Bosch',name:'Box chimney, steel',spec:'90 cm · 3 speeds',w:900,aed:2100,inr:31000,v:{t:'box'}},
+ {id:'c4',brand:'Hindware',name:'Curved glass chimney',spec:'90 cm · auto-clean',w:900,aed:1200,inr:16900,v:{t:'curve'}},
+ {id:'c5',brand:'Siemens',name:'Telescopic hood',spec:'60 cm · pull-out visor',w:600,aed:2500,inr:41000,v:{t:'slim'}},
+ {id:'c6',brand:'Glen',name:'Island-style T hood',spec:'90 cm · LED lamps',w:900,aed:1500,inr:21900,v:{t:'box'}}]},
+sink:{label:'Sink',items:[
+ {id:'s1',brand:'Carysil',name:'Gunmetal workstation sink',spec:'81 cm · with tray',w:810,aed:1700,inr:24900,v:{b:1,col:'#3a3c3f'}},
+ {id:'s2',brand:'Franke',name:'Double bowl, black granite',spec:'86 cm · undermount',w:860,aed:1450,inr:21900,v:{b:2,col:'#1c1c1c'}},
+ {id:'s3',brand:'Hafele',name:'Single bowl, stainless steel',spec:'60 cm · brushed',w:600,aed:750,inr:9900,v:{b:1,col:'#a9adb1'}},
+ {id:'s4',brand:'Kohler',name:'Bowl and drainer, steel',spec:'100 cm · inset',w:1000,aed:1300,inr:18500,v:{b:3,col:'#b4b7ba'}},
+ {id:'s5',brand:'Carysil',name:'White quartz single bowl',spec:'78 cm · undermount',w:780,aed:1200,inr:17500,v:{b:1,col:'#ecebe7'}},
+ {id:'s6',brand:'Nirali',name:'Large steel bowl, deep',spec:'91 cm · Indian utensils',w:910,aed:600,inr:8500,v:{b:1,col:'#c0c3c6'}}]},
+faucet:{label:'Faucet',items:[
+ {id:'f1',brand:'Grohe',name:'Pull-down faucet, matt black',spec:'2 spray modes',w:0,aed:950,inr:16500,v:{col:'#151515'}},
+ {id:'f2',brand:'Kohler',name:'Pull-out faucet, gunmetal',spec:'with filter tap',w:0,aed:1100,inr:19800,v:{col:'#46484b'}},
+ {id:'f3',brand:'Jaquar',name:'Swan-neck faucet, chrome',spec:'360° spout',w:0,aed:420,inr:6900,v:{col:'#c9ccd0'}},
+ {id:'f4',brand:'Hansgrohe',name:'Pull-down faucet, brushed gold',spec:'magnetic dock',w:0,aed:1350,inr:24500,v:{col:'#b8945a'}},
+ {id:'f5',brand:'Grohe',name:'Single-lever mixer, steel',spec:'compact',w:0,aed:600,inr:9900,v:{col:'#b4b7ba'}},
+ {id:'f6',brand:'Jaquar',name:'Wall-mounted sink cock',spec:'budget',w:0,aed:180,inr:2600,v:{col:'#c9ccd0'}}]},
+oven:{label:'Oven',items:[
+ {id:'o1',brand:'Bosch',name:'Built-in oven, black glass',spec:'60 cm · 71 L',w:600,aed:2900,inr:54000,v:{col:'#151515'}},
+ {id:'o2',brand:'Siemens',name:'Built-in oven, steel strip',spec:'60 cm · 71 L · pyrolytic',w:600,aed:4200,inr:79000,v:{col:'#1b1b1b',steel:1}},
+ {id:'o3',brand:'Samsung',name:'Dual-cook built-in oven',spec:'60 cm · 75 L',w:600,aed:3300,inr:59900,v:{col:'#222'}},
+ {id:'o4',brand:'Faber',name:'Built-in oven, 8 functions',spec:'60 cm · 67 L',w:600,aed:1800,inr:31900,v:{col:'#121212'}},
+ {id:'o5',brand:'Hafele',name:'Compact steam oven',spec:'45 cm high',w:600,aed:3800,inr:72000,v:{col:'#1a1a1a',steel:1}},
+ {id:'o6',brand:'None',name:'No built-in oven',spec:'counter-top later',w:0,aed:0,inr:0,v:{none:1}}]},
+micro:{label:'Microwave',items:[
+ {id:'m1',brand:'Samsung',name:'Built-in microwave, black glass',spec:'45 cm class · 22 L',w:600,aed:1600,inr:28900,v:{col:'#151515'}},
+ {id:'m2',brand:'Bosch',name:'Built-in microwave with grill',spec:'38 cm class · 25 L',w:600,aed:2300,inr:42000,v:{col:'#191919'}},
+ {id:'m3',brand:'Siemens',name:'Combination microwave oven',spec:'45 cm class · 44 L',w:600,aed:3900,inr:74000,v:{col:'#1b1b1b'}},
+ {id:'m4',brand:'Faber',name:'Built-in microwave',spec:'38 cm class · 25 L',w:600,aed:1200,inr:21900,v:{col:'#131313'}},
+ {id:'m5',brand:'IFB',name:'Convection microwave in a trim kit',spec:'30 L',w:600,aed:900,inr:15900,v:{col:'#222'}},
+ {id:'m6',brand:'None',name:'No built-in microwave',spec:'—',w:0,aed:0,inr:0,v:{none:1}}]},
+fridge:{label:'Fridge',items:[
+ {id:'r1',brand:'Samsung',name:'Double-door, freezer on top',spec:'600 W · 1715 H · 345 L',w:600,aed:2400,inr:41000,v:{t:'top',col:'#55585c'}},
+ {id:'r2',brand:'LG',name:'Double-door, black matt',spec:'700 W · 1780 H · 420 L',w:700,aed:2900,inr:52000,v:{t:'top',col:'#2a2a2a'}},
+ {id:'r3',brand:'Bosch',name:'Bottom-freezer, steel',spec:'600 W · 1860 H · 330 L',w:600,aed:3200,inr:63000,v:{t:'bottom',col:'#a8acb0'}},
+ {id:'r4',brand:'Samsung',name:'Side-by-side, graphite',spec:'912 W · 1780 H · 650 L',w:912,aed:5200,inr:98000,v:{t:'sbs',col:'#4b4e52'}},
+ {id:'r5',brand:'Whirlpool',name:'Double-door, steel',spec:'560 W · 1630 H · 265 L',w:560,aed:1500,inr:27900,v:{t:'top',col:'#b2b5b8'}},
+ {id:'r6',brand:'Liebherr',name:'Integrated, behind a cabinet door',spec:'560 W niche · 1770 H',w:560,aed:6500,inr:139000,v:{t:'int',col:'#efebe2'}}]},
+dish:{label:'Dishwasher',items:[
+ {id:'d0',brand:'None',name:'No dishwasher',spec:'—',w:0,aed:0,inr:0,v:{none:1}},
+ {id:'d1',brand:'Bosch',name:'Fully integrated dishwasher',spec:'60 cm · 13 place',w:600,aed:2600,inr:52000,v:{col:'#efebe2'}},
+ {id:'d2',brand:'Siemens',name:'Freestanding dishwasher, steel',spec:'60 cm · 13 place',w:600,aed:2200,inr:45000,v:{col:'#b4b7ba'}},
+ {id:'d3',brand:'IFB',name:'Compact dishwasher',spec:'45 cm · 10 place',w:450,aed:1500,inr:32000,v:{col:'#c6c9cc'}},
+ {id:'d4',brand:'Faber',name:'Built-in dishwasher',spec:'60 cm · 14 place',w:600,aed:1900,inr:39000,v:{col:'#efebe2'}},
+ {id:'d5',brand:'LG',name:'Steam dishwasher, black',spec:'60 cm · 14 place',w:600,aed:2800,inr:56000,v:{col:'#232323'}}]}
+};
+const OPT={
+ board:[{id:'hdhmr',name:'HDHMR board',spec:'moisture resistant, good value',k:1},{id:'bwp',name:'BWP plywood',spec:'boiling-water proof, sturdier',k:1.15},{id:'marine',name:'Marine plywood',spec:'best for wet zones',k:1.3}],
+ finish:[{id:'lam',name:'Super-matt laminate',spec:'anti-fingerprint',k:1},{id:'mem',name:'Membrane',spec:'soft edges, no joints',k:1.1},{id:'acr',name:'Acrylic',spec:'high gloss',k:1.25},{id:'pu',name:'PU lacquer',spec:'painted, any colour',k:1.45}],
+ hw:[{id:'std',name:'Standard',spec:'soft-close hinges',k:1},{id:'het',name:'Hettich',spec:'German runners and hinges',k:1.12},{id:'blum',name:'Blum',spec:'premium, lifetime',k:1.22}],
+ top:[{id:'qz',name:'White quartz',spec:'20 mm, stain resistant',aed:900,inr:9500,col:'#f1eee8'},{id:'gr',name:'Black granite',spec:'20 mm, classic',aed:550,inr:4800,col:'#1d1d1f'},{id:'ss',name:'Sintered stone',spec:'12 mm, heat proof',aed:1400,inr:15500,col:'#e4e0da'}],
+ splash:[{id:'tile',name:'Vertical strip tiles',spec:'glossy white',aed:260,inr:2600},{id:'slab',name:'Quartz slab',spec:'no grout lines',aed:700,inr:7500},{id:'glass',name:'Back-painted glass',spec:'easy to clean',aed:450,inr:4800}],
+ light:[{id:'basic',name:'Basic',spec:'under-cabinet strip',aed:600,inr:9000},{id:'plus',name:'Designer',spec:'strip + 4 downlights + display',aed:1800,inr:26000},{id:'none',name:'None',spec:'I will arrange',aed:0,inr:0}],
+ pal:[{id:'sage',name:'Sage and ivory',base:'#8E9A84',wall:'#EFEBE2',tall:'#EFEBE2',sw:['#8E9A84','#EFEBE2','#b8945a']},{id:'walnut',name:'Walnut and cream',base:'#6b4a33',wall:'#efe6d6',tall:'#6b4a33',sw:['#6b4a33','#efe6d6','#2a2a2a']},{id:'graph',name:'Graphite and oak',base:'#3d4044',wall:'#c49a6c',tall:'#3d4044',sw:['#3d4044','#c49a6c','#e9e5df']},{id:'white',name:'White and brass',base:'#f1efea',wall:'#f1efea',tall:'#f1efea',sw:['#f1efea','#d9d4cb','#b8945a']}]
+};
+const RATE={aed:{base:1450,wall:950,loft:650,tall:2600,install:.08},inr:{base:19000,wall:12500,loft:8500,tall:36000,install:.08}};
+const SHAPES=[{id:'straight',name:'Straight',spec:'one wall'},{id:'L',name:'L-shape',spec:'two walls at a corner'},{id:'parallel',name:'Parallel',spec:'two facing walls'},{id:'U',name:'U-shape',spec:'three walls'}];
+
+/* ---------------- state ---------------- */
+const DEF={step:0,shape:'L',A:3048,B:2438,C:2438,ceil:3048,winW:1000,winPos:50,loft:true,tower:true,pantry:false,display:true,mkt:'aed',sel:{hob:'h1',chimney:'c1',sink:'s1',faucet:'f2',oven:'o1',micro:'m1',fridge:'r1',dish:'d0'},board:'bwp',finish:'lam',hw:'het',top:'qz',splash:'tile',light:'plus',pal:'sage',cat:'hob'};
+let S;
+try{S=Object.assign(structuredClone(DEF),window.claude?.hot?.data||JSON.parse(localStorage.getItem('decoraKitchen2')||'null')||{})}catch(e){S=structuredClone(DEF)}
+const save=()=>{try{localStorage.setItem('decoraKitchen2',JSON.stringify(S))}catch(e){}};
+window.claude?.hot?.snapshot?.(()=>S);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const item=(c,id)=>CAT[c].items.find(x=>x.id===id)||CAT[c].items[0];
+const opt=(k,id)=>OPT[k].find(x=>x.id===id)||OPT[k][0];
+const money=v=>S.mkt==='aed'?'AED '+Math.round(v).toLocaleString('en-US'):'₹'+Math.round(v).toLocaleString('en-IN');
+
+/* ---------------- geometry: runs along walls ---------------- */
+function layout(){
+ const A=S.A/1000,B=S.B/1000,C=S.C/1000,D=0.6;
+ const runs=[];
+ runs.push({wall:'A',len:A,start:0,end:0});
+ if(S.shape==='L'||S.shape==='U') runs.push({wall:'B',len:B,start:D,end:0});
+ if(S.shape==='U') runs.push({wall:'C',len:B,start:D,end:0});
+ if(S.shape==='parallel') runs.push({wall:'P',len:A,start:0,end:0});
+ const fr=item('fridge',S.sel.fridge);
+ const tallW=[];
+ tallW.push({k:'fridge',w:(fr.w?fr.w+100+36:0)/1000});
+ if(S.tower&&(item('oven',S.sel.oven).w||item('micro',S.sel.micro).w)) tallW.push({k:'tower',w:.6});
+ if(S.display) tallW.push({k:'display',w:.45});
+ if(S.pantry) tallW.push({k:'pantry',w:.45});
+ const tr=runs[runs.length-1];
+ const tsum=tallW.reduce((a,t)=>a+t.w,0);
+ return {runs,tall:tallW,tallRun:tr,tsum};
+}
+function checks(){
+ const L=layout(),w=[];
+ const sink=item('sink',S.sel.sink),hob=item('hob',S.sel.hob),fr=item('fridge',S.sel.fridge),ch=item('chimney',S.sel.chimney);
+ const A=S.A;
+ const needA=sink.w+hob.w+600+300;
+ const tallOnA=L.tallRun.wall==='A';
+ const availA=A-(tallOnA?L.tsum*1000:0);
+ if(availA<needA) w.push(['bad',`Wall A needs about ${needA} mm for sink, hob and a 600 mm prep space; ${Math.max(0,Math.round(availA))} mm is left${tallOnA?' after the tall units':''}. Try an L or parallel layout.`]);
+ else w.push(['good',`Sink, hob and ${Math.round(availA-sink.w-hob.w-300)} mm of prep counter fit on wall A.`]);
+ if(L.tallRun.wall!=='A'&&L.tsum*1000>L.tallRun.len*1000-200) w.push(['bad',`The tall units need ${Math.round(L.tsum*1000)} mm on wall ${L.tallRun.wall}; it is ${Math.round(L.tallRun.len*1000)} mm.`]);
+ if(fr.v.t==='sbs') w.push(['bad','Side-by-side fridges need about 1,020 mm of space with clearances; check your wall before choosing it.']);
+ else if(fr.w) w.push(['good',`Fridge space ${fr.w+136} mm: ${fr.w} fridge + 50 mm air each side + side panels.`]);
+ if(ch.w&&ch.w<hob.w) w.push(['bad',`The ${ch.w/10} cm chimney is narrower than the ${hob.w/10} cm hob; choose a chimney at least as wide.`]);
+ const aisle=S.shape==='parallel'||S.shape==='U'?S.B-1260:null;
+ if(aisle!==null) w.push([aisle<1000?'bad':'good',`Walkway between the two runs: about ${aisle} mm${aisle<1000?' — tight, 1,000 mm or more is comfortable':''}.`]);
+ if(S.loft&&S.ceil<2700) w.push(['bad','Ceiling under 2,700 mm: lofts would be very shallow. Consider skipping them.']);
+ return w;
+}
+function estimate(){
+ const m=S.mkt,R=RATE[m],L=layout();
+ const runLen=L.runs.reduce((a,r)=>a+r.len-(r.start||0),0);
+ const baseLen=Math.max(0,runLen-L.tsum);
+ const wallLen=Math.max(0,S.A/1000-S.winW/1000+(L.runs.length>1?L.runs[1].len-.6:0)-(L.tallRun.wall==='A'?L.tsum:0));
+ const k=opt('board',S.board).k*opt('finish',S.finish).k*opt('hw',S.hw).k;
+ const rows=[];
+ rows.push(['Base cabinets',baseLen*R.base*k,`${baseLen.toFixed(2)} m`]);
+ rows.push(['Wall cabinets',wallLen*R.wall*k,`${wallLen.toFixed(2)} m`]);
+ if(S.loft) rows.push(['Lofts',runLen*R.loft*k,`${runLen.toFixed(2)} m`]);
+ const nt=L.tall.filter(t=>t.k!=='fridge').length+(L.tall.find(t=>t.k==='fridge'&&t.w)?.5:0);
+ if(nt) rows.push(['Tall units',nt*R.tall*k,`${L.tall.length} units`]);
+ const t=opt('top',S.top); rows.push(['Worktop · '+t.name,baseLen*t[m],`${baseLen.toFixed(2)} m`]);
+ const sp=opt('splash',S.splash); rows.push(['Backsplash',baseLen*sp[m],`${baseLen.toFixed(2)} m`]);
+ const li=opt('light',S.light); if(li[m]) rows.push(['Lighting · '+li.name,li[m],'']);
+ let ap=0; for(const c in CAT) ap+=item(c,S.sel[c])[m]; rows.push(['Appliances',ap,'']);
+ const sub=rows.reduce((a,r)=>a+r[1],0);
+ rows.push(['Installation and site work',sub*R.install,'']);
+ const tot=sub*(1+R.install);
+ return {rows,tot,lo:tot*.92,hi:tot*1.1};
+}
+
+/* ---------------- product drawings ---------------- */
+function psvg(c,p){
+ const v=p.v||{};let g='';
+ if(v.none) return `<svg viewBox="0 0 200 120" aria-hidden="true"><rect x="40" y="25" width="120" height="70" rx="10" fill="none" stroke="currentColor" stroke-dasharray="6 5" opacity=".35"/><text x="100" y="66" text-anchor="middle" font-size="14" fill="currentColor" opacity=".5">none</text></svg>`;
+ if(c==='hob'){const w=Math.max(70,Math.min(170,p.w/5));g+=`<rect x="${100-w/2}" y="22" width="${w}" height="76" rx="8" fill="${v.col}"/><rect x="${100-w/2+3}" y="25" width="${w-6}" height="6" rx="3" fill="#fff" opacity=".08"/>`;
+  const n=v.burners;if(!n){for(let i=0;i<4;i++){const x=100-w/2+w*(i%2?0.7:0.3),y=i<2?45:78;g+=`<circle cx="${x}" cy="${y}" r="13" fill="none" stroke="#666" stroke-width="1.5"/>`}}
+  else{const pos=n===2?[[.5,.33],[.5,.73]]:n===3?[[.3,.4],[.7,.4],[.5,.75]]:n===5?[[.22,.35],[.78,.35],[.5,.55],[.22,.78],[.78,.78]]:[[.3,.38],[.7,.38],[.3,.76],[.7,.76]];
+   for(const[a,b]of pos){const x=100-w/2+w*a,y=22+76*b;g+=`<circle cx="${x}" cy="${y}" r="11" fill="${v.brass?'#b8945a':'#888'}"/><circle cx="${x}" cy="${y}" r="5" fill="#2a2a2a"/><path d="M${x-14} ${y}h28M${x} ${y-14}v28" stroke="#444" stroke-width="2"/>`}}
+  g+=`<g fill="#555">${[0,1,2,3].map(i=>`<circle cx="${100-w/2+12+i*10}" cy="93" r="2.5"/>`).join('')}</g>`}
+ if(c==='chimney'){g+=`<rect x="20" y="10" width="160" height="40" fill="#d8d2c6"/>`;
+  if(v.t==='slim'||v.t==='hidden')g+=`<rect x="30" y="50" width="140" height="${v.t==='hidden'?8:16}" rx="2" fill="#151515"/><rect x="34" y="52" width="40" height="3" fill="#777"/>`;
+  if(v.t==='box')g+=`<rect x="85" y="10" width="30" height="45" fill="#a9adb1"/><path d="M40 85L70 55h60l30 30z" fill="#b8bbbe"/><rect x="40" y="85" width="120" height="8" fill="#8f9396"/>`;
+  if(v.t==='curve')g+=`<rect x="85" y="10" width="30" height="45" fill="#202020"/><path d="M40 92Q100 40 160 92z" fill="#2b2f33" opacity=".9"/><rect x="40" y="90" width="120" height="6" fill="#111"/>`}
+ if(c==='sink'){const w=Math.max(80,Math.min(176,p.w/5.5));g+=`<rect x="${100-w/2}" y="20" width="${w}" height="80" rx="10" fill="${v.col}"/>`;
+  if(v.b===2){g+=`<rect x="${100-w/2+8}" y="30" width="${w/2-12}" height="60" rx="8" fill="#000" opacity=".25"/><rect x="${100+4}" y="30" width="${w/2-12}" height="60" rx="8" fill="#000" opacity=".25"/>`}
+  else if(v.b===3){g+=`<rect x="${100-w/2+8}" y="30" width="${w*.5}" height="60" rx="8" fill="#000" opacity=".22"/>${[0,1,2,3,4].map(i=>`<rect x="${100+w*.08}" y="${34+i*11}" width="${w*.32}" height="4" rx="2" fill="#000" opacity=".15"/>`).join('')}`}
+  else g+=`<rect x="${100-w/2+8}" y="30" width="${w-16}" height="60" rx="8" fill="#000" opacity=".25"/>`;
+  g+=`<circle cx="100" cy="60" r="5" fill="#000" opacity=".4"/>`}
+ if(c==='faucet'){g+=`<rect x="70" y="100" width="60" height="8" rx="3" fill="#ccc"/><path d="M100 100V40q0-22 26-22t26 26v14" fill="none" stroke="${v.col}" stroke-width="9" stroke-linecap="round"/><rect x="146" y="56" width="12" height="16" rx="4" fill="${v.col}"/><rect x="80" y="70" width="20" height="6" rx="3" fill="${v.col}"/>`}
+ if(c==='oven'||c==='micro'){const h=c==='oven'?84:58,y=c==='oven'?18:32;g+=`<rect x="40" y="${y}" width="120" height="${h}" rx="5" fill="${v.col}"/>`;
+  if(c==='oven'){g+=`<rect x="40" y="${y}" width="120" height="14" fill="${v.steel?'#b9bcbd':'#2c2c2c'}"/><circle cx="56" cy="${y+7}" r="4" fill="#777"/><circle cx="144" cy="${y+7}" r="4" fill="#777"/><rect x="52" y="${y+20}" width="96" height="4" rx="2" fill="#aaa"/><rect x="56" y="${y+30}" width="88" height="46" rx="4" fill="#000" opacity=".5"/>`}
+  else{g+=`<rect x="48" y="${y+8}" width="78" height="42" rx="3" fill="#000" opacity=".5"/>${[0,1,2,3].map(i=>`<rect x="134" y="${y+10+i*9}" width="18" height="4" rx="2" fill="#666"/>`).join('')}`}}
+ if(c==='fridge'){const W=Math.max(46,Math.min(110,p.w/8));g+=`<rect x="${100-W/2}" y="6" width="${W}" height="108" rx="6" fill="${v.col}"/>`;
+  if(v.t==='top')g+=`<rect x="${100-W/2}" y="40" width="${W}" height="2" fill="#000" opacity=".35"/><rect x="${100+W/2-9}" y="14" width="3" height="20" rx="1.5" fill="#222"/><rect x="${100+W/2-9}" y="48" width="3" height="34" rx="1.5" fill="#222"/>`;
+  if(v.t==='bottom')g+=`<rect x="${100-W/2}" y="76" width="${W}" height="2" fill="#000" opacity=".35"/><rect x="${100+W/2-9}" y="20" width="3" height="40" rx="1.5" fill="#333"/><rect x="${100-6}" y="82" width="12" height="3" rx="1.5" fill="#333"/>`;
+  if(v.t==='sbs')g+=`<rect x="99" y="6" width="2" height="108" fill="#000" opacity=".35"/><rect x="92" y="30" width="3" height="40" fill="#222"/><rect x="105" y="30" width="3" height="40" fill="#222"/>`;
+  if(v.t==='int')g+=`<rect x="${100-W/2}" y="6" width="${W}" height="108" rx="6" fill="none" stroke="#bbb"/><rect x="${100+W/2-10}" y="40" width="4" height="30" fill="#b8945a"/>`}
+ if(c==='dish'){g+=`<rect x="50" y="14" width="100" height="96" rx="4" fill="${v.col}" stroke="#bbb"/><rect x="50" y="14" width="100" height="12" fill="#000" opacity=".12"/><rect x="80" y="18" width="40" height="3" rx="1.5" fill="#666"/>`}
+ return `<svg viewBox="0 0 200 120" aria-hidden="true">${g}</svg>`;
+}
+function fitOf(c,p){
+ if(!p.w||p.v?.none) return '';
+ if(c==='fridge'){const ok=p.v.t!=='sbs'&&p.w<=700;return `<span class="fit ${ok?'y':'n'}">${ok?'fits a 750 bay':'needs a wider bay'}</span>`}
+ if(c==='chimney'){const ok=p.w>=item('hob',S.sel.hob).w;return `<span class="fit ${ok?'y':'n'}">${ok?'covers your hob':'narrower than hob'}</span>`}
+ if(c==='hob'||c==='sink'){const L=layout();const avail=S.A-(L.tallRun.wall==='A'?L.tsum*1000:0);const other=c==='hob'?item('sink',S.sel.sink).w:item('hob',S.sel.hob).w;const ok=p.w+other+900<=avail;return `<span class="fit ${ok?'y':'n'}">${ok?'fits wall A':'tight on wall A'}</span>`}
+ return '<span class="fit y">fits a 600 module</span>';
+}
+
+
+const STEPS=[
+ {t:'Your space',p:'Upload a floor plan or type in your wall sizes.',ic:'i-space'},
+ {t:'Appliances',p:'Six options in each category, checked against your space.',ic:'i-appliances'},
+ {t:'Cabinets',p:'What your kitchen is built from decides how long it lasts.',ic:'i-cabinets'},
+ {t:'Finishes',p:'Colours, worktop, backsplash and lighting.',ic:'i-finishes'}];
+if(S.step>3)S.step=0;
+const done=new Set(S.done||[]);
+const IMG=id=>`assets/kitchen/r/${id}.webp`;
+function optCards(key,list,cur,extra=()=>'',pre=o=>o.id){return `<div class="opts lg">${list.map(o=>`<button type="button" class="opt" data-k="${key}" data-v="${o.id}" aria-pressed="${o.id===cur}">${pre(o)&&(o.id!=='none'||String(pre(o)).startsWith('l_'))?`<img src="${IMG(pre(o))}" alt="" loading="lazy">`:''}<b>${esc(o.name)}</b><span>${esc(o.spec||'')}</span>${extra(o)}</button>`).join('')}</div>`}
+const MINI={straight:'<rect x="4" y="4" width="56" height="12"/>',L:'<rect x="4" y="4" width="56" height="12"/><rect x="4" y="16" width="12" height="28"/>',parallel:'<rect x="4" y="4" width="56" height="12"/><rect x="4" y="32" width="56" height="12"/>',U:'<rect x="4" y="4" width="56" height="12"/><rect x="4" y="16" width="12" height="28"/><rect x="48" y="16" width="12" height="28"/>'};
+function planSVG(){
+ const sc=.06,A=S.A,B=S.B,pad=26,W=A*sc+pad*2,H=B*sc+pad*2,D=600*sc;let g='';
+ const run=(x,y,w,h)=>g+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#C98A9A" opacity=".45"/>`;
+ run(pad,pad,A*sc,D);if(S.shape==='L'||S.shape==='U')run(pad,pad+D,D,B*sc-D);if(S.shape==='U')run(pad+A*sc-D,pad+D,D,B*sc-D);if(S.shape==='parallel')run(pad,pad+B*sc-D,A*sc,D);
+ g+=`<rect x="${pad}" y="${pad}" width="${A*sc}" height="${B*sc}" fill="none" stroke="currentColor" stroke-width="3"/>`;
+ if(S.winW>0){const wx=pad+(A*S.winPos/100-S.winW/2)*sc;g+=`<rect x="${wx}" y="${pad-4}" width="${S.winW*sc}" height="8" fill="#fff" stroke="#5C1A2E" stroke-width="1.5"/>`}
+ g+=`<text x="${pad+A*sc/2}" y="${pad-9}" text-anchor="middle" font-size="12" fill="currentColor">Wall A · ${A} mm</text><text x="${pad-9}" y="${pad+B*sc/2}" text-anchor="middle" font-size="12" fill="currentColor" transform="rotate(-90 ${pad-9} ${pad+B*sc/2})">Wall B · ${B} mm</text>`;
+ return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Plan of your kitchen">${g}</svg>`;
+}
+function panel(){
+ const s=S.step,st=STEPS[s];let h=`<div class="shead"><img src="assets/kitchen/${st.ic}.webp" alt=""><div><span>Step ${s+1} of 4</span><h3>${st.t}</h3><p>${st.p}</p></div></div>`;
+ if(s===0){h+=`
+ <label class="drop" for="planF"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="8" width="30" height="26" rx="2"/><path d="M5 20h12v14M17 8v8h18"/><path d="M28 30V20M24 24l4-4 4 4"/></svg><span><b>Upload your floor plan</b><small>A photo, sketch or drawing. Amwi reads the walls for you.</small></span></label><input type="file" id="planF" accept="image/*" hidden>
+ <div class="msg2" id="planMsg"></div>
+ <div class="lab">Where is the kitchen?</div><div class="mk" role="group" aria-label="Country"><button type="button" data-mkt="aed" aria-pressed="${S.mkt==='aed'}">UAE · AED</button><button type="button" data-mkt="inr" aria-pressed="${S.mkt==='inr'}">India · ₹</button></div>
+ <div class="lab">Kitchen shape</div>${`<div class="opts lg">${SHAPES.map(o=>`<button type="button" class="opt" data-k="shape" data-v="${o.id}" aria-pressed="${o.id===S.shape}"><img src="${IMG('k_'+o.id)}" alt="" loading="lazy"><b>${o.name}</b><span>${o.spec}</span></button>`).join('')}</div>`}
+ <div class="lab">Sizes</div>
+ <div class="fields">
+  <div class="field"><label for="iA">Wall A, with the window</label><div class="unit"><input id="iA" type="number" inputmode="numeric" step="10" value="${S.A}"></div><input class="rng" type="range" data-f="A" min="1500" max="6000" step="10" value="${S.A}" aria-label="Adjust"></div>
+  <div class="field"><label for="iB">Wall B, room depth</label><div class="unit"><input id="iB" type="number" inputmode="numeric" step="10" value="${S.B}"></div><input class="rng" type="range" data-f="B" min="1500" max="5000" step="10" value="${S.B}" aria-label="Adjust"></div>
+  <div class="field"><label for="iCe">Ceiling height</label><div class="unit"><input id="iCe" type="number" inputmode="numeric" step="10" value="${S.ceil}"></div><input class="rng" type="range" data-f="ceil" min="2400" max="4000" step="10" value="${S.ceil}" aria-label="Adjust"></div>
+  <div class="field"><label for="iWw">Window width</label><div class="unit"><input id="iWw" type="number" inputmode="numeric" step="10" value="${S.winW}"></div><input class="rng" type="range" data-f="winW" min="0" max="2500" step="10" value="${S.winW}" aria-label="Adjust"></div>
+  <div class="field"><label for="iWp">Window centre along wall A</label><div class="unit pc"><input id="iWp" type="number" inputmode="numeric" min="10" max="90" value="${S.winPos}"></div><input class="rng" type="range" data-f="winPos" min="10" max="90" step="1" value="${S.winPos}" aria-label="Adjust"></div>
+ </div>
+ <div class="plan" id="planBox">${planSVG()}</div>`}
+ if(s===1){const c=S.cat;h+=`<div class="cats">${Object.keys(CAT).map(k=>{const p=item(k,S.sel[k]);return `<button type="button" data-cat="${k}" aria-pressed="${k===c}">${CAT[k].label}<small>${esc(p.brand==='None'?'none':p.brand)}</small></button>`}).join('')}</div>
+ <div class="prods" id="prods">${CAT[c].items.map(p=>`<button type="button" class="prod" data-p="${p.id}" aria-pressed="${S.sel[c]===p.id}">${p.v&&p.v.none?psvg(c,p):`<img src="${IMG(p.id)}" alt="${esc(p.name)}" loading="lazy">`}<span class="brand">${esc(p.brand)}</span><b>${esc(p.name)}</b><span>${esc(p.spec)}</span>${fitOf(c,p)}<span class="pr">${p[S.mkt]?money(p[S.mkt]):'—'}</span></button>`).join('')}</div>
+ <p class="imgnote">Choose one in each category. Pictures are Decora studio renders to show the type; the exact model may look different.</p>`}
+ if(s===2){h+=`<div class="lab">Carcass board</div>${optCards('board',OPT.board,S.board)}
+ <div class="lab">Shutter finish</div>${optCards('finish',OPT.finish,S.finish)}
+ <div class="lab">Hinges and runners</div>${optCards('hw',OPT.hw,S.hw)}
+ <div class="lab">Storage</div><div class="tgc">${[['loft','u_loft','Lofts up to the ceiling'],['tower','u_tower','Oven and microwave tower'],['display','u_display','Tall glass crockery cabinet'],['pantry','u_pantry','Tall pantry pull-out']].map(([k,im,t])=>`<button type="button" class="opt" data-t="${k}" aria-pressed="${!!S[k]}"><img src="${IMG(im)}" alt="" loading="lazy"><b>${t}</b><span>${S[k]?'Included':'Tap to add'}</span></button>`).join('')}</div>`}
+ if(s===3){h+=`<div class="lab">Colour palette</div><div class="pal">${OPT.pal.map(o=>`<button type="button" class="opt" data-k="pal" data-v="${o.id}" aria-pressed="${o.id===S.pal}"><img src="${IMG('p_'+o.id)}" alt="" loading="lazy"><i>${o.sw.map(c=>`<s style="background:${c}"></s>`).join('')}</i><b>${o.name}</b></button>`).join('')}</div>
+ <div class="lab">Worktop</div>${optCards('top',OPT.top,S.top,o=>`<span class="pr">${money(o[S.mkt])} per m</span>`)}
+ <div class="lab">Backsplash</div>${optCards('splash',OPT.splash,S.splash,o=>`<span class="pr">${money(o[S.mkt])} per m</span>`)}
+ <div class="lab">Lighting</div>${optCards('light',OPT.light,S.light,o=>`<span class="pr">${o[S.mkt]?money(o[S.mkt]):'—'}</span>`,o=>'l_'+o.id)}`}
+ const nextLabel=s<3?`Next: ${STEPS[s+1].t}`:'Calculate my estimate';
+ h+=`<div class="navw">${s>0?`<button class="btn o" type="button" id="prev">Back</button>`:'<span></span>'}<button class="btn" type="button" id="next">${nextLabel}</button></div>`;
+ $('panel').innerHTML=h;
+ $('prog').innerHTML=STEPS.map((x,i)=>`<li class="${i===s?'on':done.has(i)?'done':''}"><button type="button" data-go="${i}" ${i<=Math.max(s,...done,0)?'':'disabled'}>Step ${i+1}<b>${x.t}</b></button></li>`).join('')+`<li class="${done.has(3)?'done':''}">Result<b>Estimate</b></li>`;
+ $('sbT').innerHTML=`Step ${s+1} of 4<b>${st.t}</b>`;$('sbN').textContent=s<3?'Next':'Calculate';
+ bind();tray();
+}
+function bind(){
+ const p=$('panel');
+ p.querySelectorAll('.opt[data-k]').forEach(b=>b.onclick=()=>{S[b.dataset.k]=b.dataset.v;change();tip(TIPS[b.dataset.v])});
+ p.querySelectorAll('[data-mkt]').forEach(b=>b.onclick=()=>{S.mkt=b.dataset.mkt;change()});
+ p.querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>{S.cat=b.dataset.cat;change()});
+ p.querySelectorAll('.prod').forEach(b=>b.onclick=()=>{S.sel[S.cat]=b.dataset.p;tip(TIPS[b.dataset.p]||(item(S.cat,b.dataset.p).brand!=='None'?`${item(S.cat,b.dataset.p).brand} added. ${CAT[S.cat].label==='Dishwasher'?'That completes your appliances.':'Next: '+CAT[Object.keys(CAT)[Math.min(Object.keys(CAT).indexOf(S.cat)+1,7)]].label.toLowerCase()+'.'}`:''));const ks=Object.keys(CAT),i=ks.indexOf(S.cat);if(i<ks.length-1)S.cat=ks[i+1];change(true)});
+ p.querySelectorAll('[data-t]').forEach(e=>e.onclick=()=>{S[e.dataset.t]=!S[e.dataset.t];change();if(S[e.dataset.t])tip(TIPS[e.dataset.t])});
+ const num=(id,k,min,max)=>{const e=$(id);if(e)e.onchange=()=>{const v=Math.round(+e.value);if(v>=min&&v<=max){S[k]=v;change()}else e.value=S[k]}};
+ p.querySelectorAll('.rng').forEach(r=>{r.oninput=()=>{const k=r.dataset.f;S[k]=+r.value;const inp=r.parentElement.querySelector('input[type=number]');if(inp)inp.value=r.value;$('planBox').innerHTML=planSVG()};r.onchange=()=>{save();tray()}});
+ num('iA','A',1500,8000);num('iB','B',1500,6000);num('iCe','ceil',2300,4500);num('iWw','winW',0,3000);num('iWp','winPos',10,90);
+ const f=$('planF');if(f)f.onchange=()=>f.files[0]&&readPlan(f.files[0]);
+ $('prev')&&($('prev').onclick=()=>go(S.step-1));$('next').onclick=next;
+ $('prog').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(+b.dataset.go));
+}
+const TIPS={straight:'A straight kitchen works best when wall A is at least 3 metres, so the sink and hob can sit 900 mm apart.',L:'L-shapes give the most counter in a small room. Keep the corner for storage, not the sink.',parallel:'For a parallel kitchen, keep at least 1,000 mm between the two runs so two people can pass.',U:'U-shapes need a room at least 2.4 m wide, or the middle gets tight.',
+h1:'Brass burners hold heat well and suit heavy Indian cooking.',h5:'Induction is fast and easy to clean, but you will need induction-friendly pans.',h6:'A domino hob saves counter space in small kitchens.',
+c1:'Slim hoods look clean under the wall cabinets. Pick one at least as wide as your hob.',c2:'A hidden hood disappears inside a cabinet, the neatest look.',
+s1:'A workstation sink with a tray turns the sink into extra prep space.',s2:'Double bowls are handy if you wash and rinse at the same time.',
+r4:'Side-by-side fridges need about 1,020 mm including air gaps. Check your wall first.',r6:'An integrated fridge hides behind a cabinet door, so the kitchen looks fitted.',
+d1:'An integrated dishwasher hides behind a matching panel.',
+marine:'Marine plywood is the safest choice around the sink and in humid kitchens.',hdhmr:'HDHMR is moisture-resistant and good value for dry areas.',
+acr:'Acrylic gives a high gloss but shows fingerprints. Super-matt laminate hides them.',pu:'PU lacquer can be any colour you like, a true custom finish.',blum:'Blum hinges and runners carry a lifetime warranty.',
+loft:'Lofts use the space up to the ceiling, ideal for things you use once a year.',tower:'An oven tower puts the oven at eye level, so no bending.',display:'A glass cabinet with a light strip makes crockery part of the design.',pantry:'A tall pull-out pantry shows everything at once, no deep corners.',
+sage:'Sage with ivory is calm and light, and it is the palette of our Bhatkal kitchen.',walnut:'Walnut and cream feels warm and works well with brass handles.',graph:'Graphite and oak is modern and hides everyday marks.',white:'White and brass makes a small kitchen feel bigger.',
+qz:'Quartz resists stains from haldi and oil better than most stones.',gr:'Granite is tough and affordable, great for heavy daily use.',ss:'Sintered stone handles hot pans straight from the hob.',
+plus:'Designer lighting adds downlights and lit glass, and it changes how the kitchen feels at night.'};
+const STEPTIPS=['Start with the shape and wall sizes. You can drag the sliders and watch the plan change.','Pick one in each category. I check every choice against your walls.','This is what the kitchen is built from. Board and hinges decide how long it lasts.','Last step. Colours, worktop and lights, then I calculate your estimate.'];
+let tipTimer;function tip(t){if(!t||$('drawer').classList.contains('on'))return;$('tipT').textContent=t;const b=$('tipb');b.hidden=false;document.body.classList.add('tipping');b.style.animation='none';void b.offsetWidth;b.style.animation='';clearTimeout(tipTimer);tipTimer=setTimeout(()=>{b.hidden=true;document.body.classList.remove('tipping')},innerWidth<820?4500:6500)}
+$('tipX').onclick=e=>{e.stopPropagation();$('tipb').hidden=true;document.body.classList.remove('tipping')};$('tipb').onclick=()=>{$('tipb').hidden=true;openChat()};
+let lastTray={};
+function tray(){
+ const vis=Math.max(S.step,...done,0);const sl=[['Shape','k_'+S.shape,0,null]];
+ Object.keys(CAT).forEach(c=>{const p=item(c,S.sel[c]);sl.push([CAT[c].label,p.v&&p.v.none?null:p.id,1,c])});
+ sl.push(['Board',S.board,2,null],['Finish',S.finish,2,null],['Colours','p_'+S.pal,3,null],['Worktop',S.top,3,null],['Lighting','l_'+S.light,3,null]);
+ const filled=sl.filter(x=>x[2]<=vis).length;
+ $('tray').innerHTML=`<div class="tl">Your kitchen<small>${filled} of ${sl.length} chosen</small></div>`+sl.map(([t,im,st,c],i)=>{const f=st<=vis;const key=t;const pop=f&&lastTray[key]!==undefined&&lastTray[key]!==im;return `<button type="button" class="slot ${f?'f':''} ${pop?'pop':''}" data-st="${st}" ${c?`data-c="${c}"`:''} title="${t}"><i ${f&&im?`style="background-image:url('${IMG(im)}')"`:''}></i><span>${t}</span></button>`}).join('');
+ lastTray={};sl.forEach(([t,im,st])=>{if(st<=vis)lastTray[t]=im});
+ $('tray').querySelectorAll('.slot').forEach(b=>b.onclick=()=>{if(+b.dataset.st>vis)return;if(b.dataset.c)S.cat=b.dataset.c;go(+b.dataset.st)});
+ const pop=$('tray').querySelector('.pop');if(pop)pop.scrollIntoView({block:'nearest',inline:'nearest',behavior:'smooth'});
+}
+function next(){done.add(S.step);S.done=[...done];if(S.step<3)go(S.step+1);else showResult()}
+function go(i){S.step=Math.max(0,Math.min(3,i));save();panel();const p=$('panel');p.classList.remove('enter');void p.offsetWidth;p.classList.add('enter');$('calculator').scrollIntoView({behavior:'smooth'});setTimeout(()=>tip(STEPTIPS[S.step]),700)}
+function change(keepScroll){save();const y=scrollY;panel();scrollTo(0,y);if(keepScroll){const sel=$('prods')?.querySelector('[aria-pressed=true]');}if(!$('result').hidden)renderResult()}
+$('sbN').onclick=next;
+let cuT;function countUp(lo,hi){cancelAnimationFrame(cuT);const t0=performance.now(),d=matchMedia('(prefers-reduced-motion: reduce)').matches?1:1100;const f=t=>{const k=Math.min(1,(t-t0)/d),e=1-Math.pow(1-k,3);$('rBig').textContent=money(lo*e)+' – '+money(hi*e);if(k<1)cuT=requestAnimationFrame(f)};cuT=requestAnimationFrame(f)}
+function renderResult(){
+ const e=estimate(),mx=Math.max(...e.rows.map(r=>r[1]));
+ countUp(e.lo,e.hi);
+ $('rSub').textContent='Cabinets, worktop, appliances and installation · '+(S.mkt==='aed'?'UAE':'India');
+ $('rBrk').innerHTML=e.rows.map(r=>`<div><span>${esc(r[0])}${r[2]?` <small>· ${esc(r[2])}</small>`:''}</span><b>${money(r[1])}</b><span class="bar"><s style="width:${(r[1]/mx*100).toFixed(1)}%"></s></span></div>`).join('');
+ $('warns').innerHTML=checks().map(([k,t])=>`<li class="${k}">${esc(t)}</li>`).join('');
+ $('waBtn').href='https://wa.me/'+(S.mkt==='aed'?'971502933886':'919606731496')+'?text='+encodeURIComponent(brief());
+ build3D();
+}
+let busyCalc=false;
+async function showResult(){if(busyCalc)return;busyCalc=true;
+ const L=$('loader'),items=[...$('lsteps').children],bar=L.querySelector('.lbar s');items.forEach(i=>i.className='');bar.style.width='0';L.hidden=false;
+ const wait=ms=>new Promise(r=>setTimeout(r,matchMedia('(prefers-reduced-motion: reduce)').matches?60:ms));
+ for(let i=0;i<items.length;i++){items[i].className='on';await wait(480);items[i].className='ok';bar.style.width=((i+1)/items.length*100)+'%'}
+ await wait(250);L.hidden=true;$('result').hidden=false;document.body.style.overflow='hidden';$('sbar').classList.remove('on');panel();renderResult();setTimeout(()=>{window.dispatchEvent(new Event('resize'));if(typeof R3!=='undefined'&&R3)sz()},60);$('result').scrollTop=0;$('rClose').focus();busyCalc=false}
+function closeResult(){$('result').hidden=true;document.body.style.overflow=''}
+$('rClose').onclick=closeResult;$('result').addEventListener('click',e=>{if(e.target===$('result'))closeResult()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('result').hidden)closeResult()});
+$('editBtn').onclick=()=>{closeResult();go(0)};
+$('cName').value=S.name||'';$('cCity').value=S.city||'';
+$('cName').oninput=()=>{S.name=$('cName').value;save();renderResult()};$('cCity').oninput=()=>{S.city=$('cCity').value;save();renderResult()};
+$('copyBtn').onclick=async()=>{try{await navigator.clipboard.writeText(brief());$('copyBtn').textContent='Copied'}catch(e){$('copyBtn').textContent='Copy not available'}};
+function brief(){
+ const e=estimate();
+ return [`Hello Decora, I used the kitchen calculator on your website.`,`Name: ${S.name||'-'} · City: ${S.city||'-'}`,`Shape: ${S.shape} · Wall A ${S.A} mm · Wall B ${S.B} mm · Ceiling ${S.ceil} mm`,...Object.keys(CAT).map(c=>{const p=item(c,S.sel[c]);return `${CAT[c].label}: ${p.brand} ${p.name}`}),`Board: ${opt('board',S.board).name} · Finish: ${opt('finish',S.finish).name} · Hardware: ${opt('hw',S.hw).name}`,`Palette: ${opt('pal',S.pal).name} · Worktop: ${opt('top',S.top).name} · Backsplash: ${opt('splash',S.splash).name}`,`Lofts: ${S.loft?'yes':'no'} · Oven tower: ${S.tower?'yes':'no'} · Glass cabinet: ${S.display?'yes':'no'} · Pantry: ${S.pantry?'yes':'no'}`,`Estimate: ${money(e.lo)} – ${money(e.hi)}`].join('\n');
+}
+let firstTip=false;new IntersectionObserver(es=>es.forEach(en=>{if($('result').hidden)$('sbar').classList.toggle('on',en.isIntersecting);if(en.isIntersecting&&!firstTip){firstTip=true;setTimeout(()=>tip(STEPTIPS[S.step]),900)}}),{threshold:.05}).observe($('calculator'));
+$('burger').onclick=()=>$('mnav').classList.toggle('open');
+$('mnav').onclick=e=>{if(e.target.tagName==='A')$('mnav').classList.remove('open')};
+const ba=$('ba'),baR=$('baR');baR.oninput=()=>ba.style.setProperty('--x',baR.value+'%');
+
+/* ---------------- 3D ---------------- */
+let R3,scene,cam,ctl,group,showDims=false;
+function init3D(){
+ if(!window.THREE){$('vload').textContent='3D needs a network connection';return false}
+ const box=$('viewer');R3=new THREE.WebGLRenderer({antialias:true});R3.setPixelRatio(Math.min(2,devicePixelRatio));
+ R3.outputEncoding=THREE.sRGBEncoding;R3.toneMapping=THREE.ACESFilmicToneMapping;R3.toneMappingExposure=1.05;R3.shadowMap.enabled=true;
+ box.prepend(R3.domElement);scene=new THREE.Scene();scene.background=new THREE.Color('#efe9e2');
+ cam=new THREE.PerspectiveCamera(55,1,.05,50);ctl=new THREE.OrbitControls(cam,R3.domElement);ctl.enableDamping=true;ctl.autoRotate=!matchMedia('(prefers-reduced-motion: reduce)').matches;ctl.autoRotateSpeed=.5;ctl.addEventListener('start',()=>ctl.autoRotate=false);ctl.maxPolarAngle=Math.PI*.49;ctl.minDistance=1.2;ctl.maxDistance=9;
+ scene.add(new THREE.HemisphereLight(0xfff6ea,0x5a514b,.85));const sun=new THREE.DirectionalLight(0xfff1dc,.7);sun.position.set(3,6,4);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);scene.add(sun);
+ const ro=new ResizeObserver(sz);ro.observe(box);sz();$('vload')&&$('vload').remove();
+ ctl.addEventListener('change',draw);
+ (function loop(){requestAnimationFrame(loop);if(!document.getElementById('result').hidden&&ctl.update())draw()})();
+ return true;
+}
+function sz(){const b=$('viewer');const w=b.clientWidth,h=b.clientHeight;R3.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();draw()}
+function draw(){R3&&R3.render(scene,cam)}
+function resetCam(){const A=S.A/1000,B=S.B/1000;cam.position.set(A*.85,1.75,B*1.05);ctl.target.set(A*.4,1.1,.4);ctl.update();draw()}
+const mats={};function mat(c,r=.7,m=0){const k=c+r+m;return mats[k]||(mats[k]=new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m}))}
+function bx(x0,x1,y0,y1,z0,z1,c,r,m){const g=new THREE.Mesh(new THREE.BoxGeometry(Math.abs(x1-x0)||.001,Math.abs(y1-y0)||.001,Math.abs(z1-z0)||.001),mat(c,r,m));g.position.set((x0+x1)/2,(y0+y1)/2,(z0+z1)/2);g.castShadow=g.receiveShadow=true;group.add(g);return g}
+function cyl(x,y,z,r,h,c,rough=.4,met=.3){const g=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,24),mat(c,rough,met));g.position.set(x,y,z);group.add(g)}
+let first=true;
+function build3D(){
+ if(!R3&&!init3D())return;
+ if(group){scene.remove(group);group.traverse(o=>o.geometry&&o.geometry.dispose())}
+ group=new THREE.Group();scene.add(group);
+ const A=S.A/1000,B=S.B/1000,H=S.ceil/1000,D=.6,P=opt('pal',S.pal),top=opt('top',S.top).col;
+ const L=layout();
+ bx(0,A,-.02,0,0,B,'#1d1c1e',.25,.1);
+ bx(0,A,0,H,-.02,0,'#efe9df',.9);bx(-.02,0,0,H,0,B,'#e9e2d7',.9);bx(A,A+.02,0,H,0,B,'#e9e2d7',.9);
+ const wx0=A*S.winPos/100-S.winW/2000,wx1=wx0+S.winW/1000;
+ if(S.winW>0){bx(wx0-.06,wx1+.06,1.0,2.06,-.025,.03,'#4a2a1c',.6);bx(wx0,wx1,1.06,2.0,-.02,-.01,'#a9d3e6',.1,.1);for(let i=1;i<3;i++)bx(wx0+(wx1-wx0)*i/3-.02,wx0+(wx1-wx0)*i/3+.02,1.06,2.0,-.015,.02,'#4a2a1c',.6)}
+ // helper to place a box in run-local coords: s along wall, d out from wall
+ const place=(run,s0,s1,y0,y1,d0,d1,c,r,m)=>{
+  if(run==='A')return bx(s0,s1,y0,y1,d0,d1,c,r,m);
+  if(run==='B')return bx(d0,d1,y0,y1,s0,s1,c,r,m);
+  if(run==='C')return bx(A-d1,A-d0,y0,y1,s0,s1,c,r,m);
+  if(run==='P')return bx(s0,s1,y0,y1,B-d1,B-d0,c,r,m)};
+ const fronts=(run,s0,s1,col)=>{const n=Math.max(1,Math.round((s1-s0)/.6));for(let i=0;i<n;i++){const a=s0+(s1-s0)*i/n,b=s0+(s1-s0)*(i+1)/n;place(run,a+.002,b-.002,.1,.86,D,D+.018,col,.75);place(run,a+.02,b-.02,.6,.605,D+.018,D+.02,'#2b2b2b',.5)}};
+ // tall units at end of last run
+ const tr=L.tallRun.wall;const trLen=tr==='A'||tr==='P'?A:B;let t=trLen;const tall=[];
+ for(const u of L.tall){if(!u.w)continue;tall.push({k:u.k,s0:t-u.w,s1:t});t-=u.w}
+ const tallStart=t;
+ for(const r of L.runs){
+  const s0=r.wall==='B'||r.wall==='C'?D:0,len=r.wall==='B'||r.wall==='C'?B:A;
+  const s1=r.wall===tr?tallStart:len;
+  if(s1-s0<.1)continue;
+  place(r.wall,s0,s1,0,.1,0,D-.06,'#111',.6);place(r.wall,s0,s1,.1,.86,0,D,P.base,.8);fronts(r.wall,s0,s1,P.base);
+  place(r.wall,s0-(r.wall==='B'||r.wall==='C'?D:0),s1,.86,.88,0,D+.02,top,.35);
+  place(r.wall,s0,s1,.88,1.5,0,.01,'#f6f3ee',.3);
+  // wall cabinets (skip window on A)
+  const segs=r.wall==='A'&&S.winW>0?[[s0,Math.max(s0,wx0-.05)],[Math.min(s1,wx1+.05),s1]]:[[s0,s1]];
+  for(const[a,b]of segs){if(b-a<.25)continue;place(r.wall,a,b,1.58,2.28,0,.35,P.wall,.8);const n=Math.max(1,Math.round((b-a)/.45));for(let i=1;i<n;i++)place(r.wall,a+(b-a)*i/n-.002,a+(b-a)*i/n+.002,1.59,2.27,.35,.352,'#999',.5)}
+  if(S.loft&&H>2.5){place(r.wall,s0,s1,2.28,H-.05,0,.35,P.wall,.8);const n=Math.max(1,Math.round((s1-s0)/.4));for(let i=1;i<n;i++)place(r.wall,s0+(s1-s0)*i/n-.002,s0+(s1-s0)*i/n+.002,2.29,H-.06,.35,.352,'#999',.5)}
+  else if(!S.loft&&r.wall==='A'&&S.winW>0){}
+ }
+ // sink under window on A, hob towards the other end
+ const sk=item('sink',S.sel.sink),hb=item('hob',S.sel.hob),ch=item('chimney',S.sel.chimney),fc=item('faucet',S.sel.faucet);
+ const aEnd=tr==='A'?tallStart:A;
+ let sc=Math.min(Math.max(A*S.winPos/100,sk.w/2000+.1),aEnd-sk.w/2000-.1);
+ const sw=sk.w/1000;place('A',sc-sw/2,sc+sw/2,.80,.885,.08,.52,sk.v.col,.35,.4);
+ if(fc.v){cyl(sc,.97,.12,.012,.18,fc.v.col,.3,.6);place('A',sc-.01,sc+.01,1.04,1.06,.1,.26,fc.v.col,.3,.6)}
+ let hc=aEnd-.2-hb.w/2000;if(hc-hb.w/2000<sc+sw/2+.5)hc=Math.min(aEnd-hb.w/2000-.05,sc+sw/2+.5+hb.w/2000);
+ const hw=hb.w/1000;place('A',hc-hw/2,hc+hw/2,.88,.89,.06,.56,hb.v.col,.15,.2);
+ const nb=hb.v.burners||4;for(let i=0;i<Math.min(nb,4);i++){const bxp=hc-hw/2+hw*(i%2?.72:.28),bz=i<2?.2:.42;cyl(bxp,.9,bz,.045,.02,hb.v.brass?'#b8945a':'#555',.3,.7)}
+ if(ch.w){const cw=ch.w/1000;if(ch.v.t==='slim'||ch.v.t==='hidden')place('A',hc-cw/2,hc+cw/2,1.53,1.58,0,.38,'#151515',.2,.3);else{place('A',hc-cw/2,hc+cw/2,1.5,1.58,0,.48,ch.v.t==='curve'?'#202326':'#a9adb1',.3,.6);place('A',hc-.12,hc+.12,1.58,2.28,0,.25,ch.v.t==='curve'?'#202326':'#a9adb1',.3,.6)}}
+ // tall units
+ for(const u of tall){
+  if(u.k==='fridge'){const fr=item('fridge',S.sel.fridge);place(tr,u.s0,u.s0+.018,0,2.3,0,.66,P.tall,.8);place(tr,u.s1-.018,u.s1,0,2.3,0,.66,P.tall,.8);place(tr,u.s0+.018,u.s1-.018,1.83,2.3,0,.66,P.tall,.8);
+   const fw=fr.w/1000,fm=(u.s0+u.s1)/2,fh=fr.v.t==='int'?1.77:+(fr.spec.match(/(\d{4}) H/)?.[1]||1715)/1000;place(tr,fm-fw/2,fm+fw/2,0,Math.min(fh,1.8),.05,.7,fr.v.col,fr.v.t==='int'?.8:.35,fr.v.t==='int'?0:.6);
+   if(fr.v.t==='top')place(tr,fm-fw/2,fm+fw/2,1.2,1.21,.7,.705,'#111',.5);
+   if(S.loft&&H>2.5)place(tr,u.s0,u.s1,2.3,H-.05,0,.35,P.wall,.8)}
+  else{place(tr,u.s0,u.s1,0,.1,0,.6,'#111',.6);place(tr,u.s0,u.s1,.1,2.3,0,.66,P.tall,.8);
+   if(u.k==='tower'){const ov=item('oven',S.sel.oven),mw=item('micro',S.sel.micro);if(ov.w)place(tr,u.s0+.02,u.s1-.02,.88,1.48,.66,.68,ov.v.col,.2,.3);if(mw.w)place(tr,u.s0+.02,u.s1-.02,1.48,1.94,.66,.68,mw.v.col,.2,.3);place(tr,u.s0+.06,u.s1-.06,1.36,1.37,.68,.70,'#bbb',.3,.8)}
+   if(u.k==='display'){place(tr,u.s0+.02,u.s1-.02,.88,2.28,.62,.66,'#c49a6c',.7);place(tr,u.s0+.01,u.s1-.01,.88,2.28,.66,.665,'#a8c6cf',.05,.1).material=new THREE.MeshStandardMaterial({color:'#cfe1e6',transparent:true,opacity:.35,roughness:.05});for(const y of[1.25,1.6,1.93])place(tr,u.s0+.03,u.s1-.03,y,y+.018,.1,.62,'#c49a6c',.7)}
+   for(const y of[.49,.88])place(tr,u.s0+.02,u.s1-.02,y-.01,y,.66,.665,'#2b2b2b',.5)
+   if(S.loft&&H>2.5)place(tr,u.s0,u.s1,2.3,H-.05,0,.35,P.wall,.8)}
+ }
+ if(showDims){/* simple size markers */const lm=new THREE.LineBasicMaterial({color:0x5C1A2E});const pts=[new THREE.Vector3(0,.02,B-.1),new THREE.Vector3(A,.02,B-.1)];group.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),lm))}
+ $('vtag').textContent=`${S.shape==='L'?'L-shape':S.shape==='U'?'U-shape':S.shape==='parallel'?'Parallel':'Straight'} · ${S.A} × ${S.B} mm`+(showDims?' · walls shown in mm':'');
+ if(first){resetCam();first=false}
+ draw();
+}
+
+
+
+
+/* ---------------- Amwi: works inside Claude (sample) or on the website (/api/amwal) ---------------- */
+let sample=null;const onSite=!window.claude;
+(async()=>{try{sample=await window.claude?.use?.('sample')}catch(e){sample=null}})();
+async function api(body){const r=await fetch('/api/amwal',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});if(!r.ok)throw Object.assign(new Error('api'),{code:r.status===429?'rate_limited':'error'});return r.json()}
+async function fileToB64(f){const b=await f.arrayBuffer();let s='';const u=new Uint8Array(b);for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s)}
+const PLAN_PROMPT=`You read kitchen floor plans. Look at the image and return JSON only: {"shape":"straight|L|parallel|U","A":mm,"B":mm,"ceil":mm or null,"winW":mm or 0,"winPos":percent 10-90 of window centre along wall A,"notes":"one short sentence of what you assumed"}. Wall A is the main counter wall, usually with the window. B is the room depth or the second wall. Convert feet to mm. If unsure, make a sensible guess and say so in notes.`;
+async function readPlan(file){
+ const m=$('planMsg');m.textContent='Amwi is reading your plan…';
+ try{
+  let r;
+  if(sample){r=await sample.json(PLAN_PROMPT,{images:[file],modelTier:'default'})}
+  else if(onSite){const d=await api({messages:[{role:'user',content:[{type:'image',source:{type:'base64',media_type:file.type||'image/jpeg',data:await fileToB64(file)}},{type:'text',text:PLAN_PROMPT}]}],max_tokens:400});const t=(d.content||[]).filter(c=>c.type==='text').map(c=>c.text).join('');r=JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1))}
+  else throw new Error('no');
+  for(const k of['A','B','winW','winPos'])if(typeof r[k]==='number'&&r[k]>0)S[k]=Math.round(r[k]);
+  if(r.ceil>2000)S.ceil=Math.round(r.ceil);if(['straight','L','parallel','U'].includes(r.shape))S.shape=r.shape;
+  save();panel();$('planMsg').textContent='Amwi read your plan. '+(r.notes||'')+' Please check the sizes below.';
+ }catch(e){m.textContent='Could not read the plan right now. Please type your sizes below.'}
+}
+const hist=[];let busy=false;
+function addMsg(cls,t){const box=$('msgs');box.querySelectorAll('.row.a.last').forEach(r=>{if(cls==='a')r.classList.remove('last')});const r=document.createElement('div');r.className='row '+cls+(cls==='a'?' last':'');if(cls==='a'){const im=document.createElement('img');im.className='av';im.src='assets/kitchen/amwal-ai.webp';im.alt='';r.append(im)}const d=document.createElement('div');d.className='msg '+cls;d.textContent=t;r.append(d);box.append(r);box.scrollTop=1e9;return d}
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+async function say(t,ms=650){const m=addMsg('a','');await sleep(ms);m.textContent=t;$('msgs').scrollTop=1e9}
+let greeted=false;
+async function openChat(){$('tipb').hidden=true;$('drawer').classList.add('on');$('fab').style.display='none';
+ if(!greeted){greeted=true;const st=document.createElement('div');st.className='stamp';st.textContent='Today';$('msgs').append(st);
+  await say("Hi! I'm Amwi 👋".replace(' 👋',''),500);await say("I design kitchens with Decora. I can fill in the calculator for you, compare appliances, or help you save money.",900);await say('What would you like to do?',600);
+  $('chips').innerHTML=['Fill in the calculator for me','Which hob suits Indian cooking?','How can I make it cheaper?','Colours for a small kitchen'].map(t=>`<button type="button">${t}</button>`).join('')}
+ if(matchMedia('(hover:hover)').matches)setTimeout(()=>$('chatI').focus(),50)}
+function closeChat(){$('drawer').classList.remove('on');$('fab').style.display=''}
+document.querySelectorAll('[data-amwal]').forEach(b=>b.addEventListener('click',openChat));$('dClose').onclick=closeChat;
+$('chips').onclick=e=>{const b=e.target.closest('button');if(b)ask(b.textContent)};
+$('chatF').onsubmit=e=>{e.preventDefault();const v=$('chatI').value.trim();if(v){$('chatI').value='';ask(v)}};
+const catList=Object.keys(CAT).map(c=>`${c}: `+CAT[c].items.map(p=>`${p.id}=${p.brand} ${p.name} (${p.spec}, w ${p.w}mm, AED ${p.aed}, INR ${p.inr})`).join('; ')).join('\n');
+const TOOLS=[
+ {name:'set_space',description:'Change the room: shape straight|L|parallel|U, wall sizes in mm (A, B), ceiling, window width winW and centre winPos %, market mkt aed|inr.',input_schema:{type:'object',properties:{shape:{type:'string'},A:{type:'number'},B:{type:'number'},ceil:{type:'number'},winW:{type:'number'},winPos:{type:'number'},mkt:{type:'string'}}},run(i){for(const k in i)if(i[k]!=null)S[k]=i[k];change();return'ok'}},
+ {name:'choose_appliance',description:'Select a catalogue product by category and id.',input_schema:{type:'object',properties:{category:{type:'string'},id:{type:'string'}},required:['category','id']},run(i){if(!CAT[i.category]?.items.find(p=>p.id===i.id))throw new Error('unknown product');S.sel[i.category]=i.id;change();return'ok'}},
+ {name:'set_options',description:'Set cabinet and finish options. Keys: board(hdhmr|bwp|marine), finish(lam|mem|acr|pu), hw(std|het|blum), pal(sage|walnut|graph|white), top(qz|gr|ss), splash(tile|slab|glass), light(basic|plus|none), loft, tower, display, pantry (booleans).',input_schema:{type:'object',properties:{}},run(i){for(const k in i)if(k in S)S[k]=i[k];change();return'ok'}},
+ {name:'show_estimate',description:'Calculate and show the estimate and 3D view to the user.',input_schema:{type:'object',properties:{}},run(){[0,1,2,3].forEach(i=>done.add(i));showResult();return'shown'}},
+ {name:'go_to_step',description:'Show a calculator step: 0 space, 1 appliances, 2 cabinets, 3 finishes.',input_schema:{type:'object',properties:{step:{type:'number'}},required:['step']},run(i){go(i.step);return'ok'}}];
+function system(){const e=estimate();return `You are Amwi, Decora Interior Design Studio's AI kitchen designer (you are an AI; say so if asked). Warm, expert, concise: 2-5 short sentences or a short list, plain text, no markdown symbols. You design kitchens with real clearances: worktop 880 mm, base depth 600, wall cabinets 350 deep from 1580 to 2280, fridge needs about 50 mm air each side, at least 900 mm between sink and hob, walkway 1000-1200 mm, chimney at least as wide as the hob. You may change the calculator with the tools when the user asks or agrees; say what you changed. Prices are sample figures; final quotes come from a Decora designer after a site check. Contact: WhatsApp +971 50 293 3886 (UAE), +91 96067 31496 (India).
+CURRENT DESIGN:\n${brief()}\nEstimate rows: ${e.rows.map(r=>r[0]+' '+Math.round(r[1])).join(', ')} (${S.mkt.toUpperCase()}).
+CHECKS: ${checks().map(c=>c[1]).join(' | ')}
+CATALOGUE (sample prices):\n${catList}`}
+async function ask(q){
+ if(busy)return;busy=true;addMsg('u',q);hist.push({role:'user',content:q});
+ const out=addMsg('a','');$('chips').innerHTML='';
+ try{
+  if(sample){
+   const tools=TOOLS.map(t=>({name:t.name,description:t.description,inputSchema:t.input_schema,execute:i=>t.run(i)}));
+   const msgs=[{role:'user',content:system()+'\n\nConversation follows.'},{role:'assistant',content:'Understood.'},...hist.slice(-10)];
+   const r=await sample(msgs,{tools,cache:false,modelTier:'default',onText:({text})=>{out.textContent=text||'';$('msgs').scrollTop=1e9}});
+   out.textContent=r.text||'Done.';hist.push({role:'assistant',content:r.text||'Done.'});
+  }else if(onSite){
+   const msgs=hist.slice(-10).map(m=>({...m}));let text='';
+   for(let round=0;round<4;round++){
+    const d=await api({system:system(),messages:msgs,tools:TOOLS.map(({run,...t})=>t),max_tokens:700});
+    const content=d.content||[];text+=content.filter(c=>c.type==='text').map(c=>c.text).join('');
+    const uses=content.filter(c=>c.type==='tool_use');if(!uses.length)break;
+    msgs.push({role:'assistant',content});
+    msgs.push({role:'user',content:uses.map(u=>{let r;try{r=TOOLS.find(t=>t.name===u.name).run(u.input||{})}catch(e){r='error: '+e.message}return{type:'tool_result',tool_use_id:u.id,content:String(r)}})});
+   }
+   out.textContent=text||'Done.';hist.push({role:'assistant',content:text||'Done.'});
+  }else{out.textContent='Amwi is not connected on this copy of the page. Please message us on WhatsApp: +971 50 293 3886.';hist.pop()}
+ }catch(err){out.textContent=err.code==='rate_limited'?'I am getting a lot of questions right now. Please try again in a minute.':'Sorry, something went wrong. Please try again, or message us on WhatsApp: +971 50 293 3886.';hist.pop()}
+ busy=false;
+}
+panel();
+});
+</script>
+</body>
+</html>

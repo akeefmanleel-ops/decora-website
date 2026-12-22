@@ -1,0 +1,637 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Decora Interior Design Studio | Bespoke Kitchens &amp; Interiors in Dubai</title>
+<meta name="description" content="Bespoke kitchens and interiors in Dubai, starting from AED 45,000. Complimentary design consultation, 3D design before production, 45-day delivery and a 10-year warranty.">
+<meta name="theme-color" content="#5C1A2E">
+<meta property="og:title" content="Decora Interior Design Studio | Bespoke Kitchens in Dubai">
+<meta property="og:description" content="Kitchens from AED 45,000 with a complimentary design consultation.">
+<meta property="og:image" content="assets/img/hero-1.jpg">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Noto+Serif:wdth,wght@62.5..100,300..700&display=swap" rel="stylesheet">
+<style>
+:root{--m:#5C1A2E;--m2:#71243a;--ink:#2B1B20;--mute:#6B5558;--paper:#F5EFE6;--paper2:#EDE4D7;--line:rgba(92,26,46,.16);--cream:#F6EFE6}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:'Montserrat',Arial,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased;line-height:1.6}
+img{max-width:100%;display:block}
+a{color:inherit}
+.serif{font-family:'Noto Serif',Georgia,serif;font-stretch:75%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.32em;text-transform:uppercase;color:var(--m)}
+h2.title{font-family:'Noto Serif',Georgia,serif;font-stretch:75%;font-weight:500;font-size:clamp(34px,4.2vw,54px);line-height:1.08;margin-top:12px}
+.lead{font-size:17px;color:var(--mute);max-width:620px;margin-top:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:16px 28px;border-radius:10px;font:600 13px/1 'Montserrat',sans-serif;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;cursor:pointer;border:0;transition:transform .2s,background .2s}
+.btn svg{width:17px;height:17px}
+.btn-m{background:var(--m);color:var(--cream);border:1.5px solid rgba(255,255,255,.85)}
+.btn-m:hover{background:var(--m2);transform:translateY(-2px)}
+.btn-o{background:transparent;color:var(--m);border:1.5px solid var(--m)}
+.btn-o:hover{background:var(--m);color:var(--cream)}
+.btn-g{background:rgba(246,239,230,.08);color:var(--cream);border:1.5px solid rgba(246,239,230,.6);backdrop-filter:blur(4px)}
+.btn-g:hover{background:rgba(246,239,230,.18)}
+.dh{display:inline-block;width:.68em;height:.68em;vertical-align:-.03em;margin-right:.04em}
+section{position:relative}
+
+/* top bar + header */
+.topbar{background:var(--m);color:var(--cream);font-size:12.5px;letter-spacing:.08em;text-align:center;padding:9px 16px}
+.topbar a{color:#fff;font-weight:700;margin-left:8px}
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;justify-content:space-between;height:76px}
+.hd .logo img{height:64px;width:auto;margin-left:-14px}
+nav.main{display:flex;gap:30px}
+nav.main a{text-decoration:none;font-size:13px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
+nav.main a:hover{color:var(--m)}
+.hd-r{display:flex;align-items:center;gap:14px}
+.hd-r .wa{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);color:var(--m)}
+.hd-r .wa svg{width:20px;height:20px}
+.hd-r .btn{padding:13px 20px;font-size:12px}
+.burger{display:none;width:42px;height:42px;border:1px solid var(--line);border-radius:10px;background:#fff;cursor:pointer;place-items:center}
+.burger span,.burger span::before,.burger span::after{display:block;width:18px;height:1.5px;background:var(--ink);position:relative;content:""}
+.burger span::before{position:absolute;top:-6px}.burger span::after{position:absolute;top:6px}
+.mnav{display:none;flex-direction:column;padding:8px 32px 24px;border-top:1px solid var(--line)}
+.mnav a{padding:14px 0;border-bottom:1px solid var(--line);text-decoration:none;font-size:14px;letter-spacing:.12em;text-transform:uppercase}
+.mnav.open{display:flex}
+
+/* hero */
+.hero{height:calc(100vh - 112px);min-height:600px;max-height:880px;color:var(--cream);overflow:hidden;display:flex;align-items:center}
+.slides{position:absolute;inset:0}
+.slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity 1.4s ease,transform 7s ease}
+.slides img.on{opacity:1;transform:scale(1)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(24,12,14,.82),rgba(24,12,14,.55) 45%,rgba(24,12,14,.15) 80%),linear-gradient(transparent 60%,rgba(24,12,14,.5))}
+.hero .wrap{position:relative;z-index:2;width:100%}
+.hero .eyebrow{color:#E9DCCB}
+.hero h1{font-family:'Noto Serif',Georgia,serif;font-stretch:75%;font-weight:400;font-size:clamp(40px,5.6vw,76px);line-height:1.04;max-width:760px;margin-top:18px;text-shadow:0 2px 20px rgba(0,0,0,.35)}
+.hero .price{font-family:'Noto Serif',Georgia,serif;font-stretch:75%;font-weight:700;font-size:clamp(24px,2.4vw,32px);margin-top:24px}
+.hero .note{font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:#E9DCCB;margin-top:6px}
+.hero .ctas{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
+.dots{position:absolute;z-index:3;bottom:30px;left:50%;transform:translateX(-50%);display:flex;gap:10px}
+.dots button{width:34px;height:3px;border:0;background:rgba(246,239,230,.35);cursor:pointer}
+.dots button.on{background:var(--cream)}
+
+/* badges */
+.badges{background:var(--paper);border-bottom:1px solid var(--line)}
+.badges .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.bd{display:flex;align-items:center;gap:16px;padding:30px 20px}
+.bd+.bd{border-left:1px solid var(--line)}
+.bd svg{width:38px;height:38px;flex:none;color:var(--m)}
+.bd b{display:block;font-family:'Noto Serif',Georgia,serif;font-stretch:75%;font-size:21px;font-weight:600;line-height:1.15}
+.bd span{font-size:13px;color:var(--mute)}
+
+/* services */
+.sec{padding:110px 0}
+.services .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:54px}
+.svc{border:1px solid var(--line);border-radius:14px;padding:34px 30px;background:#fff;transition:border-color .2s,transform .2s}
+.svc:hover{border-color:var(--m);transform:translateY(-3px)}
+.svc .n{font-family:'Noto Serif',Georgia,serif;font-stretch:75%;font-size:15px;font-weight:600;letter-spacing:.2em;color:var(--m)}
+.svc h3{font-family:'Noto Serif',Georgia,serif;font-stretch:75%;font-size:28px;font-weight:500;margin-top:14px;line-height:1.15}
+.svc p{font-size:15px;color:var(--mute);margin-top:10px}
+.svc.feat{background:var(--m);color:var(--cream);border-color:var(--m)}
+.svc.feat .n{color:#E9CFC0}.svc.feat p{color:#E9DCCB}
+
+/* calculator */
+.calc{background:var(--paper)}
+.calc .box{display:grid;grid-template-columns:1.25fr 1fr;gap:0;margin-top:50px;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 20px 60px rgba(43,27,32,.08)}
+.calc .cin{padding:44px}
+.step{margin-bottom:30px}
+.step>label{display:block;font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--m);margin-bottom:14px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:12px 18px;font:500 14px 'Montserrat',sans-serif;color:var(--ink);cursor:pointer;transition:.15s}
+.chip:hover{border-color:var(--m)}
+.chip.on{background:var(--m);color:var(--cream);border-color:var(--m)}
+.lay{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.lay .chip{display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 8px}
+.lay svg{width:46px;height:46px}
+.len{display:flex;align-items:center;gap:16px}
+.len input[type=range]{flex:1;accent-color:var(--m)}
+.len output{font-family:'Noto Serif',Georgia,serif;font-stretch:75%;font-size:26px;font-weight:600;min-width:90px;text-align:right}
+.fin{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.fin .chip{text-align:left;padding:14px 16px}
+.fin .chip small{display:block;font-size:12px;opacity:.75;margin-top:4px;line-height:1.4}
+.calc .out{background:var(--m);color:var(--cream);padding:44px;display:flex;flex-direction:column;justify-content:center}
+.out .eyebrow{color:#E9CFC0}
+.out .est{font-family:'Noto Serif',Georgia,serif;font-stretch:75%;font-weight:700;font-size:clamp(38px,4vw,54px);line-height:1.05;margin-top:16px}
+.out .sum{margin-top:12px;font-size:14px;color:#E9DCCB}
+.out .fine{margin-top:22px;font-size:12.5px;color:#D9C4B8;line-height:1.6}
+.out .btn{margin-top:28px}
+.out .btn+.btn{margin-top:12px}
+
+/* projects */
+.proj{display:grid;grid-template-columns:1.15fr 1fr;gap:60px;align-items:center;margin-top:70px}
+.proj.rev{grid-template-columns:1fr 1.15fr}
+.proj.rev .pimg{order:2}
+.pimg{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:4/4.4;cursor:zoom-in}
+.pimg img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.pimg:hover img{transform:scale(1.04)}
+.pimg .cnt{position:absolute;left:18px;bottom:18px;background:rgba(24,12,14,.7);color:#fff;font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:9px 14px;border-radius:8px}
+.ptxt .num{font-family:'Noto Serif',Georgia,serif;font-stretch:75%;font-size:64px;font-weight:300;color:var(--m);line-height:1}
+.ptxt h3{font-family:'Noto Serif',Georgia,serif;font-stretch:75%;font-size:clamp(32px,3.4vw,44px);font-weight:500;line-height:1.08;margin-top:10px}
+.ptxt .tag{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--mute);margin-top:12px}
+.ptxt p{margin-top:18px;color:var(--mute)}
+.ptxt .mats{display:flex;align-items:center;gap:22px;margin-top:26px;padding-top:24px;border-top:1px solid var(--line)}
+.ptxt .mats img{width:130px;height:130px;object-fit:contain}
+.ptxt .mats ul{list-style:none;font-size:14px}
+.ptxt .mats li{padding:3px 0}
+.ptxt .mats li::before{content:"";display:inline-block;width:14px;height:1px;background:var(--m);vertical-align:middle;margin-right:10px}
+.thumbs{display:flex;gap:8px;margin-top:22px}
+.thumbs img{width:64px;height:64px;object-fit:cover;border-radius:8px;cursor:pointer;opacity:.85}
+.thumbs img:hover{opacity:1}
+.req{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:80px}
+.rq{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:4/3.3;color:var(--cream)}
+.rq img{width:100%;height:100%;object-fit:cover}
+.rq::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(24,12,14,.8))}
+.rq div{position:absolute;left:24px;bottom:20px;right:24px;z-index:2}
+.rq h4{font-family:'Noto Serif',Georgia,serif;font-stretch:75%;font-size:26px;font-weight:500}
+.rq span{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#E9DCCB}
+
+/* process */
+.process{background:var(--paper)}
+.illus{margin-top:50px;border-radius:14px;overflow:hidden;background:#fff}
+.illus img{width:100%}
+.steps{display:grid;grid-template-columns:repeat(6,1fr);gap:18px;margin-top:34px}
+.st .n{font-family:'Noto Serif',Georgia,serif;font-stretch:75%;font-weight:600;letter-spacing:.2em;color:var(--m);font-size:14px}
+.st h4{font-family:'Noto Serif',Georgia,serif;font-stretch:75%;font-size:22px;font-weight:500;margin-top:6px;line-height:1.15}
+.st p{font-size:13.5px;color:var(--mute);margin-top:8px}
+.pay{margin-top:60px;background:#fff;border-radius:14px;padding:34px;border:1px solid var(--line)}
+.pay h4{font-family:'Noto Serif',Georgia,serif;font-stretch:75%;font-size:26px;font-weight:500}
+.bar{display:flex;margin-top:22px;border-radius:10px;overflow:hidden;height:70px}
+.bar div{display:flex;flex-direction:column;justify-content:center;padding:0 16px;color:var(--cream);font-size:12px;letter-spacing:.06em;min-width:0}
+.bar b{font-family:'Noto Serif',Georgia,serif;font-stretch:75%;font-size:22px;letter-spacing:0}
+.bar div:nth-child(1){flex:10;background:#8a4a5c}.bar div:nth-child(2){flex:30;background:#71243a}.bar div:nth-child(3){flex:50;background:#5C1A2E}.bar div:nth-child(4){flex:10;background:#3f1020}
+.bar div span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* why */
+.why{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.why .q{font-family:'Noto Serif',Georgia,serif;font-stretch:75%;font-size:clamp(34px,4vw,52px);font-weight:400;line-height:1.1;color:var(--m)}
+.pil{display:grid;gap:26px;margin-top:10px}
+.pl{display:flex;gap:20px;padding-bottom:24px;border-bottom:1px solid var(--line)}
+.pl b{font-family:'Noto Serif',Georgia,serif;font-stretch:75%;font-size:16px;color:var(--m);letter-spacing:.15em}
+.pl h4{font-family:'Noto Serif',Georgia,serif;font-stretch:75%;font-size:24px;font-weight:500}
+.pl p{color:var(--mute);font-size:15px;margin-top:4px}
+
+/* faq */
+.faq{background:var(--paper)}
+.faqs{max-width:860px;margin:44px auto 0}
+details{background:#fff;border-radius:12px;margin-bottom:12px;border:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:22px 26px;font-weight:600;font-size:16px;display:flex;justify-content:space-between;gap:20px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:22px;color:var(--m);line-height:1}
+details[open] summary::after{content:"–"}
+details p{padding:0 26px 22px;color:var(--mute)}
+
+/* contact */
+.contact{background:var(--m);color:var(--cream)}
+.contact .eyebrow{color:#E9CFC0}
+.contact .grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+.cl{list-style:none;margin-top:30px}
+.cl li{padding:16px 0;border-bottom:1px solid rgba(246,239,230,.18);display:flex;justify-content:space-between;gap:20px;font-size:15px}
+.cl li span{color:#D9C4B8;letter-spacing:.14em;text-transform:uppercase;font-size:12px}
+.cl a{color:#fff;font-weight:700;text-decoration:none}
+.cform{background:var(--cream);color:var(--ink);border-radius:16px;padding:36px}
+.cform h3{font-family:'Noto Serif',Georgia,serif;font-stretch:75%;font-size:30px;font-weight:500;line-height:1.1}
+footer{background:#2a1016;color:#CDB8B0;font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:30px;padding-bottom:30px}
+footer img{height:56px;width:auto}
+
+/* form shared */
+.f label.t{display:block;font-size:14px;font-weight:500;margin:18px 0 10px}
+.f input[type=text],.f input[type=tel],.f select{width:100%;padding:15px 16px;border:1.5px solid #DDD2C6;border-radius:10px;font:15px 'Montserrat',sans-serif;background:#fff;color:var(--ink)}
+.f input:focus,.f select:focus{outline:none;border-color:var(--m)}
+.f .ph{display:flex;border:1.5px solid #DDD2C6;border-radius:10px;overflow:hidden;background:#fff;margin-top:14px}
+.f .ph span{padding:15px 14px;border-right:1px solid #DDD2C6;font-weight:600;color:var(--mute)}
+.f .ph input{border:0 !important;border-radius:0}
+.f .row{margin-top:14px}
+.f .chips .chip{padding:11px 14px;font-size:14px}
+.f .ck{display:flex;gap:10px;align-items:center;font-size:13.5px;font-weight:500;margin-top:16px}
+.f .ck input{accent-color:var(--m);width:17px;height:17px}
+.f .btn{width:100%;margin-top:18px;padding:18px}
+.f .legal{font-size:12px;color:var(--mute);text-align:center;margin-top:12px}
+.f .err{color:#b3261e;font-size:13px;margin-top:10px;display:none}
+.done{display:none;text-align:center;padding:30px 0}
+.done h3{font-family:'Noto Serif',Georgia,serif;font-stretch:75%;font-size:32px;font-weight:500}
+.done p{color:var(--mute);margin-top:10px}
+
+/* popup */
+.pop{position:fixed;inset:0;z-index:100;background:rgba(24,12,14,.62);display:none;align-items:center;justify-content:center;padding:20px}
+.pop.show{display:flex;animation:fade .35s ease}
+.pbox{position:relative;width:100%;max-width:1000px;max-height:calc(100vh - 40px);overflow:auto;background:#fff;border-radius:20px;display:grid;grid-template-columns:44% 56%;animation:up .45s ease}
+.pimgp{position:relative;background:url(assets/img/hero-1.jpg) center/cover;min-height:520px;color:var(--cream);display:flex;flex-direction:column;justify-content:flex-end;padding:34px}
+.pimgp::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(24,12,14,.25),rgba(24,12,14,.88))}
+.pimgp>*{position:relative}
+.pimgp .lg{position:absolute;top:28px;left:30px;width:170px}
+.pimgp .k{font-size:11.5px;letter-spacing:.3em;text-transform:uppercase;color:#E9DCCB}
+.pimgp h3{font-family:'Noto Serif',Georgia,serif;font-stretch:75%;font-size:34px;font-weight:500;line-height:1.1;margin-top:10px}
+.pimgp .pr{font-family:'Noto Serif',Georgia,serif;font-stretch:75%;font-size:24px;font-weight:700;margin-top:14px}
+.pimgp ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;margin-top:20px;font-size:12.5px;letter-spacing:.04em}
+.pimgp li{display:flex;gap:8px;align-items:center}
+.pimgp li::before{content:"";width:6px;height:6px;border-radius:50%;background:#E9CFC0;flex:none}
+.pform{padding:40px 40px 32px}
+.pform h2{font-family:'Noto Serif',Georgia,serif;font-stretch:75%;font-size:36px;font-weight:400;line-height:1.08}
+.pform h2 b{font-weight:700}
+.x{position:absolute;top:14px;right:16px;z-index:3;width:40px;height:40px;border-radius:50%;border:0;background:#fff;font-size:24px;line-height:1;cursor:pointer;color:var(--ink);box-shadow:0 2px 10px rgba(0,0,0,.12)}
+@keyframes fade{from{opacity:0}}
+@keyframes up{from{transform:translateY(24px);opacity:0}}
+
+/* lightbox + float */
+.lb{position:fixed;inset:0;z-index:120;background:rgba(14,6,8,.94);display:none;align-items:center;justify-content:center}
+.lb.show{display:flex}
+.lb img{max-width:92vw;max-height:86vh;border-radius:8px}
+.lb button{position:absolute;background:none;border:0;color:#fff;font-size:40px;cursor:pointer;padding:16px}
+.lb .c{top:10px;right:16px}.lb .p{left:10px}.lb .nx{right:10px}
+.fwa{position:fixed;right:22px;bottom:22px;z-index:60;width:58px;height:58px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.fwa svg{width:30px;height:30px;color:#fff}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* responsive */
+@media (max-width:1100px){
+  nav.main{display:none}.burger{display:grid}
+  .hd-r .btn{display:none}
+  .badges .wrap{grid-template-columns:repeat(2,1fr)}
+  .bd:nth-child(3){border-left:0}.bd:nth-child(n+3){border-top:1px solid var(--line)}
+  .services .grid{grid-template-columns:repeat(2,1fr)}
+  .calc .box{grid-template-columns:1fr}
+  .proj,.proj.rev{grid-template-columns:1fr;gap:34px}
+  .proj.rev .pimg{order:0}
+  .pimg{aspect-ratio:4/3}
+  .steps{grid-template-columns:repeat(3,1fr);row-gap:30px}
+  .why,.contact .grid{grid-template-columns:1fr;gap:40px}
+  .pbox{grid-template-columns:1fr;max-width:620px}
+  .pimgp{min-height:250px;padding:26px}
+  .pimgp .lg{top:22px;left:24px;width:140px}
+  .pimgp ul{display:none}
+}
+@media (max-width:640px){
+  .wrap{padding:0 20px}
+  .sec{padding:76px 0}
+  .topbar{font-size:11.5px}
+  .hd{height:66px}.hd .logo img{height:54px;margin-left:-10px}
+  .hero{height:auto;min-height:calc(100svh - 104px);padding:70px 0 90px;align-items:flex-end}
+  .hero::after{background:linear-gradient(rgba(24,12,14,.35),rgba(24,12,14,.85) 60%)}
+  .hero .ctas .btn{width:100%}
+  .badges .wrap{grid-template-columns:1fr 1fr}
+  .bd{flex-direction:column;align-items:flex-start;gap:10px;padding:22px 14px}
+  .bd b{font-size:18px}
+  .services .grid{grid-template-columns:1fr}
+  .calc .cin,.calc .out{padding:28px 22px}
+  .lay{grid-template-columns:repeat(2,1fr)}
+  .fin{grid-template-columns:1fr}
+  .req{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .bar{height:auto;flex-direction:column}
+  .bar div{flex:none !important;padding:12px 16px;flex-direction:row;justify-content:space-between;align-items:center}
+  .ptxt .mats{flex-direction:column;align-items:flex-start}
+  .cform,.pform{padding:28px 22px}
+  .pform h2{font-size:30px;padding-right:30px}
+  .pimgp{min-height:170px;padding:22px}
+  .pimgp .lg,.pimgp .k{display:none}
+  .pimgp h3{font-size:26px}
+  .cl li{flex-direction:column;gap:4px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<!-- Netlify form detection (hidden) -->
+<form name="consultation" data-netlify="true" netlify-honeypot="bot-field" hidden>
+  <input name="property-type"><input name="location"><input name="name"><input name="phone"><input name="whatsapp-updates"><input name="source"><input name="bot-field">
+</form>
+
+<div class="topbar">Complimentary design consultation · Kitchens from AED 45,000<a href="#" data-open>Book now →</a></div>
+
+<header>
+  <div class="wrap hd">
+    <a class="logo" href="#top"><img src="assets/logo-maroon.svg" alt="Decora Interior Design Studio"></a>
+    <nav class="main">
+      <a href="#services">Services</a><a href="design-my-kitchen.html">Design my Kitchen</a><a href="#projects">Projects</a><a href="#process">Process</a><a href="#faq">FAQs</a><a href="#contact">Contact</a>
+    </nav>
+    <div class="hd-r">
+      <a class="wa" href="https://wa.me/971502933886" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.2-.2-.2-.4-.3z"/></svg></a>
+      <button class="btn btn-m" data-open>Book Consultation</button>
+      <button class="burger" aria-label="Menu" onclick="document.querySelector('.mnav').classList.toggle('open')"><span></span></button>
+    </div>
+  </div>
+  <div class="mnav" onclick="if(event.target.tagName==='A')this.classList.remove('open')">
+    <a href="#services">Services</a><a href="design-my-kitchen.html">Design my Kitchen</a><a href="#projects">Projects</a><a href="#process">Process</a><a href="#faq">FAQs</a><a href="#contact">Contact</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="slides">
+    <img class="on" src="assets/img/hero-1.jpg" alt="Walnut and white Decora kitchen">
+    <img src="assets/img/hero-2.jpg" alt="Grey parallel Decora kitchen with lit glass cabinets">
+    <img src="assets/img/hero-3.jpg" alt="Walnut kitchen corner with orange chair">
+  </div>
+  <div class="wrap">
+    <p class="eyebrow">Interior Design Studio · Dubai</p>
+    <h1>Bespoke kitchens &amp; interiors, crafted for the way you live.</h1>
+    <p class="price">Kitchens starting from <svg class="dh" viewBox="0 0 100 100" aria-label="AED"><path d="M24 10 V90 M24 10 H46 C76 10 88 30 88 50 C88 70 76 90 46 90 H24" fill="none" stroke="currentColor" stroke-width="12"/><path d="M6 40 H96 M6 60 H96" stroke="currentColor" stroke-width="9"/></svg>45,000</p>
+    <p class="note">Complimentary design consultation</p>
+    <div class="ctas">
+      <button class="btn btn-m" data-open>Book Free Consultation</button>
+      <a class="btn btn-g" href="#calculator">Calculate Kitchen Cost</a>
+    </div>
+  </div>
+  <div class="dots"><button class="on" aria-label="Slide 1"></button><button aria-label="Slide 2"></button><button aria-label="Slide 3"></button></div>
+</section>
+
+<section class="badges">
+  <div class="wrap">
+    <div class="bd"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 30V12l12-6 12 6v18"/><path d="M14 30V18h12v12"/><path d="M4 30h32"/></svg><div><b>Free Consultation</b><span>At your home or online</span></div></div>
+    <div class="bd"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 4 34 12v16L20 36 6 28V12z"/><path d="M6 12l14 8 14-8M20 20v16"/></svg><div><b>3D Design</b><span>Before production begins</span></div></div>
+    <div class="bd"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="20" cy="21" r="14"/><path d="M20 12v9l6 4M16 3h8"/></svg><div><b>45-Day Delivery</b><span>From design approval</span></div></div>
+    <div class="bd"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 4 33 9v10c0 8-6 14-13 17C13 33 7 27 7 19V9z"/><path d="M14 20l4 4 8-8"/></svg><div><b>10-Year Warranty</b><span>On your Decora kitchen</span></div></div>
+  </div>
+</section>
+
+<section class="sec services" id="services">
+  <div class="wrap">
+    <p class="eyebrow reveal">What we do</p>
+    <h2 class="title reveal">One studio for the whole journey.</h2>
+    <p class="lead reveal">From the first floor plan to the final cushion, we design, build and install, so you deal with one team from start to finish.</p>
+    <div class="grid">
+      <div class="svc feat reveal"><p class="n">01</p><h3>Bespoke Kitchens</h3><p>Handleless, walnut, lacquer or stone. Kitchens planned around how you cook, made to measure and installed by our team.</p></div>
+      <div class="svc reveal"><p class="n">02</p><h3>Wardrobes &amp; Joinery</h3><p>Wardrobes, vanities and bespoke pieces, made to measure in fine materials.</p></div>
+      <div class="svc reveal"><p class="n">03</p><h3>Full Home Interiors</h3><p>Concepts, mood boards and 3D visuals that set the character of every room.</p></div>
+      <div class="svc reveal"><p class="n">04</p><h3>Space Planning</h3><p>Floor plans and layouts that make every square metre work for the way you live.</p></div>
+      <div class="svc reveal"><p class="n">05</p><h3>Fit-Out &amp; Execution</h3><p>Ceilings, flooring, lighting and finishes, delivered on site by one team.</p></div>
+      <div class="svc reveal"><p class="n">06</p><h3>Styling &amp; Commercial</h3><p>Curtains, art and lighting for homes, plus offices and retail spaces with lasting character.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec calc" id="calculator">
+  <div class="wrap">
+    <p class="eyebrow reveal">Kitchen cost calculator</p>
+    <h2 class="title reveal">Know your budget in 30 seconds.</h2>
+    <p class="lead reveal">Pick your layout, size and finish for an instant estimate. Your exact quotation follows a free site survey.</p>
+    <div class="box reveal">
+      <div class="cin">
+        <div class="step"><label>1. Kitchen layout</label>
+          <div class="chips lay" id="lay">
+            <button class="chip on" data-l="Straight" data-m="3.6"><svg viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="6" width="36" height="9" rx="1"/></svg>Straight</button>
+            <button class="chip" data-l="L-shaped" data-m="4.8"><svg viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 6h36v9H14v25H5z"/></svg>L-shaped</button>
+            <button class="chip" data-l="U-shaped" data-m="6.0"><svg viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 6h36v34h-9V15H14v25H5z"/></svg>U-shaped</button>
+            <button class="chip" data-l="Parallel" data-m="5.4"><svg viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="6" width="36" height="9" rx="1"/><rect x="5" y="31" width="36" height="9" rx="1"/></svg>Parallel</button>
+          </div>
+        </div>
+        <div class="step"><label>2. Total cabinet length (running metres)</label>
+          <div class="len"><input type="range" id="len" min="2" max="12" step="0.2" value="3.6"><output id="lenv">3.6 m</output></div>
+        </div>
+        <div class="step"><label>3. Finish level</label>
+          <div class="chips fin" id="fin">
+            <button class="chip on" data-r="12500" data-f="Essential">Essential<small>Laminate shutters, quartz worktop</small></button>
+            <button class="chip" data-r="16000" data-f="Premium">Premium<small>Lacquer or acrylic, soft-close fittings</small></button>
+            <button class="chip" data-r="21000" data-f="Luxe">Luxe<small>Veneer, stone, glass and lit details</small></button>
+          </div>
+        </div>
+      </div>
+      <div class="out">
+        <p class="eyebrow">Your estimate</p>
+        <p class="est" id="est">AED 45,000</p>
+        <p class="sum" id="sum">Straight kitchen · 3.6 m · Essential</p>
+        <a class="btn btn-m" id="calcwa" href="#" target="_blank" rel="noopener">Get exact quote on WhatsApp</a>
+        <button class="btn btn-g" data-open>Book Free Consultation</button>
+        <p class="fine">Indicative estimate for kitchen cabinetry based on running metres and finish. Appliances, plumbing and civil work are quoted separately where needed. Your final quotation is confirmed after a free site survey.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="projects">
+  <div class="wrap">
+    <p class="eyebrow reveal">Selected projects</p>
+    <h2 class="title reveal">Kitchens we have shaped.</h2>
+
+    <div class="proj reveal">
+      <div class="pimg" data-g="k1"><img src="assets/img/k1-3.jpg" alt="Walnut kitchen with orange chairs" loading="lazy"><span class="cnt">View 6 photos</span></div>
+      <div class="ptxt">
+        <p class="num">01</p>
+        <h3>Where Walnut Meets the Light</h3>
+        <p class="tag">Residential Kitchen · L with window desk</p>
+        <p>A compact kitchen that cooks like a full one, and still feels calm. Walnut holds the tall storage, matte white lacquer stays handleless, and the black stone worktop turns into a quiet desk beneath the window.</p>
+        <div class="mats"><img src="assets/img/mood-1.png" alt="Material mood board for Kitchen 01" loading="lazy"><ul><li>Walnut veneer tall units</li><li>Matte white lacquer, handleless</li><li>Veined black quartz worktop</li><li>Smoked reeded glass</li></ul></div>
+        <div class="thumbs" data-g="k1"><img src="assets/img/k1-1.jpg" alt="" loading="lazy" data-i="0"><img src="assets/img/k1-2.jpg" alt="" loading="lazy" data-i="1"><img src="assets/img/k1-4.jpg" alt="" loading="lazy" data-i="3"><img src="assets/img/k1-5.jpg" alt="" loading="lazy" data-i="4"></div>
+      </div>
+    </div>
+
+    <div class="proj rev reveal">
+      <div class="pimg" data-g="k2"><img src="assets/img/hero-2.jpg" alt="Grey parallel kitchen" loading="lazy"><span class="cnt">View 4 photos</span></div>
+      <div class="ptxt">
+        <p class="num">02</p>
+        <h3>Grey Light, Quiet Order</h3>
+        <p class="tag">Residential Kitchen · U-shape with utility</p>
+        <p>A narrow kitchen that works twice as hard and keeps the mess next door. Lit glass cabinets float above grey stone, every drawer closes without a handle, and a fluted-glass door hides the utility room.</p>
+        <div class="mats"><img src="assets/img/mood-2.png" alt="Material mood board for Kitchen 02" loading="lazy"><ul><li>Glossy off-white and grey cabinets</li><li>Smoked glass, black frame</li><li>Grey quartz worktop</li><li>LED cove and under-cabinet light</li></ul></div>
+        <div class="thumbs" data-g="k2"><img src="assets/img/k2-1.jpg" alt="" loading="lazy" data-i="0"><img src="assets/img/k2-2.jpg" alt="" loading="lazy" data-i="1"><img src="assets/img/k2-3.jpg" alt="" loading="lazy" data-i="2"><img src="assets/img/k2-4.jpg" alt="" loading="lazy" data-i="3"></div>
+      </div>
+    </div>
+
+    <div class="req">
+      <div class="rq reveal"><img src="assets/img/req-apartment.jpg" alt="Apartment living room" loading="lazy"><div><h4>3BHK Apartment</h4><span>Living · On request</span></div></div>
+      <div class="rq reveal"><img src="assets/img/req-villa.jpg" alt="Villa kitchen" loading="lazy"><div><h4>Villa Residence</h4><span>Kitchen · On request</span></div></div>
+      <div class="rq reveal"><img src="assets/img/req-bath.jpg" alt="Guest bathroom" loading="lazy"><div><h4>Guest Bathroom</h4><span>Bathroom · On request</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec process" id="process">
+  <div class="wrap">
+    <p class="eyebrow reveal">Our design process</p>
+    <h2 class="title reveal">One room, six steps.</h2>
+    <p class="lead reveal">From an empty space and a conversation to a home that is finished, styled and yours, delivered in 45 days from design approval.</p>
+    <div class="illus reveal"><img src="assets/img/process.jpg" alt="Watercolour illustration of an empty room becoming a finished kitchen" loading="lazy"></div>
+    <div class="steps">
+      <div class="st reveal"><p class="n">01</p><h4>Consultation</h4><p>We listen first: your space, your routine and how you want it to feel.</p></div>
+      <div class="st reveal"><p class="n">02</p><h4>Site Survey</h4><p>Every wall, socket and level measured, so the design fits the real room.</p></div>
+      <div class="st reveal"><p class="n">03</p><h4>Concept &amp; Planning</h4><p>Layouts and zoning sketched until the flow feels effortless.</p></div>
+      <div class="st reveal"><p class="n">04</p><h4>3D Visualisation</h4><p>See the room in 3D, with every finish chosen before work begins.</p></div>
+      <div class="st reveal"><p class="n">05</p><h4>Execution</h4><p>Our own team builds, fits and finishes on site.</p></div>
+      <div class="st reveal"><p class="n">06</p><h4>Handover</h4><p>A finished, styled space, ready to live in from the first evening.</p></div>
+    </div>
+    <div class="pay reveal">
+      <p class="eyebrow">Transparent payment plan</p>
+      <h4 style="margin-top:8px">Pay in four clear stages.</h4>
+      <div class="bar">
+        <div><b>10%</b><span>Booking</span></div>
+        <div><b>30%</b><span>Design approval</span></div>
+        <div><b>50%</b><span>Before installation</span></div>
+        <div><b>10%</b><span>Handover</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap why">
+    <div class="reveal">
+      <p class="eyebrow">Why Decora</p>
+      <p class="q" style="margin-top:16px">Quiet luxury,<br>lasting craft.</p>
+      <p class="lead">Decora is an interior design studio working between Dubai, Bengaluru and Bhatkal. We create kitchens, homes and commercial spaces with a calm, timeless character, where natural materials, soft light and fine craftsmanship come together.</p>
+    </div>
+    <div class="pil">
+      <div class="pl reveal"><b>01</b><div><h4>Bespoke Design</h4><p>Shaped around the way you live, never a catalogue copy.</p></div></div>
+      <div class="pl reveal"><b>02</b><div><h4>Fine Craft</h4><p>Natural materials, precise joinery and finishes that last.</p></div></div>
+      <div class="pl reveal"><b>03</b><div><h4>Seamless Delivery</h4><p>One team from concept to handover, in 45 days, with a 10-year warranty.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec faq" id="faq">
+  <div class="wrap">
+    <p class="eyebrow reveal" style="text-align:center">FAQs</p>
+    <h2 class="title reveal" style="text-align:center">Good questions, clear answers.</h2>
+    <div class="faqs">
+      <details class="reveal"><summary>How much does a kitchen cost with Decora?</summary><p>Our kitchens start from AED 45,000. The final cost depends on the layout, the length of cabinetry and the finish level. Use the kitchen cost calculator above for an instant estimate, then book a free consultation for an exact quotation.</p></details>
+      <details class="reveal"><summary>Is the design consultation really free?</summary><p>Yes. We visit your home or meet online, understand your space and needs, and talk you through layouts, finishes and budget, with no obligation.</p></details>
+      <details class="reveal"><summary>How long does a kitchen take?</summary><p>We deliver in 45 days from design approval, including production and installation.</p></details>
+      <details class="reveal"><summary>What warranty do you offer?</summary><p>Every Decora kitchen comes with a 10-year warranty. Your quotation lists exactly what is covered.</p></details>
+      <details class="reveal"><summary>How does the payment plan work?</summary><p>You pay in four stages: 10% at booking, 30% at design approval, 50% before installation and the final 10% at handover.</p></details>
+      <details class="reveal"><summary>Will I see the design before it is built?</summary><p>Yes. You receive a 3D design of your kitchen with every finish chosen, and production only starts once you approve it.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="sec contact" id="contact">
+  <div class="wrap grid">
+    <div class="reveal">
+      <p class="eyebrow">Contact</p>
+      <h2 class="title">Let us design your kitchen.</h2>
+      <ul class="cl">
+        <li><span>WhatsApp</span><a href="https://wa.me/971502933886" target="_blank" rel="noopener">+971 50 293 3886</a></li>
+        <li><span>Call</span><a href="tel:+971502933886">+971 50 293 3886</a></li>
+        <li><span>Instagram</span><a href="https://www.instagram.com/decorastudio_co/" target="_blank" rel="noopener">@decorastudio_co</a></li>
+        <li><span>Company profile</span><a href="assets/Decora_Company_Profile.pdf" download>Download PDF</a></li>
+        <li><span>Studios</span><b>Dubai · Bengaluru · Bhatkal</b></li>
+      </ul>
+    </div>
+    <div class="cform reveal">
+      <h3>Book your free design consultation</h3>
+      <div class="f" data-form="contact"></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><img src="assets/logo-white.svg" alt="Decora"><p>© 2026 Decora Interior Design Studio · decorastudio.space</p></div></footer>
+
+<a class="fwa" href="https://wa.me/971502933886?text=Hi%20Decora%2C%20I%27d%20like%20to%20know%20more%20about%20a%20kitchen." target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.2-.2-.2-.4-.3z"/></svg></a>
+
+<div class="pop" id="pop" role="dialog" aria-modal="true" aria-label="Book a free design consultation">
+  <div class="pbox">
+    <button class="x" aria-label="Close" onclick="closePop()">×</button>
+    <div class="pimgp">
+      <img class="lg" src="assets/logo-white.svg" alt="Decora">
+      <p class="k">December · Dubai</p>
+      <h3>Complimentary design consultation</h3>
+      <p class="pr">Kitchens from AED 45,000</p>
+      <ul><li>Free home visit</li><li>3D design first</li><li>45-day delivery</li><li>10-year warranty</li></ul>
+    </div>
+    <div class="pform">
+      <h2>Get a <b>free design consultation</b></h2>
+      <div class="f" data-form="popup"></div>
+    </div>
+  </div>
+</div>
+
+<div class="lb" id="lb"><button class="c" aria-label="Close">×</button><button class="p" aria-label="Previous">‹</button><img alt=""><button class="nx" aria-label="Next">›</button></div>
+
+<template id="ftpl">
+  <form novalidate>
+    <label class="t">Property type</label>
+    <div class="chips pt"><button type="button" class="chip">Studio / 1BR</button><button type="button" class="chip">2BR</button><button type="button" class="chip">3BR</button><button type="button" class="chip">4BR+ / Villa</button><button type="button" class="chip">Commercial</button></div>
+    <div class="row"><select name="location" required>
+      <option value="">Property location</option><option>Dubai</option><option>Sharjah</option><option>Abu Dhabi</option><option>Ajman</option><option>Other UAE</option><option>Outside UAE</option>
+    </select></div>
+    <div class="row"><input type="text" name="name" placeholder="Name" autocomplete="name" required></div>
+    <div class="ph"><span>+971</span><input type="tel" name="phone" placeholder="Mobile number" autocomplete="tel" inputmode="tel" required></div>
+    <label class="ck"><input type="checkbox" name="wa" checked> Yes, send me updates on WhatsApp</label>
+    <p class="err">Please choose a property type and fill in your location, name and mobile number.</p>
+    <button class="btn btn-m" type="submit">Book a Free Consultation</button>
+    <p class="legal">We reply within working hours. Your details are only used to contact you about your project.</p>
+  </form>
+  <div class="done"><h3>Thank you.</h3><p>Your request is in. We are opening WhatsApp so you can send us your floor plan or photos.</p></div>
+</template>
+
+<script>
+(function(){
+  var WA='971502933886';
+  // slideshow
+  var imgs=document.querySelectorAll('.slides img'),dots=document.querySelectorAll('.dots button'),i=0,t;
+  function go(n){imgs[i].classList.remove('on');dots[i].classList.remove('on');i=n;imgs[i].classList.add('on');dots[i].classList.add('on')}
+  function auto(){clearInterval(t);t=setInterval(function(){go((i+1)%imgs.length)},5500)}
+  dots.forEach(function(d,k){d.onclick=function(){go(k);auto()}});auto();
+
+  // reveal
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+
+  // forms
+  var tpl=document.getElementById('ftpl');
+  document.querySelectorAll('[data-form]').forEach(function(host){
+    host.appendChild(tpl.content.cloneNode(true));
+    var f=host.querySelector('form'),pt='';
+    host.querySelectorAll('.pt .chip').forEach(function(c){c.onclick=function(){host.querySelectorAll('.pt .chip').forEach(function(x){x.classList.remove('on')});c.classList.add('on');pt=c.textContent}});
+    f.onsubmit=function(e){
+      e.preventDefault();
+      var loc=f.elements['location'].value,nm=f.elements['name'].value.trim(),ph=f.elements['phone'].value.trim();
+      var err=host.querySelector('.err');
+      if(!pt||!loc||!nm||ph.replace(/\D/g,'').length<7){err.style.display='block';return}
+      err.style.display='none';
+      var data={'form-name':'consultation','property-type':pt,'location':loc,'name':nm,'phone':'+971 '+ph,'whatsapp-updates':f.elements['wa'].checked?'yes':'no','source':host.dataset.form};
+      var body=Object.keys(data).map(function(k){return encodeURIComponent(k)+'='+encodeURIComponent(data[k])}).join('&');
+      try{fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body}).catch(function(){})}catch(x){}
+      var msg='Hi Decora, I would like to book a free design consultation.%0AName: '+encodeURIComponent(nm)+'%0AProperty: '+encodeURIComponent(pt)+'%0ALocation: '+encodeURIComponent(loc)+'%0AMobile: %2B971 '+encodeURIComponent(ph);
+      f.style.display='none';host.querySelector('.done').style.display='block';
+      setTimeout(function(){window.open('https://wa.me/'+WA+'?text='+msg,'_blank')},900);
+      try{sessionStorage.setItem('dcSent','1')}catch(x){}
+    };
+  });
+
+  // popup
+  var pop=document.getElementById('pop');
+  window.openPop=function(){pop.classList.add('show');document.body.style.overflow='hidden'};
+  window.closePop=function(){pop.classList.remove('show');document.body.style.overflow=''};
+  pop.addEventListener('click',function(e){if(e.target===pop)closePop()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){closePop();closeLb()}});
+  document.querySelectorAll('[data-open]').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();openPop()})});
+  var seen=false;try{seen=sessionStorage.getItem('dcPop')||sessionStorage.getItem('dcSent')}catch(x){}
+  if(!seen){setTimeout(function(){openPop();try{sessionStorage.setItem('dcPop','1')}catch(x){}},1800)}
+
+  // calculator
+  var lay=document.getElementById('lay'),fin=document.getElementById('fin'),len=document.getElementById('len'),lenv=document.getElementById('lenv');
+  var L='Straight',R=12500,F='Essential';
+  function fmt(n){return 'AED '+Math.round(n).toLocaleString('en-US')}
+  function calc(){
+    var m=parseFloat(len.value);lenv.textContent=m.toFixed(1)+' m';
+    var v=Math.max(45000,Math.round(m*R/500)*500);
+    document.getElementById('est').textContent=fmt(v);
+    document.getElementById('sum').textContent=L+' kitchen · '+m.toFixed(1)+' m · '+F;
+    document.getElementById('calcwa').href='https://wa.me/'+WA+'?text='+encodeURIComponent('Hi Decora, I used your kitchen calculator.\nLayout: '+L+'\nLength: '+m.toFixed(1)+' m\nFinish: '+F+'\nEstimate: '+fmt(v)+'\nI would like an exact quotation.');
+  }
+  lay.querySelectorAll('.chip').forEach(function(c){c.onclick=function(){lay.querySelectorAll('.chip').forEach(function(x){x.classList.remove('on')});c.classList.add('on');L=c.dataset.l;len.value=c.dataset.m;calc()}});
+  fin.querySelectorAll('.chip').forEach(function(c){c.onclick=function(){fin.querySelectorAll('.chip').forEach(function(x){x.classList.remove('on')});c.classList.add('on');R=+c.dataset.r;F=c.dataset.f;calc()}});
+  len.oninput=calc;calc();
+
+  // lightbox
+  var G={k1:['k1-1','k1-2','k1-3','k1-4','k1-5','k1-6'],k2:['k2-1','k2-2','k2-3','k2-4']};
+  var lb=document.getElementById('lb'),li=lb.querySelector('img'),cur=[],ci=0;
+  function show(){li.src='assets/img/'+cur[ci]+'.jpg'}
+  function openLb(g,n){cur=G[g];ci=n||0;show();lb.classList.add('show')}
+  window.closeLb=function(){lb.classList.remove('show')};
+  document.querySelectorAll('.pimg').forEach(function(p){p.onclick=function(){openLb(p.dataset.g,0)}});
+  document.querySelectorAll('.thumbs img').forEach(function(im){im.onclick=function(){openLb(im.parentNode.dataset.g,+im.dataset.i)}});
+  lb.querySelector('.c').onclick=closeLb;
+  lb.querySelector('.p').onclick=function(){ci=(ci-1+cur.length)%cur.length;show()};
+  lb.querySelector('.nx').onclick=function(){ci=(ci+1)%cur.length;show()};
+  lb.onclick=function(e){if(e.target===lb)closeLb()};
+})();
+</script>
+</body>
+</html>
