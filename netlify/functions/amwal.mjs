@@ -19,11 +19,14 @@ export default async (req, context) => {
   };
   if (typeof body.system === 'string') payload.system = body.system.slice(0, 20000);
   if (Array.isArray(body.tools)) payload.tools = body.tools.slice(0, 8);
+  if (body.tool_choice && typeof body.tool_choice === 'object') payload.tool_choice = body.tool_choice;
   const r = await fetch('https://api.anthropic.com/v1/messages', {
     method: 'POST',
     headers: { 'content-type': 'application/json', 'x-api-key': process.env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01' },
     body: JSON.stringify(payload)
   });
-  return new Response(await r.text(), { status: r.status, headers: { 'content-type': 'application/json' } });
+  const out = await r.text();
+  if (!r.ok) console.log('anthropic error', r.status, out.slice(0, 300));
+  return new Response(out, { status: r.status, headers: { 'content-type': 'application/json' } });
 };
 export const config = { path: '/api/amwal' };

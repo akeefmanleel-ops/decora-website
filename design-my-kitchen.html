@@ -890,12 +890,15 @@ async function readPlan(file){
  try{
   let r;
   if(sample){r=await sample.json(PLAN_PROMPT,{images:[file],modelTier:'default'})}
-  else if(onSite){const d=await api({messages:[{role:'user',content:[await planImage(file),{type:'text',text:PLAN_PROMPT}]}],max_tokens:400});const t=(d.content||[]).filter(c=>c.type==='text').map(c=>c.text).join('');r=JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1))}
+  else if(onSite){const tool={name:'read_plan',description:'Report the kitchen layout and sizes read from the floor plan.',input_schema:{type:'object',properties:{shape:{type:'string',enum:['straight','L','parallel','U']},A:{type:'number',description:'main counter wall length in mm'},B:{type:'number',description:'room depth or second wall in mm'},ceil:{type:'number',description:'ceiling height in mm, 0 if unknown'},winW:{type:'number',description:'window width in mm, 0 if none'},winPos:{type:'number',description:'window centre along wall A, percent 10-90'},notes:{type:'string',description:'one short sentence of what you assumed'}},required:['shape','A','B','notes']}};
+   const d=await api({messages:[{role:'user',content:[await planImage(file),{type:'text',text:PLAN_PROMPT+' Always answer by calling read_plan, even for a rough sketch or photo; guess sensibly if unsure.'}]}],tools:[tool],tool_choice:{type:'tool',name:'read_plan'},max_tokens:600});
+   const u=(d.content||[]).find(c=>c.type==='tool_use');if(u)r=u.input;else{const t=(d.content||[]).filter(c=>c.type==='text').map(c=>c.text).join('');r=JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1))}
+   console.log('Amwi plan read',r)}
   else throw new Error('no');
   for(const k of['A','B','winW','winPos'])if(typeof r[k]==='number'&&r[k]>0)S[k]=Math.round(r[k]);
   if(r.ceil>2000)S.ceil=Math.round(r.ceil);if(['straight','L','parallel','U'].includes(r.shape))S.shape=r.shape;
   save();panel();$('planMsg').textContent='Amwi read your plan. '+(r.notes||'')+' Please check the sizes below.';
- }catch(e){m.textContent='Could not read the plan right now. Please type your sizes below.'}
+ }catch(e){console.error('Amwi plan error',e);m.textContent='Could not read the plan right now. Please type your sizes below.'}
 }
 const hist=[];let busy=false;
 function addMsg(cls,t){const box=$('msgs');box.querySelectorAll('.row.a.last').forEach(r=>{if(cls==='a')r.classList.remove('last')});const r=document.createElement('div');r.className='row '+cls+(cls==='a'?' last':'');if(cls==='a'){const im=document.createElement('img');im.className='av';im.src='amwal-ai.webp';im.alt='';r.append(im)}const d=document.createElement('div');d.className='msg '+cls;d.textContent=t;r.append(d);box.append(r);box.scrollTop=1e9;return d}
