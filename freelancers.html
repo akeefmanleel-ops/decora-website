@@ -277,7 +277,7 @@ const b=document.getElementById('burger'),m=document.getElementById('mnav');if(b
 (()=>{const $=id=>document.getElementById(id),P=window.PROS||[],esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ROLES=[['','All designers','pro-studio.webp'],['Interior designer','Interior designers','req-apartment.jpg'],['Architect','Architects','pro-architect.webp'],['3D visualiser','3D visualisers','hero-2.jpg'],['Kitchen designer','Kitchen designers','k1-2.jpg']];
 const TIER={Premium:0,Pro:1,Listed:2},AV={now:['Available now',''],'2w':['Available in 2 weeks','w'],'1m':['Available next month','w']};
-const st={role:new URLSearchParams(location.search).get('role')||'',q:'',em:'',av:false,top:false,rate:'',sort:'rec',n:9};
+const UQ=new URLSearchParams(location.search);const st={role:UQ.get('role')||'',q:UQ.get('q')||'',em:UQ.get('em')||'',av:false,top:false,rate:'',sort:'rec',n:9};
 let saved=[];try{saved=JSON.parse(localStorage.getItem('decoraSavedPros')||'[]')}catch(e){}
 $('mos').innerHTML=P.slice(0,6).map(p=>`<div class="t"><i style="background-image:url(${p.cover})"></i><div><img src="${p.photo}" alt=""><span><b>${esc(p.name.split(' ')[0])}</b><small>${esc(p.role)}</small></span></div></div>`).join('');
 $('sN').textContent=P.length;
@@ -307,7 +307,7 @@ $('qe').onchange=()=>{st.em=$('qe').value;draw()};
 $('fa').onchange=e=>{st.av=e.target.checked;draw()};$('ft').onchange=e=>{st.top=e.target.checked;draw()};
 $('fr').onchange=e=>{st.rate=e.target.value;draw()};$('sort').onchange=e=>{st.sort=e.target.value;draw()};
 $('mb').onclick=()=>{st.n+=9;draw()};
-drawRoles();draw();
+if(st.q)$('q').value=st.q;if(st.em)$('qe').value=st.em;drawRoles();draw();
 window.AMWI_HELLO="Hi, I'm Amwi. Tell me what you're designing and I'll point you to the right designer.";
 window.AMWI_QA=['Who is good for a kitchen?','I need 3D renders','Architect for a villa in Abu Dhabi?'];
 window.AMWI_CTX='Page: Decora freelancer directory (Explore designers). These are SAMPLE demo profiles, not real people.\n'+P.map(p=>`${p.name} — ${p.role}, ${p.city}; AED ${p.rate}/hr, packages from AED ${p.from}; rating ${p.rating} (${p.rev}); work: ${p.work.join(', ')}; software: ${p.skills.join(', ')}; profile: freelancer.html?p=${p.id}`).join('\n');

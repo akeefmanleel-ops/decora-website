@@ -368,6 +368,10 @@ function draw(){const L=D.filter(pass).filter(d=>!st.v||true).sort(sorter);const
  $('res').innerHTML=html||`<div class="empty"><b style="font-size:17px">No studios match these filters</b><p style="color:var(--mute)">Try removing a filter, or ask Amwi to suggest a studio.</p></div>`;
  $('res').querySelectorAll('.sv').forEach(x=>x.onclick=e=>{e.preventDefault();const p=x.querySelector('path');const on=p.getAttribute('fill')!=='#5C1A2E';p.setAttribute('fill',on?'#5C1A2E':'none')});
  $('more').style.display=L.length?'flex':'none';$('moreTxt').textContent=`Showing ${vis.length} of ${L.length} studios`;$('moreBar').style.width=(vis.length/Math.max(1,L.length)*100)+'%';$('moreBtn').style.display=vis.length<L.length?'':'none'}
+{const U=new URLSearchParams(location.search),uq=U.get('q'),ue=U.get('em'),ut=U.get('type');
+ if(uq){$('q').value=uq;st.q=uq.toLowerCase()}if(ue&&EMS.includes(ue)){st.em.add(ue);$('qe').value=ue}
+ if(ut&&TYPES.some(t=>t[0]===ut)){st.ty.add(ut);$('cats').querySelectorAll('button').forEach(y=>y.classList.toggle('on',y.dataset.t===ut))}
+ document.querySelectorAll('#flt input[type=checkbox]').forEach(i=>{if(i.id!=='fv')i.checked=st.em.has(i.value)||st.ty.has(i.value)})}
 draw();
 window.AMWI_HELLO="Hi, I'm Amwi. Tell me what you're planning, your emirate and budget, and I'll suggest studios to look at.";
 window.AMWI_QA=['Find a kitchen maker in Dubai','Who designs full villas?','Studios under AED 40,000'];

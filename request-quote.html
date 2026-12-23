@@ -318,6 +318,7 @@ if(to){const d=(window.DIRECTORY||[]).find(x=>x.name===to)||{};$('to').hidden=fa
  const img=d.photo||d.logo;if(img){$('toA').style.backgroundImage=`url(${img})`}else{$('toA').style.background='#5C1A2E';$('toA').textContent='';}
  $('sendTo').value=to;document.querySelector('.rq-l h1').textContent='Request a quote from '+to;document.querySelector('.rq-l p').textContent='Answer three quick questions so '+to+' can send you an accurate quote.'}
 if(pk)$('pkg').value=pk;
+const sp=qp.get('space');if(sp){const x=f.querySelector(`input[name=space][value="${sp}"]`);if(x)x.checked=true}
 if(need){const x=f.querySelector(`input[name=need][value="${need}"]`);if(x)x.checked=true}
 f.querySelector('input[name=plan]').onchange=e=>{$('upN').textContent=e.target.files[0]?e.target.files[0].name:'Upload a file'};
 function show(){panes.forEach((p,k)=>p.classList.toggle('on',k===i));$('sn').textContent=i+1;$('pb').style.width=((i+1)/3*100)+'%';$('bk').hidden=i===0;$('nx').textContent=i===2?'Send my brief':'Continue';$('err').textContent='';
