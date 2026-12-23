@@ -15,6 +15,9 @@ window.STUDIOS={
   quote:['The 3D design matched the finished kitchen almost exactly. Best decision we made for the house.','Sarah M.','Dubai Hills · Kitchen'],
   creds:['Blum certified installer','Dubai Municipality approved fit-out contractor','5-year cabinetry warranty'],
   team_members:[['tm-noor.svg','Noor Al Amiri','Founder and creative director','14 years'],['tm-karim.svg','Karim Haddad','Chief architect','RIBA · 12 years'],['tm-maya.svg','Maya Fernandes','Lead interior designer','9 years'],['tm-ravi.svg','Ravi Menon','Head of joinery','18 years'],['tm-elena.svg','Elena Petrova','3D visualiser','6 years'],['tm-yousef.svg','Yousef Saleh','Project manager','11 years']],
+  social:[['instagram','@ateliernoor.ae','18.4K'],['tiktok','@ateliernoor','9.2K'],['facebook','Atelier Noor Interiors','6.1K'],['linkedin','Atelier Noor Interiors','2.3K'],['youtube','Atelier Noor','1.1K']],
+  ig:{posts:312,grid:[['k1-1.jpg',''],['hero-2.jpg','24.1K'],['pantry.jpg',''],['req-apartment.jpg','11.8K'],['k2-2.jpg',''],['fridgewall.jpg','8.4K'],['k1-3.jpg',''],['req-villa.jpg','']]},
+  visit:{addr:'Warehouse 14, Street 23, Al Quoz Industrial Area 3, Dubai',q:'Al Quoz Industrial Area 3, Dubai',hours:'Sat to Thu, 9:00 am to 7:00 pm\nFriday closed',parking:'Free parking in front of the showroom'},
   trust:[['star','4.9 rating','12 verified reviews'],['hire','12 hires','through Decora'],['reply','100% response','Replies in 2 hours'],['repeat','40% repeat','clients and referrals'],['shield','Licensed and insured','Checked by Decora'],['warr','5-year warranty','on all cabinetry']],
   person:{name:'Noor A.',role:'Founder and lead designer',bio:'Trained as an interior architect, Noor started the studio after ten years designing kitchens for villa developers.'},
   phone:'+971 50 000 0000',wa:'971500000000',email:'hello@ateliernoor.example'}
