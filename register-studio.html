@@ -702,6 +702,7 @@ function applyType(){const t=(f.querySelector('input[name=profile_type]:checked'
  $('covT').innerHTML=c.cov+star;$('covS').textContent=c.covs;$('logoT').textContent=c.logo;$('licT').innerHTML=c.lic+star;$('v1L').innerHTML=c.v1+star;
  $('regF').classList.toggle('hide',!c.reg);$('qualF').classList.toggle('hide',!c.qual);}
 f.querySelectorAll('input[name=profile_type]').forEach(r=>r.addEventListener('change',()=>{applyType();document.querySelector('.ptypes').classList.remove('bad')}));
+try{const J=JSON.parse(sessionStorage.getItem('decoraJoin')||'null');if(J)Object.entries(J).forEach(([k,v])=>{const el=f.querySelector(`[name="${k}"]`);if(el&&v&&!el.value&&el.type!=='file'){if(el.tagName==='SELECT'){const o=[...el.options].find(o=>o.text===v||o.value===v);if(o)el.value=o.value}else el.value=v}})}catch(e){}
 const qt=new URLSearchParams(location.search).get('as');if(qt){const m={designer:'Independent interior designer',architect:'Architect or architecture firm',joinery:'Kitchen and joinery maker',studio:'Interior design studio'}[qt];const r=m&&f.querySelector(`input[name=profile_type][value="${m}"]`);if(r)r.checked=true}
 applyType();
 
