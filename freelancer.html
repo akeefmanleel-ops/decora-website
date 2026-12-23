@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Designer profile · Decora</title>
+<meta name="description" content="Verified interior design studio on Decora: projects, services, areas covered and contact.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.png">
+<style>@font-face{font-family:DecoraSans;src:url(Manrope-400.woff2) format("woff2");font-weight:400;font-display:swap}@font-face{font-family:DecoraSans;src:url(Manrope-500.woff2) format("woff2");font-weight:500;font-display:swap}@font-face{font-family:DecoraSans;src:url(Manrope-600.woff2) format("woff2");font-weight:600;font-display:swap}@font-face{font-family:DecoraSans;src:url(Manrope-700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Amwi;src:url(amwi.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:DecoraSerif;src:url(serif.woff2) format("woff2");font-weight:300 700;font-display:swap}
+
+
+
+:root{--m:#5C1A2E;--m2:#71243a;--ink:#2B1B20;--mute:#6B5558;--line:rgba(92,26,46,.14);--tint:#FBF5F6;--tint2:#F4E6E9;--rose:#B8697D;--cream:#F6EFE6;--dark:#2a1016;--ok:#2f7a4f;--warn:#a8481c;--serif:DecoraSerif,"Noto Serif",Georgia,DecoraSans,serif;--sans:DecoraSans,Arial,sans-serif;color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:var(--sans);color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased;line-height:1.6;overflow-x:clip;font-size:15px}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+.sec{padding:96px 0}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.32em;text-transform:uppercase;color:var(--m)}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:500;line-height:1.08}
+h2.title{font-size:clamp(32px,4.2vw,52px);margin-top:12px}
+.lead{font-size:15.5px;line-height:1.65;color:var(--mute);max-width:600px;margin-top:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 26px;border-radius:6px;font:600 13px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;cursor:pointer;border:1.5px solid var(--m);background:var(--m);color:#fff;transition:background .2s,transform .2s}
+.btn:hover{background:var(--m2);transform:translateY(-1px)}
+.btn.o{background:#fff;color:var(--m)}
+.btn.o:hover{background:var(--tint)}
+.btn.w{background:#fff;color:var(--m);border-color:#fff}
+.btn.gh{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
+.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+.amwi{font-family:Amwi,cursive;font-weight:400;letter-spacing:0;text-transform:none;font-size:1.75em;line-height:.9;color:var(--m)}
+.btn .amwi{color:inherit;font-size:2.1em;line-height:.6;margin-left:4px;vertical-align:-.12em}
+.drawer header .amwi{color:#fff;font-family:Amwi,cursive;font-size:36px;line-height:1;font-weight:400}
+.tipb .amwi{font-size:24px;line-height:1}
+.faq .amwi{margin-left:5px}
+.fab .amwi{font-size:1.9em;line-height:.6;vertical-align:-.1em}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* top bar + header: same as the main website */
+.topbar{background:var(--m);color:var(--cream);font-size:12.5px;letter-spacing:.08em;text-align:center;padding:9px 16px}
+.topbar a{color:#fff;font-weight:700;margin-left:8px}
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;justify-content:space-between;height:76px}
+.hd .logo img{height:64px;width:auto;margin-left:-14px}
+nav.main{display:flex;gap:28px}
+nav.main a{text-decoration:none;font-size:13px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
+nav.main a:hover,nav.main a[aria-current]{color:var(--m)}
+nav.main a[aria-current]{border-bottom:2px solid var(--m);padding-bottom:4px}
+.hd-r{display:flex;align-items:center;gap:14px}
+.hd-r .wa{width:42px;height:42px;border-radius:6px;display:grid;place-items:center;border:1px solid var(--line);color:var(--m)}
+.hd-r .wa svg{width:20px;height:20px}
+.hd-r .btn{min-height:44px;padding:0 18px;font-size:12px}
+.burger{display:none;width:42px;height:42px;border:1px solid var(--line);border-radius:6px;background:#fff;cursor:pointer;place-items:center}
+.burger span,.burger span::before,.burger span::after{display:block;width:18px;height:1.5px;background:var(--ink);position:relative;content:""}
+.burger span::before{position:absolute;top:-6px}.burger span::after{position:absolute;top:6px}
+.mnav{display:none;flex-direction:column;padding:8px 32px 24px;border-top:1px solid var(--line)}
+.mnav a{padding:14px 0;border-bottom:1px solid var(--line);text-decoration:none;font-size:14px;letter-spacing:.12em;text-transform:uppercase}
+.mnav.open{display:flex}
+@media(max-width:1100px){nav.main{display:none}.burger{display:grid}}
+@media(max-width:640px){body{font-size:14.5px}.lead{font-size:14.5px}h2.title{font-size:clamp(21px,6vw,26px)}.facts b{font-size:13.5px}.wrap{padding:0 20px}.sec{padding:72px 0}.topbar{font-size:11.5px}.hd{height:66px}.hd .logo img{height:54px;margin-left:-10px}.hd-r .btn{display:none}}
+
+/* footer: same as the main website */
+footer{background:#2a1016;color:#CDB8B0;font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding-top:30px;padding-bottom:30px}
+footer img{height:56px;width:auto}
+
+nav.main{gap:22px}nav.main a,.hd-r .btn{white-space:nowrap}@media(max-width:1280px){nav.main{display:none}.burger{display:grid}}
+/* Decora Pro mega menu */
+.dpro{position:static}
+.dpro-b{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 16px;border:1.5px solid var(--m);border-radius:8px;color:var(--m);text-decoration:none;font-family:inherit;font-weight:600;font-size:12px;line-height:1;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;background:#fff}
+.dpro-b svg{width:16px;height:16px}
+.dpro:hover .dpro-b,.dpro:focus-within .dpro-b{background:var(--m);color:#fff}
+.dpro-m{position:absolute;left:0;right:0;top:100%;background:#fff;border-top:1px solid var(--line);box-shadow:0 30px 60px rgba(42,16,22,.14);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .18s,transform .18s,visibility .18s;z-index:60}
+.dpro-m::before{content:"";position:absolute;left:0;right:0;top:-18px;height:18px}
+.dpro:hover .dpro-m,.dpro:focus-within .dpro-m{opacity:1;visibility:visible;transform:none}
+.dpro-in{max-width:1240px;margin:0 auto;padding:34px 32px 38px;display:grid;grid-template-columns:230px 1fr 300px;gap:36px;text-transform:none;letter-spacing:0}
+.dpro-cards{display:flex;flex-direction:column;gap:10px}
+.dpro-card{display:block;text-decoration:none;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#fff}
+.dpro-card i{display:block;height:84px;background:#eee center/cover}
+.dpro-card span{display:block;padding:9px 12px;font-size:13px;font-weight:600;color:var(--ink);text-align:center}
+.dpro-card:hover{border-color:var(--m)}
+.dpro-k{font-size:11.5px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--mute,#6B5558);margin-bottom:16px}
+.dpro-mid{display:grid;grid-template-columns:1fr 1fr;gap:10px 36px;align-content:start}.dpro-h{grid-column:1/3;margin:-4px 0 14px}.hd .logo{flex-shrink:0}
+.dpro-h .dpro-k{margin-bottom:6px}
+.dpro-h b{font-family:var(--serif,inherit);font-size:24px;font-weight:500;color:var(--ink)}
+.dpro-col a.it{display:block;text-decoration:none;padding:9px 10px;margin:0 -10px 4px;border-radius:8px}
+.dpro-col a.it:hover{background:var(--tint,#FBF5F6)}
+.dpro-col a.it b{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;color:var(--ink)}
+.dpro-col a.it small{display:block;font-size:13px;color:var(--mute,#6B5558);margin-top:3px;line-height:1.45}
+.dpro-soon{font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--m);background:var(--tint2,#F4E6E9);border-radius:20px;padding:3px 8px}
+.dpro-more{display:inline-flex;margin-top:8px;font-size:13.5px;font-weight:600;color:var(--m);text-decoration:none}
+.dpro-ct{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600;color:var(--ink);text-decoration:none;margin:10px 0}
+.dpro-ct svg{width:18px;height:18px;color:var(--m)}
+.dpro-side{background:#F4F4F2;border-radius:14px;padding:24px;display:flex;flex-direction:column}
+.dpro-side .av{width:64px;height:64px;border-radius:50%;background:#fff url(amwal-ai-lg.webp) center/cover;box-shadow:0 6px 16px rgba(92,26,46,.18)}
+.dpro-side p{font-family:var(--serif,inherit);font-size:21px;line-height:1.3;color:var(--ink);margin:16px 0 6px}
+.dpro-side small{font-size:13px;color:var(--mute,#6B5558);line-height:1.5}
+.dpro-side a{margin-top:auto;display:flex;justify-content:space-between;align-items:center;background:var(--ink,#2B1B20);color:#fff;text-decoration:none;border-radius:8px;padding:14px 18px;font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.dpro-side a:hover{background:var(--m)}
+@media(max-width:1240px){.dpro-in{grid-template-columns:1fr 280px;padding:28px 24px}.dpro-cards{display:none}}@media(max-width:860px){.dpro-m{display:none}}@media(hover:none){.dpro-m{display:none}}
+@media(max-width:640px){.dpro{display:none}}
+.dpro-side .pro{position:relative;width:96px;height:96px}.dpro-side .ph{width:96px;height:96px;border-radius:50%;background:#ddd center/cover;box-shadow:0 8px 20px rgba(92,26,46,.18)}.dpro-side .lg{position:absolute;right:-8px;bottom:-4px;width:40px;height:40px;border-radius:50%;background:#fff center/cover;border:3px solid #fff;box-shadow:0 3px 8px rgba(0,0,0,.15)}.dpro-side small b{color:var(--ink);font-weight:600}.dpro-side a.ig{margin:12px 0 20px;background:none;color:var(--m);padding:0;letter-spacing:0;text-transform:none;font-size:13.5px;display:inline-block}.dpro-side a.ig:hover{background:none;text-decoration:underline}.dpro-side .nm{display:flex;align-items:center;gap:10px;margin:16px 0 6px}.dpro-side .nm p{margin:0}.vbadge{display:inline-flex;align-items:center;gap:5px;background:var(--m);color:#fff;border-radius:20px;padding:4px 10px 4px 6px;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-family:var(--sans,inherit)}.vbadge svg{width:15px;height:15px}.dpro-side .ph-wrap .tick{position:absolute;left:-4px;top:-4px}</style>
+</head>
+<body>
+<div class="topbar">Founding studio offer · 3 months free for the first 50 UAE studios<a href="register-studio.html">Register →</a></div>
+
+<header>
+  <div class="wrap hd">
+    <a class="logo" href="index.html"><img src="logo-maroon.svg" alt="Decora Interior Design Studio"></a>
+    <nav class="main">
+      <a href="index.html#services">Services</a><a href="design-my-kitchen.html">Design my Kitchen</a><a href="studios.html">Studios</a><a href="index.html#projects">Projects</a><a href="index.html#process">Process</a><a href="index.html#faq">FAQs</a><a href="index.html#contact">Contact</a>
+    </nav>
+    <div class="hd-r">
+      <div class="dpro">
+        <a class="dpro-b" href="for-studios.html" aria-haspopup="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg>Decora Pro</a>
+        <div class="dpro-m" role="menu" aria-label="Decora Pro">
+          <div class="dpro-in">
+            <div class="dpro-cards">
+              <a class="dpro-card" href="register-studio.html?as=studio"><i style="background-image:url(pro-studio.webp?v=2)"></i><span>For interior design studios</span></a>
+              <a class="dpro-card" href="register-studio.html?as=joinery"><i style="background-image:url(pro-joinery.webp?v=2)"></i><span>For kitchen and joinery makers</span></a>
+              <a class="dpro-card" href="register-studio.html?as=designer"><i style="background-image:url(pro-architect.webp?v=2)"></i><span>For interior designers and architects</span></a>
+            </div>
+            <div class="dpro-mid"><div class="dpro-h"><div class="dpro-k">Decora Pro</div><b>For studios, designers, architects and joinery makers</b></div>
+            <div class="dpro-col">
+              <div class="dpro-k">Features</div>
+              <a class="it" href="for-studios.html#brief"><b>Receive Amwi briefs</b><small>Layout, sizes, appliances and budget before you reply</small></a>
+              <a class="it" href="design-my-kitchen.html"><b>Give clients a 3D view</b><small>Their kitchen in 3D with an itemised estimate</small></a>
+              <a class="it" href="for-studios.html#how"><b>Get verified</b><small>A Decora badge homeowners trust</small></a>
+              <a class="it" href="for-studios.html"><b>Get paid safely <span class="dpro-soon">Soon</span></b><small>Milestone payments held by Decora Assurance</small></a>
+              <a class="it" href="for-studios.html"><b>Branded proposals <span class="dpro-soon">Soon</span></b><small>Turn an Amwi brief into a quote in minutes</small></a>
+            </div>
+            <div class="dpro-col">
+              <div class="dpro-k">Pro resources</div>
+              <a class="it" href="design-my-kitchen.html"><b>See Amwi in action</b><small>Try the kitchen designer your clients use</small></a>
+              <a class="it" href="for-studios.html#how"><b>How it works</b><small>From application to your first brief</small></a>
+              <div class="dpro-k" style="margin-top:22px">Talk to us</div>
+              <a class="dpro-ct" href="https://wa.me/971502933886" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>+971 50 293 3886</a>
+              <a class="dpro-ct" href="https://wa.me/971502933886?text=Hi%20Decora%2C%20I%27d%20like%20a%20demo%20of%20Decora%20Pro%20for%20my%20studio." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Book a demo</a>
+              <a class="dpro-more" href="pricing.html">See pricing ›</a>
+            </div>
+            </div>
+            <div class="dpro-side">
+              <div class="dpro-k" style="margin-bottom:14px">Founding studio</div>
+              <div class="pro"><div class="ph" style="background-image:url(rizwan.webp)" role="img" aria-label="Rizwan"></div><div class="lg" style="background-image:url(royalfinish-logo.webp)" role="img" aria-label="Royalfinish Interiors logo"></div></div>
+              <div class="nm"><p>Rizwan</p><span class="vbadge"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 1.5l2.6 1.9 3.2-.1 1 3.1 2.6 1.9-1 3.1 1 3.1-2.6 1.9-1 3.1-3.2-.1L12 22.5l-2.6-1.9-3.2.1-1-3.1-2.6-1.9 1-3.1-1-3.1 2.6-1.9 1-3.1 3.2.1z"/><path d="M7.5 12.2l3 3 6-6.2" fill="none" stroke="#5C1A2E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Verified</span></div>
+              <small><b>Founder, Royalfinish Interiors</b><br>Kitchens, wardrobes and full home interiors in Bangalore and Bhatkal</small>
+              <a class="ig" href="https://www.instagram.com/royalfinishinteriors/" target="_blank" rel="noopener">View studio ›</a>
+              <a href="register-studio.html">Register now <span>→</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <a class="btn" href="index.html#contact">Book Consultation</a>
+      <button class="burger" type="button" aria-label="Menu" id="burger"><span></span></button>
+    </div>
+  </div>
+  <div class="mnav" id="mnav"><a href="studios.html">Studios</a>
+    <a href="index.html#services">Services</a><a href="design-my-kitchen.html">Design my Kitchen</a><a href="for-studios.html">Decora Pro</a><a href="index.html#projects">Projects</a><a href="index.html#process">Process</a><a href="index.html#faq">FAQs</a><a href="index.html#contact">Contact</a>
+  </div>
+</header>
+<link rel="stylesheet" href="amwi-chat.css">
+<style>
+.fp{background:#F4F4F2;padding-bottom:70px;color:var(--ink)}
+.fp .wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+.sample{background:#2B1B20;color:#EFEBE2;text-align:center;font-size:12.5px;padding:8px 16px}
+.crumb{font-size:13px;color:var(--mute);padding:18px 0 14px}.crumb a{color:var(--mute);text-decoration:none}
+.fl{display:grid;grid-template-columns:330px 1fr;gap:24px;align-items:start}
+.pc{background:#fff;border:1px solid #E6E6E3;border-radius:20px;overflow:hidden;position:sticky;top:16px}
+.pc-top{background:linear-gradient(160deg,#2B1B20,#5C1A2E);height:96px;position:relative}
+.pc-top::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 20%,rgba(239,235,226,.18),transparent 45%)}
+.ph{width:132px;height:132px;border-radius:50%;border:5px solid #fff;margin:-66px auto 0;position:relative;z-index:1;background:#F4F4F2 center/cover;box-shadow:0 10px 24px rgba(0,0,0,.15)}
+.ph i{position:absolute;right:8px;bottom:8px;width:20px;height:20px;border-radius:50%;background:#22a05a;border:3px solid #fff}
+.pc-b{padding:14px 22px 22px;text-align:center}
+.pc-b h1{font-size:23px;margin:4px 0 2px;display:flex;align-items:center;justify-content:center;gap:7px}
+.pc-b h1 svg{width:20px;height:20px}
+.pc-b .ti{font-size:14px;color:var(--mute)}
+.av{display:inline-flex;align-items:center;gap:7px;margin-top:12px;background:#EAF6EE;color:#1e7a46;border-radius:20px;padding:6px 12px;font-size:12.5px;font-weight:700}
+.av::before{content:"";width:8px;height:8px;border-radius:50%;background:#22a05a}
+.kpi{display:grid;grid-template-columns:repeat(3,1fr);margin:18px -22px 0;border-top:1px solid #F0F0EE;border-bottom:1px solid #F0F0EE}
+.kpi div{padding:12px 4px;border-right:1px solid #F0F0EE}.kpi div:last-child{border-right:0}
+.kpi b{display:block;font-size:17px}.kpi small{font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:.08em;font-weight:700}
+.rate{margin:16px 0 4px}.rate small{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}.rate b{display:block;font-size:26px}.rate span{font-size:14px;color:var(--mute);font-weight:500}
+.meta{text-align:left;margin-top:14px;display:flex;flex-direction:column;gap:9px}
+.meta div{display:flex;gap:10px;font-size:13.5px;align-items:flex-start}.meta svg{width:17px;height:17px;color:var(--m);flex-shrink:0;margin-top:1px}
+.b1,.b2{display:flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;padding:14px 16px;font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;cursor:pointer;font-family:inherit;border:1.5px solid var(--m)}
+.b1{background:var(--m);color:#fff}.b1:hover{background:#3E0F1E}.b2{background:#fff;color:var(--m)}.b2:hover{background:#F7F2F3}
+.cta{display:flex;flex-direction:column;gap:9px;margin-top:18px}.cta .row{display:flex;gap:9px}.cta .row .b2{flex:1;padding:12px 8px}
+.soc2{display:flex;justify-content:center;gap:8px;margin-top:16px}
+.soc2 a{width:36px;height:36px;border-radius:50%;background:#F4F4F2;display:grid;place-items:center}.soc2 svg{width:17px;height:17px;fill:#2B1B20}
+.card{background:#fff;border:1px solid #E6E6E3;border-radius:18px;padding:28px;margin-bottom:20px;scroll-margin-top:20px}
+.card h2{font-family:var(--serif);font-weight:500;font-size:24px;margin:0 0 4px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.card h2 small{font-family:DecoraSans,Arial,sans-serif;font-size:13px;font-weight:600;color:var(--mute)}
+.lead{color:var(--mute);margin:0 0 18px;font-size:14.5px}
+.show{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:10px;height:380px;margin-bottom:20px;border-radius:18px;overflow:hidden}
+.show i{background:#ddd center/cover;cursor:pointer;position:relative}.show i:first-child{grid-row:span 2}
+.show i span{position:absolute;left:14px;bottom:12px;color:#fff;font-style:normal;font-size:13px;font-weight:700;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.hl{font-size:19px;line-height:1.5;font-weight:600;margin:0 0 14px}
+.about p{line-height:1.7;margin:0 0 12px;font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.tags span{background:#F4F4F2;border-radius:20px;padding:7px 13px;font-size:13px;font-weight:600}
+.pf-f{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.pf-f button{font:inherit;font-size:13px;font-weight:600;border:1.5px solid #DADAD7;background:#fff;border-radius:20px;padding:7px 14px;cursor:pointer}
+.pf-f button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.pfg{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.pfi{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:4/3;background:#eee center/cover;cursor:pointer;border:0;padding:0}
+.pfi::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.75),rgba(0,0,0,0) 50%);opacity:.9}
+.pfi span{position:absolute;left:14px;right:14px;bottom:12px;z-index:1;color:#fff;text-align:left}.pfi b{display:block;font-size:14.5px}.pfi small{font-size:11.5px;opacity:.85}
+.pk{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.pkc{border:1.5px solid #E1E1DE;border-radius:16px;padding:22px;display:flex;flex-direction:column;background:#fff;position:relative}
+.pkc.pop{border-color:var(--m);box-shadow:0 14px 30px rgba(92,26,46,.1)}
+.pkc .tag{position:absolute;top:-12px;left:20px;background:var(--m);color:#fff;font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;border-radius:20px;padding:5px 11px}
+.pkc h3{font-size:18px;margin:0}.pkc .d{font-size:13px;color:var(--mute);margin:3px 0 14px}
+.pkc .p{font-size:28px;font-weight:700}.pkc .p small{font-size:13px;color:var(--mute);font-weight:500}
+.pkc ul{list-style:none;padding:0;margin:14px 0 18px;flex:1}
+.pkc li{position:relative;padding-left:22px;font-size:13.5px;margin:7px 0}
+.pkc li::before{content:"";position:absolute;left:3px;top:6px;width:10px;height:5px;border-left:2px solid var(--m);border-bottom:2px solid var(--m);transform:rotate(-45deg)}
+.sk{display:grid;grid-template-columns:1fr 1fr;gap:12px 28px}
+.sk div{font-size:14px}.sk div span{display:flex;justify-content:space-between;font-weight:600;margin-bottom:6px}.sk div span small{color:var(--mute);font-weight:600}
+.sk i{display:block;height:7px;border-radius:4px;background:#ECECEA;overflow:hidden}.sk i u{display:block;height:100%;background:linear-gradient(90deg,#5C1A2E,#8a2f4a);text-decoration:none}
+.tl{position:relative;margin-left:8px}
+.tl div{position:relative;padding:0 0 18px 26px;border-left:2px solid #E6E6E3}.tl div:last-child{padding-bottom:0}
+.tl div::before{content:"";position:absolute;left:-7px;top:3px;width:12px;height:12px;border-radius:50%;background:#fff;border:2.5px solid var(--m)}
+.tl small{font-size:12px;font-weight:700;color:var(--m);letter-spacing:.06em}.tl b{display:block;font-size:15px;margin:2px 0}.tl span{font-size:13px;color:var(--mute)}
+.wk{display:flex;flex-wrap:wrap;gap:10px}
+.wk a{display:flex;align-items:center;gap:10px;border:1px solid #ECECEA;border-radius:12px;padding:10px 14px;text-decoration:none;color:inherit;font-weight:600;font-size:14px;background:#FAFAF9}
+.wk a i{width:32px;height:32px;border-radius:8px;background:#2B1B20;color:#EFEBE2;display:grid;place-items:center;font-style:normal;font-size:12px;font-family:var(--serif)}
+.wk a svg{width:16px;height:16px}
+.rsum{display:flex;align-items:center;gap:16px;background:#FAFAF9;border:1px solid #ECECEA;border-radius:16px;padding:16px 20px;margin:6px 0 16px}
+.rsum b{font-size:40px;line-height:1}.rsum small{font-size:13px;color:var(--mute)}
+.gold{display:flex;gap:2px}.gold svg{width:17px;height:17px}
+.hs{overflow-x:auto;margin:0 -28px;padding:4px 28px 10px;scrollbar-width:none}.hs::-webkit-scrollbar{display:none}
+.hs-t{display:flex;gap:14px;width:max-content}
+.rc{width:320px;flex-shrink:0;background:#fff;border:1px solid #ECECEA;border-radius:16px;padding:20px;display:flex;flex-direction:column}
+.rc p{font-size:14.5px;line-height:1.6;margin:10px 0 14px;flex:1}
+.rc .ims{display:flex;gap:8px;margin-bottom:16px}.rc .ims i{width:84px;height:64px;border-radius:10px;background:#eee center/cover}
+.rc .who{display:flex;align-items:center;gap:12px;padding-top:14px;border-top:1px solid #F0F0EE;flex-wrap:wrap}
+.rc .who img{width:44px;height:44px;border-radius:50%}.rc .who b{display:block;font-size:14.5px}.rc .who small{display:block;font-size:12.5px;color:var(--mute)}
+.rc .vh2{display:flex;align-items:center;gap:5px;width:100%;margin-top:10px;font-size:12px;font-weight:600;color:#1e7a46}.rc .vh2 svg{width:15px;height:15px}
+.faq details{border:1px solid #ECECEA;border-radius:12px;margin-bottom:8px}
+.faq summary{cursor:pointer;list-style:none;padding:14px 18px;font-weight:700;display:flex;justify-content:space-between}.faq summary::after{content:"+";color:var(--m);font-size:20px;line-height:1}.faq details[open] summary::after{content:"–"}
+.faq p{margin:0;padding:0 18px 16px;color:var(--mute);line-height:1.6}
+.promo{display:flex;align-items:center;gap:18px;background:linear-gradient(120deg,#2B1B20,#5C1A2E);color:#EFEBE2;border-radius:18px;padding:22px 26px;margin-bottom:20px;text-decoration:none}
+.promo b{display:block;font-size:18px;color:#fff}.promo span{font-size:13.5px;opacity:.85}
+.promo em{margin-left:auto;font-style:normal;background:#EFEBE2;color:#2B1B20;border-radius:10px;padding:12px 16px;font-weight:700;font-size:13px;white-space:nowrap}
+.qf{display:none}.qf.on{display:block;margin-top:16px;text-align:left}
+.qf label{display:block;font-size:12.5px;font-weight:600;margin:10px 0 5px}
+.qf select,.qf input,.qf textarea{width:100%;font:inherit;font-size:14px;padding:11px 12px;border:1.5px solid #DADAD7;border-radius:10px;background:#fff;box-sizing:border-box}
+.qf .b1{width:100%;margin-top:12px}.qf .ok{display:none;text-align:center;padding:14px 0;color:#1e7a46;font-weight:700}.qf.sent form{display:none}.qf.sent .ok{display:block}
+.lb{position:fixed;inset:0;background:rgba(14,6,8,.92);z-index:300;display:none;align-items:center;justify-content:center;padding:30px}.lb.on{display:flex}.lb img{max-width:100%;max-height:82vh;border-radius:10px}.lb p{position:absolute;left:0;right:0;bottom:24px;text-align:center;color:#fff}.lb button{position:absolute;top:18px;right:18px;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:22px;cursor:pointer}
+@media(max-width:1000px){.fl{grid-template-columns:1fr}.pc{position:static}.pk{grid-template-columns:1fr}}
+@media(max-width:700px){.fp .wrap{padding:0 14px}.card{padding:20px}.show{height:260px;grid-template-columns:1fr 1fr;grid-template-rows:1.4fr 1fr}.show i:first-child{grid-column:span 2;grid-row:auto}.pfg{grid-template-columns:1fr 1fr}.sk{grid-template-columns:1fr}.hs{margin:0 -20px;padding:4px 20px 10px}.rc{width:280px}.promo{flex-direction:column;align-items:flex-start}.promo em{margin-left:0}}
+</style>
+<div class="sample">Sample freelancer profile. Sara Haddad is a demo designer showing how a Decora freelancer page will look.</div>
+<main class="fp"><div class="wrap">
+ <div class="crumb"><a href="index.html">Decora</a> › <a href="studios.html">Studios and designers</a> › <span id="crN"></span></div>
+ <div class="fl">
+  <aside class="pc">
+   <div class="pc-top"></div>
+   <div class="ph" id="ph"><i title="Online"></i></div>
+   <div class="pc-b">
+    <h1><span id="nm"></span><svg viewBox="0 0 24 24" aria-label="Verified"><path fill="#5C1A2E" d="M12 1.5l2.6 1.9 3.2-.1 1 3.1 2.6 1.9-1 3.1 1 3.1-2.6 1.9-1 3.1-3.2-.1L12 22.5l-2.6-1.9-3.2.1-1-3.1-2.6-1.9 1-3.1-1-3.1 2.6-1.9 1-3.1 3.2.1z"/><path d="M7.5 12.2l3 3 6-6.2" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></h1>
+    <div class="ti" id="ti"></div>
+    <div class="av" id="av"></div>
+    <div class="kpi"><div><b id="kR"></b><small>Rating</small></div><div><b id="kJ"></b><small>Jobs done</small></div><div><b id="kP"></b><small>Repeat</small></div></div>
+    <div class="rate"><small>Rate</small><b><span style="color:var(--ink);font-size:26px;font-weight:700" id="rt"></span> <span id="ru"></span></b></div>
+    <div class="meta">
+     <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.9-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span><b id="ct"></b><br><span style="color:var(--mute)" id="rm"></span></span></div>
+     <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Replies within <b id="rp"></b></span></div>
+     <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h10"/></svg><span id="lg"></span></div>
+    </div>
+    <div class="cta">
+     <button type="button" class="b1" id="hire">Request a proposal</button>
+     <div class="row"><button type="button" class="b2" id="wa">WhatsApp</button><button type="button" class="b2" id="sv">Save</button></div>
+    </div>
+    <div class="qf" id="qf"><form name="freelancer-proposal" method="POST" data-netlify="true"><input type="hidden" name="form-name" value="freelancer-proposal"><input type="hidden" name="designer" id="qD">
+     <label for="q1">What do you need?</label><select id="q1" name="need"></select>
+     <label for="q2">Your name</label><input id="q2" name="name" required>
+     <label for="q3">Mobile / WhatsApp</label><input id="q3" name="phone" type="tel" required placeholder="+971">
+     <label for="q4">Details</label><textarea id="q4" name="details" rows="3" placeholder="Room, size, style, deadline"></textarea>
+     <button class="b1" type="submit">Send request</button></form><div class="ok">Request sent. Sara will reply on WhatsApp.</div></div>
+    <div class="soc2" id="soc"></div>
+   </div>
+  </aside>
+
+  <div>
+   <div class="show" id="show"></div>
+   <section class="card about"><h2>About</h2><p class="hl" id="hd"></p><div id="ab"></div><div class="tags" id="ex"></div></section>
+   <section class="card" id="portfolio"><h2>Portfolio <small id="pfc"></small></h2><p class="lead">Renders, drawings, mood boards and built projects.</p><div class="pf-f" id="pff"></div><div class="pfg" id="pfg"></div></section>
+   <section class="card" id="packages"><h2>Services and prices</h2><p class="lead">Fixed prices, so you know the cost before you start.</p><div class="pk" id="pk"></div></section>
+   <a class="promo" href="register-studio.html?as=designer"><span><b>Are you a designer, architect or 3D visualiser?</b><span>Show your work on Decora and get hired by homeowners and studios.</span></span><em>Create your profile →</em></a>
+   <section class="card"><h2>Software and skills</h2><p class="lead">Tools used for drawings and renders.</p><div class="sk" id="sk"></div></section>
+   <section class="card"><h2>Experience and education</h2><div class="tl" id="tl"></div></section>
+   <section class="card"><h2>Worked with</h2><p class="lead">Studios on Decora that hired this designer.</p><div class="wk" id="wk"></div></section>
+   <section class="card" id="reviews"><h2>Reviews <small>From homeowners and studios</small></h2><div class="rsum"><b id="rA"></b><div><div class="gold" id="rS"></div><small id="rC"></small></div></div><div class="hs" data-auto="1"><div class="hs-t" id="rv"></div></div></section>
+   <section class="card faq"><h2>Questions</h2><div id="fq"></div></section>
+  </div>
+ </div>
+</div></main>
+<div class="lb" id="lb"><button type="button" aria-label="Close">×</button><img alt=""><p></p></div>
+<footer><div class="wrap"><img src="logo-white.svg" alt="Decora"><p>© 2026 Decora Interior Design Studio · decorastudio.space</p></div></footer>
+<script src="studios-data.js"></script>
+<script>
+const b=document.getElementById('burger'),m=document.getElementById('mnav');if(b)b.onclick=()=>m.classList.toggle('open');
+(()=>{const $=id=>document.getElementById(id);const id=new URLSearchParams(location.search).get('p')||'sara';const F=FREELANCERS[id]||FREELANCERS.sara;
+document.title=F.name+' · '+F.title+' on Decora';
+$('crN').textContent=F.name;$('nm').textContent=F.name;$('ti').textContent=F.title;$('av').textContent=F.avail;$('ph').style.backgroundImage=`url(${F.photo})`;
+$('kR').textContent='★ '+F.rating.toFixed(1);$('kJ').textContent=F.jobs;$('kP').textContent=F.repeat;$('rt').textContent=F.rate;$('ru').textContent=F.rateUnit;
+$('ct').textContent=F.city;$('rm').textContent=F.remote;$('rp').textContent=F.reply;$('lg').textContent='Speaks '+F.langs.join(', ');
+$('show').innerHTML=F.portfolio.filter(p=>p[2]!=='Mood boards').slice(0,3).map(p=>`<i style="background-image:url(${p[0]})" data-s="${p[0]}" data-t="${p[1]}"><span>${p[1]}</span></i>`).join('');
+$('hd').textContent=F.head;$('ab').innerHTML=F.about.map(x=>`<p>${x}</p>`).join('');$('ex').innerHTML=F.expertise.map(x=>`<span>${x}</span>`).join('');
+const cats=['All',...new Set(F.portfolio.map(p=>p[2]))];let cur='All';
+function pf(){$('pff').innerHTML=cats.map(c=>`<button type="button" class="${c===cur?'on':''}">${c}</button>`).join('');[...$('pff').children].forEach((x,i)=>x.onclick=()=>{cur=cats[i];pf()});
+ $('pfg').innerHTML=F.portfolio.filter(p=>cur==='All'||p[2]===cur).map(p=>`<button type="button" class="pfi" style="background-image:url(${p[0]})" data-s="${p[0]}" data-t="${p[1]}"><span><b>${p[1]}</b><small>${p[2]}</small></span></button>`).join('');lbBind()}
+$('pfc').textContent=F.portfolio.length+' pieces';
+$('pk').innerHTML=F.packages.map((k,i)=>`<div class="pkc${i===1?' pop':''}">${i===1?'<span class="tag">Most booked</span>':''}<h3>${k[0]}</h3><div class="d">${k[1]}</div><div class="p">${k[2]}<small> fixed</small></div><ul>${k[3].map(x=>`<li>${x}</li>`).join('')}</ul><button type="button" class="${i===1?'b1':'b2'} pick" data-k="${k[0]}">Choose ${k[0]}</button></div>`).join('');
+$('sk').innerHTML=F.skills.map(s=>`<div><span>${s[0]}<small>${s[1]>=85?'Expert':s[1]>=70?'Advanced':'Good'}</small></span><i><u style="width:${s[1]}%"></u></i></div>`).join('');
+$('tl').innerHTML=F.exp.map(e=>`<div><small>${e[0]}</small><b>${e[1]}</b><span>${e[2]}</span></div>`).join('');
+$('wk').innerHTML=F.worked.map(w=>`<a href="${w[1]||'studios.html'}"><i>${w[0].split(' ').map(x=>x[0]).slice(0,2).join('')}</i>${w[0]}<svg viewBox="0 0 24 24" aria-label="Verified"><path fill="#5C1A2E" d="M12 1.5l2.6 1.9 3.2-.1 1 3.1 2.6 1.9-1 3.1 1 3.1-2.6 1.9-1 3.1-3.2-.1L12 22.5l-2.6-1.9-3.2.1-1-3.1-2.6-1.9 1-3.1-1-3.1 2.6-1.9 1-3.1 3.2.1z"/></svg></a>`).join('');
+const gs=f=>`<svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.5 1.1 6.3L12 17.3l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" fill="${f?'#D4A72C':'#E6E6E3'}"/></svg>`,gss=n=>[1,2,3,4,5].map(i=>gs(i<=Math.round(n))).join('');
+$('rA').textContent=F.rating.toFixed(1);$('rS').innerHTML=gss(F.rating);$('rC').textContent=F.rev+' verified reviews';
+$('rv').innerHTML=F.reviews.map(r=>`<article class="rc"><div class="gold">${gss(r[3])}</div><p>${r[4]}</p><div class="ims">${r[5].map(x=>`<i style="background-image:url(${x})"></i>`).join('')}</div><div class="who"><img src="${r[6]}" alt=""><span><b>${r[0]}</b><small>${r[1]} · ${r[2]}</small></span><span class="vh2"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#1e7a46"/><path d="M7.5 12.5l3 3 6-6" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Verified hire through Decora</span></div></article>`).join('');
+$('fq').innerHTML=F.faq.map(q=>`<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('');
+const SI={instagram:'<svg viewBox="0 0 24 24"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM21.9 7.9c-.1-1.6-.4-3-1.6-4.2S17.7 2.2 16.1 2.1C14.5 2 9.5 2 7.9 2.1 6.3 2.2 4.9 2.5 3.7 3.7S2.2 6.3 2.1 7.9C2 9.5 2 14.5 2.1 16.1c.1 1.6.4 3 1.6 4.2s2.6 1.5 4.2 1.6c1.6.1 6.6.1 8.2 0 1.6-.1 3-.4 4.2-1.6s1.5-2.6 1.6-4.2c.1-1.6.1-6.6 0-8.2zM19.8 18a3.2 3.2 0 0 1-1.8 1.8c-1.3.5-4.3.4-5.7.4s-4.4.1-5.7-.4A3.2 3.2 0 0 1 4.8 18c-.5-1.3-.4-4.3-.4-5.7s-.1-4.4.4-5.7A3.2 3.2 0 0 1 6.6 4.8c1.3-.5 4.3-.4 5.7-.4s4.4-.1 5.7.4a3.2 3.2 0 0 1 1.8 1.8c.5 1.3.4 4.3.4 5.7s.1 4.4-.4 5.7z"/></svg>',linkedin:'<svg viewBox="0 0 24 24"><path d="M4.5 3a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM3 8.5h3V21H3zM9 8.5h2.9v1.7c.4-.8 1.4-1.9 3.3-1.9 3.5 0 4.1 2.3 4.1 5.3V21h-3v-6.6c0-1.6 0-3.6-2.2-3.6s-2.5 1.7-2.5 3.5V21H9z"/></svg>',behance:'<svg viewBox="0 0 24 24"><path d="M8.2 11.4c1-.5 1.6-1.3 1.6-2.5C9.8 6.7 8.2 6 6.1 6H1v12h5.3c2.2 0 4.2-1 4.2-3.4 0-1.5-.7-2.6-2.3-3.2zM3.3 8h2.3c.9 0 1.7.2 1.7 1.2s-.6 1.3-1.5 1.3H3.3zm2.5 8H3.3v-3.3h2.6c1.1 0 1.8.4 1.8 1.6S7 16 5.8 16zM17.6 8.6c-2.9 0-4.8 2-4.8 4.7 0 2.8 1.8 4.7 4.8 4.7 2.3 0 3.7-1 4.4-3.1h-2.3c-.3.8-1.2 1.2-2 1.2-1.4 0-2.2-.8-2.3-2.3h6.8c.2-2.9-1.4-5.2-4.6-5.2zm-2.2 3.7c.1-1.2.9-2 2.1-2s1.9.7 2 2zM15 6.6h5.2v1.3H15z"/></svg>'};
+$('soc').innerHTML=F.social.map(s=>`<a href="#" onclick="return false" title="${s[1]} · ${s[2]} followers">${SI[s[0]]}</a>`).join('');
+$('q1').innerHTML=F.packages.map(k=>`<option>${k[0]} · ${k[2]}</option>`).join('')+'<option>Something else</option>';$('qD').value=F.name;
+const openQ=k=>{$('qf').classList.add('on');if(k)[...$('q1').options].forEach(o=>{if(o.text.startsWith(k))o.selected=true});$('qf').scrollIntoView({behavior:'smooth',block:'center'})};
+$('hire').onclick=()=>openQ();document.querySelectorAll('.pick').forEach(x=>x.onclick=()=>openQ(x.dataset.k));
+$('qf').querySelector('form').onsubmit=e=>{e.preventDefault();fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(e.target)).toString()}).catch(()=>{});$('qf').classList.add('sent')};
+$('wa').onclick=()=>window.open('https://wa.me/971502933886?text='+encodeURIComponent('Hi, I found '+F.name+' on Decora and would like to discuss a project.'),'_blank','noopener');
+$('sv').onclick=()=>{$('sv').textContent=$('sv').textContent==='Save'?'Saved':'Save'};
+const lb=$('lb');function lbBind(){document.querySelectorAll('[data-s]').forEach(x=>x.onclick=()=>{lb.querySelector('img').src=x.dataset.s;lb.querySelector('p').textContent=x.dataset.t;lb.classList.add('on')})}
+lb.onclick=e=>{if(e.target===lb||e.target.tagName==='BUTTON')lb.classList.remove('on')};pf();
+document.querySelectorAll('.hs[data-auto]').forEach(h=>{const t=h.querySelector('.hs-t');t.innerHTML+=t.innerHTML;if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;let pause=0,x=0;const stop=()=>{pause=Date.now()+3500};['pointerdown','touchstart','wheel','mouseenter','mousemove'].forEach(e=>h.addEventListener(e,stop,{passive:true}));h.addEventListener('scroll',()=>{if(Date.now()<pause)x=h.scrollLeft},{passive:true});(function st(){if(Date.now()>pause){x+=0.45;const half=t.scrollWidth/2;if(x>=half)x-=half;h.scrollLeft=x}requestAnimationFrame(st)})()});
+window.AMWI_HELLO=`Hi, I'm Amwi. Ask me about ${F.name}: her work, prices, packages or availability.`;
+window.AMWI_QA=['What does a kitchen design package include?','Is she available this month?','Can she work with my contractor?'];
+window.AMWI_CTX=[`Freelancer: ${F.name} (sample demo profile on Decora), ${F.title}. Verified by Decora.`,`Location: ${F.city}. ${F.remote}. ${F.avail}. Replies within ${F.reply}. Languages: ${F.langs.join(', ')}.`,`Rate ${F.rate} ${F.rateUnit}. Rating ${F.rating} from ${F.rev} reviews, ${F.jobs} jobs, ${F.repeat} repeat clients.`,`About: ${F.head} ${F.about.join(' ')}`,`Packages: ${F.packages.map(k=>k[0]+' '+k[2]+' ('+k[3].join(', ')+')').join('; ')}.`,`Software: ${F.skills.map(s=>s[0]).join(', ')}. Expertise: ${F.expertise.join(', ')}.`,`Experience: ${F.exp.map(e=>e[0]+' '+e[1]).join('; ')}.`,`FAQ: ${F.faq.map(q=>q[0]+' '+q[1]).join(' ')}`].join('\n');
+})();
+</script>
+<script src="decora-float.js" defer></script>
+</body>
+</html>

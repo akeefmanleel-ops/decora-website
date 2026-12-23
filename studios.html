@@ -261,8 +261,8 @@ nav.main{gap:16px}nav.main a,.hd-r .btn{white-space:nowrap}@media(max-width:1280
  <div class="wrap">
   <section class="dh">
    <div class="k">Explore studios</div>
-   <h1>Find a verified studio for your home</h1>
-   <p>Interior designers, architects and kitchen makers across the UAE. Every listing is checked by Decora.</p>
+   <h1>Find a verified studio or designer</h1>
+   <p>Studios, kitchen makers, interior designers, architects and 3D visualisers across the UAE. Every listing is checked by Decora.</p>
    <form class="sbar" id="sbar" role="search">
     <label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" placeholder="Search studios, services or styles" aria-label="Search"></label>
     <label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.9-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><select id="qe" aria-label="Emirate"><option value="">All emirates</option></select></label>
@@ -307,8 +307,8 @@ nav.main{gap:16px}nav.main a,.hd-r .btn{white-space:nowrap}@media(max-width:1280
 const b=document.getElementById('burger'),m=document.getElementById('mnav');if(b)b.onclick=()=>m.classList.toggle('open');
 (()=>{const $=id=>document.getElementById(id);const D=window.DIRECTORY;const PAGE=9;let shown=PAGE,view='grid';
 const EMS=['Dubai','Abu Dhabi','Sharjah','Ajman','Ras Al Khaimah','Fujairah','Umm Al Quwain','Outside UAE'];
-const TYPES=[['Interior design studio','Design studios','pro-studio.webp'],['Kitchen and joinery maker','Kitchen and joinery','pro-joinery.webp'],['Independent interior designer','Interior designers','req-apartment.jpg'],['Architect or architecture firm','Architects','pro-architect.webp']];
-const SVCS=['Kitchens','Wardrobes','Full home','Joinery','Design only','Architecture'];
+const TYPES=[['Interior design studio','Design studios','pro-studio.webp'],['Kitchen and joinery maker','Kitchen and joinery','pro-joinery.webp'],['Independent interior designer','Interior designers','req-apartment.jpg'],['Architect or architecture firm','Architects','pro-architect.webp'],['3D visualiser','3D visualisers','hero-2.jpg']];
+const SVCS=['Kitchens','Wardrobes','Full home','Joinery','Design only','Architecture','3D renders'];
 const PRICES=[['any','Any budget'],['u30','Under AED 30,000',0,30000],['30','AED 30,000 – 60,000',30000,60000],['60','AED 60,000 – 120,000',60000,120000],['120','Over AED 120,000',120000,1e9]];
 const RATS=[['any','Any rating',0],['45','4.5 and above',4.5],['4','4.0 and above',4]];
 const FEATS=['Own workshop','3D design','Arabic speaking','Replies within 1 hour'];
@@ -344,16 +344,16 @@ function pass(d){if(st.q&&!(d.name+' '+d.type+' '+d.svc.join(' ')+' '+d.area+' '
 function sorter(a,b){const s=$('sort').value;
  if(s==='rat')return b.rating-a.rating||b.rev-a.rev;if(s==='rev')return b.rev-a.rev;if(s==='low')return (a.from||1e9)-(b.from||1e9);if(s==='high')return b.from-a.from;if(s==='new')return (b.est||9999)-(a.est||9999);
  return TIER[a.tier]-TIER[b.tier]||b.rating*Math.log(b.rev+2)-a.rating*Math.log(a.rev+2)}
-function card(d){const href=d.ig||('studio.html?studio='+d.id),ext=d.ig?' target="_blank" rel="noopener"':'';
+function card(d){const href=d.href||d.ig||('studio.html?studio='+d.id),ext=d.ig?' target="_blank" rel="noopener"':'';
  const ribs=(d.tier==='Premium'?'<span class="f">★ Featured</span>':'')+(d.tier==='Founding'?'<span class="f">Founding studio</span>':'')+(d.tier==='Pro'?'<span>Pro</span>':'');
- const logo=d.logo?`style="background-image:url(${d.logo});background-color:#fff"`:`style="background:${d.color}"`;
+ const logo=d.photo?`style="background-image:url(${d.photo});background-color:#F4F4F2;border-radius:50%"`:d.logo?`style="background-image:url(${d.logo});background-color:#fff"`:`style="background:${d.color}"`;
  const rate=d.rev?`<div class="rt"><span class="st">${[1,2,3,4,5].map(i=>star(i<=Math.round(d.rating))).join('')}</span><b>${d.rating.toFixed(1)}</b><small>(${d.rev} reviews)</small></div>`:`<div class="rt"><small>New on Decora</small></div>`;
  return `<article class="sc2${d.tier==='Premium'?' prem':''}"><a class="cv" href="${href}"${ext} style="background-image:url(${d.cover})" aria-label="${d.name}"><span class="rib">${ribs}</span></a><button type="button" class="sv" aria-label="Save ${d.name}" style="position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.94);border:0;display:grid;place-items:center;cursor:pointer"><svg viewBox="0 0 24 24" width="17" height="17"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="none" stroke="#5C1A2E" stroke-width="2"/></svg></button>
- <div class="bd"><div class="top"><div class="lg" ${logo}>${d.logo?'':ini(d.name)}</div><div><div class="nm"><b>${d.name}</b>${vb}</div><div class="ty">${d.type}${d.est?' · Since '+d.est:''}</div></div></div>
+ <div class="bd"><div class="top"><div class="lg" ${logo}>${d.logo||d.photo?'':ini(d.name)}</div><div><div class="nm"><b>${d.name}</b>${vb}</div><div class="ty">${d.type}${d.est?' · Since '+d.est:''}</div></div></div>
  ${rate}<div class="lc">${pin}${d.area}, ${d.em}</div><div class="hd2">${d.head}</div>
  <div class="tg2">${d.svc.slice(0,3).map(s=>`<span>${s}</span>`).join('')}</div>
  <div class="th3">${d.thumbs.map(t=>`<i style="background-image:url(${t})"></i>`).join('')}</div>
- <div class="ft"><div><small>Projects from</small><b>${fmt(d.from)}</b></div><a href="${href}"${ext}>View profile</a></div></div>
+ <div class="ft"><div><small>${d.photo?'Services from':'Projects from'}</small><b>${fmt(d.from)}</b></div><a href="${href}"${ext}>View profile</a></div></div>
  <div class="bt2"><small>Projects from</small><b>${fmt(d.from)}</b>${d.reply?`<span class="rp">Replies within ${d.reply}</span>`:''}<a class="p" href="${href}"${ext}>View profile</a><a class="g" href="${d.ig?href:href+'#quote'}"${ext}>Request a quote</a></div></article>`}
 function draw(){const L=D.filter(pass).filter(d=>!st.v||true).sort(sorter);const vis=L.slice(0,shown);
  $('cnt').innerHTML=`<b>${L.length}</b> ${L.length===1?'studio':'studios'} found`;
