@@ -45,17 +45,17 @@
     var ms=dr.querySelector('.dfl-ms'),qs=dr.querySelector('.dfl-q'),fm=dr.querySelector('form'),inp=fm.querySelector('input'),hist=[],busy=false;
     var pro=/register-studio|for-studios|studio-thanks/.test(location.pathname);
     
-    var QA=pro?['How do Decora Pro plans work?','What is the founding offer?','How does verification work?']:['Design my kitchen','How much does a kitchen cost?','Book a free consultation'];
+    var QA=window.AMWI_QA||(pro?['How do Decora Pro plans work?','What is the founding offer?','How does verification work?']:['Design my kitchen','How much does a kitchen cost?','Book a free consultation']);
     function link(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML.replace(/(https?:\/\/[^\s)]+|decorastudio\.space\/[\w\-?=]+)/g,function(u){var h=u.indexOf('http')===0?u:'https://'+u;return '<a href="'+h+'" target="_blank" rel="noopener">'+u+'</a>'})}
     function add(t,who){var m=document.createElement('div');m.className='dfl-m '+who;m.innerHTML=link(t);ms.appendChild(m);ms.scrollTop=ms.scrollHeight;return m}
     function chips(){qs.innerHTML='';QA.forEach(function(q){var b=document.createElement('button');b.type='button';b.textContent=q;b.onclick=function(){send(q)};qs.appendChild(b)})}
     function send(t){t=(t||'').trim();if(!t||busy)return;qs.innerHTML='';add(t,'u');hist.push({role:'user',content:t});busy=true;var w=add('…','b');
-      fetch('/api/amwal',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({mode:'site',messages:hist.slice(-12)})})
+      fetch('/api/amwal',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({mode:'site',messages:hist.slice(-12),context:window.AMWI_CTX||''})})
       .then(function(r){return r.json()}).then(function(j){var txt=(j.content||[]).filter(function(c){return c.type==='text'}).map(function(c){return c.text}).join('\n').trim()||'Sorry, I could not answer that. You can reach the team on WhatsApp +971 50 293 3886.';w.innerHTML=link(txt);hist.push({role:'assistant',content:txt})})
       .catch(function(){w.innerHTML=link('I am having trouble connecting. Please message the team on WhatsApp +971 50 293 3886.');hist.pop()})
       .then(function(){busy=false;ms.scrollTop=ms.scrollHeight})}
     fm.addEventListener('submit',function(e){e.preventDefault();var t=inp.value;inp.value='';send(t)});
-    function open(){dr.classList.add('on');fab.style.display='none';stack.style.display='none';if(!ms.children.length){add(pro?"Hi, I'm Amwi. I can explain Decora Pro plans, the founding offer and how verification works. What would you like to know?":"Hi, I'm Amwi, Decora's AI design assistant. I can help you plan a kitchen, explain costs or book a free consultation. What are you working on?",'b');chips()}setTimeout(function(){inp.focus()},50)}
+    function open(){dr.classList.add('on');fab.style.display='none';stack.style.display='none';if(!ms.children.length){add(window.AMWI_HELLO?window.AMWI_HELLO:pro?"Hi, I'm Amwi. I can explain Decora Pro plans, the founding offer and how verification works. What would you like to know?":"Hi, I'm Amwi, Decora's AI design assistant. I can help you plan a kitchen, explain costs or book a free consultation. What are you working on?",'b');chips()}setTimeout(function(){inp.focus()},50)}
     function close(){dr.classList.remove('on');fab.style.display='';stack.style.display=''}
     fab.addEventListener('click',open);dr.querySelector('.dfl-dh button').addEventListener('click',close);
     document.addEventListener('keydown',function(e){if(e.key==='Escape'&&dr.classList.contains('on'))close()});
