@@ -202,7 +202,7 @@ nav.main{gap:22px}nav.main a,.hd-r .btn{white-space:nowrap}@media(max-width:1280
 .lay{display:grid;grid-template-columns:1fr 340px;gap:24px;margin-top:22px;align-items:start}
 .card{background:#fff;border:1px solid #E6E6E3;border-radius:18px;padding:28px;margin-bottom:20px;scroll-margin-top:70px}
 .card h2{font-size:21px;font-weight:700;margin:0 0 4px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.card h2 small{font-size:13px;font-weight:600;color:var(--mute)}
+.card h2 small{font-family:DecoraSans,Arial,sans-serif;font-size:13px;font-weight:600;color:var(--mute)}
 .card .lead{color:var(--mute);margin:0 0 18px;font-size:14.5px}
 .about p{line-height:1.7;margin:0 0 14px;font-size:15px}
 .hlt{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
@@ -285,6 +285,41 @@ nav.main{gap:22px}nav.main a,.hd-r .btn{white-space:nowrap}@media(max-width:1280
 .rvl{display:grid;gap:14px}.rv{border:1px solid #ECECEA;border-radius:14px;padding:18px;display:grid;grid-template-columns:1fr auto;gap:16px}.rv-h{display:flex;align-items:center;gap:10px;margin-bottom:8px}.rv-h .av{width:38px;height:38px;border-radius:50%;background:#2B1B20;color:#EFEBE2;display:grid;place-items:center;font-weight:700}.rv-h b{display:block;font-size:14.5px}.rv-h small{font-size:12px;color:var(--mute)}.rv .stars svg{width:15px;height:15px}.rv p{margin:8px 0 0;font-size:14.5px;line-height:1.6}.rv .hired{display:inline-block;margin-top:10px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#1e7a46;background:#EAF6EE;border-radius:12px;padding:4px 9px}.rv .ph{width:120px;height:96px;border-radius:10px;background:#eee center/cover}
 .rv-empty{grid-template-columns:1fr}.rs{grid-template-columns:1fr 1fr}.card{padding:20px}.cov-tags{left:14px;right:auto;top:14px}.mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;background:#fff;border-top:1px solid #E6E6E3;padding:10px 14px;gap:10px}.mbar .b1,.mbar .b2{flex:1 1 0;min-width:0;padding:12px 8px;font-size:12px;letter-spacing:.06em;white-space:nowrap}.mbar{box-sizing:border-box}.sp{padding-bottom:90px}}
 @media(max-width:760px){.areas{grid-template-columns:1fr!important}.dfl-fab{bottom:80px!important}.facts div:last-child{grid-column:span 2;border-right:0!important}.em div{font-size:13px}}
+
+.seeall{font-family:DecoraSans,Arial,sans-serif;font-size:13.5px;font-weight:700;color:var(--m);text-decoration:none;white-space:nowrap}.seeall:hover{text-decoration:underline}
+.hs{overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -28px;padding:4px 28px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.hs::-webkit-scrollbar{display:none}
+.hs-t{display:flex;gap:14px;width:max-content}
+.hs.auto{scroll-snap-type:none}
+.pc{position:relative;width:270px;height:340px;border-radius:16px;overflow:hidden;flex-shrink:0;scroll-snap-align:start;background:#ddd center/cover;cursor:pointer;border:0;padding:0;text-align:left;font:inherit}
+.pc::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.82) 0%,rgba(0,0,0,.35) 32%,rgba(0,0,0,0) 58%)}
+.pc span{position:absolute;left:18px;right:18px;bottom:16px;z-index:1;color:#fff}
+.pc b{display:block;font-size:17px;line-height:1.25}.pc small{display:block;font-size:12.5px;opacity:.85;margin-top:4px;letter-spacing:.02em}
+.pc em{position:absolute;top:14px;left:14px;z-index:1;font-style:normal;font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;background:rgba(255,255,255,.92);color:var(--ink);border-radius:20px;padding:5px 10px}
+.vh{display:flex;gap:14px;align-items:center;margin-bottom:18px}.vh h2{margin:0}
+.vc{width:230px;flex-shrink:0;scroll-snap-align:start;background:#FAFAF9;border:1px solid #ECECEA;border-radius:16px;padding:18px}
+.vc .vi{width:48px;height:48px;border-radius:14px;background:#fff;border:1px solid #ECECEA;display:grid;place-items:center;margin-bottom:12px;position:relative}
+.vc .vi svg{width:28px;height:28px}
+.vc .vi::after{content:"✓";position:absolute;right:-6px;bottom:-6px;width:20px;height:20px;border-radius:50%;background:#1e7a46;color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;border:2px solid #fff}
+.vc b{display:block;font-size:15px;line-height:1.3}.vc small{display:block;font-size:12.5px;color:var(--mute);margin-top:4px;line-height:1.45}
+.vcta{display:inline-flex;margin-top:14px}
+.rsum{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;background:#FAFAF9;border:1px solid #ECECEA;border-radius:16px;padding:18px 22px;margin:10px 0 16px}
+.rsum-a{display:flex;align-items:center;gap:14px}.rsum-a>b{font-size:46px;line-height:1}.rsum-a small{font-size:13px;color:var(--mute)}
+.rsum-c{flex:1;min-width:240px;display:grid;grid-template-columns:1fr 1fr;gap:8px 24px}
+.rsum-c div{display:flex;align-items:center;gap:10px;font-size:13px}
+.rsum-c div span{width:98px;flex-shrink:0;color:var(--mute)}
+.rsum-c div i{flex:1;height:6px;border-radius:4px;background:#E6E6E3;overflow:hidden}.rsum-c div i u{display:block;height:100%;background:#C9A227;text-decoration:none}
+.rsum-c div b{width:26px;text-align:right}
+.gold{display:flex;gap:2px}.gold svg{width:18px;height:18px}
+.rc{width:320px;flex-shrink:0;scroll-snap-align:start;background:#fff;border:1px solid #ECECEA;border-radius:16px;padding:20px;display:flex;flex-direction:column}
+.rc .gold svg{width:17px;height:17px}
+.rc p{font-size:14.5px;line-height:1.6;margin:10px 0 14px;flex:1}
+.rc .ims{display:flex;gap:8px;margin-bottom:16px}.rc .ims i{width:84px;height:64px;border-radius:10px;background:#eee center/cover}
+.rc .who{display:flex;align-items:center;gap:12px;padding-top:14px;border-top:1px solid #F0F0EE}
+.rc .who img{width:44px;height:44px;border-radius:50%}
+.rc .who b{display:block;font-size:14.5px}.rc .who small{display:block;font-size:12.5px;color:var(--mute)}
+.rc .hired{margin-left:auto;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#1e7a46;background:#EAF6EE;border-radius:12px;padding:4px 8px;white-space:nowrap}
+@media(max-width:760px){.hs{margin:0 -20px;padding:4px 20px 10px}.pc{width:230px;height:300px}.rc{width:280px}.rsum-c{grid-template-columns:1fr}.card h2{flex-wrap:wrap}}
 </style>
 <div class="sample">Sample storefront. Atelier Noor Interiors is a demo studio showing how a Decora profile will look.</div>
 <main class="sp">
@@ -331,9 +366,9 @@ nav.main{gap:22px}nav.main a,.hd-r .btn{white-space:nowrap}@media(max-width:1280
     </section>
 
     <section class="card" id="projects">
-     <h2>Projects <small id="pcount"></small></h2>
+     <h2>Projects <a class="seeall" id="seeAll" href="#">See all projects →</a></h2>
      <p class="lead">Completed work, photographed on site.</p>
-     <div class="pg" id="pg"></div>
+     <div class="hs" data-auto="1"><div class="hs-t" id="pg"></div></div>
     </section>
 
     <section class="card" id="services">
@@ -354,22 +389,18 @@ nav.main{gap:22px}nav.main a,.hd-r .btn{white-space:nowrap}@media(max-width:1280
     </section>
 
     <section class="card" id="verification">
-     <h2>Decora verification</h2>
-     <p class="lead">Checked by the Decora team before this profile went live.</p>
-     <div class="ver">
-      <svg class="sh" viewBox="0 0 110 126" aria-hidden="true"><path d="M55 4l46 16v34c0 30-20 54-46 66C29 108 9 84 9 54V20z" fill="#F4F4F2" stroke="#5C1A2E" stroke-width="3"/><path d="M55 18l32 11v25c0 21-14 38-32 47-18-9-32-26-32-47V29z" fill="#5C1A2E"/><path d="M38 60l12 12 23-25" fill="none" stroke="#EFEBE2" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <ul class="vl" id="vl"></ul>
-     </div>
+     <div class="vh"><svg viewBox="0 0 48 54" width="38" aria-hidden="true"><path d="M24 2l20 7v15c0 13-9 23-20 28C13 47 4 37 4 24V9z" fill="#5C1A2E"/><path d="M15 27l6 6 12-13" fill="none" stroke="#EFEBE2" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h2>Verified by Decora</h2><p class="lead" style="margin:0">Every check below was done by the Decora team before this profile went live.</p></div></div>
+     <div class="hs vs" data-auto="1"><div class="hs-t" id="vl"></div></div>
+     <a class="b1 vcta" href="#quote">Request a quote</a>
     </section>
 
     <section class="card" id="reviews">
      <h2>Reviews <small>Verified hires through Decora</small></h2>
-     <div class="rvs">
-      <div class="rvs-l"><b id="rAvg"></b><div class="stars" id="rStars"></div><small id="rCnt"></small></div>
-      <div class="rvs-d" id="rDist"></div>
-      <div class="rvs-c" id="rCats"></div>
+     <div class="rsum">
+      <div class="rsum-a"><b id="rAvg"></b><div><div class="gold" id="rStars"></div><small id="rCnt"></small></div></div>
+      <div class="rsum-c" id="rCats"></div>
      </div>
-     <div class="rvl" id="rvl"></div>
+     <div class="hs" data-auto="1"><div class="hs-t" id="rvl"></div></div>
     </section>
 
     <section class="card" id="team">
@@ -417,26 +448,10 @@ nav.main{gap:22px}nav.main a,.hd-r .btn{white-space:nowrap}@media(max-width:1280
 <div class="lb" id="lb" role="dialog" aria-label="Project photo"><button type="button" aria-label="Close">×</button><img alt=""><p></p></div>
 <form name="studio-contact" data-netlify="true" hidden><input name="studio"><input name="action"><input name="page"></form>
 <footer><div class="wrap"><img src="logo-white.svg" alt="Decora"><p>© 2026 Decora Interior Design Studio · decorastudio.space</p></div></footer>
+<script src="studios-data.js"></script>
 <script>
 const b=document.getElementById('burger'),m=document.getElementById('mnav');if(b)b.onclick=()=>m.classList.toggle('open');
-const STUDIOS={
- sample:{name:'Atelier Noor Interiors',type:'Interior design studio',tier:'Premium',founding:true,headline:'Warm, modern kitchens and family homes, designed and built by one team in Dubai.',
-  city:'Al Quoz, Dubai',resp:'2 hours',lang:'English, Arabic, Hindi',est:2016,team:'21 – 50 people',tjc:'AED 50,000 – 400,000',tjcNote:'Kitchens usually AED 55,000 – 95,000. Full homes priced after a site visit.',since:'Dec 2026',
-  cover:'hero-1.jpg',logo:'',
-  about:['Atelier Noor is a design-and-build studio focused on kitchens, wardrobes and complete family homes. Our designers and joinery team work under one roof, so the kitchen you approve is the kitchen we install.','We handle the drawings, materials, approvals and installation, with one project manager from first visit to handover.'],
-  highlights:['Own joinery workshop','3D design before you pay','Project manager on every job','Warranty on cabinetry'],
-  projects:[['k1-1.jpg','Walnut and white kitchen','Dubai Hills · Kitchen'],['hero-2.jpg','Grey parallel kitchen','Arabian Ranches · Kitchen'],['fridgewall.jpg','Tall fridge wall','JVC · Kitchen'],['pantry.jpg','Sage pantry kitchen','Mirdif · Kitchen'],['req-apartment.jpg','Apartment living room','Business Bay · Full home'],['k2-2.jpg','Handleless grey kitchen','Al Barsha · Kitchen']],
-  services:['kitchens','wardrobes','full','joinery','design3d','supervision'],
-  emirates:{Dubai:true,'Abu Dhabi':true,Sharjah:true,Ajman:true,'Ras Al Khaimah':false,Fujairah:false,'Umm Al Quwain':false},
-  checks:[['Trade licence checked','Dubai Economy and Tourism · valid to Aug 2027'],['Owner verified by call','Decora team, Dec 2026'],['3 completed projects reviewed','Photos and client contact confirmed'],['Office address confirmed','Al Quoz Industrial Area 3']],
-  communities:['Dubai Hills Estate','Arabian Ranches','Jumeirah Village Circle','Palm Jumeirah','Al Barsha','Mirdif','Business Bay','Saadiyat Island','Al Reem Island','Aljada, Sharjah'],
-  rating:4.9,reviewCount:12,dist:[11,1,0,0,0],cats:[['Quality',5.0],['Schedule',4.8],['Cost',4.8],['Communication',4.9]],
-  reviews:[['Sarah M.','Kitchen · Dubai Hills','Nov 2026',5,'We sent our Amwi brief to three studios and Atelier Noor came back first with drawings that matched it exactly. Installation took 19 days and the site was left spotless.','k1-1.jpg'],['Rashid A.','Full home · Arabian Ranches','Oct 2026',5,'One project manager from day one to handover. Every change was priced in writing before work started, so there were no surprises at the end.','req-villa.jpg'],['Priya K.','Wardrobes · JVC','Sep 2026',5,'They measured twice and the wardrobes fit to the millimetre. Fair price and they finished a week early.',''],['Omar H.','Kitchen · Al Barsha','Aug 2026',4,'Beautiful handleless kitchen. Delivery of the worktop slipped by a few days, but they kept us updated the whole time.','k2-2.jpg']],
-  quote:['The 3D design matched the finished kitchen almost exactly. Best decision we made for the house.','Sarah M.','Dubai Hills · Kitchen'],
-  creds:['Blum certified installer','Dubai Municipality approved fit-out contractor','5-year cabinetry warranty'],
-  person:{name:'Noor A.',role:'Founder and lead designer',bio:'Trained as an interior architect, Noor started the studio after ten years designing kitchens for villa developers.'},
-  phone:'+971 50 000 0000',wa:'971500000000',email:'hello@ateliernoor.example'}
-};
+const STUDIOS=window.STUDIOS;
 const SIM=[['royalfinish-logo.webp','Royalfinish Interiors','Kitchens · Wardrobes','k1-3.jpg'],['','Studio Linea','Kitchens · Joinery','k2-3.jpg'],['','Casa Forma','Full home interiors','req-villa.jpg'],['','Oak & Stone Joinery','Joinery maker','pantry.jpg'],['','Mira Design House','Interior designer','req-apartment.jpg']];
 const SVC={kitchens:['Kitchens','Design, supply and installation of complete kitchens','<path d="M6 30h36v12H6zM6 30V18h36v12M14 18v-6h20v6" stroke="#5C1A2E" stroke-width="2" fill="#F4F4F2"/><circle cx="16" cy="24" r="2" fill="#5C1A2E"/><circle cx="24" cy="24" r="2" fill="#5C1A2E"/><path d="M24 36h0" stroke="#5C1A2E" stroke-width="2"/>'],
  wardrobes:['Wardrobes','Fitted wardrobes, walk-ins and storage','<rect x="10" y="6" width="28" height="36" rx="2" fill="#F4F4F2" stroke="#5C1A2E" stroke-width="2"/><path d="M24 6v36" stroke="#5C1A2E" stroke-width="2"/><path d="M21 22v5M27 22v5" stroke="#5C1A2E" stroke-width="2.5" stroke-linecap="round"/>'],
@@ -457,24 +472,25 @@ const yrs=new Date().getFullYear()-S.est;$('est').textContent=`${S.est} · ${yrs
 $('aboutTxt').innerHTML=S.about.map(p=>`<p>${p}</p>`).join('');
 const tick='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l5 5 9-10"/></svg>';
 $('hlt').innerHTML=S.highlights.map(h=>`<span>${tick}${h}</span>`).join('');
-$('pcount').textContent=S.projects.length+' projects';
-$('pg').innerHTML=S.projects.map((p,i)=>`<button type="button" class="pj${i===0?' big':''}" data-i="${i}"><i style="background-image:url(${p[0]})"></i><div><b>${p[1]}</b><small>${p[2]}</small></div></button>`).join('');
+$('seeAll').href='studio-projects.html?studio='+id;
+$('pg').innerHTML=S.projects.map((p,i)=>`<button type="button" class="pc" data-i="${i}" style="background-image:url(${p[0]})"><em>${p[2].split(' · ')[1]||'Project'}</em><span><b>${p[1]}</b><small>${p[2].split(' · ')[0]}</small></span></button>`).join('');
 $('svc').innerHTML=ALLSVC.filter(k=>S.services.includes(k)).map(k=>`<div class="sv"><div class="ic"><svg viewBox="0 0 48 48">${SVC[k][2]}</svg></div><b>${SVC[k][0]}</b><small>${SVC[k][1]}</small></div>`).join('');
 $('em').innerHTML=Object.entries(S.emirates).map(([e,on])=>`<div class="${on?'':'no'}">${e}<span>${on?'Covers':'Not covered'}</span></div>`).join('');
 const pos={Dubai:[375,111],'Abu Dhabi':[292,178],Sharjah:[386,97],Ajman:[391,90],'Umm Al Quwain':[401,76],'Ras Al Khaimah':[438,57],Fujairah:[473,119]};
 const UAE='M36 199 L70 217 L130 208 L185 208 L249 203 L292 178 L318 153 L350 130 L375 109 L386 97 L401 78 L424 65 L438 57 L450 33 L461 47 L467 73 L476 102 L475 131 L452 143 L438 166 L424 199 L406 222 L387 263 L369 323 L350 350 L130 350 L38 222 Z';
 $('map').innerHTML=`<svg viewBox="0 0 520 380" role="img" aria-label="Map of the UAE showing the emirates this studio covers"><defs><pattern id="wv" width="14" height="8" patternUnits="userSpaceOnUse"><path d="M0 4q3.5-3 7 0t7 0" fill="none" stroke="#E3E3DF" stroke-width="1"/></pattern></defs><rect width="520" height="380" fill="url(#wv)" rx="14"/><path d="${UAE}" fill="#fff" stroke="#BDBDB8" stroke-width="2" stroke-linejoin="round"/><path d="M292 178 L318 153 L350 130 L375 109 L386 97 L401 78 L424 65 L438 57" fill="none" stroke="#5C1A2E" stroke-opacity=".18" stroke-width="10" stroke-linecap="round"/><text x="120" y="120" font-size="13" fill="#A9A59F" font-family="inherit">Arabian Gulf</text><text x="190" y="290" font-size="13" fill="#C9C9C5" font-family="inherit" letter-spacing="2">UNITED ARAB EMIRATES</text>${Object.entries(pos).map(([e,[x,y]])=>{const on=S.emirates[e];return `${on?`<circle cx="${x}" cy="${y}" r="16" fill="#5C1A2E" fill-opacity=".14"/>`:''}<circle cx="${x}" cy="${y}" r="${on?7:5}" fill="${on?'#5C1A2E':'#fff'}" stroke="${on?'#fff':'#BDBDB8'}" stroke-width="2"/>`}).join('')}<g font-family="inherit" font-size="12.5" font-weight="700" fill="#2B1B20"><path d="M292 178 L250 240" stroke="#2B1B20" stroke-width="1"/><text x="210" y="256">Abu Dhabi</text><path d="M375 111 L330 60" stroke="#2B1B20" stroke-width="1"/><text x="292" y="52">Dubai</text><path d="M386 97 L370 26" stroke="#2B1B20" stroke-width="1"/><text x="345" y="20">Sharjah · Ajman</text></g><g font-family="inherit" font-size="12"><circle cx="34" cy="352" r="7" fill="#5C1A2E"/><text x="48" y="356" fill="#2B1B20">Covered</text><circle cx="124" cy="352" r="5" fill="#fff" stroke="#BDBDB8" stroke-width="2"/><text x="136" y="356" fill="#7A7570">Not covered</text></g></svg>`;
 $('comm').innerHTML=S.communities.map(c=>`<span>${c}</span>`).join('');
-$('vl').innerHTML=S.checks.map(c=>`<li><i>✓</i><div>${c[0]}<small>${c[1]}</small></div></li>`).join('');
+const VIC={lic:'<svg viewBox="0 0 32 32" fill="none" stroke="#5C1A2E" stroke-width="2"><rect x="6" y="4" width="20" height="24" rx="2"/><path d="M10 10h12M10 15h12M10 20h7"/></svg>',call:'<svg viewBox="0 0 32 32" fill="none" stroke="#5C1A2E" stroke-width="2"><path d="M8 5h5l2 6-3 2a14 14 0 0 0 7 7l2-3 6 2v5a2 2 0 0 1-2 2A20 20 0 0 1 6 7a2 2 0 0 1 2-2z"/></svg>',proj:'<svg viewBox="0 0 32 32" fill="none" stroke="#5C1A2E" stroke-width="2"><rect x="4" y="7" width="24" height="18" rx="2"/><circle cx="11" cy="13" r="2.5"/><path d="M28 21l-7-7-11 11"/></svg>',addr:'<svg viewBox="0 0 32 32" fill="none" stroke="#5C1A2E" stroke-width="2"><path d="M16 28s-9-7.5-9-14a9 9 0 0 1 18 0c0 6.5-9 14-9 14z"/><circle cx="16" cy="14" r="3"/></svg>',ins:'<svg viewBox="0 0 32 32" fill="none" stroke="#5C1A2E" stroke-width="2"><path d="M16 4l10 4v8c0 6-4 10-10 12C10 26 6 22 6 16V8z"/></svg>',team:'<svg viewBox="0 0 32 32" fill="none" stroke="#5C1A2E" stroke-width="2"><circle cx="12" cy="11" r="4"/><circle cx="22" cy="12" r="3"/><path d="M4 26c1-5 4-8 8-8s7 3 8 8M20 19c4 0 7 2 8 6"/></svg>'};
+$('vl').innerHTML=S.checks.map(c=>`<div class="vc"><div class="vi">${VIC[c[2]]||VIC.ins}</div><b>${c[0]}</b><small>${c[1]}</small></div>`).join('');
 const P=S.person;$('tph').textContent=P.name[0];$('tnm').textContent=P.name;$('trole').textContent=P.role;$('tbio').textContent=P.bio;
 
 const star=(f,sz)=>`<svg viewBox="0 0 24 24" ${sz?`width="${sz}" height="${sz}"`:''}><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z" fill="${f?'#5C1A2E':'#E6E6E3'}"/></svg>`;
 const stars=n=>[1,2,3,4,5].map(i=>star(i<=Math.round(n))).join('');
-$('rAvg').textContent=S.rating.toFixed(1);$('rStars').innerHTML=stars(S.rating);$('rCnt').textContent=S.reviewCount+' reviews';
-$('rDist').innerHTML=S.dist.map((n,i)=>`<div>${5-i} ★<i><span style="width:${n/S.reviewCount*100}%"></span></i>${n}</div>`).join('');
-$('rCats').innerHTML=S.cats.map(c=>`<div><span>${c[0]}</span><b>${c[1].toFixed(1)}</b></div>`).join('');
-$('rvl').innerHTML=S.reviews.map(r=>`<div class="rv"><div><div class="rv-h"><span class="av">${r[0][0]}</span><span><b>${r[0]}</b><small>${r[1]} · ${r[2]}</small></span></div><div class="stars">${stars(r[3])}</div><p>${r[4]}</p><span class="hired">✓ Hired through Decora</span></div>${r[5]?`<i class="ph" style="background-image:url(${r[5]})"></i>`:''}</div>`).join('');
-$('tqT').textContent='“'+S.quote[0]+'”';$('tqS').innerHTML=stars(5);$('tqN').textContent=S.quote[1];$('tqP').textContent=S.quote[2];
+const gstar=f=>`<svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.5 1.1 6.3L12 17.3l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" fill="${f?'#D4A72C':'#E6E6E3'}"/></svg>`;const gstars=n=>[1,2,3,4,5].map(i=>gstar(i<=Math.round(n))).join('');
+$('rAvg').textContent=S.rating.toFixed(1);$('rStars').innerHTML=gstars(S.rating);$('rCnt').textContent=S.reviewCount+' verified reviews';
+$('rCats').innerHTML=S.cats.map(c=>`<div><span>${c[0]}</span><i><u style="width:${c[1]/5*100}%"></u></i><b>${c[1].toFixed(1)}</b></div>`).join('');
+$('rvl').innerHTML=S.reviews.map(r=>`<article class="rc"><div class="gold">${gstars(r[3])}</div><p>${r[4]}</p>${r[5]&&r[5].length?`<div class="ims">${r[5].map(x=>`<i style="background-image:url(${x})"></i>`).join('')}</div>`:''}<div class="who"><img src="${r[6]}" alt=""><span><b>${r[0]}</b><small>${r[1]} · ${r[2]}</small></span><span class="hired">✓ Hired</span></div></article>`).join('');
+$('tqT').textContent='“'+S.quote[0]+'”';$('tqS').innerHTML=gstars(5);$('tqN').textContent=S.quote[1];$('tqP').textContent=S.quote[2];
 $('creds').innerHTML=S.creds.map(c=>`<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="9" r="6"/><path d="M8.5 14l-1.5 7 5-3 5 3-1.5-7"/></svg>${c}</span>`).join('');
 $('qStudio').value=S.name;
 const simHtml=SIM.map(s=>`<a class="si" href="#" onclick="return false"><i style="background-image:url(${s[3]})"></i><span><b>${s[1]}</b><small>${s[2]}</small><em>✓ Verified</em></span></a>`).join('');$('sim').innerHTML=simHtml+simHtml;
@@ -484,10 +500,16 @@ document.querySelectorAll('[data-c]').forEach(btn=>btn.addEventListener('click',
  if(c==='call'){const sp=btn.querySelector('span');if(sp.textContent==='Call'){sp.textContent=S.phone}else{location.href='tel:'+S.phone.replace(/\s/g,'')}}
  if(c==='email'){const sp=btn.querySelector('span');if(sp.textContent==='Show email'){sp.textContent=S.email}else{location.href='mailto:'+S.email}}}));
 const qf=$('qf');qf.querySelector('form').addEventListener('submit',e=>{e.preventDefault();const f=e.target;fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()}).catch(()=>{});qf.classList.add('sent');track('quote')});
-const lb=$('lb');document.querySelectorAll('.pj').forEach(p=>p.onclick=()=>{const d=S.projects[+p.dataset.i];lb.querySelector('img').src=d[0];lb.querySelector('p').textContent=d[1]+' · '+d[2];lb.classList.add('on')});
+const lb=$('lb');document.querySelectorAll('.pc').forEach(p=>p.onclick=()=>{const d=S.projects[+p.dataset.i];lb.querySelector('img').src=d[0];lb.querySelector('p').textContent=d[1]+' · '+d[2];lb.classList.add('on')});
 lb.onclick=e=>{if(e.target===lb||e.target.tagName==='BUTTON')lb.classList.remove('on')};document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
 $('shr').onclick=async()=>{try{if(navigator.share)await navigator.share({title:S.name,url:location.href});else{await navigator.clipboard.writeText(location.href);$('shr').lastChild.textContent='Link copied'}}catch(e){}};
 $('sav').onclick=()=>{const s=$('sav').querySelector('span');s.textContent=s.textContent==='Save'?'Saved':'Save'};
+
+document.querySelectorAll('.hs[data-auto]').forEach(h=>{const t=h.querySelector('.hs-t');t.innerHTML+=t.innerHTML;t.querySelectorAll('[data-i]').forEach(x=>x.onclick=()=>{const d=S.projects[+x.dataset.i];lb.querySelector('img').src=d[0];lb.querySelector('p').textContent=d[1]+' · '+d[2];lb.classList.add('on')});
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;let pause=0,x=0;h.classList.add('auto');
+ const stop=()=>{pause=Date.now()+3500};['pointerdown','touchstart','wheel','mouseenter'].forEach(e=>h.addEventListener(e,stop,{passive:true}));h.addEventListener('mousemove',stop,{passive:true});
+ h.addEventListener('scroll',()=>{if(Date.now()<pause)x=h.scrollLeft},{passive:true});
+ (function step(){if(Date.now()>pause){x+=0.45;const half=t.scrollWidth/2;if(x>=half)x-=half;h.scrollLeft=x}else if(h.scrollLeft>=t.scrollWidth/2){h.scrollLeft-=t.scrollWidth/2;x=h.scrollLeft}requestAnimationFrame(step)})()});
 const links=[...document.querySelectorAll('#tabs a')];const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
 addEventListener('scroll',()=>{let cur=0;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<140)cur=i});links.forEach((a,i)=>a.classList.toggle('on',i===cur))},{passive:true});
 </script>
