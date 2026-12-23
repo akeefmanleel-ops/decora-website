@@ -1,6 +1,7 @@
 /* Decora floating buttons: Instagram + WhatsApp stacked above Amwi, on every page.
    On pages without the kitchen designer's own Amwi (#fab), this adds a general Amwi chat. */
 (function(){
+  var HAND='<svg class="amhand" viewBox="0 0 64 64" aria-hidden="true"><g fill="#EBB896" stroke="#9a5a44" stroke-width="2.2" stroke-linejoin="round"><rect x="15" y="10" width="8.5" height="28" rx="4.25" transform="rotate(-12 19 24)"/><rect x="24" y="5" width="8.5" height="32" rx="4.25" transform="rotate(-4 28 21)"/><rect x="33" y="6" width="8.5" height="31" rx="4.25" transform="rotate(5 37 21)"/><rect x="41" y="12" width="8" height="26" rx="4" transform="rotate(14 45 25)"/><path d="M14 34c-1-6 4-8 7-6l3 4c2-1 22-2 25 0 3 6 1 17-6 22-6 4-16 4-22-1-4-3-6-10-7-19z"/><path d="M14 36c-5-3-9 0-7 5 2 4 7 8 10 12" /></g></svg>';
   var IG='https://www.instagram.com/decorastudio_co/';
   var WA='https://wa.me/971502933886?text='+encodeURIComponent("Hi Decora, I'd like to know more.");
   var css=''+
@@ -37,27 +38,27 @@
   document.body.appendChild(stack);
   var fab=document.getElementById('fab');
   if(!fab){
-    fab=document.createElement('button');fab.type='button';fab.className='dfl-fab';fab.setAttribute('aria-label',"Chat with Amwi, Decora's AI design assistant");
-    fab.innerHTML='<span class="dfl-hi">Hi, I\'m <b>Amwi</b></span><span class="dfl-av"></span>';document.body.appendChild(fab);
-    var dr=document.createElement('div');dr.className='dfl-dr';dr.setAttribute('role','dialog');dr.setAttribute('aria-label','Chat with Amwi');
-    dr.innerHTML='<div class="dfl-dh"><span class="a"></span><div><b>Amwi</b><small>Decora\'s AI design assistant · online</small></div><button type="button" aria-label="Close">×</button></div><div class="dfl-ms"></div><div class="dfl-q"></div><form class="dfl-f"><input placeholder="Ask Amwi anything" aria-label="Message Amwi"><button aria-label="Send">➤</button></form>';
+    if(!document.querySelector('link[href="amwi-chat.css"]')){var lk=document.createElement('link');lk.rel='stylesheet';lk.href='amwi-chat.css';document.head.appendChild(lk)}
+    fab=document.createElement('button');fab.type='button';fab.className='amf';fab.setAttribute('aria-label',"Chat with Amwi, Decora's AI design assistant");
+    fab.innerHTML='<span class="amhi">Hi, I\'m <span class="amn">Amwi</span>!</span><span class="amv"><img src="amwal-ai-lg.webp" alt="">'+HAND+'</span>';document.body.appendChild(fab);
+    var dr=document.createElement('div');dr.className='amd';dr.setAttribute('role','dialog');dr.setAttribute('aria-label','Chat with Amwi');
+    dr.innerHTML='<header><span class="avw"><img src="amwal-ai.webp" alt=""></span><div><b class="amn">Amwi</b><small>Decora\'s AI design assistant · online</small></div><button type="button" aria-label="Close chat">×</button></header><div class="amms"></div><div class="amch"></div><form><input autocomplete="off" placeholder="Message Amwi" aria-label="Message to Amwi"><button class="sendb" type="submit" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></form>';
     document.body.appendChild(dr);
-    var ms=dr.querySelector('.dfl-ms'),qs=dr.querySelector('.dfl-q'),fm=dr.querySelector('form'),inp=fm.querySelector('input'),hist=[],busy=false;
-    var pro=/register-studio|for-studios|studio-thanks/.test(location.pathname);
-    
+    var ms=dr.querySelector('.amms'),qs=dr.querySelector('.amch'),fm=dr.querySelector('form'),inp=fm.querySelector('input'),hist=[],busy=false;
+    var pro=/register-studio|for-studios|studio-thanks|pricing/.test(location.pathname);
     var QA=window.AMWI_QA||(pro?['How do Decora Pro plans work?','What is the founding offer?','How does verification work?']:['Design my kitchen','How much does a kitchen cost?','Book a free consultation']);
-    function link(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML.replace(/(https?:\/\/[^\s)]+|decorastudio\.space\/[\w\-?=]+)/g,function(u){var h=u.indexOf('http')===0?u:'https://'+u;return '<a href="'+h+'" target="_blank" rel="noopener">'+u+'</a>'})}
-    function add(t,who){var m=document.createElement('div');m.className='dfl-m '+who;m.innerHTML=link(t);ms.appendChild(m);ms.scrollTop=ms.scrollHeight;return m}
-    function chips(){qs.innerHTML='';QA.forEach(function(q){var b=document.createElement('button');b.type='button';b.textContent=q;b.onclick=function(){send(q)};qs.appendChild(b)})}
-    function send(t){t=(t||'').trim();if(!t||busy)return;qs.innerHTML='';add(t,'u');hist.push({role:'user',content:t});busy=true;var w=add('…','b');
+    function link(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML.replace(/\*\*(.+?)\*\*/g,'$1').replace(/(https?:\/\/[^\s)]+|decorastudio\.space\/[\w\-?=.]+)/g,function(x){var h=x.indexOf('http')===0?x:'https://'+x;return '<a href="'+h+'" target="_blank" rel="noopener">'+x+'</a>'})}
+    function add(t,who){var mm=document.createElement('div');mm.className='amm '+who;if(t)mm.innerHTML=link(t);ms.appendChild(mm);ms.scrollTop=ms.scrollHeight;return mm}
+    function chips(){qs.innerHTML='';QA.forEach(function(q){var bb=document.createElement('button');bb.type='button';bb.textContent=q;bb.onclick=function(){send(q)};qs.appendChild(bb)})}
+    function send(t){t=(t||'').trim();if(!t||busy)return;qs.innerHTML='';add(t,'u');hist.push({role:'user',content:t});busy=true;var w=add('','a');
       fetch('/api/amwal',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({mode:'site',messages:hist.slice(-12),context:window.AMWI_CTX||''})})
       .then(function(r){return r.json()}).then(function(j){var txt=(j.content||[]).filter(function(c){return c.type==='text'}).map(function(c){return c.text}).join('\n').trim()||'Sorry, I could not answer that. You can reach the team on WhatsApp +971 50 293 3886.';w.innerHTML=link(txt);hist.push({role:'assistant',content:txt})})
       .catch(function(){w.innerHTML=link('I am having trouble connecting. Please message the team on WhatsApp +971 50 293 3886.');hist.pop()})
       .then(function(){busy=false;ms.scrollTop=ms.scrollHeight})}
     fm.addEventListener('submit',function(e){e.preventDefault();var t=inp.value;inp.value='';send(t)});
-    function open(){dr.classList.add('on');fab.style.display='none';stack.style.display='none';if(!ms.children.length){add(window.AMWI_HELLO?window.AMWI_HELLO:pro?"Hi, I'm Amwi. I can explain Decora Pro plans, the founding offer and how verification works. What would you like to know?":"Hi, I'm Amwi, Decora's AI design assistant. I can help you plan a kitchen, explain costs or book a free consultation. What are you working on?",'b');chips()}setTimeout(function(){inp.focus()},50)}
+    function open(){dr.classList.add('on');fab.style.display='none';stack.style.display='none';if(!ms.children.length){add(window.AMWI_HELLO||(pro?"Hi, I'm Amwi. I can explain Decora Pro plans, the founding offer and how verification works. What would you like to know?":"Hi, I'm Amwi, Decora's AI design assistant. I can help you plan a kitchen, explain costs or book a free consultation. What are you working on?"),'a');chips()}setTimeout(function(){inp.focus()},50)}
     function close(){dr.classList.remove('on');fab.style.display='';stack.style.display=''}
-    fab.addEventListener('click',open);dr.querySelector('.dfl-dh button').addEventListener('click',close);
+    fab.addEventListener('click',open);dr.querySelector('header button').addEventListener('click',close);
     document.addEventListener('keydown',function(e){if(e.key==='Escape'&&dr.classList.contains('on'))close()});
   }
   function place(){var r=fab.getBoundingClientRect();if(!r.height){stack.style.opacity='0';stack.style.pointerEvents='none';return}stack.style.opacity='';stack.style.pointerEvents='';stack.style.bottom=Math.max(16,window.innerHeight-r.bottom)+'px'}
