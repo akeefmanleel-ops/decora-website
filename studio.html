@@ -320,6 +320,34 @@ nav.main{gap:22px}nav.main a,.hd-r .btn{white-space:nowrap}@media(max-width:1280
 .rc .who b{display:block;font-size:14.5px}.rc .who small{display:block;font-size:12.5px;color:var(--mute)}
 .rc .hired{margin-left:auto;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#1e7a46;background:#EAF6EE;border-radius:12px;padding:4px 8px;white-space:nowrap}
 @media(max-width:760px){.hs{margin:0 -20px;padding:4px 20px 10px}.pc{width:230px;height:300px}.rc{width:280px}.rsum-c{grid-template-columns:1fr}.card h2{flex-wrap:wrap}}
+
+.trust{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:14px}
+.trust div{background:#fff;border:1px solid #E6E6E3;border-radius:14px;padding:12px 14px;display:flex;align-items:center;gap:10px}
+.trust svg{width:26px;height:26px;flex-shrink:0}
+.trust b{display:block;font-size:13.5px;line-height:1.25}.trust small{display:block;font-size:11.5px;color:var(--mute)}
+.tg{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.tm{border:1px solid #ECECEA;border-radius:16px;overflow:hidden;background:#fff}
+.tm img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;background:#F4F4F2}
+.tm div{padding:12px 14px}.tm b{display:block;font-size:15px}.tm small{display:block;font-size:12.5px;color:var(--mute);margin-top:2px}
+.tm em{display:inline-block;margin-top:8px;font-style:normal;font-size:11px;font-weight:700;color:var(--m);background:#F4F4F2;border-radius:10px;padding:3px 8px}
+.tws{display:flex;gap:16px;align-items:center;margin-top:16px;background:#F4F4F2;border-radius:14px;padding:12px}
+.tws i{width:130px;height:84px;border-radius:10px;background:#ddd center/cover;flex-shrink:0}
+.tws b{display:block;font-size:15px}.tws small{font-size:12.5px;color:var(--mute)}
+.promo{display:grid;grid-template-columns:1fr auto 140px;align-items:center;gap:20px;background:linear-gradient(120deg,#2B1B20,#5C1A2E);color:#EFEBE2;border-radius:18px;padding:24px 28px;margin-bottom:20px;text-decoration:none;overflow:hidden}
+.promo small{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;opacity:.75}
+.promo b{display:block;font-size:19px;color:#fff;margin:4px 0}.promo-t span{font-size:13.5px;opacity:.85}
+.promo-b{background:#EFEBE2;color:#2B1B20;border-radius:10px;padding:13px 18px;font-weight:700;font-size:13px;white-space:nowrap}
+.promo:hover .promo-b{background:#fff}
+.promo-i{width:140px}
+.spro{display:block;text-decoration:none;background:#F4F4F2;border-style:dashed}
+.spro small{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--m)}
+.spro b{display:block;font-size:16px;color:var(--ink);margin:6px 0}.spro span{font-size:13px;color:var(--m);font-weight:600}
+.spro:hover{border-color:var(--m)}
+.rc .who{flex-wrap:wrap}
+.rc .vh2{display:flex;align-items:center;gap:5px;width:100%;margin-top:10px;font-size:12px;font-weight:600;color:#1e7a46}
+.rc .vh2 svg{width:15px;height:15px;flex-shrink:0}
+@media(max-width:1060px){.trust{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:760px){.trust{grid-template-columns:1fr 1fr}.tg{grid-template-columns:1fr 1fr}.promo{grid-template-columns:1fr;padding:22px}.promo-i{display:none}.promo-b{justify-self:start}.tws{flex-direction:column;align-items:flex-start}.tws i{width:100%;height:140px}}
 </style>
 <div class="sample">Sample storefront. Atelier Noor Interiors is a demo studio showing how a Decora profile will look.</div>
 <main class="sp">
@@ -354,7 +382,8 @@ nav.main{gap:22px}nav.main a,.hd-r .btn{white-space:nowrap}@media(max-width:1280
    </div>
   </section>
 
-  <div class="tabs"><nav id="tabs"><a href="#about" class="on">Overview</a><a href="#projects">Projects</a><a href="#services">Services</a><a href="#areas">Areas</a><a href="#verification">Verification</a><a href="#reviews">Reviews</a><a href="#team">Team</a></nav></div>
+  <div class="trust" id="trust"></div>
+  <div class="tabs"><nav id="tabs"><a href="#about" class="on">Overview</a><a href="#projects">Projects</a><a href="#services">Services</a><a href="#areas">Areas</a><a href="#verification">Verification</a><a href="#reviews">Reviews</a><a href="#people">Team</a></nav></div>
 
   <div class="lay">
    <div>
@@ -378,6 +407,7 @@ nav.main{gap:22px}nav.main a,.hd-r .btn{white-space:nowrap}@media(max-width:1280
      <div class="cost"><svg viewBox="0 0 48 48" fill="none"><rect x="6" y="10" width="36" height="28" rx="4" fill="#F4F4F2" stroke="#5C1A2E" stroke-width="2"/><path d="M6 18h36" stroke="#5C1A2E" stroke-width="2"/><circle cx="34" cy="28" r="4" fill="#5C1A2E"/></svg><div><small>Typical project cost</small><b id="tjc2"></b><small id="tjcN"></small></div></div>
     </section>
 
+    <a class="promo" href="register-studio.html"><div class="promo-t"><small>Decora Pro</small><b>Are you a studio, designer, architect or joinery maker?</b><span>Get a verified storefront like this one and receive ready kitchen briefs from UAE homeowners.</span></div><span class="promo-b">List your business →</span><svg class="promo-i" viewBox="0 0 160 120" aria-hidden="true"><rect x="20" y="18" width="120" height="84" rx="10" fill="#fff" opacity=".12"/><rect x="32" y="30" width="96" height="34" rx="6" fill="#EFEBE2" opacity=".85"/><circle cx="48" cy="74" r="10" fill="#EFEBE2"/><rect x="64" y="68" width="50" height="6" rx="3" fill="#EFEBE2" opacity=".7"/><rect x="64" y="80" width="34" height="5" rx="2.5" fill="#EFEBE2" opacity=".45"/><path d="M118 70l6 6 12-13" stroke="#9fe0b8" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     <section class="card" id="areas">
      <h2>Areas covered</h2>
      <p class="lead">Emirates and communities this studio works in.</p>
@@ -403,9 +433,11 @@ nav.main{gap:22px}nav.main a,.hd-r .btn{white-space:nowrap}@media(max-width:1280
      <div class="hs" data-auto="1"><div class="hs-t" id="rvl"></div></div>
     </section>
 
-    <section class="card" id="team">
-     <h2>Team</h2>
-     <div class="team"><div class="ph" id="tph"></div><div><b id="tnm"></b><small id="trole"></small><p id="tbio"></p></div></div>
+    <section class="card" id="people">
+     <h2>Meet the team <small id="tmCount"></small></h2>
+     <p class="lead">The people who will design, build and manage your project.</p>
+     <div class="tg" id="tg"></div>
+     <div class="tws"><i style="background-image:url(pro-joinery.webp)"></i><div><b>Showroom and joinery workshop</b><small>Al Quoz Industrial Area 3 · 1,200 m² · visits by appointment</small></div></div>
     </section>
    </div>
 
@@ -439,6 +471,7 @@ nav.main{gap:22px}nav.main a,.hd-r .btn{white-space:nowrap}@media(max-width:1280
      <p class="s">Verified studios with similar work.</p>
      <div class="sim"><div class="sim-t" id="sim"></div></div>
     </div>
+    <a class="sc spro" href="register-studio.html?as=designer"><small>For professionals</small><b>Get your own Decora storefront</b><span>3 months free for founding members →</span></a>
     <div class="sc"><div class="share"><button type="button" id="shr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Share</button><button type="button" id="sav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span>Save</span></button></div></div>
    </aside>
   </div>
@@ -482,14 +515,17 @@ $('map').innerHTML=`<svg viewBox="0 0 520 380" role="img" aria-label="Map of the
 $('comm').innerHTML=S.communities.map(c=>`<span>${c}</span>`).join('');
 const VIC={lic:'<svg viewBox="0 0 32 32" fill="none" stroke="#5C1A2E" stroke-width="2"><rect x="6" y="4" width="20" height="24" rx="2"/><path d="M10 10h12M10 15h12M10 20h7"/></svg>',call:'<svg viewBox="0 0 32 32" fill="none" stroke="#5C1A2E" stroke-width="2"><path d="M8 5h5l2 6-3 2a14 14 0 0 0 7 7l2-3 6 2v5a2 2 0 0 1-2 2A20 20 0 0 1 6 7a2 2 0 0 1 2-2z"/></svg>',proj:'<svg viewBox="0 0 32 32" fill="none" stroke="#5C1A2E" stroke-width="2"><rect x="4" y="7" width="24" height="18" rx="2"/><circle cx="11" cy="13" r="2.5"/><path d="M28 21l-7-7-11 11"/></svg>',addr:'<svg viewBox="0 0 32 32" fill="none" stroke="#5C1A2E" stroke-width="2"><path d="M16 28s-9-7.5-9-14a9 9 0 0 1 18 0c0 6.5-9 14-9 14z"/><circle cx="16" cy="14" r="3"/></svg>',ins:'<svg viewBox="0 0 32 32" fill="none" stroke="#5C1A2E" stroke-width="2"><path d="M16 4l10 4v8c0 6-4 10-10 12C10 26 6 22 6 16V8z"/></svg>',team:'<svg viewBox="0 0 32 32" fill="none" stroke="#5C1A2E" stroke-width="2"><circle cx="12" cy="11" r="4"/><circle cx="22" cy="12" r="3"/><path d="M4 26c1-5 4-8 8-8s7 3 8 8M20 19c4 0 7 2 8 6"/></svg>'};
 $('vl').innerHTML=S.checks.map(c=>`<div class="vc"><div class="vi">${VIC[c[2]]||VIC.ins}</div><b>${c[0]}</b><small>${c[1]}</small></div>`).join('');
-const P=S.person;$('tph').textContent=P.name[0];$('tnm').textContent=P.name;$('trole').textContent=P.role;$('tbio').textContent=P.bio;
+$('tmCount').textContent=S.team+' in the studio';
+$('tg').innerHTML=S.team_members.map(t=>`<div class="tm"><img src="${t[0]}" alt="${t[1]}, ${t[2]}"><div><b>${t[1]}</b><small>${t[2]}</small><em>${t[3]}</em></div></div>`).join('');
+const TI={star:'<svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.5 1.1 6.3L12 17.3l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" fill="#D4A72C"/></svg>',hire:'<svg viewBox="0 0 24 24" fill="none" stroke="#5C1A2E" stroke-width="2"><path d="M4 11l8-7 8 7v9H4z"/><path d="M9 20v-6h6v6"/></svg>',reply:'<svg viewBox="0 0 24 24" fill="none" stroke="#5C1A2E" stroke-width="2"><path d="M4 5h16v11H8l-4 4z"/></svg>',repeat:'<svg viewBox="0 0 24 24" fill="none" stroke="#5C1A2E" stroke-width="2"><path d="M4 12a8 8 0 0 1 14-5l2 2M20 12a8 8 0 0 1-14 5l-2-2"/><path d="M20 4v5h-5M4 20v-5h5"/></svg>',shield:'<svg viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z" fill="#5C1A2E"/><path d="M8 12l3 3 5-6" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>',warr:'<svg viewBox="0 0 24 24" fill="none" stroke="#5C1A2E" stroke-width="2"><circle cx="12" cy="9" r="6"/><path d="M8.5 14l-1.5 7 5-3 5 3-1.5-7"/></svg>'};
+$('trust').innerHTML=S.trust.map(t=>`<div>${TI[t[0]]}<span><b>${t[1]}</b><small>${t[2]}</small></span></div>`).join('');
 
 const star=(f,sz)=>`<svg viewBox="0 0 24 24" ${sz?`width="${sz}" height="${sz}"`:''}><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z" fill="${f?'#5C1A2E':'#E6E6E3'}"/></svg>`;
 const stars=n=>[1,2,3,4,5].map(i=>star(i<=Math.round(n))).join('');
 const gstar=f=>`<svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.5 1.1 6.3L12 17.3l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" fill="${f?'#D4A72C':'#E6E6E3'}"/></svg>`;const gstars=n=>[1,2,3,4,5].map(i=>gstar(i<=Math.round(n))).join('');
 $('rAvg').textContent=S.rating.toFixed(1);$('rStars').innerHTML=gstars(S.rating);$('rCnt').textContent=S.reviewCount+' verified reviews';
 $('rCats').innerHTML=S.cats.map(c=>`<div><span>${c[0]}</span><i><u style="width:${c[1]/5*100}%"></u></i><b>${c[1].toFixed(1)}</b></div>`).join('');
-$('rvl').innerHTML=S.reviews.map(r=>`<article class="rc"><div class="gold">${gstars(r[3])}</div><p>${r[4]}</p>${r[5]&&r[5].length?`<div class="ims">${r[5].map(x=>`<i style="background-image:url(${x})"></i>`).join('')}</div>`:''}<div class="who"><img src="${r[6]}" alt=""><span><b>${r[0]}</b><small>${r[1]} · ${r[2]}</small></span><span class="hired">✓ Hired</span></div></article>`).join('');
+$('rvl').innerHTML=S.reviews.map(r=>`<article class="rc"><div class="gold">${gstars(r[3])}</div><p>${r[4]}</p>${r[5]&&r[5].length?`<div class="ims">${r[5].map(x=>`<i style="background-image:url(${x})"></i>`).join('')}</div>`:''}<div class="who"><img src="${r[6]}" alt=""><span><b>${r[0]}</b><small>${r[1]} · ${r[2]}</small></span><span class="vh2"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#1e7a46"/><path d="M7.5 12.5l3 3 6-6" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Verified hire through Decora</span></div></article>`).join('');
 $('tqT').textContent='“'+S.quote[0]+'”';$('tqS').innerHTML=gstars(5);$('tqN').textContent=S.quote[1];$('tqP').textContent=S.quote[2];
 $('creds').innerHTML=S.creds.map(c=>`<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="9" r="6"/><path d="M8.5 14l-1.5 7 5-3 5 3-1.5-7"/></svg>${c}</span>`).join('');
 $('qStudio').value=S.name;
