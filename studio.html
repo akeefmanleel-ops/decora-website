@@ -389,7 +389,7 @@ nav.main{gap:16px}nav.main a,.hd-r .btn{white-space:nowrap}@media(max-width:1280
      <div class="loc"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.9-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><b id="city"></b></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Replies within <b id="resp">&nbsp;</b></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h10"/></svg>Speaks <b id="lang">&nbsp;</b></span></div>
     </div>
     <div class="ctas">
-     <a class="b1" href="#quote"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v12H8l-4 4z"/></svg>Request a quote</a>
+     <a class="b1 rqL" href="request-quote.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v12H8l-4 4z"/></svg>Request a quote</a>
      <div class="crow">
       <button type="button" class="b2" data-c="whatsapp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>WhatsApp</button>
       <button type="button" class="b2" data-c="call"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>Call</span></button>
@@ -445,7 +445,7 @@ nav.main{gap:16px}nav.main a,.hd-r .btn{white-space:nowrap}@media(max-width:1280
     <section class="card" id="verification">
      <div class="vh"><svg viewBox="0 0 48 54" width="38" aria-hidden="true"><path d="M24 2l20 7v15c0 13-9 23-20 28C13 47 4 37 4 24V9z" fill="#5C1A2E"/><path d="M15 27l6 6 12-13" fill="none" stroke="#EFEBE2" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h2>Verified by Decora</h2><p class="lead" style="margin:0">Every check below was done by the Decora team before this profile went live.</p></div></div>
      <div class="hs vs" data-auto="1"><div class="hs-t" id="vl"></div></div>
-     <a class="b1 vcta" href="#quote">Request a quote</a>
+     <a class="b1 vcta rqL" href="request-quote.html">Request a quote</a>
     </section>
 
     <section class="card" id="reviews">
@@ -522,7 +522,7 @@ nav.main{gap:16px}nav.main a,.hd-r .btn{white-space:nowrap}@media(max-width:1280
    </aside>
   </div>
  </div>
- <div class="mbar"><a class="b1" href="#quote">Request a quote</a><button type="button" class="b2" data-c="whatsapp">WhatsApp</button></div>
+ <div class="mbar"><a class="b1 rqL" href="request-quote.html">Request a quote</a><button type="button" class="b2" data-c="whatsapp">WhatsApp</button></div>
 </main>
 <div class="lb" id="lb" role="dialog" aria-label="Project photo"><button type="button" aria-label="Close">×</button><img alt=""><p></p></div>
 <form name="studio-contact" data-netlify="true" hidden><input name="studio"><input name="action"><input name="page"></form>
@@ -589,7 +589,7 @@ $('igName').textContent=S.social[0][1];$('igMeta').textContent=S.social[0][2]+' 
 $('igg').innerHTML=S.ig.grid.map((g,i)=>`<i class="${g[1]?'rl':''}" style="background-image:url(${g[0]})">${g[1]?`<span>▶ ${g[1]}</span>`:''}</i>`).join('');
 $('vAddr').textContent=S.visit.addr;$('vHrs').textContent=S.visit.hours;$('vPark').textContent=S.visit.parking;
 $('gmap').src='https://maps.google.com/maps?q='+encodeURIComponent(S.visit.q)+'&z=14&output=embed';$('vDir').href='https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(S.visit.q);
-$('qStudio').value=S.name;
+$('qStudio').value=S.name;document.querySelectorAll('.rqL').forEach(a=>a.href='request-quote.html?to='+encodeURIComponent(S.name));
 const simHtml=SIM.map(s=>`<a class="si" href="#" onclick="return false"><i style="background-image:url(${s[3]})"></i><span><b>${s[1]}</b><small>${s[2]}</small><em>✓ Verified</em></span></a>`).join('');$('sim').innerHTML=simHtml+simHtml;
 function track(a){try{fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({'form-name':'studio-contact',studio:S.name,action:a,page:location.pathname+location.search}).toString()})}catch(e){}}
 document.querySelectorAll('[data-c]').forEach(btn=>btn.addEventListener('click',()=>{const c=btn.dataset.c;track(c);

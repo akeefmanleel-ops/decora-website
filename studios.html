@@ -354,7 +354,7 @@ function card(d){const href=d.href||d.ig||('studio.html?studio='+d.id),ext=d.ig?
  <div class="tg2">${d.svc.slice(0,3).map(s=>`<span>${s}</span>`).join('')}</div>
  <div class="th3">${d.thumbs.map(t=>`<i style="background-image:url(${t})"></i>`).join('')}</div>
  <div class="ft"><div><small>${d.photo?'Services from':'Projects from'}</small><b>${fmt(d.from)}</b></div><a href="${href}"${ext}>View profile</a></div></div>
- <div class="bt2"><small>Projects from</small><b>${fmt(d.from)}</b>${d.reply?`<span class="rp">Replies within ${d.reply}</span>`:''}<a class="p" href="${href}"${ext}>View profile</a><a class="g" href="${d.ig?href:href+'#quote'}"${ext}>Request a quote</a></div></article>`}
+ <div class="bt2"><small>Projects from</small><b>${fmt(d.from)}</b>${d.reply?`<span class="rp">Replies within ${d.reply}</span>`:''}<a class="p" href="${href}"${ext}>View profile</a><a class="g" href="request-quote.html?to=${encodeURIComponent(d.name)}">Request a quote</a></div></article>`}
 function draw(){const L=D.filter(pass).filter(d=>!st.v||true).sort(sorter);const vis=L.slice(0,shown);
  $('cnt').innerHTML=`<b>${L.length}</b> ${L.length===1?'studio':'studios'} found`;
  const chips=[...st.em,...[...st.ty].map(t=>(TYPES.find(x=>x[0]===t)||[0,t])[1]),...st.sv,...st.ft,...st.ln].concat(st.pr!=='any'?[PRICES.find(x=>x[0]===st.pr)[1]]:[]).concat(st.rt!=='any'?[RATS.find(x=>x[0]===st.rt)[1]]:[]).concat(st.q?['“'+st.q+'”']:[]);

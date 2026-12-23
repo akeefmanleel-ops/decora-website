@@ -329,7 +329,7 @@ const SI={instagram:'<svg viewBox="0 0 24 24"><path d="M12 7a5 5 0 1 0 0 10 5 5 
 $('soc').innerHTML=F.social.map(s=>`<a href="#" onclick="return false" title="${s[1]} · ${s[2]} followers">${SI[s[0]]}</a>`).join('');
 $('q1').innerHTML=F.packages.map(k=>`<option>${k[0]} · ${k[2]}</option>`).join('')+'<option>Something else</option>';$('qD').value=F.name;
 const openQ=k=>{$('qf').classList.add('on');if(k)[...$('q1').options].forEach(o=>{if(o.text.startsWith(k))o.selected=true});$('qf').scrollIntoView({behavior:'smooth',block:'center'})};
-$('hire').onclick=()=>openQ();document.querySelectorAll('.pick').forEach(x=>x.onclick=()=>openQ(x.dataset.k));
+const RQ=k=>{location.href='request-quote.html?to='+encodeURIComponent(F.name)+(k?'&pkg='+encodeURIComponent(k):'')+'&need='+encodeURIComponent(k==='Render'?'3D renders':'Design and 3D only')};$('hire').onclick=()=>RQ();document.querySelectorAll('.pick').forEach(x=>x.onclick=()=>RQ(x.dataset.k));
 $('qf').querySelector('form').onsubmit=e=>{e.preventDefault();fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(e.target)).toString()}).catch(()=>{});$('qf').classList.add('sent')};
 $('wa').onclick=()=>window.open('https://wa.me/971502933886?text='+encodeURIComponent('Hi, I found '+F.name+' on Decora and would like to discuss a project.'),'_blank','noopener');
 $('sv').onclick=()=>{$('sv').textContent=$('sv').textContent==='Save'?'Saved':'Save'};
