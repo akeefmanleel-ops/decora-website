@@ -4,10 +4,10 @@
   var IG='https://www.instagram.com/decorastudio_co/';
   var WA='https://wa.me/971502933886?text='+encodeURIComponent("Hi Decora, I'd like to know more.");
   var css=''+
-  '.dfl-stack{position:fixed;right:24px;z-index:46;display:flex;flex-direction:column;gap:12px;transition:opacity .2s}'+
-  '.dfl-stack a{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;box-shadow:0 8px 22px rgba(0,0,0,.18);transition:transform .15s}'+
-  '.dfl-stack a:hover{transform:translateY(-2px)}.dfl-stack svg{width:26px;height:26px;fill:#fff}'+
-  '.dfl-ig{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fd5949 45%,#d6249f 60%,#285AEB 90%)}.dfl-wa{background:#25D366}'+
+  '.dfl-stack{position:fixed;left:20px;bottom:22px;z-index:46;display:flex;flex-direction:column;gap:10px;transition:opacity .2s}'+
+  '.dfl-stack a{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#5C1A2E;box-shadow:0 6px 16px rgba(92,26,46,.25);transition:transform .15s,background .15s}'+
+  '.dfl-stack a:hover{transform:translateY(-2px);background:#2B1B20}.dfl-stack svg{width:20px;height:20px;fill:#EFEBE2}'+
+  
   '.dfl-fab{position:fixed;right:20px;bottom:22px;z-index:45;display:flex;align-items:center;gap:10px;background:none;border:0;padding:0;cursor:pointer;font-family:inherit}'+
   '.dfl-hi{background:#fff;color:#2B1B20;border-radius:22px;padding:10px 16px;font-size:14px;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.14);white-space:nowrap}'+
   '.dfl-hi b{font-family:Sacramento,cursive;font-weight:400;font-size:1.7em;color:#5C1A2E;line-height:.6;vertical-align:-.08em}'+
@@ -27,7 +27,7 @@
   '.dfl-f{display:flex;gap:8px;padding:12px;border-top:1px solid #ECECEA;background:#fff}'+
   '.dfl-f input{flex:1;font:inherit;font-size:15px;border:1.5px solid #DADAD7;border-radius:22px;padding:10px 14px;outline:none}.dfl-f input:focus{border-color:#5C1A2E}'+
   '.dfl-f button{background:#5C1A2E;color:#fff;border:0;border-radius:50%;width:42px;height:42px;cursor:pointer;font-size:18px}'+
-  '@media(max-width:640px){.dfl-stack{right:16px}.dfl-stack a{width:46px;height:46px}.dfl-fab{right:14px;bottom:16px}.dfl-hi{display:none}.dfl-dr{right:0;bottom:0;width:100vw;max-width:100vw;height:100%;max-height:100%;border-radius:0}}';
+  '@media(max-width:640px){.dfl-stack{left:14px}.dfl-stack a{width:38px;height:38px}.dfl-fab{right:14px;bottom:16px}.dfl-hi{display:none}.dfl-dr{right:0;bottom:0;width:100vw;max-width:100vw;height:100%;max-height:100%;border-radius:0}}';
   var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
   if(!document.querySelector('link[href*="Sacramento"]')){var l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Sacramento&display=swap';document.head.appendChild(l)}
   var old=document.querySelector('.fwa');if(old)old.remove();
@@ -63,6 +63,6 @@
     fab.addEventListener('click',open);dr.querySelector('.dfl-dh button').addEventListener('click',close);
     document.addEventListener('keydown',function(e){if(e.key==='Escape'&&dr.classList.contains('on'))close()});
   }
-  function place(){var r=fab.getBoundingClientRect();if(!r.height){stack.style.opacity='0';stack.style.pointerEvents='none';return}stack.style.opacity='';stack.style.pointerEvents='';stack.style.bottom=(window.innerHeight-r.top+14)+'px';var cx=r.right-((r.right-r.left)>120?32:r.width/2);stack.style.right=(window.innerWidth-cx-25)+'px'}
+  function place(){var r=fab.getBoundingClientRect();if(!r.height){stack.style.opacity='0';stack.style.pointerEvents='none';return}stack.style.opacity='';stack.style.pointerEvents='';stack.style.bottom=Math.max(16,window.innerHeight-r.bottom)+'px'}
   place();window.addEventListener('resize',place);setInterval(place,600);
 })();
