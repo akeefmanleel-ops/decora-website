@@ -714,6 +714,17 @@ function live(){const v=n=>(f.querySelector(`[name="${n}"]`)||{}).value||'';cons
  document.querySelectorAll('.jsLogo').forEach(e=>{if(urls.logo){e.style.backgroundImage=`url(${urls.logo})`;e.style.backgroundColor='#fff';e.textContent=''}else{e.style.backgroundImage='';e.style.backgroundColor='';e.textContent=nm.charAt(0).toUpperCase()}});
  document.querySelectorAll('.jsCov').forEach(e=>{if(urls.cover)e.style.backgroundImage=`url(${urls.cover})`})}
 f.addEventListener('input',live);f.addEventListener('change',()=>setTimeout(live,50));
+
+if(new URLSearchParams(location.search).get('demo')){const set=(id,v)=>{const e=$(id);if(e)e.value=v};
+ f.querySelector('input[name=profile_type][value="Interior design studio"]').checked=true;applyType();
+ set('r1','Your name');set('r2','Owner or founder');set('r3','+971 50 000 0000');set('r4','hello@yourstudio.ae');set('r6','Dubai');
+ set('s1','Your Studio LLC');set('s2','Your Studio');set('s3','2018');set('s4','6 – 20');set('s5','AED 50,000 – 150,000');
+ ['Kitchens','Wardrobes','Full home interiors'].forEach(v=>{const x=f.querySelector(`input[name=services][value="${v}"]`);if(x)x.checked=true});
+ ['Dubai','Abu Dhabi','Sharjah'].forEach(v=>{const x=f.querySelector(`input[name=areas][value="${v}"]`);if(x)x.checked=true});
+ set('v1','1234567');set('v2','Dubai Economy and Tourism (DET)');
+ urls.cover='k2-1.jpg';i=3;show();
+ nx.textContent='Start your registration';nx.onclick=()=>{location.href='register-studio.html'};
+ const n=document.createElement('p');n.className='err';n.style.color='var(--m)';n.textContent='This is a sample preview. Start your registration to see your own storefront.';er.replaceWith(n)}
 f.a1=document.getElementById('a1');f.a2=document.getElementById('a2');
 f.addEventListener('input',e=>{e.target.classList&&e.target.classList.remove('bad');er.textContent=''});f.addEventListener('change',e=>{er.textContent='';const fs=e.target.closest('[data-req]');if(fs)fs.classList.remove('bad')});
 nx.onclick=()=>{if(busy){er.textContent='Still preparing your photos, one moment.';return}if(!ok())return;if(i<panes.length-1){i++;show()}else{nx.disabled=true;nx.textContent='Submitting…';f.submit()}};
