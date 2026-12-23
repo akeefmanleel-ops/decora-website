@@ -44,16 +44,13 @@
     document.body.appendChild(dr);
     var ms=dr.querySelector('.dfl-ms'),qs=dr.querySelector('.dfl-q'),fm=dr.querySelector('form'),inp=fm.querySelector('input'),hist=[],busy=false;
     var pro=/register-studio|for-studios|studio-thanks/.test(location.pathname);
-    var SYS="You are Amwi, the friendly AI design assistant of Decora (Decora Interior Design Studio, Dubai, decorastudio.space). Keep answers short: 2 to 4 sentences, plain words, no markdown headings, no italics. "+
-      "Decora does kitchens, wardrobes and full home interiors across the UAE. Homeowners can design and price their kitchen in minutes at decorastudio.space/design-my-kitchen, where you (Amwi) guide them step by step and read floor plans. Kitchens start from about AED 45,000. Consultations are free and booked on the home page or by WhatsApp +971 50 293 3886. "+
-      "Decora Pro is the marketplace for professionals: interior design studios, kitchen and joinery makers, independent interior designers and architects. They register at decorastudio.space/register-studio (contact, profile, cover photo and trade licence, then a plan). Plans: Listed AED 299, Pro AED 699, Premium AED 1,499 a month; the first 50 founding studios get 3 months free then 50% off for the first year. Verified badge after a licence check and owner call. Matched Amwi briefs arrive on WhatsApp. "+
-      "Never invent prices, timelines, staff names or promises beyond this. If unsure, offer WhatsApp +971 50 293 3886. When you mention a page, give the full link.";
+    
     var QA=pro?['How do Decora Pro plans work?','What is the founding offer?','How does verification work?']:['Design my kitchen','How much does a kitchen cost?','Book a free consultation'];
     function link(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML.replace(/(https?:\/\/[^\s)]+|decorastudio\.space\/[\w\-?=]+)/g,function(u){var h=u.indexOf('http')===0?u:'https://'+u;return '<a href="'+h+'" target="_blank" rel="noopener">'+u+'</a>'})}
     function add(t,who){var m=document.createElement('div');m.className='dfl-m '+who;m.innerHTML=link(t);ms.appendChild(m);ms.scrollTop=ms.scrollHeight;return m}
     function chips(){qs.innerHTML='';QA.forEach(function(q){var b=document.createElement('button');b.type='button';b.textContent=q;b.onclick=function(){send(q)};qs.appendChild(b)})}
     function send(t){t=(t||'').trim();if(!t||busy)return;qs.innerHTML='';add(t,'u');hist.push({role:'user',content:t});busy=true;var w=add('…','b');
-      fetch('/api/amwal',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({system:SYS,messages:hist.slice(-12),max_tokens:400})})
+      fetch('/api/amwal',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({mode:'site',messages:hist.slice(-12)})})
       .then(function(r){return r.json()}).then(function(j){var txt=(j.content||[]).filter(function(c){return c.type==='text'}).map(function(c){return c.text}).join('\n').trim()||'Sorry, I could not answer that. You can reach the team on WhatsApp +971 50 293 3886.';w.innerHTML=link(txt);hist.push({role:'assistant',content:txt})})
       .catch(function(){w.innerHTML=link('I am having trouble connecting. Please message the team on WhatsApp +971 50 293 3886.');hist.pop()})
       .then(function(){busy=false;ms.scrollTop=ms.scrollHeight})}

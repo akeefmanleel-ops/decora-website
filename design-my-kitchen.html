@@ -977,7 +977,7 @@ async function readPlan(file){
   let r;
   if(sample){r=await sample.json(PLAN_PROMPT,{images:[file],modelTier:'default'})}
   else if(onSite){const tool={name:'read_plan',description:'Report the kitchen layout and sizes read from the floor plan.',input_schema:{type:'object',properties:{shape:{type:'string',enum:['straight','L','parallel','U']},A:{type:'number',description:'main counter wall length in mm'},B:{type:'number',description:'room depth or second wall in mm'},ceil:{type:'number',description:'ceiling height in mm, 0 if unknown'},winW:{type:'number',description:'window width in mm, 0 if none'},winPos:{type:'number',description:'window centre along wall A, percent 10-90'},notes:{type:'string',description:'one short sentence of what you assumed'}},required:['shape','A','B','notes']}};
-   const d=await api({messages:[{role:'user',content:[await planImage(file),{type:'text',text:PLAN_PROMPT+' Always answer by calling read_plan, even for a rough sketch or photo; guess sensibly if unsure.'}]}],tools:[tool],tool_choice:{type:'tool',name:'read_plan'},max_tokens:600});
+   const d=await api({mode:'plan',messages:[{role:'user',content:[await planImage(file),{type:'text',text:'Read this plan.'}]}]});
    const u=(d.content||[]).find(c=>c.type==='tool_use');if(u)r=u.input;else{const t=(d.content||[]).filter(c=>c.type==='text').map(c=>c.text).join('');r=JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1))}
    console.log('Amwi plan read',r)}
   else throw new Error('no');
@@ -1023,7 +1023,7 @@ async function ask(q){
   }else if(onSite){
    const msgs=hist.slice(-10).map(m=>({...m}));let text='';
    for(let round=0;round<4;round++){
-    const d=await api({system:system(),messages:msgs,tools:TOOLS.map(({run,...t})=>t),max_tokens:700});
+    const d=await api({mode:'kitchen',context:'CURRENT DESIGN'+system().split('CURRENT DESIGN').slice(1).join('CURRENT DESIGN'),messages:msgs,tools:TOOLS.map(({run,...t})=>t)});
     const content=d.content||[];text+=content.filter(c=>c.type==='text').map(c=>c.text).join('');
     const uses=content.filter(c=>c.type==='tool_use');if(!uses.length)break;
     msgs.push({role:'assistant',content});
