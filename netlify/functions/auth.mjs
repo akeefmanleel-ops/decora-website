@@ -94,6 +94,38 @@ export default async (req, context) => {
     await store.setJSON('users/' + user.email, user);
     return json({ user: pub(user) });
   }
+
+  if (action === 'get-data') {
+    const d = await store.get('data/' + user.email, { type: 'json' });
+    const isPro = ['studio', 'joinery', 'designer', 'architect', 'visualiser'].includes(user.role);
+    return json({ data: d || {}, plan: user.plan || (isPro ? 'pro' : 'listed'), founding: !user.plan && isPro });
+  }
+
+  if (action === 'set-data') {
+    const k = String(b.key || '');
+    if (!['pro', 'home'].includes(k)) return json({ error: 'Bad key' }, 400);
+    const raw = JSON.stringify(b.value ?? null);
+    if (raw.length > 400000) return json({ error: 'Too much data. Remove some items and try again.' }, 413);
+    if (await tooMany(store, 'save-' + user.email, 240)) return json({ error: 'Saving too often. Wait a minute.' }, 429);
+    const d = (await store.get('data/' + user.email, { type: 'json' })) || {};
+    d[k] = JSON.parse(raw); d.updated = new Date().toISOString();
+    await store.setJSON('data/' + user.email, d);
+    return json({ ok: true, updated: d.updated });
+  }
+
+  if (action === 'upload') {
+    const m = /^data:image\/(jpeg|png|webp);base64,([A-Za-z0-9+/=]+)$/.exec(String(b.image || ''));
+    if (!m) return json({ error: 'Please upload a JPG, PNG or WebP photo.' }, 400);
+    const buf = Buffer.from(m[2], 'base64');
+    if (buf.length > 1200000) return json({ error: 'Photo is too large.' }, 413);
+    const count = Number(user.uploads || 0);
+    if (count >= 150) return json({ error: 'Photo limit reached for this account.' }, 429);
+    if (await tooMany(store, 'up-' + user.email, 60)) return json({ error: 'Too many uploads. Wait a few minutes.' }, 429);
+    const id = randomBytes(12).toString('hex') + '.' + (m[1] === 'jpeg' ? 'jpg' : m[1]);
+    await getStore('decora-media').set(id, buf, { metadata: { type: 'image/' + m[1], owner: user.email } });
+    user.uploads = count + 1; await store.setJSON('users/' + user.email, user);
+    return json({ url: '/api/media/' + id });
+  }
   return json({ error: 'Unknown action' }, 400);
 };
 

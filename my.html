@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>My Decora</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1E1014">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="My Decora">
+<link rel="manifest" href="manifest-my.json">
+<link rel="icon" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="dash.css">
+<style>
+.hero3{border-radius:22px;background:linear-gradient(120deg,#5C1A2E,#2B1B20);color:#fff;padding:26px;display:grid;grid-template-columns:1.4fr 1fr;gap:20px;align-items:center;position:relative;overflow:hidden}
+.hero3 h2{font-family:var(--serif);font-weight:500;font-size:30px;margin:0 0 6px}
+.hero3 p{margin:0;opacity:.85}
+.hero3 .im{height:170px;border-radius:16px;background:center/cover}
+.step{display:flex;gap:0;margin:16px 0 4px}
+.step div{flex:1;text-align:center;position:relative;font-size:12px;font-weight:700;color:var(--mute)}
+.step div i{display:block;width:28px;height:28px;border-radius:50%;margin:0 auto 6px;background:#EFEDEA;color:#9a8f94;display:grid;place-items:center;font-style:normal;font-size:13px;position:relative;z-index:1}
+.step div:before{content:"";position:absolute;top:14px;left:-50%;width:100%;height:3px;background:#EFEDEA}.step div:first-child:before{display:none}
+.step div.dn i{background:var(--m);color:#fff}.step div.dn:before{background:var(--m)}.step div.dn{color:var(--ink)}
+.step div.cur i{background:#fff;color:var(--m);box-shadow:0 0 0 3px var(--m)}.step div.cur{color:var(--m)}.step div.cur:before{background:var(--m)}
+.prj{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px}.prj+.prj{margin-top:14px}
+.qcmp{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.qq{background:#fff;border:1.5px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;position:relative}
+.qq.best{border-color:var(--m);box-shadow:0 14px 34px rgba(92,26,46,.14)}
+.qq .im{height:120px;background:center/cover}
+.qq .bd{padding:16px;flex:1;display:flex;flex-direction:column}
+.qq h4{margin:0;font-size:16px;display:flex;align-items:center;gap:6px}
+.qq .pr{font-size:26px;font-weight:800;margin:10px 0 2px}
+.qq ul{list-style:none;padding:0;margin:10px 0;font-size:13.5px}.qq li{padding:4px 0;display:flex;gap:8px}.qq li:before{content:"✓";color:var(--ok);font-weight:800}
+.qq .tag{position:absolute;top:10px;left:10px;background:var(--gold);color:#2B1B20;font-size:10.5px;font-weight:800;letter-spacing:.06em;border-radius:6px;padding:4px 8px}
+.qq .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto}
+.qq .acts .btn{padding:10px 8px;font-size:12.5px}
+.sv{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.svc{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;position:relative}
+.svc .im{height:150px;background:center/cover}
+.svc .bd{padding:12px 14px}.svc b{display:flex;align-items:center;gap:5px}.svc small{color:var(--mute);font-size:12.5px}
+.svc .hv{position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;border:0;background:#fff;display:grid;place-items:center;cursor:pointer}
+.svc .hv svg{width:17px;height:17px;fill:#5C1A2E;color:#5C1A2E}
+.ideas{columns:3;column-gap:12px}.ideas div{break-inside:avoid;margin-bottom:12px;border-radius:14px;overflow:hidden;position:relative}.ideas img{width:100%;display:block}
+.store{border-radius:18px;background:#F5EFE6;padding:20px;display:flex;gap:16px;align-items:center}
+.store .im{width:110px;height:90px;border-radius:12px;background:url(req-apartment.jpg) center/cover;flex-shrink:0}
+.pay{display:grid;grid-template-columns:auto 1fr auto auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #F0EEEB}
+.pay input{width:20px;height:20px;accent-color:var(--ok)}
+.vtk{width:15px;height:15px}
+.hero3 .step div{color:rgba(255,255,255,.65)}.hero3 .step div i{background:rgba(255,255,255,.18);color:#fff}.hero3 .step div:before{background:rgba(255,255,255,.22)}.hero3 .step div.dn,.hero3 .step div.cur{color:#fff}.hero3 .step div.dn i{background:#E8C77A;color:#2B1B20}.hero3 .step div.dn:before,.hero3 .step div.cur:before{background:#E8C77A}.hero3 .step div.cur i{background:#fff;color:#5C1A2E;box-shadow:0 0 0 3px #E8C77A}
+@media(max-width:900px){.hero3{grid-template-columns:1fr}.hero3 .im{display:none}.qcmp{grid-template-columns:1fr}.sv{grid-template-columns:1fr 1fr}.ideas{columns:2}.step div{font-size:10.5px}}
+</style></head>
+<body>
+<div class="app">
+ <aside class="sb" id="sb"></aside>
+ <div class="mn">
+  <div id="demoBar"></div>
+  <header class="tb"><div><h1 id="ttl">Home</h1><div class="sub" id="sttl"></div></div><div class="r" id="tbr"></div></header>
+  <main class="pg" id="view"></main>
+ </div>
+</div>
+<nav class="bn" id="bn"></nav>
+<script src="studios-data.js"></script>
+<script src="dash-core.js"></script>
+<script src="my.js"></script>
+</body></html>

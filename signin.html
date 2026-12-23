@@ -239,7 +239,7 @@ $('sf').onsubmit=async e=>{e.preventDefault();const em=$('em').value.trim(),pw=$
  if(r==='none'){$('err').innerHTML='We couldn\'t find an account with this email. <a href="join.html" style="color:var(--m)">Create one</a>';return}
  if(r&&r.error){$('err').textContent=r.error;return}
  if(r==='bad'){$('pw').classList.add('bad');$('err').textContent='That password doesn\'t match. Try again or use Forgot password.';return}
- location.href=next&&/^[a-z0-9-]+\.html/i.test(next)?next:'join.html?welcome=1'};
+ location.href=next&&/^[a-z0-9-]+\.html/i.test(next)?next:(['studio','joinery','designer','architect','visualiser'].includes(r.role)?'pro.html':'my.html')};
 })();
 </script>
 </body>

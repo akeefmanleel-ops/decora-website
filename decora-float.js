@@ -71,14 +71,15 @@
   st.textContent='.topbar{position:relative}.acx{position:absolute;right:28px;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:6px;letter-spacing:.04em;font-size:12.5px}.acx a,.acx button{color:#fff!important;font-weight:600!important;margin:0!important;text-decoration:none;background:none;border:0;font:inherit;cursor:pointer;padding:2px 4px}.acx a:hover,.acx button:hover{text-decoration:underline}.acx svg{width:15px;height:15px;vertical-align:-3px;margin-right:4px}.acx .sp{opacity:.5}@media(max-width:1180px){.acx{display:none}}.mnav .acm{display:flex;gap:10px;border-top:1px solid rgba(92,26,46,.14);margin-top:8px;padding-top:14px}.mnav .acm a{flex:1;text-align:center;border:1.5px solid #5C1A2E;border-radius:10px;padding:12px!important;font-weight:700}.mnav .acm a+a{background:#5C1A2E;color:#fff!important}';
   document.head.appendChild(st);
   var ic='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>';
+  var dash=u&&['studio','joinery','designer','architect','visualiser'].indexOf(u.role)>-1?'pro.html':'my.html';
   var first=u&&u.name?String(u.name).split(' ')[0].replace(/[<>&"]/g,''):'';
   var tb=document.querySelector('.topbar');
   if(tb){var d=document.createElement('span');d.className='acx';
-    d.innerHTML=u?'<a href="join.html?welcome=1">'+ic+'Hi, '+first+'</a><span class="sp">·</span><button type="button" data-out>Sign out</button>':'<a href="signin.html">'+ic+'Sign in</a><span class="sp">·</span><a href="join.html">Join free</a>';
+    d.innerHTML=u?'<a href="'+dash+'">'+ic+'Hi, '+first+' · My dashboard</a><span class="sp">·</span><button type="button" data-out>Sign out</button>':'<a href="signin.html">'+ic+'Sign in</a><span class="sp">·</span><a href="join.html">Join free</a>';
     tb.appendChild(d)}
   var mn=document.querySelector('.mnav');
   if(mn){var m=document.createElement('div');m.className='acm';
-    m.innerHTML=u?'<a href="join.html?welcome=1">Hi, '+first+'</a><a href="#" data-out>Sign out</a>':'<a href="signin.html">Sign in</a><a href="join.html">Join free</a>';
+    m.innerHTML=u?'<a href="'+dash+'">My dashboard</a><a href="#" data-out>Sign out</a>':'<a href="signin.html">Sign in</a><a href="join.html">Join free</a>';
     mn.appendChild(m)}
   document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-out]');if(t){e.preventDefault();try{localStorage.removeItem('decoraUser');localStorage.removeItem('decoraToken')}catch(x){}location.reload()}});
 })();
