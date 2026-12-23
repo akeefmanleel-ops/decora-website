@@ -287,6 +287,64 @@ fieldset.fd{border:0;padding:0;margin:0 0 18px}
 .agrees{margin-top:24px;border-top:1px solid var(--line);padding-top:18px}
 .rv{display:none}
 @media(max-width:640px){.drops{grid-template-columns:1fr}.drop.big{min-height:220px}.sfp-f{grid-template-columns:1fr 1fr}.sfp-f div:nth-child(2){border-right:0}.sfp-f div:nth-child(-n+2){border-bottom:1px solid var(--line)}.sfp-cov{height:150px}.sfp-n{font-size:18px;white-space:normal}.sfp-plan{display:none}}
+/* grey theme + richer plans + FOMO sidebar */
+.rg{background:#F4F4F2}
+.rg .card{border-color:#E6E6E3;box-shadow:0 1px 2px rgba(0,0,0,.04),0 12px 28px rgba(0,0,0,.05)}
+.rg .steps,.rg .nav-b,.rg .agrees{border-color:#ECECEA}
+.rg .steps .n{border-color:#D9D9D6}.rg .steps li:not(:last-child)::after{background:#E3E3E0}
+.rg .fd input,.rg .fd select,.rg .fd textarea{border-color:#DADAD7}
+.rg .chips span{border-color:#DADAD7}
+.rg .drop{background:#FAFAF9;border-color:#CFCFCB}.rg .drop:hover{background:#F4F4F2;border-color:var(--m)}
+.rg .drop .pv.doc{background:#F4F4F2}
+.rg .sfp-cov{background:linear-gradient(135deg,#E8E8E5,#F4F4F2) center/cover}
+.rg .sfp-c span{background:#F0F0EE}
+.rg .sfp,.rg .sfp-f,.rg .sfp-f div{border-color:#ECECEA}
+.rg .plan .pc{border-color:#DADAD7;display:flex;flex-direction:column}
+.rg .plan input:checked+.pc{background:#fff;border-color:var(--m);box-shadow:0 0 0 3px rgba(92,26,46,.12),0 14px 30px rgba(0,0,0,.07)}
+.rg .plan .rd{border-color:#CFCFCB}
+.pl-d{display:block;font-size:13px;color:var(--mute);margin-top:3px}
+.grp{display:block;font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:16px 0 4px}
+.rg .plan ul{border-top:0;padding-top:0;margin:0}
+.rg .plan .pr{margin-top:16px}
+.rg .plan s{padding-bottom:4px;border-bottom:1px solid #ECECEA;display:block}
+.rg .plan li{font-size:13px;line-height:1.5;margin:6px 0;padding-left:20px}
+.rg .plan li::before{top:5px}
+.rg .plan li strong{font-weight:700}
+.soon{font-style:normal;font-size:9.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:#F0F0EE;color:var(--mute);border-radius:10px;padding:2px 7px;margin-left:4px;white-space:nowrap}
+.cmp{margin-top:16px;border:1px solid #E6E6E3;border-radius:12px;background:#fff}
+.cmp summary{cursor:pointer;padding:14px 18px;font-size:14px;font-weight:700;color:var(--m);list-style:none;display:flex;justify-content:space-between}
+.cmp summary::after{content:"+";font-size:18px;line-height:1}.cmp[open] summary::after{content:"–"}
+.cmp table{width:100%;border-collapse:collapse;font-size:13px}
+.cmp th,.cmp td{padding:10px 14px;border-top:1px solid #ECECEA;text-align:center;color:var(--ink)}
+.cmp th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);background:#FAFAF9}
+.cmp td:first-child,.cmp th:first-child{text-align:left;font-weight:600}
+.cmp td:nth-child(3),.cmp th:nth-child(3){background:#FBF8F9}
+.rg .offer{background:linear-gradient(150deg,#5C1A2E,#3E0F1E)!important}
+.offer .bar{height:6px;background:rgba(255,255,255,.2);border-radius:6px;margin:14px 0 8px;overflow:hidden}
+.offer .bar span{display:block;height:100%;background:#fff;border-radius:6px;width:2%}
+.offer small b{font-size:15px}
+.spot .sh{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}.spot h3{margin:0}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#1e7a46}
+.live::before{content:"";width:7px;height:7px;border-radius:50%;background:#22a05a;box-shadow:0 0 0 0 rgba(34,160,90,.5);animation:pulse 1.8s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(34,160,90,0)}100%{box-shadow:0 0 0 0 rgba(34,160,90,0)}}
+.sp-s{font-size:13px;color:var(--mute);line-height:1.5;margin:0 0 14px}
+.slots{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
+.slots li{display:flex;align-items:center;gap:12px;border-radius:12px;padding:9px 12px;margin:0!important;border:1px solid #ECECEA}
+.slots .ph{width:38px;height:38px;border-radius:50%;background:#F0F0EE center/cover;flex-shrink:0}
+.slots li span:nth-child(2){flex:1;min-width:0}
+.slots b{display:block;font-size:13.5px;color:var(--ink)}
+.slots small{display:block;font-size:12px;color:var(--mute)}
+.slots em{font-style:normal;font-size:12px;font-weight:700;color:var(--mute);width:22px;height:22px;border-radius:50%;background:#F4F4F2;display:grid;place-items:center}
+.slots .taken{background:#fff}.slots .taken em{background:var(--m);color:#fff}
+.slots .open{border-style:dashed;border-color:#CFCFCB;background:#FAFAF9}
+.slots .open .ph{border:1.5px dashed #CFCFCB;background:transparent}
+.slots .open b{color:var(--m)}
+.claim{width:100%;margin-top:14px;font:inherit;font-weight:700;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;background:var(--ink,#2B1B20);color:#fff;border:0;border-radius:10px;padding:14px;cursor:pointer}
+.claim:hover{background:var(--m)}
+.sp-n{display:block;text-align:center;margin-top:10px;font-size:12px;color:var(--mute)}
+@media(min-width:981px){.side{position:sticky;top:96px}}
+@media(max-width:980px){.side{position:static}}
+@media(max-width:640px){.cmp th,.cmp td{padding:8px 8px;font-size:12px}}
 </style>
 <main class="rg">
  <div class="wrap">
@@ -400,10 +458,47 @@ fieldset.fd{border:0;padding:0;margin:0 0 18px}
      <h3 class="ph3">Choose your plan</h3>
      <p class="sub" style="margin-bottom:16px">Founding studios pay nothing for 3 months, then 50% off for the rest of the first year. No card needed today.</p>
      <div class="plans">
-      <label class="plan"><input type="radio" name="plan" value="Listed"><span class="pc"><span class="rd"></span><b>Listed</b><span class="pr">AED 149<small>/mo</small></span><s>AED 299 after first year</s><ul><li>Studio storefront</li><li>Verified badge</li><li>Standard brief matching</li></ul></span></label>
-      <label class="plan"><input type="radio" name="plan" value="Pro" checked><span class="pc"><span class="tag">Recommended</span><span class="rd"></span><b>Pro</b><span class="pr">AED 349<small>/mo</small></span><s>AED 699 after first year</s><ul><li>Everything in Listed</li><li>Priority brief matching</li><li>Featured in search</li></ul></span></label>
-      <label class="plan"><input type="radio" name="plan" value="Premium"><span class="pc"><span class="rd"></span><b>Premium</b><span class="pr">AED 749<small>/mo</small></span><s>AED 1,499 after first year</s><ul><li>Everything in Pro</li><li>First pick of briefs</li><li>Dedicated account manager</li></ul></span></label>
+      <label class="plan"><input type="radio" name="plan" value="Listed"><span class="pc"><span class="rd"></span>
+       <b>Listed</b><span class="pl-d">Get found and verified</span>
+       <span class="pr">AED 149<small>/mo</small></span><s>AED 299/mo after first year</s>
+       <span class="grp">Storefront</span>
+       <ul><li>Storefront with cover photo, logo and contact</li><li>Up to 10 projects in your portfolio</li><li>Verified badge after licence check</li></ul>
+       <span class="grp">Leads</span>
+       <ul><li>Matched Amwi briefs in your emirates</li><li>Instant WhatsApp alert for every brief</li></ul>
+       <span class="grp">Visibility</span>
+       <ul><li>Listed in the studio directory</li></ul>
+      </span></label>
+      <label class="plan"><input type="radio" name="plan" value="Pro" checked><span class="pc"><span class="tag">Recommended</span><span class="rd"></span>
+       <b>Pro</b><span class="pl-d">Win more briefs, faster</span>
+       <span class="pr">AED 349<small>/mo</small></span><s>AED 699/mo after first year</s>
+       <span class="grp">Everything in Listed, plus</span>
+       <ul><li>Up to 40 projects in your portfolio</li><li><strong>Priority matching:</strong> briefs reach you before Listed studios</li><li><strong>Featured</strong> tag and higher ranking in search</li><li>Homepage spotlight in rotation</li><li>Monthly report: profile views, brief opens, enquiries</li><li>Branded proposals from Amwi briefs <em class="soon">Soon</em></li></ul>
+      </span></label>
+      <label class="plan"><input type="radio" name="plan" value="Premium"><span class="pc"><span class="rd"></span>
+       <b>Premium</b><span class="pl-d">Own the first page</span>
+       <span class="pr">AED 749<small>/mo</small></span><s>AED 1,499/mo after first year</s>
+       <span class="grp">Everything in Pro, plus</span>
+       <ul><li><strong>Fixed homepage spotlight</strong> in your emirate (5 spots each)</li><li><strong>24-hour first look</strong> at briefs over AED 75,000</li><li>Top of search results in your emirates</li><li>Unlimited projects</li><li>Featured in a Decora Instagram reel every quarter</li><li>First access and 20% off Sponsored boosts</li><li>Dedicated account manager</li></ul>
+      </span></label>
      </div>
+     <details class="cmp">
+      <summary>Compare all features</summary>
+      <table>
+       <thead><tr><th></th><th>Listed</th><th>Pro</th><th>Premium</th></tr></thead>
+       <tbody>
+        <tr><td>Storefront and Verified badge</td><td>✓</td><td>✓</td><td>✓</td></tr>
+        <tr><td>Portfolio projects</td><td>10</td><td>40</td><td>Unlimited</td></tr>
+        <tr><td>Amwi briefs with WhatsApp alerts</td><td>✓</td><td>✓</td><td>✓</td></tr>
+        <tr><td>Brief priority</td><td>Standard</td><td>Priority</td><td>24-hour first look on large briefs</td></tr>
+        <tr><td>Search ranking</td><td>Standard</td><td>Featured tag</td><td>Top of results</td></tr>
+        <tr><td>Homepage spotlight</td><td>—</td><td>Rotation</td><td>Fixed spot</td></tr>
+        <tr><td>Monthly performance report</td><td>—</td><td>✓</td><td>✓</td></tr>
+        <tr><td>Instagram reel feature</td><td>—</td><td>—</td><td>Every quarter</td></tr>
+        <tr><td>Sponsored boosts</td><td>—</td><td>—</td><td>First access, 20% off</td></tr>
+        <tr><td>Account manager</td><td>—</td><td>—</td><td>Dedicated</td></tr>
+       </tbody>
+      </table>
+     </details>
 
      <div class="agrees">
       <label class="agree"><input type="checkbox" name="confirm_accurate" value="yes" id="a1"><span>I confirm the details are accurate and that I am authorised to register this studio.</span></label>
@@ -421,7 +516,32 @@ fieldset.fd{border:0;padding:0;margin:0 0 18px}
   </div>
 
   <aside class="side">
-   <div class="card offer"><div class="k">Founding studio offer</div><p>3 months free for the first 50 UAE studios</p><small>Then 50% off for the rest of your first year.</small></div>
+   <div class="card offer">
+    <div class="k">Founding studio offer</div>
+    <p>3 months free, then 50% off for your first year</p>
+    <div class="bar"><span id="fBar"></span></div>
+    <small><b id="fLeft">49</b> of 50 founding spots left</small>
+   </div>
+
+   <div class="card spot">
+    <div class="sh"><h3>Homepage spotlight · Dubai</h3><span class="live">Live</span></div>
+    <p class="sp-s">Only 5 studios per emirate appear on Decora's first page. Premium studios hold a fixed spot until they leave.</p>
+    <ol class="slots">
+     <li class="taken"><span class="ph" style="background-image:url(rizwan.webp)"></span><span><b>Royalfinish Interiors</b><small>Founding studio · Verified</small></span><em>1</em></li>
+     <li class="open"><span class="ph"></span><span><b>Open spot</b><small>Claim with Premium</small></span><em>2</em></li>
+     <li class="open"><span class="ph"></span><span><b>Open spot</b><small>Claim with Premium</small></span><em>3</em></li>
+     <li class="open"><span class="ph"></span><span><b>Open spot</b><small>Claim with Premium</small></span><em>4</em></li>
+     <li class="open"><span class="ph"></span><span><b>Open spot</b><small>Claim with Premium</small></span><em>5</em></li>
+    </ol>
+    <button type="button" class="claim" id="claim">Claim a spotlight spot</button>
+    <small class="sp-n">When all 5 are taken, new studios join a waiting list.</small>
+   </div>
+
+   <div class="card">
+    <h3>Coming soon: Sponsored boosts</h3>
+    <p class="sp-s" style="margin:0">Studios will be able to boost their projects to the top of the first page. Founding studios get first access, before it opens to everyone.</p>
+   </div>
+
    <div class="card">
     <h3>What happens next</h3>
     <ul>
@@ -431,10 +551,7 @@ fieldset.fd{border:0;padding:0;margin:0 0 18px}
      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5 9-10"/></svg><span>You receive Amwi briefs<small>Layout, sizes, materials and budget</small></span></li>
     </ul>
    </div>
-   <div class="card">
-    <h3>Founding studio</h3>
-    <div class="fsr"><div class="ph" style="background-image:url(rizwan.webp)" role="img" aria-label="Rizwan"></div><div><b>Rizwan <span class="vbadge"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 1.5l2.6 1.9 3.2-.1 1 3.1 2.6 1.9-1 3.1 1 3.1-2.6 1.9-1 3.1-3.2-.1L12 22.5l-2.6-1.9-3.2.1-1-3.1-2.6-1.9 1-3.1-1-3.1 2.6-1.9 1-3.1 3.2.1z"/><path d="M7.5 12.2l3 3 6-6.2" fill="none" stroke="#5C1A2E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Verified</span></b><small>Founder, Royalfinish Interiors</small></div></div>
-   </div>
+
    <div class="card"><h3>Questions?</h3><p style="margin:0;font-size:14px;color:var(--mute)">Talk to our studio team on <a href="https://wa.me/971502933886" style="color:var(--m);font-weight:600">WhatsApp +971 50 293 3886</a>.</p></div>
   </aside>
  </div>
@@ -465,6 +582,10 @@ function preview(){const v=n=>(f.querySelector(`[name="${n}"]`)||{}).value||'';c
  upPlan()}
 function upPlan(){const p=f.querySelector('input[name=plan]:checked');document.getElementById('pPlan').textContent=p?p.value:''}
 f.querySelectorAll('input[name=plan]').forEach(r=>r.addEventListener('change',upPlan));
+
+const FOUNDING_TAKEN=1; /* update as studios are confirmed */
+document.getElementById('fLeft').textContent=50-FOUNDING_TAKEN;document.getElementById('fBar').style.width=Math.max(2,FOUNDING_TAKEN*2)+'%';
+document.getElementById('claim').onclick=()=>{const r=f.querySelector('input[name=plan][value=Premium]');r.checked=true;upPlan&&upPlan();if(i===3){r.closest('.plan').scrollIntoView({behavior:'smooth',block:'center'})}else{er.textContent='';const n=document.createElement('div');}const t=document.getElementById('claimNote');if(t)t.remove();const n=document.createElement('p');n.id='claimNote';n.className='sp-n';n.style.color='var(--m)';n.style.fontWeight='700';n.textContent='Premium selected. Finish your registration to hold a spot.';document.getElementById('claim').after(n)};
 f.a1=document.getElementById('a1');f.a2=document.getElementById('a2');
 f.addEventListener('input',e=>{e.target.classList&&e.target.classList.remove('bad');er.textContent=''});f.addEventListener('change',()=>{er.textContent=''});
 nx.onclick=()=>{if(busy){er.textContent='Still preparing your photos, one moment.';return}if(!ok())return;if(i<panes.length-1){i++;show()}else{nx.disabled=true;nx.textContent='Submitting…';f.submit()}};
