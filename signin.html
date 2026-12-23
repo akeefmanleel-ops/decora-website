@@ -222,7 +222,7 @@ body{background:#F4F4F2;margin:0}
    </form>
    <div class="sep">New to Decora?</div>
    <div class="two"><a class="btn ol" href="join.html" style="font-size:12.5px;padding:15px 8px">Join as homeowner</a><a class="btn ol" href="join.html?pro=1" style="font-size:12.5px;padding:15px 8px">Join as a pro</a></div>
-   <p class="note">Early access: accounts are saved on the device you joined with. Joined on another device? <a href="https://wa.me/971502933886" style="color:var(--m);font-weight:600">Message us</a>.</p>
+   <p class="note">Need help signing in? <a href="https://wa.me/971502933886" style="color:var(--m);font-weight:600">Message us on WhatsApp</a>.</p>
   </div></div>
  </section>
 </div>
@@ -236,7 +236,8 @@ $('sf').onsubmit=async e=>{e.preventDefault();const em=$('em').value.trim(),pw=$
  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){$('em').classList.add('bad');$('err').textContent='Enter the email you joined with.';return}
  if(!pw){$('pw').classList.add('bad');$('err').textContent='Enter your password.';return}
  $('go').disabled=true;$('go').textContent='Signing in…';const r=await DecoraAuth.check(em,pw);$('go').disabled=false;$('go').textContent='Sign in';
- if(r==='none'){$('err').innerHTML='We couldn\'t find an account with this email on this device. <a href="join.html" style="color:var(--m)">Create one</a>';return}
+ if(r==='none'){$('err').innerHTML='We couldn\'t find an account with this email. <a href="join.html" style="color:var(--m)">Create one</a>';return}
+ if(r&&r.error){$('err').textContent=r.error;return}
  if(r==='bad'){$('pw').classList.add('bad');$('err').textContent='That password doesn\'t match. Try again or use Forgot password.';return}
  location.href=next&&/^[a-z0-9-]+\.html/i.test(next)?next:'join.html?welcome=1'};
 })();

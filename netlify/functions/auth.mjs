@@ -1,0 +1,100 @@
+// Decora accounts (Netlify Function + Netlify Blobs). No extra service needed.
+// Passwords are stored only as scrypt hashes. Sessions are signed tokens (HMAC-SHA256)
+// with a secret generated on first use and kept in the private "decora-auth" store.
+import { getStore } from '@netlify/blobs';
+import { scryptSync, randomBytes, timingSafeEqual, createHmac } from 'node:crypto';
+
+const ALLOWED_HOSTS = ['decorastudio.space', 'www.decorastudio.space', 'lucky-selkie-4a3023.netlify.app'];
+const ROLES = ['homeowner', 'business', 'studio', 'joinery', 'designer', 'architect', 'visualiser'];
+const PROFILE_KEYS = ['role', 'plans', 'emirate', 'property', 'timing', 'budget', 'styles', 'business', 'based', 'experience', 'team', 'services', 'website', 'whatsapp_updates'];
+const DAYS30 = 30 * 86400000;
+
+const json = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
+const clean = (v, n = 200) => String(v ?? '').replace(/[<>]/g, '').trim().slice(0, n);
+const validEmail = e => /^[^@\s]{1,64}@[^@\s]{1,190}\.[^@\s]{2,24}$/.test(e);
+
+function fromDecora(req) {
+  const src = req.headers.get('origin') || req.headers.get('referer') || '';
+  try { const h = new URL(src).hostname; return ALLOWED_HOSTS.includes(h) || h.endsWith('--lucky-selkie-4a3023.netlify.app'); } catch { return false; }
+}
+
+async function secret(store) {
+  let s = await store.get('config/secret');
+  if (!s) { s = randomBytes(32).toString('hex'); await store.set('config/secret', s); }
+  return s;
+}
+function sign(payload, key) {
+  const body = Buffer.from(JSON.stringify(payload)).toString('base64url');
+  return body + '.' + createHmac('sha256', key).update(body).digest('base64url');
+}
+function verify(token, key) {
+  const [body, sig] = String(token || '').split('.');
+  if (!body || !sig) return null;
+  const want = createHmac('sha256', key).update(body).digest('base64url');
+  if (want.length !== sig.length || !timingSafeEqual(Buffer.from(want), Buffer.from(sig))) return null;
+  try { const p = JSON.parse(Buffer.from(body, 'base64url').toString()); return p.exp > Date.now() ? p : null; } catch { return null; }
+}
+const hashPw = (pw, salt) => scryptSync(pw, salt, 64).toString('hex');
+const pub = u => { const { hash, salt, ...rest } = u; return rest; };
+const strong = pw => typeof pw === 'string' && pw.length >= 8 && pw.length <= 200 && /\d/.test(pw) && /[a-z]/.test(pw) && /[A-Z]/.test(pw);
+
+async function tooMany(store, key, max) {
+  const k = 'attempts/' + key, now = Date.now();
+  const list = ((await store.get(k, { type: 'json' })) || []).filter(t => now - t < 900000);
+  if (list.length >= max) return true;
+  list.push(now); await store.setJSON(k, list); return false;
+}
+
+export default async (req, context) => {
+  if (req.method !== 'POST') return json({ error: 'Method not allowed' }, 405);
+  if (!fromDecora(req)) return json({ error: 'Not allowed' }, 403);
+  let b; try { b = await req.json(); } catch { return json({ error: 'Bad request' }, 400); }
+  const store = getStore('decora-auth');
+  const key = await secret(store);
+  const ip = context.ip || req.headers.get('x-nf-client-connection-ip') || 'x';
+  const action = b.action;
+
+  if (action === 'signup') {
+    if (await tooMany(store, 'signup-' + ip, 8)) return json({ error: 'Too many sign-ups from this connection. Try again in 15 minutes.' }, 429);
+    const email = clean(b.email, 254).toLowerCase(), name = clean(b.name, 80), phone = clean(b.phone, 30);
+    if (!validEmail(email)) return json({ error: 'Please enter a valid email.' }, 400);
+    if (name.length < 2) return json({ error: 'Please enter your full name.' }, 400);
+    if (phone.replace(/\D/g, '').length < 7) return json({ error: 'Please enter a valid mobile number.' }, 400);
+    if (!strong(b.password)) return json({ error: 'Password needs 8+ characters, a number, and upper and lower case.' }, 400);
+    if (await store.get('users/' + email)) return json({ error: 'exists' }, 409);
+    const salt = randomBytes(16).toString('hex');
+    const user = { email, name, phone, country: clean(b.country, 60), created: new Date().toISOString(), hash: hashPw(b.password, salt), salt };
+    await store.setJSON('users/' + email, user, { onlyIfNew: true });
+    return json({ token: sign({ e: email, exp: Date.now() + DAYS30 }, key), user: pub(user) });
+  }
+
+  if (action === 'login') {
+    const email = clean(b.email, 254).toLowerCase();
+    if (await tooMany(store, 'login-' + email, 10) || await tooMany(store, 'loginip-' + ip, 30)) return json({ error: 'Too many attempts. Try again in 15 minutes.' }, 429);
+    const user = await store.get('users/' + email, { type: 'json' });
+    const pw = String(b.password || '').slice(0, 200);
+    const ok = user && timingSafeEqual(Buffer.from(hashPw(pw, user.salt), 'hex'), Buffer.from(user.hash, 'hex'));
+    if (!user) return json({ error: 'none' }, 404);
+    if (!ok) return json({ error: 'bad' }, 401);
+    return json({ token: sign({ e: email, exp: Date.now() + DAYS30 }, key), user: pub(user) });
+  }
+
+  const tok = verify((req.headers.get('authorization') || '').replace(/^Bearer /, ''), key);
+  if (!tok) return json({ error: 'signed_out' }, 401);
+  const user = await store.get('users/' + tok.e, { type: 'json' });
+  if (!user) return json({ error: 'signed_out' }, 401);
+
+  if (action === 'me') return json({ user: pub(user) });
+
+  if (action === 'update') {
+    const p = b.profile || {};
+    for (const k of PROFILE_KEYS) if (k in p) user[k] = clean(p[k], 400);
+    if (user.role && !ROLES.includes(user.role)) delete user.role;
+    user.updated = new Date().toISOString();
+    await store.setJSON('users/' + user.email, user);
+    return json({ user: pub(user) });
+  }
+  return json({ error: 'Unknown action' }, 400);
+};
+
+export const config = { path: '/api/auth' };

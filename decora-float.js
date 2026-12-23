@@ -80,5 +80,5 @@
   if(mn){var m=document.createElement('div');m.className='acm';
     m.innerHTML=u?'<a href="join.html?welcome=1">Hi, '+first+'</a><a href="#" data-out>Sign out</a>':'<a href="signin.html">Sign in</a><a href="join.html">Join free</a>';
     mn.appendChild(m)}
-  document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-out]');if(t){e.preventDefault();try{localStorage.removeItem('decoraUser')}catch(x){}location.reload()}});
+  document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-out]');if(t){e.preventDefault();try{localStorage.removeItem('decoraUser');localStorage.removeItem('decoraToken')}catch(x){}location.reload()}});
 })();

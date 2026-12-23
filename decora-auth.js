@@ -1,21 +1,24 @@
-/* Decora early-access accounts.
-   Phase 1: the account lives on this device (password stored only as a salted SHA-256 hash).
-   Sign-up details (never the password) are also sent to the Netlify form "account-signup". */
+/* Decora accounts: talks to /api/auth (Netlify Function + Netlify Blobs).
+   The browser keeps only the signed session token and a copy of the public profile. */
 (function(){
-  const KA='decoraAccounts',KS='decoraUser';
+  const KT='decoraToken',KS='decoraUser';
   const get=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
   const set=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-  const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
-  async function hash(pw,salt){const d=new TextEncoder().encode(salt+':'+pw);return hex(await crypto.subtle.digest('SHA-256',d))}
+  async function call(body){
+    const t=get(KT);let r;
+    try{r=await fetch('/api/auth',{method:'POST',headers:Object.assign({'content-type':'application/json'},t?{authorization:'Bearer '+t}:{}),body:JSON.stringify(body)})}
+    catch(e){return {error:'Network problem. Check your connection and try again.'}}
+    let j={};try{j=await r.json()}catch(e){j={error:'Something went wrong. Please try again.'}}
+    if(j.error==='signed_out')A.logout();
+    return j}
+  function save(j){if(j.token)set(KT,j.token);if(j.user)set(KS,j.user);return j}
   const A={
     user:()=>get(KS),
-    async create(p,pw){const all=get(KA)||{},em=p.email.toLowerCase();const salt=hex(crypto.getRandomValues(new Uint8Array(12)));
-      all[em]=Object.assign({},p,{email:em,salt,hash:await hash(pw,salt),created:new Date().toISOString()});set(KA,all);this.login(all[em]);return all[em]},
-    update(p){const all=get(KA)||{},u=get(KS);if(!u)return;const em=u.email;all[em]=Object.assign(all[em]||{},p);set(KA,all);this.login(all[em])},
-    exists:em=>!!((get(KA)||{})[String(em).toLowerCase()]),
-    async check(em,pw){const a=(get(KA)||{})[String(em).toLowerCase()];if(!a)return 'none';if(await hash(pw,a.salt)!==a.hash)return 'bad';this.login(a);return a},
-    login(a){const s=Object.assign({},a);delete s.hash;delete s.salt;set(KS,s)},
-    logout(){try{localStorage.removeItem(KS)}catch(e){}}
+    async create(p,password){return save(await call(Object.assign({action:'signup',password},p)))},
+    async update(profile){return save(await call({action:'update',profile}))},
+    async check(email,password){const j=save(await call({action:'login',email,password}));return j.error==='none'?'none':j.error==='bad'?'bad':j.error?j:j.user},
+    async refresh(){if(!get(KT))return null;const j=save(await call({action:'me'}));return j.user||null},
+    logout(){try{localStorage.removeItem(KS);localStorage.removeItem(KT)}catch(e){}}
   };
   window.DecoraAuth=A;
 })();

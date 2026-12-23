@@ -356,14 +356,17 @@ function valid(){const k=path()[i],s=f.querySelector(`.st[data-s="${k}"]`);let o
 f.querySelectorAll('[data-req]').forEach(g=>g.addEventListener('change',()=>g.closest('.st').querySelectorAll(`[data-req="${g.dataset.req}"] span.bad`).forEach(x=>x.classList.remove('bad'))));
 const val=n=>[...f.querySelectorAll(`[name="${n}"]`)].filter(x=>!['checkbox','radio'].includes(x.type)||x.checked).map(x=>x.value).join(', ');
 $('nx').onclick=async()=>{if(!valid())return;
- if(i===0){if(DecoraAuth.exists($('em').value)){$('err').innerHTML='An account with this email already exists on this device. <a href="signin.html">Sign in instead</a>';return}
-  $('nx').disabled=true;await DecoraAuth.create({name:$('fn').value.trim(),email:$('em').value.trim(),phone:val('dial')+' '+$('ph').value.trim(),country:$('co').value},$('pw').value);$('nx').disabled=false}
- if(i===1)DecoraAuth.update({role:role()});
+ if(i===0){$('nx').disabled=true;$('nx').textContent='Creating account…';
+  const j=await DecoraAuth.create({name:$('fn').value.trim(),email:$('em').value.trim(),phone:val('dial')+' '+$('ph').value.trim(),country:$('co').value},$('pw').value);
+  $('nx').disabled=false;$('nx').textContent='Create account';
+  if(j.error){$('err').innerHTML=j.error==='exists'?'An account with this email already exists. <a href="signin.html" style="color:var(--m)">Sign in instead</a>':j.error;return}}
+ if(i===1){$('nx').disabled=true;const j=await DecoraAuth.update({role:role()});$('nx').disabled=false;if(j.error){$('err').textContent=j.error==='signed_out'?'Your session ended. Please sign in again.':j.error;return}}
  if(i===2){$('nx').disabled=true;$('nx').textContent='Saving…';
-  const prof=isPro()?{business:$('bn').value.trim(),based:$('be').value,services:val('services')}:{plans:val('plans'),emirate:$('ce').value,property:$('cp').value,timing:$('cw').value,budget:$('cb').value,styles:val('styles')};
-  DecoraAuth.update(prof);
+  const prof=isPro()?{business:$('bn').value.trim(),based:$('be').value,experience:$('by').value,team:$('bt').value,services:val('services'),website:$('bw').value.trim()}:{plans:val('plans'),emirate:$('ce').value,property:$('cp').value,timing:$('cw').value,budget:$('cb').value,styles:val('styles')};
+  prof.whatsapp_updates=f.whatsapp_updates.checked?'yes':'no';
+  const j=await DecoraAuth.update(prof);
   try{await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()})}catch(e){}
-  $('nx').disabled=false;done()}
+  $('nx').disabled=false;if(j.error){$('nx').textContent=isPro()?'Save and continue':'Finish';$('err').textContent=j.error==='signed_out'?'Your session ended. Please sign in again.':j.error;return}done()}
  i++;show()};
 $('bk').onclick=()=>{if(i>0){i--;show()}};
 function done(){const u=DecoraAuth.user()||{},first=(u.name||'').split(' ')[0];
@@ -378,7 +381,7 @@ function done(){const u=DecoraAuth.user()||{},first=(u.name||'').split(' ')[0];
   $('go').innerHTML=G.slice(0,4).map(g=>`<a href="${g[0]}"><i style="background-image:url(${g[1]})"></i><b>${g[2]}</b><small>${g[3]}</small></a>`).join('')}}
 const pre=qp.get('as');if(pre){const r=f.querySelector(`input[name=role][value="${pre}"]`);if(r){r.checked=true;r.dispatchEvent(new Event('change',{bubbles:true}))}}
 if(qp.get('pro'))VIS.def=VIS.pro;
-const u=DecoraAuth.user();if(qp.get('welcome')&&u&&u.role){const r=f.querySelector(`input[name=role][value="${u.role}"]`);if(r){r.checked=true;r.dispatchEvent(new Event('change',{bubbles:true}))}i=3;done()}
+const u=DecoraAuth.user();if(qp.get('welcome')&&u)DecoraAuth.refresh();if(qp.get('welcome')&&u&&u.role){const r=f.querySelector(`input[name=role][value="${u.role}"]`);if(r){r.checked=true;r.dispatchEvent(new Event('change',{bubbles:true}))}i=3;done()}
 show();
 })();
 </script>
