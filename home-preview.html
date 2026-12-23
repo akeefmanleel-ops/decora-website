@@ -421,6 +421,17 @@ nav.main{gap:16px}nav.main a,.hd-r .btn{white-space:nowrap}@media(max-width:1280
 .sh{flex-direction:column;align-items:flex-start}.dash .kp b{font-size:19px}.am ul{grid-template-columns:1fr}.mk .in{grid-template-columns:1fr}.mk .pic{min-height:180px}
 .cmpT{font-size:13px}.cmpT th,.cmpT td{padding:11px 8px}.fin a{min-height:230px;padding:24px}.fin b{font-size:24px}.ft2 .g{grid-template-columns:1fr}}
 
+#how{scroll-margin-top:110px}.vid{position:relative;max-width:1060px;margin:34px auto 0;border-radius:26px;overflow:hidden;box-shadow:0 30px 70px rgba(43,27,32,.18);background:#FAF8F4;aspect-ratio:16/9}
+.vid video{width:100%;height:100%;display:block;object-fit:cover}
+.vid .pl{position:absolute;inset:0;border:0;background:linear-gradient(0deg,rgba(20,8,12,.55),rgba(20,8,12,.05) 55%);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:34px;gap:14px;color:#fff;font:inherit}
+.vid .pl i{width:96px;height:96px;border-radius:50%;background:#5C1A2E;display:grid;place-items:center;box-shadow:0 0 0 12px rgba(255,255,255,.22);transition:.2s;position:absolute;top:50%;left:50%;transform:translate(-50%,-60%)}
+.vid .pl:hover i{transform:translate(-50%,-60%) scale(1.07)}
+.vid .pl i svg{width:38px;height:38px;margin-left:6px}
+.vid .pl b{font-size:20px}.vid .pl small{font-size:14px;opacity:.85;margin-top:-8px}
+.wl{display:inline-flex;align-items:center;gap:10px;margin-top:18px;color:#fff;font-weight:700;font-size:15px;text-decoration:none}
+.wl i{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);display:grid;place-items:center}
+.wl i svg{width:14px;height:14px;margin-left:2px}
+.wl:hover i{background:#fff}.wl:hover i svg{fill:#5C1A2E}
 /* sliders */
 .sld{position:relative}
 .trk{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding:6px 2px 18px;-webkit-overflow-scrolling:touch}
@@ -496,6 +507,7 @@ nav.main{gap:16px}nav.main a,.hd-r .btn{white-space:nowrap}@media(max-width:1280
    <button type="submit" id="sb">Search</button>
   </form>
   <div class="pp">Popular: <a href="studios.html?q=Kitchens">Kitchens</a><a href="studios.html?q=Wardrobes">Wardrobes</a><a href="studios.html?q=Full%20home">Villa interiors</a><a href="freelancers.html?role=3D%20visualiser">3D renders</a><a href="freelancers.html?role=Architect">Architects</a></div>
+  <a class="wl" href="#how" id="wlink"><i><svg viewBox="0 0 24 24" fill="#fff"><path d="M6 4l14 8-14 8z"/></svg></i>Watch how Decora works · 46 sec</a>
  </div></div>
  <div class="side" aria-hidden="true">
   <div class="gl"><span class="ic" style="background:#EAF6EE;color:#1e7a46">3</span><span><b>3 quotes received</b><small>Kitchen · Dubai Hills · 2 hours ago</small></span></div>
@@ -550,7 +562,8 @@ nav.main{gap:16px}nav.main a,.hd-r .btn{white-space:nowrap}@media(max-width:1280
 </div></section>
 
 <section><div class="w">
- <div style="text-align:center;max-width:720px;margin:0 auto"><div class="ey">How it works for homeowners</div><h2>From idea to the right team in three steps</h2><p class="lede" style="margin:0 auto">No calling around. No guessing. Free, with no obligation.</p></div>
+ <div style="text-align:center;max-width:720px;margin:0 auto" id="how"><div class="ey">How it works for homeowners</div><h2>From idea to the right team in three steps</h2><p class="lede" style="margin:0 auto">No calling around. No guessing. Free, with no obligation.</p></div>
+ <div class="vid"><video id="hv" src="how-decora-works.mp4" poster="how-poster.jpg" preload="none" playsinline></video><button type="button" class="pl" id="hvp" aria-label="Play: How Decora works"><i><svg viewBox="0 0 24 24" fill="#fff"><path d="M6 4l14 8-14 8z"/></svg></i><b>How Decora works</b><small>46 seconds · with sound</small></button></div>
  <div class="hw">
   <div class="hs"><div class="vis"><div class="mini"><b style="display:block;margin-bottom:8px">What are you designing?</b><div class="r"><span class="on">Kitchen</span><span>Wardrobes</span><span>Full home</span></div><div class="bar2"><i></i></div><div style="margin-top:10px;color:#7a7075">Dubai Hills · AED 50k – 150k · Within 1 month</div></div></div><div class="tx"><img class="wi" src="b-drawings.webp" alt=""><span class="n">STEP 1</span><b>Describe your space once</b><p>Room, size, style and budget in 2 minutes. Or design your kitchen with Amwi first.</p></div></div>
   <div class="hs"><div class="vis"><div class="mm"><div class="p"><i style="background-image:url(hero-1.jpg)"></i><span><b>Atelier Noor</b>★ 4.9 · Al Quoz</span><em>Matched</em></div><div class="p"><i style="background-image:url(pantry.jpg)"></i><span><b>Oak &amp; Stone</b>★ 4.8 · Sharjah</span><em>Matched</em></div><div class="p"><i style="background-image:url(req-apartment.jpg)"></i><span><b>Casa Forma</b>★ 4.8 · Business Bay</span><em>Matched</em></div></div></div><div class="tx"><img class="wi" src="b-team.webp" alt=""><span class="n">STEP 2</span><b>Get matched with up to 5 pros</b><p>Only verified studios that fit your style, budget and emirate. They reply on WhatsApp, usually within 48 hours.</p></div></div>
@@ -729,6 +742,10 @@ document.querySelectorAll('.sld').forEach(sd=>{const t=sd.querySelector('.trk'),
  sd.addEventListener('mouseenter',()=>paused=Infinity);sd.addEventListener('mouseleave',()=>paused=Date.now()+1500);
  t.addEventListener('scroll',()=>requestAnimationFrame(dots),{passive:true});dots();window.addEventListener('resize',dots);
  setInterval(()=>{if(Date.now()>paused&&!document.hidden){const r=t.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)go(1)}},3600)});
+
+// how-it-works film
+{const v=$('hv'),pb=$('hvp');const play=()=>{pb.style.display='none';v.controls=true;v.play().catch(()=>{})};pb.onclick=play;v.addEventListener('ended',()=>{v.controls=false;pb.style.display='';v.load()});
+ $('wlink').onclick=e=>{e.preventDefault();document.getElementById('how').scrollIntoView({behavior:'smooth'});setTimeout(play,700)}}
 // snow
 const sn=$('snow');if(sn&&!matchMedia('(prefers-reduced-motion: reduce)').matches){let h='';for(let i=0;i<46;i++){const z=2+Math.random()*4;h+=`<i style="left:${Math.random()*100}%;width:${z}px;height:${z}px;opacity:${.4+Math.random()*.5};animation-duration:${7+Math.random()*9}s;animation-delay:-${Math.random()*14}s"></i>`}sn.innerHTML=h}
 // santa hat on the logo
