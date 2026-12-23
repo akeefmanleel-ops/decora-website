@@ -237,6 +237,56 @@ fieldset.fd{border:0;padding:0;margin:0 0 18px}
 .hp{display:none}
 @media(max-width:980px){.rg .wrap{grid-template-columns:1fr}.side{order:2}}
 @media(max-width:640px){.rg{padding:28px 0 60px}.rg-h h1{font-size:30px}.g2,.plans{grid-template-columns:1fr}.pane{padding:24px 20px 4px}.nav-b{padding:18px 20px 22px}.steps{padding:16px 18px}.steps li .t{display:none}.err{margin:0 20px}}
+.drops{display:grid;grid-template-columns:1.35fr 1fr;gap:16px}
+.drops-r{display:grid;grid-template-rows:1fr 1fr;gap:16px}
+.drop{position:relative;display:block;border:1.5px dashed #D3BEC4;border-radius:14px;background:#FCF8F9;cursor:pointer;overflow:hidden;min-height:150px;transition:.15s}
+.drop.big{min-height:316px}
+.drop:hover{border-color:var(--m);background:#FAF1F3}
+.drop input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.drop .dz{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px;gap:5px;pointer-events:none}
+.drop .dz svg{width:34px;height:34px;color:var(--m);margin-bottom:6px}
+.drop .dz b{font-size:14.5px;color:var(--ink)}.drop .dz b i{font-style:normal;color:var(--m)}
+.drop .dz small{font-size:12.5px;color:var(--mute);max-width:260px;line-height:1.45}
+.drop .dz em{font-style:normal;margin-top:8px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--m);border:1.5px solid var(--m);border-radius:8px;padding:8px 14px;background:#fff}
+.drop .pv{position:absolute;inset:0;background:#fff center/cover no-repeat;display:none;pointer-events:none}
+.drop.has{border-style:solid;border-color:var(--m)}
+.drop.has .pv{display:block}.drop.has .dz{display:none}
+.drop .pv .fn{position:absolute;left:10px;right:10px;bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;background:rgba(43,27,32,.82);color:#fff;border-radius:8px;padding:8px 12px;font-size:12.5px}
+.drop .pv .fn b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.drop .pv .fn span{font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:10.5px;opacity:.85;flex-shrink:0}
+.drop .pv.doc{background:#FAF1F3;display:none}.drop.has .pv.doc{display:flex;align-items:center;justify-content:center}
+.drop .pv.doc svg{width:44px;height:44px;color:var(--m);margin-bottom:30px}
+.drop.bad{border-color:#b3261e;background:#FDF3F2}
+.sfp{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 14px 30px rgba(92,26,46,.08);margin-bottom:30px}
+.sfp-cov{height:200px;background:linear-gradient(135deg,#E9DCE0,#F6EFE6) center/cover;position:relative}
+.sfp-cov::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(0,0,0,.28))}
+.sfp-tag{position:absolute;top:14px;right:14px;z-index:1;background:rgba(255,255,255,.95);color:var(--m);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;border-radius:20px;padding:6px 12px}
+.sfp-b{display:flex;align-items:flex-start;gap:16px;padding:0 22px;margin-top:-38px;position:relative;z-index:1}
+.sfp-lg{width:84px;height:84px;border-radius:16px;border:4px solid #fff;background:var(--m) center/cover;box-shadow:0 6px 16px rgba(0,0,0,.12);flex-shrink:0;display:grid;place-items:center;color:#fff;font-size:30px;font-weight:700;font-family:var(--serif)}
+.sfp-t{flex:1;padding-top:46px;min-width:0}
+.sfp-n{font-size:22px;font-weight:700;color:var(--ink);line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sfp-m{font-size:13.5px;color:var(--mute);margin-top:3px}
+.sfp-plan{margin-top:50px;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--m);border:1.5px solid var(--m);border-radius:20px;padding:5px 11px;margin-bottom:8px}
+.sfp-c{display:flex;flex-wrap:wrap;gap:7px;padding:16px 22px 0}
+.sfp-c span{font-size:12.5px;font-weight:600;color:var(--ink);background:var(--tint2,#F4E6E9);border-radius:20px;padding:5px 11px}
+.sfp-f{display:grid;grid-template-columns:repeat(4,1fr);margin:18px 0 0;border-top:1px solid var(--line)}
+.sfp-f div{padding:14px 22px;border-right:1px solid var(--line)}.sfp-f div:last-child{border-right:0}
+.sfp-f small{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);font-weight:600}
+.sfp-f b{display:block;font-size:14px;color:var(--ink);margin-top:4px;line-height:1.35}
+.ph3{font-size:18px;font-weight:700;color:var(--ink);margin:0 0 4px}
+.plan .pc{position:relative;padding:20px 20px 18px}
+.plan .rd{position:absolute;top:20px;right:18px;width:20px;height:20px;border-radius:50%;border:2px solid #D3BEC4}
+.plan input:checked+.pc .rd{border:6px solid var(--m)}
+.plan input:checked+.pc{background:#FDF8F9}
+.plan .pr{display:block;font-size:26px;font-weight:700;color:var(--ink);margin:12px 0 2px}
+.plan .pr small{font-size:13px;font-weight:500;color:var(--mute);margin-left:3px}
+.plan s{text-decoration:none;color:var(--mute);font-size:12.5px}
+.plan ul{list-style:none;padding:0;margin:14px 0 0;border-top:1px solid var(--line);padding-top:12px}
+.plan li{position:relative;padding-left:22px;font-size:13.5px;color:var(--ink);line-height:1.9}
+.plan li::before{content:"";position:absolute;left:2px;top:8px;width:10px;height:5px;border-left:2px solid var(--m);border-bottom:2px solid var(--m);transform:rotate(-45deg)}
+.agrees{margin-top:24px;border-top:1px solid var(--line);padding-top:18px}
+.rv{display:none}
+@media(max-width:640px){.drops{grid-template-columns:1fr}.drop.big{min-height:220px}.sfp-f{grid-template-columns:1fr 1fr}.sfp-f div:nth-child(2){border-right:0}.sfp-f div:nth-child(-n+2){border-bottom:1px solid var(--line)}.sfp-cov{height:150px}.sfp-n{font-size:18px;white-space:normal}.sfp-plan{display:none}}
 </style>
 <main class="rg">
  <div class="wrap">
@@ -250,8 +300,8 @@ fieldset.fd{border:0;padding:0;margin:0 0 18px}
    <ol class="steps" id="steps">
     <li class="on"><span class="n">1</span><span class="t">Contact</span></li>
     <li><span class="n">2</span><span class="t">Studio</span></li>
-    <li><span class="n">3</span><span class="t">Verification</span></li>
-    <li><span class="n">4</span><span class="t">Plan</span></li>
+    <li><span class="n">3</span><span class="t">Photos & licence</span></li>
+    <li><span class="n">4</span><span class="t">Preview</span></li>
    </ol>
    <form id="rf" name="studio-registration" method="POST" action="/studio-thanks.html" enctype="multipart/form-data" data-netlify="true" netlify-honeypot="company_site" novalidate>
     <input type="hidden" name="form-name" value="studio-registration">
@@ -293,33 +343,72 @@ fieldset.fd{border:0;padding:0;margin:0 0 18px}
     </section>
 
     <section class="pane" data-step="3">
-     <h2>Verification</h2>
-     <p class="sub">Every studio on Decora is checked before homeowners see it. This is what earns your Verified badge.</p>
-     <div class="g2">
+     <h2>Photos and verification</h2>
+     <p class="sub">Your cover photo becomes the header of your storefront. Your trade licence earns your Verified badge.</p>
+
+     <div class="drops">
+      <label class="drop big" data-for="cover">
+       <input type="file" id="cover" name="cover_photo" accept="image/*" required>
+       <span class="dz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg><b>Studio or workshop cover photo <i>*</i></b><small>Your showroom, design studio or joinery workshop. Landscape works best.</small><em>Choose photo</em></span>
+       <span class="pv"></span>
+      </label>
+      <div class="drops-r">
+       <label class="drop" data-for="logo">
+        <input type="file" id="logo" name="logo" accept="image/*">
+        <span class="dz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M8 14l2.5-3 2 2.5L15 10l2 4"/></svg><b>Studio logo</b><small>Square, optional</small><em>Choose logo</em></span>
+        <span class="pv"></span>
+       </label>
+       <label class="drop" data-for="lic">
+        <input type="file" id="lic" name="licence_file" accept=".pdf,image/*" required>
+        <span class="dz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><b>Trade licence copy <i>*</i></b><small>PDF or clear photo</small><em>Upload licence</em></span>
+        <span class="pv"></span>
+       </label>
+      </div>
+     </div>
+
+     <div class="g2" style="margin-top:26px">
       <div class="fd"><label for="v1">Trade licence number <i>*</i></label><input id="v1" name="licence_number" required></div>
       <div class="fd"><label for="v2">Issued by <i>*</i></label><select id="v2" name="licence_authority" required><option value="">Choose</option><option>Dubai Economy and Tourism (DET)</option><option>Abu Dhabi Department of Economic Development</option><option>Sharjah Economic Development Department</option><option>Other emirate's economic department</option><option>A free zone authority</option><option>Outside UAE (e.g. India GST / Shop Act)</option></select></div>
       <div class="fd"><label for="v3">Licence expiry date <i>*</i></label><input id="v3" name="licence_expiry" type="date" required></div>
       <div class="fd"><label for="v4">Licensed activity</label><input id="v4" name="licence_activity" placeholder="e.g. Interior design implementation works"></div>
      </div>
-     <div class="fd" style="margin-top:18px"><label for="v5">Trade licence copy</label>
-      <div class="up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 17v-6M9 14l3-3 3 3"/></svg><input id="v5" name="licence_file" type="file" accept=".pdf,.jpg,.jpeg,.png"></div>
-      <small>PDF or photo. If you prefer, send it on WhatsApp after registering.</small></div>
-     <div class="fd"><label for="v6">Photo of a completed project</label>
-      <div class="up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg><input id="v6" name="project_photo" type="file" accept=".jpg,.jpeg,.png,.webp"></div>
-      <small>Keep both files under 8 MB in total. We will collect your full portfolio during setup.</small></div>
     </section>
 
     <section class="pane" data-step="4">
-     <h2>Choose your plan</h2>
-     <p class="sub">Founding studios pay nothing for 3 months, then 50% off for the rest of the first year. No card needed today.</p>
-     <div class="plans">
-      <label class="plan"><input type="radio" name="plan" value="Listed"><span class="pc"><b>Listed</b><div class="pr">AED 149<small style="font-size:13px;font-weight:500;color:var(--mute)"> /mo</small></div><s>AED 299</s><ul><li>Studio storefront</li><li>Verified badge</li><li>Standard brief matching</li></ul></span></label>
-      <label class="plan"><input type="radio" name="plan" value="Pro" checked><span class="pc"><span class="tag">Recommended</span><b>Pro</b><div class="pr">AED 349<small style="font-size:13px;font-weight:500;color:var(--mute)"> /mo</small></div><s>AED 699</s><ul><li>Everything in Listed</li><li>Priority brief matching</li><li>Featured in search</li></ul></span></label>
-      <label class="plan"><input type="radio" name="plan" value="Premium"><span class="pc"><b>Premium</b><div class="pr">AED 749<small style="font-size:13px;font-weight:500;color:var(--mute)"> /mo</small></div><s>AED 1,499</s><ul><li>Everything in Pro</li><li>First pick of briefs</li><li>Dedicated account manager</li></ul></span></label>
+     <h2>Preview and plan</h2>
+     <p class="sub">This is how homeowners will see your studio once it is verified.</p>
+
+     <div class="sfp">
+      <div class="sfp-cov" id="pCov"><span class="sfp-tag">Verification pending</span></div>
+      <div class="sfp-b">
+       <div class="sfp-lg" id="pLogo"></div>
+       <div class="sfp-t">
+        <div class="sfp-n" id="pName">Your studio</div>
+        <div class="sfp-m" id="pMeta"></div>
+       </div>
+       <span class="sfp-plan" id="pPlan">Pro</span>
+      </div>
+      <div class="sfp-c" id="pChips"></div>
+      <div class="sfp-f">
+       <div><small>Established</small><b id="pYear">—</b></div>
+       <div><small>Team</small><b id="pTeam">—</b></div>
+       <div><small>Typical project</small><b id="pVal">—</b></div>
+       <div><small>Licence no.</small><b id="pLic">—</b></div>
+      </div>
      </div>
-     <div class="rv" id="review"></div>
-     <label class="agree"><input type="checkbox" name="confirm_accurate" value="yes" id="a1">I confirm the details above are accurate and that I am authorised to register this studio.</label>
-     <label class="agree"><input type="checkbox" name="agree_verification" value="yes" id="a2">I agree that Decora may verify my trade licence and contact me by phone, WhatsApp or email about this registration.</label>
+
+     <h3 class="ph3">Choose your plan</h3>
+     <p class="sub" style="margin-bottom:16px">Founding studios pay nothing for 3 months, then 50% off for the rest of the first year. No card needed today.</p>
+     <div class="plans">
+      <label class="plan"><input type="radio" name="plan" value="Listed"><span class="pc"><span class="rd"></span><b>Listed</b><span class="pr">AED 149<small>/mo</small></span><s>AED 299 after first year</s><ul><li>Studio storefront</li><li>Verified badge</li><li>Standard brief matching</li></ul></span></label>
+      <label class="plan"><input type="radio" name="plan" value="Pro" checked><span class="pc"><span class="tag">Recommended</span><span class="rd"></span><b>Pro</b><span class="pr">AED 349<small>/mo</small></span><s>AED 699 after first year</s><ul><li>Everything in Listed</li><li>Priority brief matching</li><li>Featured in search</li></ul></span></label>
+      <label class="plan"><input type="radio" name="plan" value="Premium"><span class="pc"><span class="rd"></span><b>Premium</b><span class="pr">AED 749<small>/mo</small></span><s>AED 1,499 after first year</s><ul><li>Everything in Pro</li><li>First pick of briefs</li><li>Dedicated account manager</li></ul></span></label>
+     </div>
+
+     <div class="agrees">
+      <label class="agree"><input type="checkbox" name="confirm_accurate" value="yes" id="a1"><span>I confirm the details are accurate and that I am authorised to register this studio.</span></label>
+      <label class="agree"><input type="checkbox" name="agree_verification" value="yes" id="a2"><span>I agree that Decora may verify my trade licence and contact me by phone, WhatsApp or email about this registration.</span></label>
+     </div>
     </section>
 
     <p class="err" id="err" role="alert"></p>
@@ -355,12 +444,30 @@ fieldset.fd{border:0;padding:0;margin:0 0 18px}
 const b=document.getElementById('burger'),m=document.getElementById('mnav');if(b)b.onclick=()=>m.classList.toggle('open');
 (()=>{const f=document.getElementById('rf'),panes=[...f.querySelectorAll('.pane')],st=[...document.querySelectorAll('#steps li')],nx=document.getElementById('next'),bk=document.getElementById('back'),er=document.getElementById('err');let i=0;
 const q=new URLSearchParams(location.search).get('plan');if(q){const r=f.querySelector(`input[name=plan][value="${q}"]`);if(r)r.checked=true}
-function show(){panes.forEach((p,k)=>p.classList.toggle('on',k===i));st.forEach((s,k)=>{s.classList.toggle('on',k===i);s.classList.toggle('done',k<i)});bk.hidden=i===0;nx.textContent=i===panes.length-1?'Submit for verification':'Continue';er.textContent='';if(i===3)review();window.scrollTo({top:f.closest('.card').offsetTop-90,behavior:'smooth'})}
-function ok(){const p=panes[i];let good=true,first=null;p.querySelectorAll('[required]').forEach(el=>{let v=el.value.trim();let bad=!v||(el.type==='email'&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v))||(el.name==='year_established'&&!/^(19|20)\d\d$/.test(v));el.classList.toggle('bad',bad);if(bad){good=false;first=first||el}});p.querySelectorAll('[data-req]').forEach(fs=>{if(!fs.querySelector('input:checked')){good=false;first=first||fs.querySelector('input')}});if(i===3&&!(f.a1.checked&&f.a2.checked)){good=false;er.textContent='Please tick both boxes to submit.';return false}if(i===2){let t=0;f.querySelectorAll('input[type=file]').forEach(x=>{if(x.files[0])t+=x.files[0].size});if(t>8e6){er.textContent='Files are over 8 MB in total. Please use smaller files or send them on WhatsApp.';return false}}if(!good){er.textContent='Please complete the highlighted fields.';if(first&&first.focus)first.focus()}return good}
-function review(){const g=n=>[...f.querySelectorAll(`[name="${n}"]`)].filter(x=>x.type!=='checkbox'||x.checked).map(x=>x.value).join(', ')||'—';document.getElementById('review').innerHTML=[['Studio',g('company_name')],['Contact',g('full_name')+' · '+g('phone')],['Services',g('services')],['Areas',g('areas')],['Trade licence',g('licence_number')+' · '+g('licence_authority')]].map(([a,v])=>`<div><b>${a}</b>${v.replace(/</g,'&lt;')}</div>`).join('')}
+function show(){panes.forEach((p,k)=>p.classList.toggle('on',k===i));st.forEach((s,k)=>{s.classList.toggle('on',k===i);s.classList.toggle('done',k<i)});bk.hidden=i===0;nx.textContent=i===panes.length-1?'Submit for verification':'Continue';er.textContent='';if(i===3)preview();window.scrollTo({top:f.closest('.card').offsetTop-90,behavior:'smooth'})}
+function ok(){const p=panes[i];let good=true,first=null;p.querySelectorAll('[required]').forEach(el=>{let v=el.value.trim();let bad=!v||(el.type==='email'&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v))||(el.name==='year_established'&&!/^(19|20)\d\d$/.test(v));el.classList.toggle('bad',bad);if(bad){good=false;first=first||el}});p.querySelectorAll('[data-req]').forEach(fs=>{if(!fs.querySelector('input:checked')){good=false;first=first||fs.querySelector('input')}});if(i===3&&!(f.a1.checked&&f.a2.checked)){good=false;er.textContent='Please tick both boxes to submit.';return false}if(i===2){let miss=false;['cover','lic'].forEach(id=>{const x=document.getElementById(id),d=x.closest('.drop');if(!x.files[0]){d.classList.add('bad');miss=true}});if(miss){er.textContent=busy?'Still preparing your photos, one moment.':'Please add your cover photo and trade licence copy.';if(!good)er.textContent='Please complete the highlighted fields and uploads.';return false}let t=0;f.querySelectorAll('input[type=file]').forEach(x=>{if(x.files[0])t+=x.files[0].size});if(t>8e6){er.textContent='Your files are over 8 MB in total. Please upload a smaller licence file.';return false}}if(!good){er.textContent='Please complete the highlighted fields.';if(first&&first.focus)first.focus()}return good}
+function reviewOld(){const g=n=>[...f.querySelectorAll(`[name="${n}"]`)].filter(x=>x.type!=='checkbox'||x.checked).map(x=>x.value).join(', ')||'—';document.getElementById('review').innerHTML=[['Studio',g('company_name')],['Contact',g('full_name')+' · '+g('phone')],['Services',g('services')],['Areas',g('areas')],['Trade licence',g('licence_number')+' · '+g('licence_authority')]].map(([a,v])=>`<div><b>${a}</b>${v.replace(/</g,'&lt;')}</div>`).join('')}
+
+let busy=0;const urls={};
+function shrink(file){return new Promise(res=>{if(!file.type.startsWith('image/')||file.size<700e3)return res(file);const im=new Image();im.onload=()=>{const k=Math.min(1,2000/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);c.toBlob(b=>res(b&&b.size<file.size?new File([b],file.name.replace(/\.\w+$/,'')+'.jpg',{type:'image/jpeg'}):file),'image/jpeg',.85)};im.onerror=()=>res(file);im.src=URL.createObjectURL(file)})}
+document.querySelectorAll('.drop input[type=file]').forEach(inp=>inp.addEventListener('change',async()=>{const d=inp.closest('.drop'),pv=d.querySelector('.pv');d.classList.remove('bad');let fl=inp.files[0];if(!fl){d.classList.remove('has');return}
+ busy++;try{const sm=await shrink(fl);if(sm!==fl){const dt=new DataTransfer();dt.items.add(sm);inp.files=dt.files;fl=sm}}catch(e){}busy--;
+ const isImg=fl.type.startsWith('image/');pv.className='pv'+(isImg?'':' doc');
+ if(isImg){urls[inp.id]=URL.createObjectURL(fl);pv.style.backgroundImage=`url(${urls[inp.id]})`;if(inp.id==='logo')pv.style.backgroundSize='contain'}else{pv.style.backgroundImage='';}
+ pv.innerHTML=(isImg?'':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>')+`<span class="fn"><b></b><span>Replace</span></span>`;pv.querySelector('.fn b').textContent=fl.name;d.classList.add('has');er.textContent=''}));
+function preview(){const v=n=>(f.querySelector(`[name="${n}"]`)||{}).value||'';const all=n=>[...f.querySelectorAll(`[name="${n}"]:checked`)].map(x=>x.value);
+ const name=v('display_name').trim()||v('company_name').trim()||'Your studio';document.getElementById('pName').textContent=name;
+ document.getElementById('pMeta').textContent=[v('city'),v('country')].filter(Boolean).join(', ')+(all('areas').length?' · Serves '+all('areas').join(', '):'');
+ const cov=document.getElementById('pCov');cov.style.backgroundImage=urls.cover?`url(${urls.cover})`:'';
+ const lg=document.getElementById('pLogo');if(urls.logo){lg.style.backgroundImage=`url(${urls.logo})`;lg.style.backgroundColor='#fff';lg.textContent=''}else{lg.style.backgroundImage='';lg.textContent=name.trim().charAt(0).toUpperCase()}
+ document.getElementById('pChips').innerHTML='';all('services').forEach(t=>{const e=document.createElement('span');e.textContent=t;document.getElementById('pChips').appendChild(e)});
+ document.getElementById('pYear').textContent=v('year_established')||'—';document.getElementById('pTeam').textContent=v('team_size')?v('team_size')+' people':'—';document.getElementById('pVal').textContent=v('project_value').replace('AED ','AED ')||'—';document.getElementById('pLic').textContent=v('licence_number')||'—';
+ upPlan()}
+function upPlan(){const p=f.querySelector('input[name=plan]:checked');document.getElementById('pPlan').textContent=p?p.value:''}
+f.querySelectorAll('input[name=plan]').forEach(r=>r.addEventListener('change',upPlan));
 f.a1=document.getElementById('a1');f.a2=document.getElementById('a2');
 f.addEventListener('input',e=>{e.target.classList&&e.target.classList.remove('bad');er.textContent=''});f.addEventListener('change',()=>{er.textContent=''});
-nx.onclick=()=>{if(!ok())return;if(i<panes.length-1){i++;show()}else{nx.disabled=true;nx.textContent='Submitting…';f.submit()}};
+nx.onclick=()=>{if(busy){er.textContent='Still preparing your photos, one moment.';return}if(!ok())return;if(i<panes.length-1){i++;show()}else{nx.disabled=true;nx.textContent='Submitting…';f.submit()}};
 bk.onclick=()=>{if(i>0){i--;show()}};
 f.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName!=='TEXTAREA'){e.preventDefault();nx.click()}});
 })();
