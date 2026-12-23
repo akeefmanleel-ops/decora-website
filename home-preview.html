@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Decora · The UAE's marketplace for interiors</title>
+<title>Decora · Hire interior designers you can trust in the UAE</title>
 <meta name="description" content="Verified interior design studio on Decora: projects, services, areas covered and contact.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="favicon.png">
@@ -166,180 +166,242 @@ nav.main{gap:16px}nav.main a,.hd-r .btn{white-space:nowrap}@media(max-width:1280
 </header>
 <link rel="stylesheet" href="amwi-chat.css">
 <style>
-.hp{color:var(--ink);background:#fff}
-.hp .w{max-width:1240px;margin:0 auto;padding:0 32px}
-.hp h2{font-family:var(--serif);font-weight:500;font-size:clamp(26px,2.3vw,34px);line-height:1.15;margin:8px 0 10px;color:var(--ink)}
+.hp{color:var(--ink);background:#fff;font-family:var(--sans)}
+.hp .w{max-width:1260px;margin:0 auto;padding:0 32px}
+.hp h2{font-family:var(--serif);font-weight:500;font-size:clamp(28px,2.5vw,38px);line-height:1.14;margin:8px 0 12px;color:var(--ink);letter-spacing:-.005em}
 .hp .ey{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--m)}
-.hp .lede{color:var(--mute);font-size:16px;line-height:1.6;margin:0;max-width:640px}
-.hp section{padding:72px 0}
-.hp .grey{background:#F4F4F2}
-.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:26px}
-.sh a.more{color:var(--m);font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap}
-.sh a.more:after{content:" →"}
-.b{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;border-radius:10px;padding:15px 24px;text-decoration:none;border:1.5px solid var(--m);cursor:pointer;transition:.15s}
-.b.p{background:var(--m);color:#fff}.b.p:hover{background:#3E0F1E}
-.b.o{background:#fff;color:var(--m)}.b.o:hover{background:#FDF8F9}
-.b.l{background:#fff;color:var(--m);border-color:#fff}.b.ow{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
+.hp .lede{color:#6b6064;font-size:16.5px;line-height:1.65;margin:0;max-width:640px}
+.hp section{padding:84px 0}
+.hp .grey{background:#F5F4F2}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:30px}
+.lk{color:var(--m);font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+.lk:after{content:"→";transition:.2s}.lk:hover:after{transform:translateX(4px)}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;border-radius:12px;padding:15px 24px;text-decoration:none;border:1.5px solid var(--m);cursor:pointer;transition:.18s;white-space:nowrap}
+.b.p{background:var(--m);color:#fff}.b.p:hover{background:#3E0F1E;transform:translateY(-1px);box-shadow:0 10px 24px rgba(92,26,46,.25)}
+.b.o{background:#fff;color:var(--m)}.b.o:hover{background:#FBF6F7}
+.b.w2{background:#fff;color:var(--m);border-color:#fff}.b.gh{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.45)}
+.vt{width:16px;height:16px;flex-shrink:0}
 
-/* hero */
-.hero2{background:#F4F4F2;padding:46px 0 56px!important;overflow:hidden}
-.hero2 .w{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
-.hero2 h1{font-family:var(--serif);font-weight:500;font-size:clamp(32px,3.1vw,46px);line-height:1.12;margin:12px 0 14px;color:var(--ink)}
-.hero2 h1 span{color:var(--m)}
-.hero2 .lede{font-size:16.5px;margin-bottom:24px}
-.tabs{display:flex;gap:4px}
-.tabs button{font:inherit;font-size:13.5px;font-weight:700;border:0;background:transparent;color:var(--mute);padding:10px 16px;border-radius:10px 10px 0 0;cursor:pointer}
-.tabs button.on{background:#fff;color:var(--m)}
-.srch{display:flex;background:#fff;border-radius:0 14px 14px 14px;padding:8px;box-shadow:0 18px 40px rgba(43,27,32,.08);border:1px solid #E6E6E3}
-.srch label{flex:1;display:flex;align-items:center;gap:9px;padding:0 12px;min-width:0}.srch label+label{border-left:1px solid #EAEAE7;flex:.55}
-.srch svg{width:18px;height:18px;color:var(--mute);flex-shrink:0}
-.srch input,.srch select{border:0;outline:none;font:inherit;font-size:15px;width:100%;padding:13px 0;background:none;color:var(--ink);min-width:0}
-.srch button{font:inherit;font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;background:var(--m);color:#fff;border:0;border-radius:10px;padding:0 26px;cursor:pointer}
-.pop{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px;font-size:13px;color:var(--mute)}
-.pop a{border:1px solid #DADAD7;background:#fff;border-radius:18px;padding:6px 12px;color:var(--ink);text-decoration:none;font-weight:600}
-.pop a:hover{border-color:var(--m);color:var(--m)}
-.alt2{display:flex;gap:18px;margin-top:22px;flex-wrap:wrap;font-size:14px}
-.alt2 a{color:var(--m);font-weight:700;text-decoration:none;display:flex;align-items:center;gap:7px}
-.alt2 a i{width:28px;height:28px;border-radius:50%;background:#fff;display:grid;place-items:center;border:1px solid #E1E1DE;font-style:normal}
-.col{position:relative;height:500px}
-.col .ph{position:absolute;border-radius:20px;background:#ddd center/cover;box-shadow:0 24px 50px rgba(43,27,32,.16)}
-.col .p1{left:0;top:0;width:58%;height:72%}
-.col .p2{right:0;top:9%;width:38%;height:44%}
-.col .p3{right:4%;bottom:0;width:50%;height:40%}
-.fc2{position:absolute;background:#fff;border-radius:14px;box-shadow:0 18px 40px rgba(43,27,32,.18);padding:12px 14px;font-size:13px;display:flex;gap:10px;align-items:center;animation:fl 6s ease-in-out infinite}
-.fc2 b{display:block;font-size:13.5px}.fc2 small{color:var(--mute);font-size:12px}
-.fc2 .ic{width:36px;height:36px;border-radius:50%;background:#F4F4F2 center/cover;flex-shrink:0;display:grid;place-items:center}
-.fc2.a{left:-18px;bottom:18%}.fc2.b2{right:-10px;top:-2%;animation-delay:-2s}.fc2.c{left:30%;bottom:-14px;animation-delay:-4s}
-@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
-.vt{width:16px;height:16px;vertical-align:-3px}
+/* HERO */
+.hx{position:relative;min-height:640px;display:flex;align-items:center;color:#fff;overflow:hidden;padding:90px 0 150px!important;background:#1d0f13}
+.hx .sl{position:absolute;inset:0}
+.hx .sl i{position:absolute;inset:0;background:center/cover;opacity:0;transform:scale(1.08);transition:opacity 1.6s ease,transform 9s linear}
+.hx .sl i.on{opacity:1;transform:scale(1)}
+.hx:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(22,9,13,.86) 0%,rgba(22,9,13,.62) 45%,rgba(22,9,13,.25) 100%),linear-gradient(0deg,rgba(22,9,13,.7) 0%,rgba(22,9,13,0) 40%)}
+.hx .w{position:relative;z-index:2;width:100%}
+.hx .in{max-width:720px}
+.hx .tag{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(6px);border-radius:30px;padding:7px 14px;font-size:13px;font-weight:600}
+.hx .tag b{background:#E8C77A;color:#2B1B20;border-radius:20px;padding:2px 8px;font-size:11px;letter-spacing:.06em}
+.hx h1{font-family:var(--serif);font-weight:500;font-size:clamp(34px,3.6vw,52px);line-height:1.1;margin:18px 0 14px;color:#fff;letter-spacing:-.01em}
+.hx p.s{font-size:17.5px;line-height:1.6;color:rgba(255,255,255,.86);margin:0 0 26px;max-width:600px}
+.tb{display:flex;gap:4px}
+.tb button{font:inherit;font-size:14px;font-weight:700;border:0;background:rgba(255,255,255,.14);color:#fff;padding:11px 18px;border-radius:12px 12px 0 0;cursor:pointer;backdrop-filter:blur(6px)}
+.tb button.on{background:#fff;color:var(--m)}
+.sx{display:flex;background:#fff;border-radius:0 16px 16px 16px;padding:8px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.sx label{flex:1;display:flex;align-items:center;gap:10px;padding:0 14px;min-width:0}.sx label+label{border-left:1px solid #EAEAE7;flex:.5}
+.sx svg{width:19px;height:19px;color:#8b8085;flex-shrink:0}
+.sx input,.sx select{border:0;outline:none;font:inherit;font-size:16px;width:100%;padding:15px 0;background:none;color:var(--ink);min-width:0}
+.sx button{font:inherit;font-weight:700;font-size:13.5px;letter-spacing:.08em;text-transform:uppercase;background:var(--m);color:#fff;border:0;border-radius:12px;padding:0 30px;cursor:pointer;display:flex;align-items:center;gap:8px}
+.sx button:hover{background:#3E0F1E}
+.pp{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px;font-size:13.5px;color:rgba(255,255,255,.75)}
+.pp a{border:1px solid rgba(255,255,255,.35);border-radius:20px;padding:6px 13px;color:#fff;text-decoration:none;font-weight:600;transition:.15s}
+.pp a:hover{background:#fff;color:var(--m)}
+.hx .side{position:absolute;right:32px;bottom:150px;z-index:2;display:flex;flex-direction:column;gap:10px;width:290px}
+.gl{background:rgba(255,255,255,.95);color:var(--ink);border-radius:16px;padding:13px 15px;display:flex;gap:12px;align-items:center;box-shadow:0 16px 40px rgba(0,0,0,.28);font-size:13px;animation:fl 7s ease-in-out infinite}
+.gl:nth-child(2){animation-delay:-2.3s;margin-left:30px}.gl:nth-child(3){animation-delay:-4.6s}
+.gl .ic{width:40px;height:40px;border-radius:50%;background:#F4F4F2 center/cover;flex-shrink:0;display:grid;place-items:center;font-weight:800}
+.gl b{display:flex;align-items:center;gap:5px;font-size:14px}.gl small{color:#7a7075;font-size:12px}
+@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.hx .dots{position:absolute;left:32px;bottom:118px;z-index:2;display:flex;gap:6px}
+.hx .dots i{width:22px;height:3px;border-radius:2px;background:rgba(255,255,255,.35)}.hx .dots i.on{background:#fff}
 
-/* trust strip */
-.ts{background:#2B1B20;color:#EFEBE2;padding:18px 0!important}
-.ts .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-.ts div{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600}
-.ts i{width:30px;height:30px;border-radius:50%;background:rgba(232,199,122,.15);display:grid;place-items:center;color:#E8C77A;font-style:normal;font-size:14px}
+/* category rail overlapping hero */
+.rail{position:relative;z-index:3;margin-top:-96px;padding:0!important}
+.rl{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.rc{background:#fff;border-radius:18px;overflow:hidden;text-decoration:none;color:var(--ink);box-shadow:0 18px 44px rgba(43,27,32,.14);transition:.2s;display:block}
+.rc:hover{transform:translateY(-4px);box-shadow:0 24px 54px rgba(43,27,32,.2)}
+.rc i{display:block;height:118px;background:#ddd center/cover}
+.rc div{padding:12px 14px 14px}.rc b{display:block;font-size:14.5px;line-height:1.25}.rc small{font-size:12px;color:#7a7075}
 
-/* categories */
-.cats2{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.ct{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:4/3.3;text-decoration:none;color:#fff;display:block;background:#ddd center/cover;transition:.2s}
-.ct:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(20,8,12,.82))}
-.ct:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(0,0,0,.14)}
-.ct div{position:absolute;left:16px;right:16px;bottom:14px;z-index:1}
-.ct b{display:block;font-size:17px}.ct small{font-size:12.5px;opacity:.85}
-.ct em{position:absolute;top:12px;left:12px;z-index:1;font-style:normal;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:rgba(255,255,255,.92);color:var(--ink);border-radius:7px;padding:4px 8px}
+/* problem */
+.pr{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:34px}
+.pb{border-radius:22px;padding:34px;position:relative;overflow:hidden}
+.pb.h{background:#fff;border:1px solid #E8E6E3}.pb.d{background:#2B1B20;color:#EFEBE2}
+.pb .who{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.pb .who img{width:52px;height:52px;border-radius:14px;object-fit:cover}
+.pb .who b{display:block;font-size:13px;letter-spacing:.14em;text-transform:uppercase}.pb.h .who b{color:var(--m)}.pb.d .who b{color:#E8C77A}
+.pb h3{font-family:var(--serif);font-weight:500;font-size:26px;line-height:1.2;margin:0 0 18px}
+.pb.d h3{color:#fff}
+.pb ul{list-style:none;padding:0;margin:0 0 22px;display:flex;flex-direction:column;gap:12px}
+.pb li{display:flex;gap:12px;font-size:15px;line-height:1.5}
+.pb li .x{width:22px;height:22px;border-radius:50%;flex-shrink:0;display:grid;place-items:center;font-size:12px;font-weight:800;margin-top:1px}
+.pb.h li .x{background:#FBECEC;color:#b3261e}.pb.d li .x{background:rgba(255,255,255,.1);color:#ff9a8f}
+.pb .fix{border-top:1px solid #EEE;padding-top:18px;display:flex;gap:12px;align-items:flex-start;font-size:15px;line-height:1.5}
+.pb.d .fix{border-color:rgba(255,255,255,.15)}
+.pb .fix i{width:26px;height:26px;border-radius:50%;background:#1e9b55;color:#fff;font-style:normal;display:grid;place-items:center;font-weight:800;flex-shrink:0}
+.pb .fix b{display:block}
+.pb .cta{margin-top:22px}
 
-/* RFQ */
-.rfq{background:linear-gradient(120deg,#5C1A2E,#3E0F1E);border-radius:24px;color:#fff;display:grid;grid-template-columns:1fr 1fr;overflow:hidden}
-.rfq .tx{padding:44px 46px}
-.rfq h2{color:#fff}
-.rfq .lede{color:rgba(255,255,255,.82)}
-.rfq ol{list-style:none;padding:0;margin:24px 0 0;display:flex;flex-direction:column;gap:14px}
-.rfq li{display:flex;gap:14px;align-items:flex-start;font-size:15px;line-height:1.45}
-.rfq li i{width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.14);display:grid;place-items:center;font-style:normal;font-weight:800;flex-shrink:0}
-.rfq li small{display:block;opacity:.7;font-size:13px}
-.rfq form{background:#fff;color:var(--ink);margin:26px;border-radius:18px;padding:26px}
-.rfq form h3{margin:0 0 4px;font-size:19px}.rfq form p{margin:0 0 16px;color:var(--mute);font-size:13.5px}
-.sp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
-.sp label{position:relative;cursor:pointer}.sp input{position:absolute;opacity:0}
-.sp span{display:flex;flex-direction:column;align-items:center;gap:6px;border:1.5px solid #E1E1DE;border-radius:12px;padding:12px 6px;font-size:13px;font-weight:600;text-align:center}
-.sp svg{width:26px;height:26px}
-.sp input:checked+span{border-color:var(--m);background:#FDF8F9;box-shadow:0 0 0 3px rgba(92,26,46,.1)}
-.rfq select{width:100%;font:inherit;font-size:15px;padding:13px;border:1.5px solid #DADAD7;border-radius:12px;margin-bottom:12px;background:#fff;color:var(--ink)}
-.rfq form .b{width:100%}
-.rfq .fine{font-size:12.5px;color:var(--mute);text-align:center;margin:10px 0 0}
+/* filter chips */
+.fc{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.fc button{font:inherit;font-size:14px;font-weight:600;border:1.5px solid #DCDAD6;background:#fff;color:var(--ink);border-radius:24px;padding:9px 16px;cursor:pointer}
+.fc button.on{background:var(--ink);border-color:var(--ink);color:#fff}
 
-/* strips */
-.hs2{overflow:hidden;margin:0 -32px;padding:4px 32px 10px}
-.hs2 .tr{display:flex;gap:16px;width:max-content}
-.sc{width:290px;flex-shrink:0;background:#fff;border:1px solid #E6E6E3;border-radius:18px;overflow:hidden;text-decoration:none;color:var(--ink);transition:.2s}
-.sc:hover{box-shadow:0 16px 34px rgba(0,0,0,.08);transform:translateY(-2px)}
-.sc .cv{height:160px;background:#ddd center/cover;position:relative}
-.sc .cv em{position:absolute;top:10px;left:10px;font-style:normal;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-radius:6px;padding:4px 8px;background:#2B1B20;color:#E8C77A}
-.sc .bd{padding:14px 16px 16px}.sc b{display:flex;align-items:center;gap:6px;font-size:15.5px}
-.sc .m2{font-size:12.5px;color:var(--mute);margin:4px 0 8px}
-.sc .r{display:flex;justify-content:space-between;font-size:13px;border-top:1px solid #F0F0EE;padding-top:10px}
-.sc .r .st{color:#B8860B;font-weight:700}
-.pc2{width:230px;flex-shrink:0;background:#fff;border:1px solid #E6E6E3;border-radius:18px;overflow:hidden;text-decoration:none;color:var(--ink);transition:.2s}
-.pc2:hover{box-shadow:0 16px 34px rgba(0,0,0,.08);transform:translateY(-2px)}
-.pc2 .cv{height:130px;background:#ddd center/cover}
-.pc2 .bd{padding:0 14px 14px;margin-top:-30px;position:relative}
-.pc2 img{width:58px;height:58px;border-radius:50%;border:3px solid #fff;background:#F4F4F2;box-shadow:0 4px 10px rgba(0,0,0,.1)}
-.pc2 b{display:flex;align-items:center;gap:5px;font-size:15px;margin-top:4px}.pc2 small{display:block;color:var(--mute);font-size:12.5px;margin:2px 0 8px;line-height:1.35}
-.pc2 .r{display:flex;justify-content:space-between;font-size:13px}.pc2 .r .st{color:#B8860B;font-weight:700}
-.sm{font-size:12px;color:#8b8580;margin-top:6px}
+/* studio cards */
+.sg{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.st{background:#fff;border:1px solid #E8E6E3;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:.22s;min-width:0}
+.st:hover{box-shadow:0 22px 50px rgba(43,27,32,.12);transform:translateY(-3px)}
+.mo{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:3px;height:210px;position:relative}
+.mo i{background:#ddd center/cover;display:block}.mo i:first-child{grid-row:1/3}
+.mo .tg{position:absolute;top:12px;left:12px;font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;border-radius:7px;padding:5px 9px;background:#2B1B20;color:#E8C77A}
+.mo .tg.f{background:#E8C77A;color:#2B1B20}
+.mo .hv{position:absolute;top:10px;right:10px;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.95);display:grid;place-items:center;cursor:pointer}
+.mo .hv svg{width:18px;height:18px}.mo .hv.on svg{fill:#5C1A2E}
+.st .bd{padding:0 20px 20px;flex:1;display:flex;flex-direction:column}
+.st .lg{width:58px;height:58px;border-radius:14px;border:3px solid #fff;margin-top:-29px;position:relative;z-index:1;box-shadow:0 6px 16px rgba(0,0,0,.12);display:grid;place-items:center;color:#fff;font-family:var(--serif);font-size:22px;background:#2B1B20 center/cover}
+.st h3{display:flex;align-items:center;gap:7px;font-size:18px;margin:10px 0 2px}
+.st .ty{font-size:13.5px;color:#7a7075;margin-bottom:10px}
+.st .rw{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:#5f5559;margin-bottom:12px}
+.st .rw .sr{color:#B8860B;font-weight:800}.st .rw .sr em{font-style:normal;color:#7a7075;font-weight:500}
+.st .rw span{display:flex;align-items:center;gap:5px}.st .rw svg{width:14px;height:14px;color:#9a8f94}
+.st .hd{font-size:14px;line-height:1.5;color:#4a3f43;margin:0 0 12px}
+.st .ch{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}.st .ch span{font-size:12px;font-weight:600;background:#F5F4F2;border-radius:8px;padding:5px 9px}
+.st .ft{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #F0EEEB;padding-top:14px;margin-top:auto}
+.st .ft small{display:block;font-size:11.5px;color:#8b8085}.st .ft b{font-size:17px}
+.st .ft .re{font-size:12.5px;color:#1e7a46;font-weight:700;display:flex;align-items:center;gap:6px}.st .ft .re i{width:8px;height:8px;border-radius:50%;background:#1e9b55}
+.st .bt{display:grid;grid-template-columns:1fr 1.3fr;gap:8px;margin-top:14px}
+.st .bt a{text-align:center;text-decoration:none;font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;border-radius:11px;padding:13px 6px;border:1.5px solid var(--m)}
+.st .bt .a{color:var(--m)}.st .bt .q{background:var(--m);color:#fff}.st .bt .q:hover{background:#3E0F1E}
+.smp{font-size:12px;color:#9a8f94;margin-top:14px}
+
+/* designer cards */
+.dg{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.dc{background:#fff;border:1px solid #E8E6E3;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:.22s;min-width:0}
+.dc:hover{box-shadow:0 22px 50px rgba(43,27,32,.12);transform:translateY(-3px)}
+.dc .cv{height:180px;background:#ddd center/cover;position:relative}
+.dc .cv .tg{position:absolute;top:10px;left:10px;font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border-radius:7px;padding:5px 8px;background:#fff;color:var(--ink)}
+.dc .cv .pr2{position:absolute;right:10px;bottom:10px;background:rgba(20,8,12,.78);color:#fff;font-size:12px;font-weight:700;border-radius:8px;padding:5px 9px}
+.dc .bd{padding:14px 16px 16px;flex:1;display:flex;flex-direction:column}
+.dc .me{display:flex;gap:10px;align-items:center}
+.dc .me img{width:44px;height:44px;border-radius:50%;background:#F4F4F2}
+.dc .me b{display:flex;align-items:center;gap:5px;font-size:15px}.dc .me small{display:block;font-size:12px;color:#7a7075}
+.dc p{font-size:13.5px;line-height:1.45;color:#4a3f43;margin:10px 0}
+.dc .rw{display:flex;justify-content:space-between;font-size:13px;margin-bottom:10px}.dc .rw .sr{color:#B8860B;font-weight:800}.dc .rw .sr em{font-style:normal;color:#7a7075;font-weight:500}
+.dc .av{font-size:12px;font-weight:700;color:#1e7a46;display:flex;align-items:center;gap:6px;margin-bottom:12px}.dc .av i{width:8px;height:8px;border-radius:50%;background:#1e9b55}.dc .av.w{color:#9a6b00}.dc .av.w i{background:#E0A100}
+.dc .ft{margin-top:auto;display:flex;justify-content:space-between;align-items:center;border-top:1px solid #F0EEEB;padding-top:12px}
+.dc .ft small{display:block;font-size:11px;color:#8b8085}.dc .ft b{font-size:16px}
+.dc .ft a{font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;background:var(--m);color:#fff;border-radius:10px;padding:11px 12px}
+
+/* gallery */
+.gal{columns:4;column-gap:14px}
+.gi{break-inside:avoid;margin-bottom:14px;position:relative;border-radius:16px;overflow:hidden;display:block;text-decoration:none}
+.gi img{width:100%;display:block;transition:transform .5s}
+.gi:hover img{transform:scale(1.04)}
+.gi .ov{position:absolute;inset:auto 0 0 0;padding:40px 14px 12px;background:linear-gradient(0deg,rgba(20,8,12,.85),rgba(20,8,12,0));color:#fff;opacity:0;transition:.25s}
+.gi:hover .ov{opacity:1}
+.gi .ov b{display:block;font-size:14px}.gi .ov small{font-size:12px;opacity:.85}
+
+/* how */
+.hw{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:30px}
+.hs{background:#fff;border:1px solid #E8E6E3;border-radius:22px;overflow:hidden}
+.hs .vis{height:200px;background:#F5F4F2;padding:22px;position:relative;overflow:hidden}
+.hs .tx{padding:22px 24px 26px}.hs .n{font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--m)}
+.hs b{display:block;font-size:18px;margin:6px 0 6px}.hs p{margin:0;color:#6b6064;font-size:14.5px;line-height:1.55}
+.mini{background:#fff;border-radius:14px;box-shadow:0 10px 24px rgba(43,27,32,.1);padding:12px 14px;font-size:12.5px}
+.mini .r{display:flex;gap:8px;flex-wrap:wrap}.mini .r span{border:1.5px solid #E1E1DE;border-radius:9px;padding:6px 9px;font-weight:600}.mini .r span.on{border-color:var(--m);background:#FDF8F9;color:var(--m)}
+.mini .bar2{height:8px;background:#F0EEEB;border-radius:5px;margin-top:10px}.mini .bar2 i{display:block;height:100%;width:66%;background:var(--m);border-radius:5px}
+.mm{display:flex;flex-direction:column;gap:8px}
+.mm .p{display:flex;align-items:center;gap:10px;background:#fff;border-radius:12px;padding:9px 12px;box-shadow:0 8px 20px rgba(43,27,32,.08);font-size:12.5px}
+.mm .p img,.mm .p i{width:32px;height:32px;border-radius:9px;background:#ddd center/cover;flex-shrink:0}
+.mm .p b{display:block;font-size:13px}.mm .p em{margin-left:auto;font-style:normal;font-weight:800;color:var(--m)}
+.cmp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.cmp div{background:#fff;border-radius:12px;padding:10px;box-shadow:0 8px 20px rgba(43,27,32,.08);font-size:11.5px;text-align:center}
+.cmp div i{display:block;height:46px;border-radius:8px;background:#ddd center/cover;margin-bottom:6px}
+.cmp b{display:block;font-size:13px;color:var(--m)}
+.cmp .win{outline:2px solid var(--m)}
+
+/* PRO */
+.pro{background:#1E1014;color:#EFEBE2;position:relative;overflow:hidden}
+.pro:before{content:"";position:absolute;right:-200px;top:-200px;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(92,26,46,.55),rgba(92,26,46,0) 70%)}
+.pro .w{position:relative;display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:center}
+.pro h2{color:#fff}.pro .lede{color:rgba(239,235,226,.78)}
+.pro .ey{color:#E8C77A}
+.path{display:flex;flex-direction:column;gap:0;margin:28px 0 28px;position:relative}
+.path div{display:flex;gap:16px;padding:0 0 22px;position:relative}
+.path div:not(:last-child):after{content:"";position:absolute;left:19px;top:42px;bottom:4px;width:2px;background:rgba(232,199,122,.3)}
+.path i{width:40px;height:40px;border-radius:50%;background:#E8C77A;color:#2B1B20;font-style:normal;font-weight:800;display:grid;place-items:center;flex-shrink:0}
+.path b{display:block;font-size:16.5px;color:#fff;margin-top:2px}.path small{font-size:14px;color:rgba(239,235,226,.72);line-height:1.5}
+.path .tm{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:rgba(255,255,255,.1);border-radius:6px;padding:2px 7px;margin-left:8px;color:#E8C77A;vertical-align:2px}
+.prc{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.prc .pz{font-size:14px;color:rgba(239,235,226,.8)}.prc .pz b{display:block;font-size:22px;color:#fff}
+.dash{background:#fff;color:var(--ink);border-radius:22px;box-shadow:0 40px 90px rgba(0,0,0,.45);overflow:hidden}
+.dash .tp{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid #F0EEEB}
+.dash .tp img{width:34px;height:34px;border-radius:9px;object-fit:cover}
+.dash .tp b{font-size:14px;display:flex;align-items:center;gap:5px}.dash .tp small{display:block;font-size:11.5px;color:#7a7075}
+.dash .tp .on{margin-left:auto;font-size:11px;font-weight:800;color:#1e7a46;background:#EAF6EE;border-radius:20px;padding:4px 10px}
+.dash .kp{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid #F0EEEB}
+.dash .kp div{padding:14px 18px}.dash .kp div+div{border-left:1px solid #F0EEEB}
+.dash .kp small{font-size:11px;color:#7a7075;text-transform:uppercase;letter-spacing:.08em;font-weight:700}.dash .kp b{display:block;font-size:24px;margin-top:2px}
+.dash .kp em{font-style:normal;font-size:11.5px;color:#1e7a46;font-weight:700}
+.dash .ch2{display:flex;align-items:flex-end;gap:6px;height:96px;padding:14px 18px 0}
+.dash .ch2 i{flex:1;background:#EFE7E9;border-radius:5px 5px 0 0}.dash .ch2 i.h{background:var(--m)}
+.dash .ls{padding:10px 18px 18px}
+.dash .ls h4{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#7a7075;margin:8px 0 10px}
+.ld{display:flex;align-items:center;gap:12px;border:1px solid #EEEBE8;border-radius:14px;padding:11px 12px;margin-bottom:8px;animation:pop .6s both}
+.ld:nth-child(3){animation-delay:.2s}.ld:nth-child(4){animation-delay:.4s}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.ld i{width:40px;height:40px;border-radius:10px;background:#ddd center/cover;flex-shrink:0}
+.ld b{display:block;font-size:13.5px}.ld small{font-size:12px;color:#7a7075}
+.ld .nw{margin-left:auto;text-align:right;font-size:12px;font-weight:800;color:var(--m)}.ld .nw span{display:block;font-size:10.5px;color:#1e7a46;background:#EAF6EE;border-radius:5px;padding:2px 6px;margin-top:3px;font-weight:800;letter-spacing:.04em}
+.roi{margin-top:16px;font-size:13.5px;color:rgba(239,235,226,.7)}
+
+/* compare */
+.cmpT{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid #E8E6E3;border-radius:20px;overflow:hidden;margin-top:28px;font-size:15px}
+.cmpT th,.cmpT td{padding:16px 20px;text-align:center;border-bottom:1px solid #F0EEEB}
+.cmpT th:first-child,.cmpT td:first-child{text-align:left;font-weight:600}
+.cmpT thead th{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#7a7075;background:#FAF9F8}
+.cmpT thead th.dx{background:var(--m);color:#fff}
+.cmpT td.dx{background:#FDF8F9;font-weight:700;color:var(--m)}
+.cmpT tr:last-child td{border-bottom:0}
+.y{color:#1e7a46;font-weight:800}.n{color:#b3261e;font-weight:800}.mz{color:#9a6b00}
 
 /* amwi */
-.amw{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
-.amw ul{list-style:none;padding:0;margin:22px 0 26px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.amw li{display:flex;gap:10px;align-items:center;font-size:14.5px;font-weight:600}
-.amw li img{width:46px;height:46px;border-radius:12px;background:#F4F4F2;padding:4px;box-sizing:border-box}
-.mock{position:relative;background:#fff;border-radius:22px;box-shadow:0 26px 60px rgba(43,27,32,.14);border:1px solid #ECECEA;overflow:hidden}
-.mock .top{display:flex;gap:6px;padding:12px 16px;border-bottom:1px solid #F0F0EE}.mock .top i{width:10px;height:10px;border-radius:50%;background:#E4E4E1}
-.mock .in{display:grid;grid-template-columns:1.2fr 1fr}
-.mock .pic{background:url(k1-3.jpg) center/cover;min-height:330px}
-.mock .chat{padding:16px;display:flex;flex-direction:column;gap:10px;background:#FAFAF9}
-.mock .bub{font-size:13px;line-height:1.45;border-radius:14px;padding:10px 12px;max-width:92%}
-.mock .bub.a{background:#fff;border:1px solid #ECECEA;align-self:flex-start}.mock .bub.u{background:#5C1A2E;color:#fff;align-self:flex-end}
-.mock .av{display:flex;align-items:center;gap:8px;font-weight:700;font-size:13px}.mock .av img{width:30px;height:30px;border-radius:50%}
-.mock .est{background:#2B1B20;color:#fff;border-radius:14px;padding:12px;font-size:12px}.mock .est b{display:block;font-size:20px;margin-top:2px}
-
-/* rooms */
-.rooms{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:200px 200px;gap:14px}
-.rm{position:relative;border-radius:18px;overflow:hidden;background:#ddd center/cover;color:#fff;text-decoration:none}
-.rm:first-child{grid-row:1/3}
-.rm:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 50%,rgba(20,8,12,.75))}
-.rm span{position:absolute;left:16px;bottom:14px;z-index:1;font-weight:700;font-size:16px}.rm span small{display:block;font-weight:500;font-size:12.5px;opacity:.85}
-
-/* split */
-.sw{display:inline-flex;background:#ECECEA;border-radius:12px;padding:4px;margin-bottom:26px}
-.sw button{font:inherit;font-weight:700;font-size:14px;border:0;background:transparent;border-radius:9px;padding:11px 20px;cursor:pointer;color:var(--mute)}
-.sw button.on{background:#fff;color:var(--m);box-shadow:0 2px 8px rgba(0,0,0,.06)}
-.hw{display:none;grid-template-columns:repeat(4,1fr);gap:16px}.hw.on{display:grid}
-.hw div{background:#fff;border:1px solid #E6E6E3;border-radius:18px;padding:22px;position:relative}
-.hw img{width:58px;height:58px;border-radius:14px;background:#F4F4F2;padding:5px;box-sizing:border-box;margin-bottom:12px}
-.hw .n{position:absolute;top:18px;right:20px;font-family:var(--serif);font-size:30px;color:#E6E1DC}
-.hw b{display:block;font-size:16px;margin-bottom:6px}.hw p{margin:0;color:var(--mute);font-size:14px;line-height:1.55}
-.hwc{margin-top:22px;display:flex;gap:12px;flex-wrap:wrap}
-
-/* why */
-.why2{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.why2 div{border-radius:18px;padding:24px;background:#F4F4F2}
-.why2 svg{width:34px;height:34px;margin-bottom:12px}
-.why2 b{display:block;font-size:16px;margin-bottom:6px}.why2 p{margin:0;color:var(--mute);font-size:14px;line-height:1.55}
-.why2 .soon{font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:#E8C77A;color:#2B1B20;border-radius:6px;padding:3px 7px;margin-left:6px;vertical-align:2px}
-.nums2{display:grid;grid-template-columns:repeat(4,1fr);margin-top:34px;border-top:1px solid #ECECEA;padding-top:30px}
-.nums2 div{text-align:center}.nums2 b{display:block;font-family:var(--serif);font-size:clamp(28px,2.6vw,38px);font-weight:500;color:var(--m)}.nums2 span{font-size:13.5px;color:var(--mute)}
-
-/* pro */
-.pro2{display:grid;grid-template-columns:1.1fr 1fr;background:#2B1B20;border-radius:24px;overflow:hidden;color:#EFEBE2}
-.pro2 .tx{padding:46px}
-.pro2 h2{color:#fff}.pro2 .lede{color:rgba(239,235,226,.8)}
-.pro2 ul{list-style:none;padding:0;margin:22px 0 26px;display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;font-size:14.5px}
-.pro2 li:before{content:"✓  ";color:#E8C77A;font-weight:800}
-.pro2 .bar{background:rgba(255,255,255,.08);border-radius:12px;padding:14px 16px;margin-bottom:22px;font-size:13.5px}
-.pro2 .bar i{display:block;height:6px;border-radius:4px;background:rgba(255,255,255,.15);margin-top:8px;overflow:hidden}.pro2 .bar i b{display:block;height:100%;width:6%;background:#E8C77A}
-.pro2 .im{position:relative;background:url(pro-studio.webp) center/cover}
-.pro2 .fd{position:absolute;left:24px;right:24px;bottom:24px;background:#fff;color:var(--ink);border-radius:16px;padding:14px;display:flex;gap:12px;align-items:center}
-.pro2 .fd .ph{width:54px;height:54px;border-radius:50%;background:url(rizwan.webp) center/cover;flex-shrink:0}
-.pro2 .fd small{display:block;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--m)}
-.pro2 .fd b{display:flex;align-items:center;gap:6px;font-size:15px}.pro2 .fd span{font-size:12.5px;color:var(--mute)}
+.am{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.am ul{list-style:none;padding:0;margin:22px 0 26px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.am li{display:flex;gap:10px;align-items:center;font-size:14.5px;font-weight:600}
+.am li img{width:46px;height:46px;border-radius:12px;background:#F5F4F2;padding:4px;box-sizing:border-box}
+.mk{background:#fff;border-radius:22px;box-shadow:0 30px 70px rgba(43,27,32,.16);border:1px solid #ECEAE7;overflow:hidden}
+.mk .tp{display:flex;gap:6px;padding:12px 16px;border-bottom:1px solid #F0EEEB}.mk .tp i{width:10px;height:10px;border-radius:50%;background:#E4E2DF}
+.mk .in{display:grid;grid-template-columns:1.15fr 1fr}
+.mk .pic{background:url(k1-3.jpg) center/cover;min-height:340px}
+.mk .chat{padding:16px;display:flex;flex-direction:column;gap:10px;background:#FAF9F8}
+.mk .bub{font-size:13px;line-height:1.45;border-radius:14px;padding:10px 12px;max-width:92%}
+.mk .bub.a{background:#fff;border:1px solid #ECEAE7;align-self:flex-start}.mk .bub.u{background:#5C1A2E;color:#fff;align-self:flex-end}
+.mk .av{display:flex;align-items:center;gap:8px;font-weight:700;font-size:13px}.mk .av img{width:30px;height:30px;border-radius:50%}
+.mk .est{background:#2B1B20;color:#fff;border-radius:14px;padding:12px;font-size:12px}.mk .est b{display:block;font-size:20px;margin-top:2px}
 
 /* faq */
-.faq2{max-width:860px;margin:0 auto}
-.faq2 details{border-bottom:1px solid #E6E6E3;padding:18px 4px}
-.faq2 summary{cursor:pointer;font-weight:700;font-size:16px;list-style:none;display:flex;justify-content:space-between;gap:20px}
-.faq2 summary:after{content:"+";color:var(--m);font-size:22px;line-height:1}.faq2 details[open] summary:after{content:"−"}
-.faq2 p{color:var(--mute);line-height:1.65;margin:10px 0 0;font-size:15px}
+.fq{display:grid;grid-template-columns:1fr 1.6fr;gap:50px}
+.fq details{border-bottom:1px solid #E3E1DE;padding:18px 2px}
+.fq summary{cursor:pointer;font-weight:700;font-size:16px;list-style:none;display:flex;justify-content:space-between;gap:20px}
+.fq summary::-webkit-details-marker{display:none}
+.fq summary:after{content:"+";color:var(--m);font-size:22px;line-height:1}.fq details[open] summary:after{content:"−"}
+.fq p{color:#6b6064;line-height:1.65;margin:10px 0 0;font-size:15px}
 
-/* talk */
-.talk{display:flex;justify-content:space-between;align-items:center;gap:24px;background:#F4F4F2;border-radius:22px;padding:30px 36px}
-.talk .p{display:flex;gap:16px;align-items:center}.talk .p img{width:64px;height:64px;border-radius:50%}
-.talk b{display:block;font-size:19px}.talk span{color:var(--mute);font-size:14.5px}
-.talk .bt{display:flex;gap:10px;flex-wrap:wrap}
+/* final */
+.fin{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.fin a{position:relative;border-radius:24px;overflow:hidden;min-height:280px;display:flex;flex-direction:column;justify-content:flex-end;padding:32px;color:#fff;text-decoration:none;background:#2B1B20 center/cover}
+.fin a:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(20,8,12,.9),rgba(20,8,12,.25))}
+.fin a>*{position:relative}
+.fin small{font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#E8C77A}
+.fin b{font-family:var(--serif);font-weight:500;font-size:30px;line-height:1.15;margin:8px 0 10px}
+.fin span{font-size:15px;opacity:.85;margin-bottom:18px;max-width:420px}
+.fin em{font-style:normal;display:inline-flex;align-self:flex-start;background:#fff;color:var(--m);font-weight:800;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;border-radius:11px;padding:13px 20px}
 
 /* footer */
-.ft2{background:#2B1B20;color:#EFEBE2;padding:56px 0 26px}.ft2 .w{max-width:1240px;margin:0 auto;padding:0 32px}
-.ft2 .g{display:grid;grid-template-columns:1.4fr repeat(4,1fr);gap:30px}
+.ft2{background:#1E1014;color:#EFEBE2;padding:60px 0 26px}
+.ft2 .w{max-width:1260px;margin:0 auto;padding:0 32px}
+.ft2 .g{display:grid;grid-template-columns:1.5fr repeat(4,1fr);gap:30px}
 .ft2 img{height:40px}.ft2 p{opacity:.7;font-size:14px;line-height:1.6;margin:14px 0}
 .ft2 h4{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#E8C77A;margin:6px 0 14px}
 .ft2 a{display:block;color:#EFEBE2;opacity:.8;text-decoration:none;font-size:14px;margin-bottom:10px}.ft2 a:hover{opacity:1}
@@ -348,89 +410,128 @@ nav.main{gap:16px}nav.main a,.hd-r .btn{white-space:nowrap}@media(max-width:1280
 .ft2 .bt2{display:flex;justify-content:space-between;border-top:1px solid rgba(239,235,226,.15);margin-top:36px;padding-top:20px;font-size:13px;opacity:.7;flex-wrap:wrap;gap:10px}
 .ft2 .bt2 a{display:inline;margin:0 0 0 16px}
 
-@media(max-width:1100px){.cats2{grid-template-columns:repeat(3,1fr)}.hw.on,.why2{grid-template-columns:1fr 1fr}}
-@media(max-width:900px){.hero2 .w,.amw,.rfq,.pro2{grid-template-columns:1fr}.col{height:380px;margin-top:10px}.rooms{grid-template-columns:1fr 1fr;grid-template-rows:180px 180px 180px}.rm:first-child{grid-row:auto;grid-column:1/3}.pro2 .im{min-height:280px}.ft2 .g{grid-template-columns:1fr 1fr}.talk{flex-direction:column;align-items:flex-start}}
-@media(max-width:640px){.hp .w,.ft2 .w{padding:0 16px}.hp section{padding:50px 0}.hero2{padding:26px 0 40px!important}.srch{flex-wrap:wrap;border-radius:0 14px 14px 14px}.srch label,.srch label+label{flex:1 1 100%}.srch label+label{border-left:0;border-top:1px solid #EAEAE7}.srch button{flex:1;padding:14px}
-.col{height:300px}.fc2.a{left:0}.fc2.b2{right:0}.fc2.c{display:none}.cats2{grid-template-columns:1fr 1fr;gap:10px}.ct b{font-size:15px}.rfq .tx{padding:30px 22px}.rfq form{margin:0 14px 16px;padding:20px}
-.hs2{margin:0 -16px;padding:4px 16px 10px}.amw ul{grid-template-columns:1fr}.mock .in{grid-template-columns:1fr}.mock .pic{min-height:180px}.hw.on,.why2{grid-template-columns:1fr}.nums2{grid-template-columns:1fr 1fr;gap:20px}
-.pro2 .tx{padding:30px 22px}.pro2 ul{grid-template-columns:1fr}.sh{flex-direction:column;align-items:flex-start}.talk{padding:24px}.ft2 .g{grid-template-columns:1fr}.sw button{padding:10px 12px;font-size:13px}.tabs button{padding:9px 11px;font-size:12.5px}}
+@media(max-width:1180px){.rl{grid-template-columns:repeat(3,1fr)}.rail{margin-top:-70px}.dg{grid-template-columns:repeat(2,1fr)}.hx .side{display:none}.gal{columns:3}}
+@media(max-width:980px){.sg{grid-template-columns:1fr 1fr}.pr,.pro .w,.am,.fq,.fin{grid-template-columns:1fr}.hw{grid-template-columns:1fr}.ft2 .g{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.hp .w,.ft2 .w{padding:0 16px}.hp section{padding:56px 0}
+.hx{min-height:0;padding:44px 0 110px!important}.hx h1{font-size:31px}.hx p.s{font-size:15.5px}.hx .dots{left:16px;bottom:82px}
+.sx{flex-wrap:wrap}.sx label,.sx label+label{flex:1 1 100%}.sx label+label{border-left:0;border-top:1px solid #EAEAE7}.sx button{flex:1;padding:15px;justify-content:center}
+.tb button{padding:10px 12px;font-size:13px}
+.rail{margin-top:-64px}.rl{display:flex;overflow-x:auto;scrollbar-width:none;margin-right:-16px;padding:0 16px 14px 0}.rc{flex:0 0 150px}.rc i{height:96px}
+.sg,.dg{grid-template-columns:1fr}.pb{padding:24px}.pb h3{font-size:22px}.gal{columns:2;column-gap:10px}.gi{margin-bottom:10px}
+.sh{flex-direction:column;align-items:flex-start}.dash .kp b{font-size:19px}.am ul{grid-template-columns:1fr}.mk .in{grid-template-columns:1fr}.mk .pic{min-height:180px}
+.cmpT{font-size:13px}.cmpT th,.cmpT td{padding:11px 8px}.fin a{min-height:230px;padding:24px}.fin b{font-size:24px}.ft2 .g{grid-template-columns:1fr}}
 </style>
+
 <main class="hp">
-
-<section class="hero2"><div class="w">
- <div>
-  <div class="ey">The UAE's interiors marketplace</div>
-  <h1>Find the right <span>studio, designer or kitchen maker</span> for your home</h1>
-  <p class="lede">Compare verified interior design studios, joinery makers, architects and 3D visualisers across all seven emirates. Free quotes, real projects, zero commission.</p>
-  <div class="tabs" role="tablist"><button type="button" class="on" data-t="studios">Studios</button><button type="button" data-t="designers">Designers</button><button type="button" data-t="kitchen">Kitchens</button></div>
-  <form class="srch" id="hs">
-   <label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="hq" placeholder="Kitchen, villa interior, wardrobes…" aria-label="What do you need?"></label>
-   <label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.9-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><select id="he" aria-label="Emirate"><option value="">All emirates</option><option>Dubai</option><option>Abu Dhabi</option><option>Sharjah</option><option>Ajman</option><option>Ras Al Khaimah</option><option>Fujairah</option><option>Umm Al Quwain</option></select></label>
-   <button type="submit">Search</button>
+<section class="hx">
+ <div class="sl" id="sl"><i style="background-image:url(hero-1.jpg)" class="on"></i><i style="background-image:url(req-apartment.jpg)"></i><i style="background-image:url(k2-4.jpg)"></i><i style="background-image:url(pantry.jpg)"></i></div>
+ <div class="w"><div class="in">
+  <span class="tag"><b>NEW</b> The UAE's marketplace for interiors</span>
+  <h1>Hire an interior designer you can actually trust</h1>
+  <p class="s">Verified studios, kitchen makers and designers across the UAE, with real projects, upfront prices and reviews from confirmed hires. One brief gets you up to 5 quotes in 48 hours.</p>
+  <div class="tb" role="tablist"><button type="button" class="on" data-t="studios">Studios</button><button type="button" data-t="designers">Designers</button><button type="button" data-t="quote">Get quotes</button></div>
+  <form class="sx" id="sx">
+   <label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" placeholder="What are you planning? Kitchen, villa, wardrobes…" aria-label="What are you planning?"></label>
+   <label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.9-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><select id="e" aria-label="Emirate"><option value="">All emirates</option><option>Dubai</option><option>Abu Dhabi</option><option>Sharjah</option><option>Ajman</option><option>Ras Al Khaimah</option><option>Fujairah</option><option>Umm Al Quwain</option></select></label>
+   <button type="submit" id="sb">Search</button>
   </form>
-  <div class="pop">Popular: <a href="studios.html?q=Kitchens">Kitchens</a><a href="studios.html?q=Wardrobes">Wardrobes</a><a href="studios.html?q=Full%20home">Villa interiors</a><a href="freelancers.html?role=3D%20visualiser">3D renders</a><a href="studios.html?q=Fit-out">Office fit-out</a></div>
-  <div class="alt2"><a href="request-quote.html"><i>✦</i>Get free quotes in 48 hours</a><a href="design-my-kitchen.html"><i>✎</i>Design my kitchen with Amwi</a></div>
+  <div class="pp">Popular: <a href="studios.html?q=Kitchens">Kitchens</a><a href="studios.html?q=Wardrobes">Wardrobes</a><a href="studios.html?q=Full%20home">Villa interiors</a><a href="freelancers.html?role=3D%20visualiser">3D renders</a><a href="freelancers.html?role=Architect">Architects</a></div>
+ </div></div>
+ <div class="side" aria-hidden="true">
+  <div class="gl"><span class="ic" style="background:#EAF6EE;color:#1e7a46">3</span><span><b>3 quotes received</b><small>Kitchen · Dubai Hills · 2 hours ago</small></span></div>
+  <div class="gl"><span class="ic" style="background-image:url(royalfinish-logo.webp);background-color:#fff"></span><span><b>Royalfinish Interiors <svg class="vt" viewBox="0 0 24 24"><path d="M12 2l2.4 1.8 3-.2.9 2.9 2.5 1.7-1 2.8 1 2.8-2.5 1.7-.9 2.9-3-.2L12 22l-2.4-1.8-3 .2-.9-2.9-2.5-1.7 1-2.8-1-2.8 2.5-1.7.9-2.9 3 .2z" fill="#1D72D8"/><path d="M8 12l3 3 5-6" stroke="#fff" stroke-width="2.2" fill="none"/></svg></b><small>Licence checked · Founding studio</small></span></div>
+  <div class="gl"><span class="ic" style="background-image:url(amwal-ai-lg.webp)"></span><span><b>Amwi, AI designer</b><small>"Your L-kitchen fits a 90 cm hob."</small></span></div>
  </div>
- <div class="col" aria-hidden="true">
-  <div class="ph p1" style="background-image:url(hero-1.jpg)"></div><div class="ph p2" style="background-image:url(req-apartment.jpg)"></div><div class="ph p3" style="background-image:url(pantry.jpg)"></div>
-  <div class="fc2 a"><span class="ic" style="background-image:url(royalfinish-logo.webp);background-color:#fff"></span><span><b>Royalfinish Interiors <svg class="vt" viewBox="0 0 24 24"><path d="M12 2l2.4 1.8 3-.2.9 2.9 2.5 1.7-1 2.8 1 2.8-2.5 1.7-.9 2.9-3-.2L12 22l-2.4-1.8-3 .2-.9-2.9-2.5-1.7 1-2.8-1-2.8 2.5-1.7.9-2.9 3 .2z" fill="#1D72D8"/><path d="M8 12l3 3 5-6" stroke="#fff" stroke-width="2.2" fill="none"/></svg></b><small>Founding studio · Verified</small></span></div>
-  <div class="fc2 b2"><span class="ic" style="background:#EAF6EE;color:#1e7a46;font-weight:800">3</span><span><b>3 quotes received</b><small>Kitchen · Dubai Hills</small></span></div>
-  <div class="fc2 c"><span class="ic" style="background-image:url(amwal-ai-lg.webp)"></span><span><b>Amwi</b><small>"Your L-kitchen fits a 90 cm hob."</small></span></div>
- </div>
-</div></section>
+ <div class="dots" id="dots"><i class="on"></i><i></i><i></i><i></i></div>
+</section>
 
-<section class="ts"><div class="w">
- <div><i>✓</i>Trade licence checked</div><div><i>✓</i>Real, verified projects</div><div><i>✓</i>Reviews from confirmed hires</div><div><i>✓</i>Zero commission</div><div><i>✓</i>All 7 emirates</div>
-</div></section>
+<section class="rail"><div class="w"><div class="rl" id="rail"></div></div></section>
 
 <section><div class="w">
- <div class="sh"><div><div class="ey">Browse by category</div><h2>Every professional your home needs</h2><p class="lede">From a single wardrobe to a full villa, find specialists who have done it before.</p></div><a class="more" href="studios.html">Explore all studios</a></div>
- <div class="cats2" id="cats2"></div>
-</div></section>
-
-<section class="grey"><div class="w">
- <div class="rfq">
-  <div class="tx">
-   <div class="ey" style="color:#E8C77A">Request for quotes</div>
-   <h2>One brief. Up to 5 quotes from verified pros, in 48 hours.</h2>
-   <p class="lede">Tell us about your space once. Decora matches you with studios and designers by style, budget and emirate.</p>
-   <ol><li><i>1</i><span>Describe your space<small>Room, size, budget and style. Takes 2 minutes.</small></span></li><li><i>2</i><span>We match you with up to 5 pros<small>Only verified studios that fit your project.</small></span></li><li><i>3</i><span>Compare and choose<small>Quotes, portfolios and reviews side by side. No obligation.</small></span></li></ol>
+ <div class="ey">Why Decora exists</div>
+ <h2>Finding the right designer shouldn't be a gamble. Finding clients shouldn't depend on luck.</h2>
+ <p class="lede">Interiors in the UAE run on word of mouth and Instagram. Homeowners can't tell who to trust, and good studios can't reach the clients looking for them. Decora fixes both sides.</p>
+ <div class="pr">
+  <div class="pb h">
+   <div class="who"><img src="req-apartment.jpg" alt=""><span><b>If you're a homeowner</b></span></div>
+   <h3>"Who do I trust with my home and my money?"</h3>
+   <ul><li><span class="x">✕</span>You can't check a licence, or whether the photos are really theirs</li><li><span class="x">✕</span>Prices are a mystery until after the site visit</li><li><span class="x">✕</span>You chase five companies on WhatsApp for one quote</li><li><span class="x">✕</span>Reviews are from friends, not real clients</li></ul>
+   <div class="fix"><i>✓</i><span><b>On Decora</b>Every pro is licence-checked, prices start upfront, and one brief brings up to 5 quotes you can compare side by side.</span></div>
+   <div class="cta"><a class="b p" href="request-quote.html">Get free quotes</a></div>
   </div>
-  <form id="rq">
-   <h3>Start your free request</h3><p>Free for homeowners · No obligation</p>
-   <div class="sp">
-    <label><input type="radio" name="sp" value="Apartment" checked><span><svg viewBox="0 0 32 32" fill="none" stroke="#5C1A2E" stroke-width="2"><rect x="7" y="4" width="18" height="24" rx="1.5"/><path d="M11 9h3M18 9h3M11 14h3M18 14h3M14 28v-4h4v4"/></svg>Apartment</span></label>
-    <label><input type="radio" name="sp" value="Villa or townhouse"><span><svg viewBox="0 0 32 32" fill="none" stroke="#5C1A2E" stroke-width="2"><path d="M4 15L16 5l12 10v13H4z"/><path d="M13 28v-7h6v7"/></svg>Villa</span></label>
-    <label><input type="radio" name="sp" value="Office"><span><svg viewBox="0 0 32 32" fill="none" stroke="#5C1A2E" stroke-width="2"><rect x="4" y="9" width="24" height="17" rx="2"/><path d="M12 9V6h8v3M4 16h24"/></svg>Office or shop</span></label>
-   </div>
-   <select id="rn" aria-label="What do you need?"><option value="Kitchen">I need a kitchen</option><option value="Wardrobes">I need wardrobes</option><option value="Full interior">Full interior design</option><option value="Design and 3D only">Design and 3D only</option><option value="Architecture">An architect</option></select>
-   <button class="b p" type="submit">Get my free quotes</button>
-   <p class="fine">Takes 2 minutes · Replies on WhatsApp</p>
-  </form>
+  <div class="pb d">
+   <div class="who"><img src="pro-joinery.webp" alt=""><span><b>If you're a designer or studio</b></span></div>
+   <h3>"Where is my next project coming from?"</h3>
+   <ul><li><span class="x">✕</span>Your pipeline depends on referrals that come and go</li><li><span class="x">✕</span>Instagram gets likes, not serious enquiries with a budget</li><li><span class="x">✕</span>Ads are expensive and bring tyre-kickers</li><li><span class="x">✕</span>Great work, but no easy way to prove you're legitimate</li></ul>
+   <div class="fix"><i>✓</i><span><b>On Decora</b>A verified storefront that sells for you, and homeowners' briefs with budget, size and timing, delivered straight to your WhatsApp.</span></div>
+   <div class="cta"><a class="b w2" href="join.html?pro=1">Get clients on Decora</a></div>
+  </div>
  </div>
 </div></section>
 
+<section class="grey"><div class="w">
+ <div class="sh"><div><div class="ey">Top-rated studios</div><h2>Verified studios homeowners are hiring</h2><p class="lede">Licence checked, real projects, upfront starting prices. Request a quote straight from the card.</p></div><a class="lk" href="studios.html">Explore all studios</a></div>
+ <div class="fc" id="sf"><button class="on" data-f="">All</button><button data-f="Kitchens">Kitchens</button><button data-f="Full home">Full home</button><button data-f="Wardrobes">Wardrobes</button><button data-f="Kitchen and joinery maker">Joinery makers</button></div>
+ <div class="sg" id="sg"></div>
+ <p class="smp">Sample listings illustrate how studio cards will look at launch.</p>
+</div></section>
+
 <section><div class="w">
- <div class="sh"><div><div class="ey">Featured studios</div><h2>Verified studios homeowners are hiring</h2></div><a class="more" href="studios.html">See all studios</a></div>
- <div class="hs2" data-auto><div class="tr" id="fs"></div></div>
- <p class="sm">Sample listings shown to illustrate the directory.</p>
+ <div class="sh"><div><div class="ey">Independent talent</div><h2>Designers, architects and 3D visualisers</h2><p class="lede">Fixed-price packages, from a single render to a full apartment. See the price before you ask.</p></div><a class="lk" href="freelancers.html">Explore all designers</a></div>
+ <div class="dg" id="dg"></div>
+ <p class="smp">Sample profiles illustrate how designer cards will look at launch.</p>
 </div></section>
 
 <section class="grey"><div class="w">
- <div class="sh"><div><div class="ey">Independent talent</div><h2>Designers, architects and 3D visualisers</h2><p class="lede">Hire by the hour or by fixed-price package, from a single render to a full apartment.</p></div><a class="more" href="freelancers.html">Explore designers</a></div>
- <div class="hs2" data-auto data-rev><div class="tr" id="fp"></div></div>
- <p class="sm">Sample profiles shown to illustrate the directory.</p>
+ <div class="sh"><div><div class="ey">Fresh work</div><h2>Real projects by Decora professionals</h2></div><a class="lk" href="studio-projects.html">Browse all projects</a></div>
+ <div class="gal" id="gal"></div>
+ <p class="smp">Project photos by Decora; studio names are sample listings.</p>
 </div></section>
 
-<section><div class="w amw">
+<section><div class="w">
+ <div style="text-align:center;max-width:720px;margin:0 auto"><div class="ey">How it works for homeowners</div><h2>From idea to the right team in three steps</h2><p class="lede" style="margin:0 auto">No calling around. No guessing. Free, with no obligation.</p></div>
+ <div class="hw">
+  <div class="hs"><div class="vis"><div class="mini"><b style="display:block;margin-bottom:8px">What are you designing?</b><div class="r"><span class="on">Kitchen</span><span>Wardrobes</span><span>Full home</span></div><div class="bar2"><i></i></div><div style="margin-top:10px;color:#7a7075">Dubai Hills · AED 50k – 150k · Within 1 month</div></div></div><div class="tx"><span class="n">STEP 1</span><b>Describe your space once</b><p>Room, size, style and budget in 2 minutes. Or design your kitchen with Amwi first.</p></div></div>
+  <div class="hs"><div class="vis"><div class="mm"><div class="p"><i style="background-image:url(hero-1.jpg)"></i><span><b>Atelier Noor</b>★ 4.9 · Al Quoz</span><em>Matched</em></div><div class="p"><i style="background-image:url(pantry.jpg)"></i><span><b>Oak &amp; Stone</b>★ 4.8 · Sharjah</span><em>Matched</em></div><div class="p"><i style="background-image:url(req-apartment.jpg)"></i><span><b>Casa Forma</b>★ 4.8 · Business Bay</span><em>Matched</em></div></div></div><div class="tx"><span class="n">STEP 2</span><b>Get matched with up to 5 pros</b><p>Only verified studios that fit your style, budget and emirate. They reply on WhatsApp, usually within 48 hours.</p></div></div>
+  <div class="hs"><div class="vis"><div class="cmp"><div><i style="background-image:url(hero-1.jpg)"></i>Atelier Noor<b>AED 58k</b></div><div class="win"><i style="background-image:url(pantry.jpg)"></i>Oak &amp; Stone<b>AED 52k</b></div><div><i style="background-image:url(req-apartment.jpg)"></i>Casa Forma<b>AED 64k</b></div></div></div><div class="tx"><span class="n">STEP 3</span><b>Compare and hire with confidence</b><p>Quotes, portfolios and reviews side by side. Visit the showroom, then decide. No commission, ever.</p></div></div>
+ </div>
+ <div style="text-align:center;margin-top:30px"><a class="b p" href="request-quote.html">Start my free brief</a></div>
+</div></section>
+
+<section class="pro" id="pros"><div class="w">
+ <div>
+  <div class="ey">For interior designers, studios and joinery makers</div>
+  <h2>Stop waiting for referrals. Get clients on Decora.</h2>
+  <p class="lede">Homeowners across the UAE come to Decora ready to start, with a budget, a size and a timeline. Your storefront shows them your work, and their briefs come straight to you.</p>
+  <div class="path">
+   <div><i>1</i><span><b>Create your free profile <span class="tm">10 min</span></b><small>Add your projects, services, areas and starting price.</small></span></div>
+   <div><i>2</i><span><b>Get verified <span class="tm">1 working day</span></b><small>Upload your trade licence. You get the Verified badge and go live in search.</small></span></div>
+   <div><i>3</i><span><b>Receive leads on WhatsApp <span class="tm">Ongoing</span></b><small>Matched briefs with budget, size and timing. You quote, you win, you keep 100%.</small></span></div>
+  </div>
+  <div class="prc"><a class="b w2" href="join.html?pro=1">Create my free profile</a><a class="b gh" href="pricing.html">See plans</a><span class="pz"><b>From AED 149/month</b>Founding price · 0% commission</span></div>
+  <p class="roi">One kitchen project is worth more than 10 years of a Listed plan. Founding members get 3 months free.</p>
+ </div>
+ <div class="dash" aria-hidden="true">
+  <div class="tp"><img src="royalfinish-logo.webp" alt=""><span><b>Your studio dashboard <svg class="vt" viewBox="0 0 24 24"><path d="M12 2l2.4 1.8 3-.2.9 2.9 2.5 1.7-1 2.8 1 2.8-2.5 1.7-.9 2.9-3-.2L12 22l-2.4-1.8-3 .2-.9-2.9-2.5-1.7 1-2.8-1-2.8 2.5-1.7.9-2.9 3 .2z" fill="#1D72D8"/><path d="M8 12l3 3 5-6" stroke="#fff" stroke-width="2.2" fill="none"/></svg></b><small>Preview of what pros see</small></span><span class="on">● Live</span></div>
+  <div class="kp"><div><small>Profile views</small><b>1,284</b><em>+38% this week</em></div><div><small>Quote requests</small><b>14</b><em>+5 this week</em></div><div><small>Pipeline</small><b>AED 640k</b><em>Open briefs</em></div></div>
+  <div class="ch2"><i style="height:30%"></i><i style="height:42%"></i><i style="height:38%"></i><i style="height:55%"></i><i style="height:50%"></i><i style="height:68%"></i><i class="h" style="height:92%"></i></div>
+  <div class="ls"><h4>New leads</h4>
+   <div class="ld"><i style="background-image:url(k1-1.jpg)"></i><span><b>Kitchen renovation</b><small>Dubai Hills · Villa · Within 1 month</small></span><span class="nw">AED 60–80k<span>NEW</span></span></div>
+   <div class="ld"><i style="background-image:url(fridgewall.jpg)"></i><span><b>Wardrobes, 3 bedrooms</b><small>JVC · Apartment · 1 – 3 months</small></span><span class="nw">AED 25–40k<span>NEW</span></span></div>
+   <div class="ld"><i style="background-image:url(req-villa.jpg)"></i><span><b>Full villa interior</b><small>Arabian Ranches · 3 – 6 months</small></span><span class="nw">AED 300k+<span>NEW</span></span></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="grey"><div class="w am">
  <div>
   <div class="ey">Meet Amwi, your AI kitchen designer</div>
   <h2>Design and price your kitchen in 5 minutes</h2>
-  <p class="lede">Upload a floor plan or enter your sizes. Amwi suggests the layout, finishes and appliances, then gives you an estimate a studio can build from.</p>
+  <p class="lede">Upload a floor plan or enter your sizes. Amwi suggests the layout, finishes and appliances, then gives you an estimate that verified studios can quote against.</p>
   <ul><li><img src="i-space.webp" alt="">Reads your floor plan</li><li><img src="i-cabinets.webp" alt="">Plans the layout</li><li><img src="b-3d.webp" alt="">Finishes and colours</li><li><img src="i-estimate.webp" alt="">Instant estimate</li></ul>
   <a class="b p" href="design-my-kitchen.html">Design my kitchen</a>
  </div>
- <div class="mock" aria-hidden="true"><div class="top"><i></i><i></i><i></i></div><div class="in"><div class="pic"></div><div class="chat">
+ <div class="mk" aria-hidden="true"><div class="tp"><i></i><i></i><i></i></div><div class="in"><div class="pic"></div><div class="chat">
   <div class="av"><img src="amwal-ai-lg.webp" alt="">Amwi</div>
   <div class="bub a">I read your plan: an L-shape, 3.2 m by 2.4 m. Shall I put the sink under the window?</div>
   <div class="bub u">Yes, and add a tall pantry</div>
@@ -439,76 +540,38 @@ nav.main{gap:16px}nav.main a,.hd-r .btn{white-space:nowrap}@media(max-width:1280
  </div></div></div>
 </div></section>
 
-<section class="grey"><div class="w">
- <div class="sh"><div><div class="ey">Get inspired</div><h2>Ideas for every room</h2></div><a class="more" href="studio-projects.html">Browse projects</a></div>
- <div class="rooms">
-  <a class="rm" href="studios.html?q=Kitchens" style="background-image:url(k1-3.jpg)"><span>Kitchens<small>Handleless, walnut, island</small></span></a>
-  <a class="rm" href="studios.html?q=Full%20home" style="background-image:url(req-apartment.jpg)"><span>Living rooms<small>Apartments and villas</small></span></a>
-  <a class="rm" href="studios.html?q=Wardrobes" style="background-image:url(fridgewall.jpg)"><span>Wardrobes and storage</span></a>
-  <a class="rm" href="studios.html?q=Bathrooms" style="background-image:url(req-bath.jpg)"><span>Bathrooms</span></a>
-  <a class="rm" href="studios.html?q=Kitchens" style="background-image:url(k2-4.jpg)"><span>Galley kitchens</span></a>
- </div>
-</div></section>
-
 <section><div class="w">
- <div class="ey">How Decora works</div><h2>Simple for homeowners. Powerful for professionals.</h2>
- <div class="sw" role="tablist" style="margin-top:14px"><button type="button" class="on" data-w="h">For homeowners</button><button type="button" data-w="p">For professionals</button></div>
- <div class="hw on" data-w="h">
-  <div><span class="n">01</span><img src="b-team.webp" alt=""><b>Tell us your project</b><p>Send one brief, or design your kitchen with Amwi first.</p></div>
-  <div><span class="n">02</span><img src="b-drawings.webp" alt=""><b>Get matched</b><p>Up to 5 verified studios or designers that fit your style and budget.</p></div>
-  <div><span class="n">03</span><img src="b-3d.webp" alt=""><b>Compare side by side</b><p>Quotes, real projects and reviews from confirmed hires.</p></div>
-  <div><span class="n">04</span><img src="b-time.webp" alt=""><b>Hire with confidence</b><p>Chat on WhatsApp, visit the studio, and decide. Free, no commission.</p></div>
- </div>
- <div class="hw" data-w="p">
-  <div><span class="n">01</span><img src="b-team.webp" alt=""><b>Create your storefront</b><p>Projects, services, team, reviews and a verified badge.</p></div>
-  <div><span class="n">02</span><img src="b-drawings.webp" alt=""><b>Get verified</b><p>Upload your trade licence. Reviewed within 1 working day.</p></div>
-  <div><span class="n">03</span><img src="b-time.webp" alt=""><b>Receive quote requests</b><p>Homeowners' briefs arrive on WhatsApp, matched to what you do.</p></div>
-  <div><span class="n">04</span><img src="b-3d.webp" alt=""><b>Win projects, keep 100%</b><p>A simple monthly plan. Zero commission on every hire.</p></div>
- </div>
- <div class="hwc" id="hwc"><a class="b p" href="request-quote.html">Get free quotes</a><a class="b o" href="join.html">Create a free account</a></div>
+ <div style="text-align:center"><div class="ey">Decora vs the usual way</div><h2>Why homeowners and pros switch to Decora</h2></div>
+ <table class="cmpT">
+  <thead><tr><th></th><th class="dx">Decora</th><th>Instagram and referrals</th><th>Classified ads</th></tr></thead>
+  <tbody>
+   <tr><td>Trade licence checked</td><td class="dx">✓ Always</td><td class="n">✕</td><td class="n">✕</td></tr>
+   <tr><td>Real projects you can verify</td><td class="dx">✓</td><td class="mz">Sometimes</td><td class="n">✕</td></tr>
+   <tr><td>Starting prices upfront</td><td class="dx">✓</td><td class="n">✕</td><td class="mz">Sometimes</td></tr>
+   <tr><td>Up to 5 quotes from one brief</td><td class="dx">✓ In 48 hours</td><td class="n">✕</td><td class="n">✕</td></tr>
+   <tr><td>Reviews only from confirmed hires</td><td class="dx">✓</td><td class="n">✕</td><td class="n">✕</td></tr>
+   <tr><td>AI kitchen design and estimate</td><td class="dx">✓ Free</td><td class="n">✕</td><td class="n">✕</td></tr>
+   <tr><td>Commission on the project</td><td class="dx">0%</td><td>0%</td><td>0%</td></tr>
+  </tbody>
+ </table>
 </div></section>
 
-<section class="grey"><div class="w">
- <div class="ey">Why Decora</div><h2>Built on trust, from the first click</h2>
- <div class="why2" style="margin-top:22px">
-  <div><svg viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z" fill="#5C1A2E"/><path d="M8 12l3 3 5-6" stroke="#fff" stroke-width="2" fill="none"/></svg><b>Verified by Decora</b><p>Every pro's trade licence, ownership and projects are checked before they're listed.</p></div>
-  <div><svg viewBox="0 0 24 24" fill="none" stroke="#5C1A2E" stroke-width="2"><rect x="3" y="4" width="7" height="16" rx="1.5"/><rect x="14" y="4" width="7" height="16" rx="1.5"/></svg><b>Compare before you commit</b><p>See portfolios, prices and reviews side by side, on one page.</p></div>
-  <div><svg viewBox="0 0 24 24" fill="none" stroke="#5C1A2E" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></svg><b>Zero commission</b><p>Homeowners never pay to use Decora. Pros keep 100% of what they earn.</p></div>
-  <div><svg viewBox="0 0 24 24" fill="none" stroke="#5C1A2E" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><b>Decora Assurance<span class="soon">Soon</span></b><p>Optional protected payments and milestone checks for bigger projects.</p></div>
- </div>
- <div class="nums2"><div><b>7</b><span>Emirates covered</span></div><div><b>48 hrs</b><span>To your first quotes</span></div><div><b>0%</b><span>Commission, always</span></div><div><b>Free</b><span>For homeowners</span></div></div>
-</div></section>
-
-<section><div class="w">
- <div class="pro2">
-  <div class="tx">
-   <div class="ey" style="color:#E8C77A">For studios, joinery makers and designers</div>
-   <h2>Grow your business with Decora Pro</h2>
-   <p class="lede">Reach homeowners across the UAE who are ready to start, with a storefront that sells your work for you.</p>
-   <ul><li>Your own verified storefront</li><li>Quote requests on WhatsApp</li><li>Featured in search and the homepage</li><li>Zero commission on hires</li><li>Amwi answers clients for you</li><li>Founding members: 3 months free</li></ul>
-   <div class="bar"><b id="fsl">49 of 50</b> founding places left<i><b></b></i></div>
-   <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="b l" href="join.html?pro=1">Join as a professional</a><a class="b ow" href="pricing.html">See plans</a></div>
-  </div>
-  <div class="im"><div class="fd"><span class="ph"></span><span><small>Founding studio</small><b>Rizwan · Royalfinish Interiors <svg class="vt" viewBox="0 0 24 24"><path d="M12 2l2.4 1.8 3-.2.9 2.9 2.5 1.7-1 2.8 1 2.8-2.5 1.7-.9 2.9-3-.2L12 22l-2.4-1.8-3 .2-.9-2.9-2.5-1.7 1-2.8-1-2.8 2.5-1.7.9-2.9 3 .2z" fill="#1D72D8"/><path d="M8 12l3 3 5-6" stroke="#fff" stroke-width="2.2" fill="none"/></svg></b><span>Kitchens and interiors · Bangalore and Bhatkal</span></span></div></div>
- </div>
-</div></section>
-
-<section class="grey"><div class="w">
- <div style="text-align:center;margin-bottom:24px"><div class="ey">Questions</div><h2>Good questions, clear answers</h2></div>
- <div class="faq2">
-  <details open><summary>What is Decora?</summary><p>Decora is the UAE's marketplace for interiors. Homeowners and businesses find, compare and hire verified interior design studios, kitchen and joinery makers, interior designers, architects and 3D visualisers, all in one place.</p></details>
-  <details><summary>Is it free for homeowners?</summary><p>Yes. Searching, sending a brief, getting quotes and designing your kitchen with Amwi are all free. Decora takes no commission from you or the professional.</p></details>
+<section class="grey"><div class="w fq">
+ <div><div class="ey">Questions</div><h2>Good questions, clear answers</h2><p class="lede">Still unsure? Our team replies on WhatsApp, usually within an hour.</p><div style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap"><a class="b p" href="https://wa.me/971502933886?text=Hi%20Decora" target="_blank" rel="noopener">Chat on WhatsApp</a></div></div>
+ <div>
+  <details open><summary>Is Decora free for homeowners?</summary><p>Yes. Searching, sending a brief, getting quotes and designing your kitchen with Amwi are all free. Decora takes no commission from you or the professional.</p></details>
   <details><summary>How do you verify professionals?</summary><p>We check each professional's trade licence, confirm the owner, and review real projects before they get the Verified badge. Reviews can only come from confirmed hires.</p></details>
   <details><summary>How fast will I get quotes?</summary><p>Most homeowners hear back from up to 5 matched professionals within 48 hours, on WhatsApp.</p></details>
+  <details><summary>I'm a designer. How do leads reach me?</summary><p>When a homeowner's brief matches your services, area and budget, it's sent to you with their space, size, budget and timing. You reply on WhatsApp and quote directly. You keep 100% of what you earn.</p></details>
+  <details><summary>What does Decora Pro cost?</summary><p>Plans start at AED 149 a month at the founding price, with no commission on projects. Founding members get the first 3 months free. <a href="pricing.html" style="color:var(--m);font-weight:700">See plans</a>.</p></details>
   <details><summary>Can I visit a studio before hiring?</summary><p>Yes. Every studio profile shows its address, opening hours and a map, and you can book a visit directly.</p></details>
-  <details><summary>I'm a studio or designer. How do I join?</summary><p>Create a free account, choose your profession, and upload your trade licence. Founding members get 3 months free. <a href="pricing.html" style="color:var(--m);font-weight:700">See plans</a>.</p></details>
  </div>
 </div></section>
 
-<section><div class="w">
- <div class="talk"><div class="p"><img src="amwal-ai-lg.webp" alt=""><div><b>Prefer to speak with someone?</b><span>Our team replies on WhatsApp, usually within an hour.</span></div></div>
-  <div class="bt"><a class="b p" href="https://wa.me/971502933886?text=Hi%20Decora" target="_blank" rel="noopener">Chat on WhatsApp</a><a class="b o" href="index.html#contact">Book a consultation</a></div></div>
-</div></section>
+<section><div class="w"><div class="fin">
+ <a href="request-quote.html" style="background-image:url(req-villa.jpg)"><small>Planning a space?</small><b>Get up to 5 quotes from verified pros</b><span>Free for homeowners. One brief, 48 hours, no obligation.</span><em>Get free quotes</em></a>
+ <a href="join.html?pro=1" style="background-image:url(pro-studio.webp)"><small>Interior designer or studio?</small><b>Turn your work into a steady pipeline</b><span>Founding members: 3 months free, 0% commission.</span><em>Create my free profile</em></a>
+</div></div></section>
 </main>
 
 <footer class="ft2"><div class="w">
@@ -529,30 +592,45 @@ const b=document.getElementById('burger'),m=document.getElementById('mnav');if(b
 (()=>{const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const D=window.DIRECTORY||[],P=window.PROS||[];
 const tick='<svg class="vt" viewBox="0 0 24 24"><path d="M12 2l2.4 1.8 3-.2.9 2.9 2.5 1.7-1 2.8 1 2.8-2.5 1.7-.9 2.9-3-.2L12 22l-2.4-1.8-3 .2-.9-2.9-2.5-1.7 1-2.8-1-2.8 2.5-1.7.9-2.9 3 .2z" fill="#1D72D8"/><path d="M8 12l3 3 5-6" stroke="#fff" stroke-width="2.2" fill="none"/></svg>';
+const pin='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.9-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>';
+const clk='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
+// hero slideshow
+const sl=[...$('sl').children],dt=[...$('dots').children];let k=0;setInterval(()=>{sl[k].classList.remove('on');dt[k].classList.remove('on');k=(k+1)%sl.length;sl[k].classList.add('on');dt[k].classList.add('on')},5500);
 // search tabs
-let tab='studios';const PH={studios:'Kitchen, villa interior, wardrobes…',designers:'3D renders, architect, space planning…',kitchen:'L-shaped kitchen, walnut, island…'};
-document.querySelectorAll('.tabs button').forEach(x=>x.onclick=()=>{document.querySelectorAll('.tabs button').forEach(y=>y.classList.toggle('on',y===x));tab=x.dataset.t;$('hq').placeholder=PH[tab]});
-$('hs').onsubmit=e=>{e.preventDefault();const q=encodeURIComponent($('hq').value.trim()),em=$('he').value;
- if(tab==='kitchen'){location.href='design-my-kitchen.html';return}
- location.href=(tab==='designers'?'freelancers.html':'studios.html')+'?q='+q+(em?'&em='+encodeURIComponent(em):'')};
-// categories
+let tab='studios';const PH={studios:'What are you planning? Kitchen, villa, wardrobes…',designers:'3D renders, architect, space planning…',quote:'Describe your project, e.g. L-shaped kitchen'};
+document.querySelectorAll('.tb button').forEach(x=>x.onclick=()=>{document.querySelectorAll('.tb button').forEach(y=>y.classList.toggle('on',y===x));tab=x.dataset.t;$('q').placeholder=PH[tab];$('sb').textContent=tab==='quote'?'Get quotes':'Search'});
+$('sx').onsubmit=e=>{e.preventDefault();const q=$('q').value.trim(),em=$('e').value;
+ if(tab==='quote'){location.href='request-quote.html'+(q?'?need='+encodeURIComponent(q):'');return}
+ location.href=(tab==='designers'?'freelancers.html':'studios.html')+'?q='+encodeURIComponent(q)+(em?'&em='+encodeURIComponent(em):'')};
+// rail
 const cnt=t=>D.filter(d=>d.type===t).length;
-const C=[['studios.html?type=Interior%20design%20studio','pro-studio.webp','Interior design studios',cnt('Interior design studio')+' verified','Most booked'],['studios.html?type=Kitchen%20and%20joinery%20maker','pro-joinery.webp','Kitchens and joinery',cnt('Kitchen and joinery maker')+' verified',''],['freelancers.html?role=Interior%20designer','mood-1.png','Interior designers',P.filter(p=>p.role==='Interior designer').length+' verified',''],['freelancers.html?role=Architect','pro-architect.webp','Architects',P.filter(p=>p.role==='Architect').length+' verified',''],['freelancers.html?role=3D%20visualiser','hero-2.jpg','3D visualisers',P.filter(p=>p.role==='3D visualiser').length+' verified','New'],['studios.html?q=Wardrobes','fridgewall.jpg','Wardrobes and storage','From AED 8,000',''],['studios.html?q=Full%20home','req-villa.jpg','Villa interiors','From AED 80,000',''],['studios.html?q=Fit-out','k2-4.jpg','Office and retail fit-out','Commercial specialists','']];
-$('cats2').innerHTML=C.map(c=>`<a class="ct" href="${c[0]}" style="background-image:url(${c[1]})">${c[4]?`<em>${c[4]}</em>`:''}<div><b>${c[2]}</b><small>${c[3]}</small></div></a>`).join('');
-// rfq
-$('rq').onsubmit=e=>{e.preventDefault();location.href='request-quote.html?need='+encodeURIComponent($('rn').value)+'&space='+encodeURIComponent((document.querySelector('input[name=sp]:checked')||{}).value||'')};
-// featured studios
+const R=[['studios.html?type=Interior%20design%20studio','pro-studio.webp','Interior design studios',cnt('Interior design studio')+' verified'],['studios.html?q=Kitchens','k1-3.jpg','Kitchens','From AED 30,000'],['studios.html?type=Kitchen%20and%20joinery%20maker','pro-joinery.webp','Joinery and wardrobes',cnt('Kitchen and joinery maker')+' makers'],['freelancers.html?role=Interior%20designer','mood-1.png','Interior designers','From AED 120/hr'],['freelancers.html?role=Architect','pro-architect.webp','Architects',P.filter(p=>p.role==='Architect').length+' verified'],['freelancers.html?role=3D%20visualiser','hero-2.jpg','3D visualisers','Renders from AED 300']];
+$('rail').innerHTML=R.map(r=>`<a class="rc" href="${r[0]}"><i style="background-image:url(${r[1]})"></i><div><b>${r[2]}</b><small>${r[3]}</small></div></a>`).join('');
+// studios
+let saved=[];try{saved=JSON.parse(localStorage.getItem('decoraSaved')||'[]')}catch(e){}
 const TO={Premium:0,Founding:1,Pro:2,Listed:3};
-$('fs').innerHTML=D.slice().sort((a,b)=>(TO[a.tier]??4)-(TO[b.tier]??4)).slice(0,10).map(d=>`<a class="sc" href="${d.href||'studio.html?studio=sample'}"><div class="cv" style="background-image:url(${d.cover})">${d.tier==='Premium'||d.tier==='Founding'?`<em>${d.tier}</em>`:''}</div><div class="bd"><b>${esc(d.name)} ${tick}</b><div class="m2">${esc(d.type)} · ${esc(d.area||d.em)}</div><div class="r"><span class="st">★ ${d.rating?d.rating.toFixed(1):'New'} <span style="color:var(--mute);font-weight:500">${d.rev?'('+d.rev+')':''}</span></span><span>${d.from?'From AED '+d.from.toLocaleString('en'):''}</span></div></div></a>`).join('');
-$('fp').innerHTML=P.map(p=>`<a class="pc2" href="freelancer.html?p=${p.id}"><div class="cv" style="background-image:url(${p.cover})"></div><div class="bd"><img src="${p.photo}" alt=""><b>${esc(p.name)} ${tick}</b><small>${esc(p.title)}</small><div class="r"><span class="st">★ ${p.rating.toFixed(1)}</span><span>AED ${p.rate}/hr</span></div></div></a>`).join('');
-// auto scroll
-document.querySelectorAll('.hs2[data-auto]').forEach(s=>{const t=s.querySelector('.tr');t.innerHTML+=t.innerHTML;let x=0,pause=false,rev=s.hasAttribute('data-rev');
- s.addEventListener('mouseenter',()=>pause=true);s.addEventListener('mouseleave',()=>pause=false);s.addEventListener('touchstart',()=>{pause=true;setTimeout(()=>pause=false,4000)},{passive:true});
- const half=()=>t.scrollWidth/2;if(rev)x=-half()/2;
- (function f(){if(!pause){x-=rev?-0.35:0.35;if(x<=-half())x+=half();if(x>0)x-=half();t.style.transform=`translateX(${x}px)`}requestAnimationFrame(f)})()});
-// how it works switch
-document.querySelectorAll('.sw button').forEach(x=>x.onclick=()=>{document.querySelectorAll('.sw button').forEach(y=>y.classList.toggle('on',y===x));document.querySelectorAll('.hw').forEach(h=>h.classList.toggle('on',h.dataset.w===x.dataset.w));
- $('hwc').innerHTML=x.dataset.w==='h'?'<a class="b p" href="request-quote.html">Get free quotes</a><a class="b o" href="join.html">Create a free account</a>':'<a class="b p" href="join.html?pro=1">Join as a professional</a><a class="b o" href="pricing.html">See plans and pricing</a>'});
+function scard(d){const th=(d.thumbs||[]).concat([d.cover,d.cover]);const href=d.href||'studio.html?studio=sample';const yrs=d.est?(2026-d.est)+' yrs':'';
+ return `<article class="st"><div class="mo"><i style="background-image:url(${d.cover})"></i><i style="background-image:url(${th[0]})"></i><i style="background-image:url(${th[1]})"></i>${d.tier==='Premium'?'<span class="tg">Premium</span>':d.tier==='Founding'?'<span class="tg f">Founding studio</span>':''}<button type="button" class="hv${saved.includes(d.id)?' on':''}" data-id="${d.id}" aria-label="Save"><svg viewBox="0 0 24 24" fill="none" stroke="#5C1A2E" stroke-width="2"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg></button></div>
+ <div class="bd"><span class="lg" style="${d.logo?`background-image:url(${d.logo});background-color:#fff`:`background-color:${d.color||'#2B1B20'}`}">${d.logo?'':esc(d.name[0])}</span>
+ <h3>${esc(d.name)} ${tick}</h3><div class="ty">${esc(d.type)}</div>
+ <div class="rw"><span class="sr">★ ${d.rating?d.rating.toFixed(1):'New'} ${d.rev?`<em>(${d.rev} reviews)</em>`:''}</span><span>${pin}${esc(d.area||d.em)}</span>${yrs?`<span>${clk}${yrs} in business</span>`:''}</div>
+ <p class="hd">${esc(d.head||'')}</p>
+ <div class="ch">${(d.svc||[]).slice(0,3).concat((d.feat||[]).slice(0,1)).map(s=>`<span>${esc(s)}</span>`).join('')}</div>
+ <div class="ft"><div><small>Projects from</small><b>${d.from?'AED '+d.from.toLocaleString('en'):'On request'}</b></div><span class="re"><i></i>Replies in ${esc(d.reply||'a day')}</span></div>
+ <div class="bt"><a class="a" href="${href}">View profile</a><a class="q" href="request-quote.html?to=${encodeURIComponent(d.name)}">Request a quote</a></div></div></article>`}
+let sf='';const ST=['Interior design studio','Kitchen and joinery maker','Architect or architecture firm'];function drawS(){const L=D.filter(d=>ST.includes(d.type)).filter(d=>!sf||d.type===sf||(d.svc||[]).includes(sf)).sort((a,b)=>(TO[a.tier]??4)-(TO[b.tier]??4)||b.rating-a.rating).slice(0,6);$('sg').innerHTML=L.map(scard).join('');
+ $('sg').querySelectorAll('.hv').forEach(x=>x.onclick=()=>{const i=x.dataset.id;saved=saved.includes(i)?saved.filter(y=>y!==i):saved.concat(i);x.classList.toggle('on');try{localStorage.setItem('decoraSaved',JSON.stringify(saved))}catch(e){}})}
+$('sf').querySelectorAll('button').forEach(x=>x.onclick=()=>{$('sf').querySelectorAll('button').forEach(y=>y.classList.toggle('on',y===x));sf=x.dataset.f;drawS()});drawS();
+// designers
+const AV={now:['Available now',''],'2w':['Available in 2 weeks','w'],'1m':['Available next month','w']};
+$('dg').innerHTML=P.slice().sort((a,b)=>(a.tier==='Premium'?0:1)-(b.tier==='Premium'?0:1)||b.rating-a.rating).slice(0,4).map(p=>{const a=AV[p.avail]||AV.now;return `<article class="dc"><div class="cv" style="background-image:url(${p.cover})">${p.top?'<span class="tg">Top rated</span>':''}<span class="pr2">From AED ${p.from.toLocaleString('en')}</span></div>
+ <div class="bd"><div class="me"><img src="${p.photo}" alt=""><span><b>${esc(p.name)} ${tick}</b><small>${esc(p.role)} · ${esc(p.em)}</small></span></div>
+ <p>${esc(p.title)}</p><div class="rw"><span class="sr">★ ${p.rating.toFixed(1)} <em>(${p.rev})</em></span><span>${p.jobs} jobs done</span></div>
+ <div class="av ${a[1]}"><i></i>${a[0]}</div>
+ <div class="ft"><div><small>Hourly</small><b>AED ${p.rate}</b></div><a href="request-quote.html?to=${encodeURIComponent(p.name)}">Request proposal</a></div></div></article>`}).join('');
+// gallery
+const G=[['k1-3.jpg','Walnut L-kitchen','Atelier Noor Interiors'],['req-apartment.jpg','Marina apartment living room','Casa Forma Interiors'],['pantry.jpg','Sage and walnut kitchen','Oak & Stone Joinery'],['k2-4.jpg','Galley kitchen, Business Bay','Studio Linea'],['req-bath.jpg','Teal powder room','Mira Design House'],['fridgewall.jpg','Tall appliance wall','Kitchen Republic'],['hero-2.jpg','Handleless grey kitchen','Elena Petrova, 3D'],['req-villa.jpg','Villa kitchen with island','Royalfinish Interiors'],['k1-5.jpg','Integrated oven tower','Noble Spaces'],['hero-3.jpg','Breakfast nook','Atelier Noor Interiors'],['mood-1.png','Warm minimal mood board','Sara Haddad'],['k2-2.jpg','Glass-front pantry','Precision Kitchens UAE']];
+$('gal').innerHTML=G.map(g=>`<a class="gi" href="studio-projects.html"><img src="${g[0]}" alt="${esc(g[1])}" loading="lazy"><span class="ov"><b>${esc(g[1])}</b><small>by ${esc(g[2])}</small></span></a>`).join('');
 window.AMWI_HELLO="Hi, I'm Amwi. Looking for a studio, a designer, or a new kitchen? Tell me what you're planning.";
 window.AMWI_QA=['Find me a kitchen studio in Dubai','How do free quotes work?','I want to list my studio'];
 })();
