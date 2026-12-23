@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Register your studio · Decora Pro</title>
+<meta name="description" content="Register your interior design or kitchen studio on Decora. Get verified, open your storefront and receive Amwi briefs from UAE homeowners.">
+<link rel="icon" href="favicon.png">
+<style>@font-face{font-family:DecoraSans;src:url(Manrope-400.woff2) format("woff2");font-weight:400;font-display:swap}@font-face{font-family:DecoraSans;src:url(Manrope-500.woff2) format("woff2");font-weight:500;font-display:swap}@font-face{font-family:DecoraSans;src:url(Manrope-600.woff2) format("woff2");font-weight:600;font-display:swap}@font-face{font-family:DecoraSans;src:url(Manrope-700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Amwi;src:url(amwi.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:DecoraSerif;src:url(serif.woff2) format("woff2");font-weight:300 700;font-display:swap}
+
+
+
+:root{--m:#5C1A2E;--m2:#71243a;--ink:#2B1B20;--mute:#6B5558;--line:rgba(92,26,46,.14);--tint:#FBF5F6;--tint2:#F4E6E9;--rose:#B8697D;--cream:#F6EFE6;--dark:#2a1016;--ok:#2f7a4f;--warn:#a8481c;--serif:DecoraSerif,"Noto Serif",Georgia,DecoraSans,serif;--sans:DecoraSans,Arial,sans-serif;color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:var(--sans);color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased;line-height:1.6;overflow-x:clip;font-size:15px}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+.sec{padding:96px 0}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.32em;text-transform:uppercase;color:var(--m)}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:500;line-height:1.08}
+h2.title{font-size:clamp(32px,4.2vw,52px);margin-top:12px}
+.lead{font-size:15.5px;line-height:1.65;color:var(--mute);max-width:600px;margin-top:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 26px;border-radius:6px;font:600 13px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;cursor:pointer;border:1.5px solid var(--m);background:var(--m);color:#fff;transition:background .2s,transform .2s}
+.btn:hover{background:var(--m2);transform:translateY(-1px)}
+.btn.o{background:#fff;color:var(--m)}
+.btn.o:hover{background:var(--tint)}
+.btn.w{background:#fff;color:var(--m);border-color:#fff}
+.btn.gh{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
+.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+.amwi{font-family:Amwi,cursive;font-weight:400;letter-spacing:0;text-transform:none;font-size:1.75em;line-height:.9;color:var(--m)}
+.btn .amwi{color:inherit;font-size:2.1em;line-height:.6;margin-left:4px;vertical-align:-.12em}
+.drawer header .amwi{color:#fff;font-family:Amwi,cursive;font-size:36px;line-height:1;font-weight:400}
+.tipb .amwi{font-size:24px;line-height:1}
+.faq .amwi{margin-left:5px}
+.fab .amwi{font-size:1.9em;line-height:.6;vertical-align:-.1em}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* top bar + header: same as the main website */
+.topbar{background:var(--m);color:var(--cream);font-size:12.5px;letter-spacing:.08em;text-align:center;padding:9px 16px}
+.topbar a{color:#fff;font-weight:700;margin-left:8px}
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;justify-content:space-between;height:76px}
+.hd .logo img{height:64px;width:auto;margin-left:-14px}
+nav.main{display:flex;gap:28px}
+nav.main a{text-decoration:none;font-size:13px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
+nav.main a:hover,nav.main a[aria-current]{color:var(--m)}
+nav.main a[aria-current]{border-bottom:2px solid var(--m);padding-bottom:4px}
+.hd-r{display:flex;align-items:center;gap:14px}
+.hd-r .wa{width:42px;height:42px;border-radius:6px;display:grid;place-items:center;border:1px solid var(--line);color:var(--m)}
+.hd-r .wa svg{width:20px;height:20px}
+.hd-r .btn{min-height:44px;padding:0 18px;font-size:12px}
+.burger{display:none;width:42px;height:42px;border:1px solid var(--line);border-radius:6px;background:#fff;cursor:pointer;place-items:center}
+.burger span,.burger span::before,.burger span::after{display:block;width:18px;height:1.5px;background:var(--ink);position:relative;content:""}
+.burger span::before{position:absolute;top:-6px}.burger span::after{position:absolute;top:6px}
+.mnav{display:none;flex-direction:column;padding:8px 32px 24px;border-top:1px solid var(--line)}
+.mnav a{padding:14px 0;border-bottom:1px solid var(--line);text-decoration:none;font-size:14px;letter-spacing:.12em;text-transform:uppercase}
+.mnav.open{display:flex}
+@media(max-width:1100px){nav.main{display:none}.burger{display:grid}}
+@media(max-width:640px){body{font-size:14.5px}.lead{font-size:14.5px}h2.title{font-size:clamp(21px,6vw,26px)}.facts b{font-size:13.5px}.wrap{padding:0 20px}.sec{padding:72px 0}.topbar{font-size:11.5px}.hd{height:66px}.hd .logo img{height:54px;margin-left:-10px}.hd-r .btn{display:none}}
+
+/* footer: same as the main website */
+footer{background:#2a1016;color:#CDB8B0;font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding-top:30px;padding-bottom:30px}
+footer img{height:56px;width:auto}
+
+nav.main{gap:22px}nav.main a,.hd-r .btn{white-space:nowrap}@media(max-width:1280px){nav.main{display:none}.burger{display:grid}}
+/* Decora Pro mega menu */
+.dpro{position:static}
+.dpro-b{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 16px;border:1.5px solid var(--m);border-radius:8px;color:var(--m);text-decoration:none;font-family:inherit;font-weight:600;font-size:12px;line-height:1;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;background:#fff}
+.dpro-b svg{width:16px;height:16px}
+.dpro:hover .dpro-b,.dpro:focus-within .dpro-b{background:var(--m);color:#fff}
+.dpro-m{position:absolute;left:0;right:0;top:100%;background:#fff;border-top:1px solid var(--line);box-shadow:0 30px 60px rgba(42,16,22,.14);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .18s,transform .18s,visibility .18s;z-index:60}
+.dpro-m::before{content:"";position:absolute;left:0;right:0;top:-18px;height:18px}
+.dpro:hover .dpro-m,.dpro:focus-within .dpro-m{opacity:1;visibility:visible;transform:none}
+.dpro-in{max-width:1240px;margin:0 auto;padding:34px 32px 38px;display:grid;grid-template-columns:230px 1fr 300px;gap:36px;text-transform:none;letter-spacing:0}
+.dpro-cards{display:flex;flex-direction:column;gap:14px}
+.dpro-card{display:block;text-decoration:none;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#fff}
+.dpro-card i{display:block;height:110px;background:#eee center/cover}
+.dpro-card span{display:block;padding:10px 14px;font-size:13px;font-weight:600;color:var(--ink);text-align:center}
+.dpro-card:hover{border-color:var(--m)}
+.dpro-k{font-size:11.5px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--mute,#6B5558);margin-bottom:16px}
+.dpro-mid{display:grid;grid-template-columns:1fr 1fr;gap:10px 36px;align-content:start}.dpro-h{grid-column:1/3;margin:-4px 0 14px}.hd .logo{flex-shrink:0}
+.dpro-h .dpro-k{margin-bottom:6px}
+.dpro-h b{font-family:var(--serif,inherit);font-size:24px;font-weight:500;color:var(--ink)}
+.dpro-col a.it{display:block;text-decoration:none;padding:9px 10px;margin:0 -10px 4px;border-radius:8px}
+.dpro-col a.it:hover{background:var(--tint,#FBF5F6)}
+.dpro-col a.it b{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;color:var(--ink)}
+.dpro-col a.it small{display:block;font-size:13px;color:var(--mute,#6B5558);margin-top:3px;line-height:1.45}
+.dpro-soon{font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--m);background:var(--tint2,#F4E6E9);border-radius:20px;padding:3px 8px}
+.dpro-more{display:inline-flex;margin-top:8px;font-size:13.5px;font-weight:600;color:var(--m);text-decoration:none}
+.dpro-ct{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600;color:var(--ink);text-decoration:none;margin:10px 0}
+.dpro-ct svg{width:18px;height:18px;color:var(--m)}
+.dpro-side{background:var(--tint,#FBF5F6);border-radius:14px;padding:24px;display:flex;flex-direction:column}
+.dpro-side .av{width:64px;height:64px;border-radius:50%;background:#fff url(amwal-ai-lg.webp) center/cover;box-shadow:0 6px 16px rgba(92,26,46,.18)}
+.dpro-side p{font-family:var(--serif,inherit);font-size:21px;line-height:1.3;color:var(--ink);margin:16px 0 6px}
+.dpro-side small{font-size:13px;color:var(--mute,#6B5558);line-height:1.5}
+.dpro-side a{margin-top:auto;display:flex;justify-content:space-between;align-items:center;background:var(--ink,#2B1B20);color:#fff;text-decoration:none;border-radius:8px;padding:14px 18px;font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.dpro-side a:hover{background:var(--m)}
+@media(max-width:1240px){.dpro-in{grid-template-columns:1fr 280px;padding:28px 24px}.dpro-cards{display:none}}@media(max-width:860px){.dpro-m{display:none}}@media(hover:none){.dpro-m{display:none}}
+@media(max-width:640px){.dpro{display:none}}
+.dpro-side .pro{position:relative;width:96px;height:96px}.dpro-side .ph{width:96px;height:96px;border-radius:50%;background:#ddd center/cover;box-shadow:0 8px 20px rgba(92,26,46,.18)}.dpro-side .lg{position:absolute;right:-8px;bottom:-4px;width:40px;height:40px;border-radius:50%;background:#fff center/cover;border:3px solid #fff;box-shadow:0 3px 8px rgba(0,0,0,.15)}.dpro-side small b{color:var(--ink);font-weight:600}.dpro-side a.ig{margin:12px 0 20px;background:none;color:var(--m);padding:0;letter-spacing:0;text-transform:none;font-size:13.5px;display:inline-block}.dpro-side a.ig:hover{background:none;text-decoration:underline}.dpro-side .nm{display:flex;align-items:center;gap:10px;margin:16px 0 6px}.dpro-side .nm p{margin:0}.vbadge{display:inline-flex;align-items:center;gap:5px;background:var(--m);color:#fff;border-radius:20px;padding:4px 10px 4px 6px;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-family:var(--sans,inherit)}.vbadge svg{width:15px;height:15px}.dpro-side .ph-wrap .tick{position:absolute;left:-4px;top:-4px}</style>
+</head>
+<body>
+<div class="topbar">Founding studio offer · 3 months free for the first 50 UAE studios<a href="register-studio.html">Register →</a></div>
+
+<header>
+  <div class="wrap hd">
+    <a class="logo" href="index.html"><img src="logo-maroon.svg" alt="Decora Interior Design Studio"></a>
+    <nav class="main">
+      <a href="index.html#services">Services</a><a href="design-my-kitchen.html">Design my Kitchen</a><a href="index.html#projects">Projects</a><a href="index.html#process">Process</a><a href="index.html#faq">FAQs</a><a href="index.html#contact">Contact</a>
+    </nav>
+    <div class="hd-r">
+      <div class="dpro">
+        <a class="dpro-b" href="for-studios.html" aria-haspopup="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg>Decora Pro</a>
+        <div class="dpro-m" role="menu" aria-label="Decora Pro">
+          <div class="dpro-in">
+            <div class="dpro-cards">
+              <a class="dpro-card" href="for-studios.html"><i style="background-image:url(k1-1.jpg)"></i><span>For interior design studios</span></a>
+              <a class="dpro-card" href="for-studios.html"><i style="background-image:url(k2-1.jpg)"></i><span>For kitchen and joinery makers</span></a>
+            </div>
+            <div class="dpro-mid"><div class="dpro-h"><div class="dpro-k">Decora Pro for studios</div><b>Win better projects with Amwi on your side</b></div>
+            <div class="dpro-col">
+              <div class="dpro-k">Features</div>
+              <a class="it" href="for-studios.html#brief"><b>Receive Amwi briefs</b><small>Layout, sizes, appliances and budget before you reply</small></a>
+              <a class="it" href="design-my-kitchen.html"><b>Give clients a 3D view</b><small>Their kitchen in 3D with an itemised estimate</small></a>
+              <a class="it" href="for-studios.html#how"><b>Get verified</b><small>A Decora badge homeowners trust</small></a>
+              <a class="it" href="for-studios.html"><b>Get paid safely <span class="dpro-soon">Soon</span></b><small>Milestone payments held by Decora Assurance</small></a>
+              <a class="it" href="for-studios.html"><b>Branded proposals <span class="dpro-soon">Soon</span></b><small>Turn an Amwi brief into a quote in minutes</small></a>
+            </div>
+            <div class="dpro-col">
+              <div class="dpro-k">Pro resources</div>
+              <a class="it" href="design-my-kitchen.html"><b>See Amwi in action</b><small>Try the kitchen designer your clients use</small></a>
+              <a class="it" href="for-studios.html#how"><b>How it works</b><small>From application to your first brief</small></a>
+              <div class="dpro-k" style="margin-top:22px">Talk to us</div>
+              <a class="dpro-ct" href="https://wa.me/971502933886" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>+971 50 293 3886</a>
+              <a class="dpro-ct" href="https://wa.me/971502933886?text=Hi%20Decora%2C%20I%27d%20like%20a%20demo%20of%20Decora%20Pro%20for%20my%20studio." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Book a demo</a>
+              <a class="dpro-more" href="for-studios.html#pricing">See pricing ›</a>
+            </div>
+            </div>
+            <div class="dpro-side">
+              <div class="dpro-k" style="margin-bottom:14px">Founding studio</div>
+              <div class="pro"><div class="ph" style="background-image:url(rizwan.webp)" role="img" aria-label="Rizwan"></div><div class="lg" style="background-image:url(royalfinish-logo.webp)" role="img" aria-label="Royalfinish Interiors logo"></div></div>
+              <div class="nm"><p>Rizwan</p><span class="vbadge"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 1.5l2.6 1.9 3.2-.1 1 3.1 2.6 1.9-1 3.1 1 3.1-2.6 1.9-1 3.1-3.2-.1L12 22.5l-2.6-1.9-3.2.1-1-3.1-2.6-1.9 1-3.1-1-3.1 2.6-1.9 1-3.1 3.2.1z"/><path d="M7.5 12.2l3 3 6-6.2" fill="none" stroke="#5C1A2E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Verified</span></div>
+              <small><b>Founder, Royalfinish Interiors</b><br>Kitchens, wardrobes and full home interiors in Bangalore and Bhatkal</small>
+              <a class="ig" href="https://www.instagram.com/royalfinishinteriors/" target="_blank" rel="noopener">View studio ›</a>
+              <a href="register-studio.html">Register your studio <span>→</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <a class="wa" href="https://wa.me/971502933886" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.2-.2-.2-.4-.3z"/></svg></a>
+      <a class="btn" href="index.html#contact">Book Consultation</a>
+      <button class="burger" type="button" aria-label="Menu" id="burger"><span></span></button>
+    </div>
+  </div>
+  <div class="mnav" id="mnav">
+    <a href="index.html#services">Services</a><a href="design-my-kitchen.html">Design my Kitchen</a><a href="for-studios.html">Decora Pro</a><a href="index.html#projects">Projects</a><a href="index.html#process">Process</a><a href="index.html#faq">FAQs</a><a href="index.html#contact">Contact</a>
+  </div>
+</header>
+<style>
+.rg{background:var(--tint,#FBF5F6);padding:48px 0 80px;min-height:70vh}
+.rg .wrap{display:grid;grid-template-columns:1fr 340px;gap:40px;align-items:start}
+.rg-h{grid-column:1/-1;margin-bottom:4px}
+.rg-h .k{font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--m)}
+.rg-h h1{font-family:var(--serif);font-weight:500;font-size:40px;line-height:1.15;color:var(--ink);margin:10px 0 8px}
+.rg-h p{color:var(--mute);font-size:16px;max-width:640px;margin:0}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 20px 40px rgba(92,26,46,.06)}
+.steps{display:flex;gap:0;padding:22px 28px;border-bottom:1px solid var(--line);list-style:none;margin:0}
+.steps li{flex:1;display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:600;color:var(--mute);position:relative}
+.steps li:not(:last-child)::after{content:"";flex:1;height:2px;background:var(--line);margin:0 12px}
+.steps .n{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--line);font-size:13px;flex-shrink:0;background:#fff}
+.steps li.on{color:var(--ink)}.steps li.on .n{border-color:var(--m);color:var(--m)}
+.steps li.done .n{background:var(--m);border-color:var(--m);color:#fff}
+.steps li.done::after{background:var(--m)}
+.pane{display:none;padding:30px 32px 8px}.pane.on{display:block}
+.pane h2{font-size:21px;font-weight:700;color:var(--ink);margin:0 0 4px}
+.pane .sub{color:var(--mute);font-size:14.5px;margin:0 0 24px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:18px 20px}
+.fd{display:flex;flex-direction:column;gap:7px;margin-bottom:18px}.g2 .fd{margin-bottom:0}
+.fd label,.fd legend{font-size:13.5px;font-weight:600;color:var(--ink)}
+.fd label i,.fd legend i{font-style:normal;color:var(--m)}
+.fd small{font-size:12.5px;color:var(--mute)}
+.fd input,.fd select,.fd textarea{font:inherit;font-size:15px;padding:13px 14px;border:1.5px solid #E2D6D9;border-radius:10px;background:#fff;color:var(--ink);width:100%}
+.fd textarea{min-height:96px;resize:vertical}
+.fd input:focus,.fd select:focus,.fd textarea:focus{outline:none;border-color:var(--m);box-shadow:0 0 0 3px rgba(92,26,46,.1)}
+.fd .bad{border-color:#b3261e!important}
+fieldset.fd{border:0;padding:0;margin:0 0 18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}
+.chips label{position:relative;font-weight:500;font-size:14px}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips span{display:inline-block;padding:9px 15px;border:1.5px solid #E2D6D9;border-radius:30px;cursor:pointer;color:var(--ink);transition:.15s}
+.chips input:checked+span{background:var(--m);border-color:var(--m);color:#fff}
+.chips input:focus-visible+span{box-shadow:0 0 0 3px rgba(92,26,46,.2)}
+.up{border:1.5px dashed #D9C6CB;border-radius:12px;padding:16px;display:flex;align-items:center;gap:14px;background:var(--tint,#FBF5F6)}
+.up svg{width:28px;height:28px;color:var(--m);flex-shrink:0}
+.up input{border:0;padding:0;background:none;font-size:13.5px}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.plan{position:relative}
+.plan input{position:absolute;opacity:0}
+.plan .pc{display:block;border:1.5px solid #E2D6D9;border-radius:14px;padding:18px;cursor:pointer;height:100%;transition:.15s}
+.plan input:checked+.pc{border-color:var(--m);box-shadow:0 0 0 3px rgba(92,26,46,.12)}
+.plan b{display:block;font-size:16px;color:var(--ink)}
+.plan .pr{font-size:22px;font-weight:700;color:var(--m);margin:8px 0 2px}
+.plan s{color:var(--mute);font-size:13px;font-weight:500}
+.plan ul{margin:10px 0 0;padding-left:18px;font-size:13px;color:var(--mute);line-height:1.6}
+.plan .tag{position:absolute;top:-10px;right:14px;background:var(--m);color:#fff;font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;border-radius:20px;padding:4px 10px}
+.rv{background:var(--tint,#FBF5F6);border-radius:12px;padding:16px 18px;font-size:14px;color:var(--ink);margin:22px 0 18px;line-height:1.7}
+.rv b{display:inline-block;min-width:150px;color:var(--mute);font-weight:600}
+.agree{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:var(--ink);margin-bottom:12px;line-height:1.5}
+.agree input{margin-top:3px;width:18px;height:18px;accent-color:var(--m);flex-shrink:0}
+.nav-b{display:flex;justify-content:space-between;align-items:center;padding:20px 32px 28px;border-top:1px solid var(--line);margin-top:22px}
+.bt{font:inherit;font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;border-radius:10px;padding:15px 26px;cursor:pointer;border:1.5px solid var(--m)}
+.bt.p{background:var(--m);color:#fff}.bt.p:hover{background:var(--m2)}
+.bt.g{background:#fff;color:var(--m)}.bt.g[hidden]{display:none}
+.err{color:#b3261e;font-size:13.5px;font-weight:600;margin:0 32px;min-height:18px}
+.side .card{padding:24px;margin-bottom:18px}
+.side h3{font-size:15px;font-weight:700;color:var(--ink);margin:0 0 14px}
+.side ul{list-style:none;padding:0;margin:0}
+.side li{display:flex;gap:11px;font-size:14px;color:var(--ink);margin-bottom:13px;line-height:1.45}
+.side li svg{width:20px;height:20px;color:var(--m);flex-shrink:0;margin-top:1px}
+.side li small{display:block;color:var(--mute);font-size:12.5px}
+.offer{background:var(--m)!important;color:#fff;border:0!important}
+.offer .k{font-size:11px;letter-spacing:.2em;text-transform:uppercase;opacity:.8;font-weight:600}
+.offer p{font-size:20px;font-weight:700;margin:8px 0 6px;line-height:1.3}
+.offer small{opacity:.85;font-size:13px}
+.fsr{display:flex;gap:14px;align-items:center}
+.fsr .ph{width:56px;height:56px;border-radius:50%;background:center/cover;flex-shrink:0}
+.fsr b{font-size:15px;color:var(--ink);display:flex;gap:8px;align-items:center}
+.fsr small{color:var(--mute);font-size:12.5px}
+.hp{display:none}
+@media(max-width:980px){.rg .wrap{grid-template-columns:1fr}.side{order:2}}
+@media(max-width:640px){.rg{padding:28px 0 60px}.rg-h h1{font-size:30px}.g2,.plans{grid-template-columns:1fr}.pane{padding:24px 20px 4px}.nav-b{padding:18px 20px 22px}.steps{padding:16px 18px}.steps li .t{display:none}.err{margin:0 20px}}
+</style>
+<main class="rg">
+ <div class="wrap">
+  <div class="rg-h">
+   <div class="k">Decora Pro · Studio registration</div>
+   <h1>Register your studio</h1>
+   <p>Four short steps, about five minutes. Once our team verifies your details, your studio storefront goes live and you start receiving Amwi briefs.</p>
+  </div>
+
+  <div class="card">
+   <ol class="steps" id="steps">
+    <li class="on"><span class="n">1</span><span class="t">Contact</span></li>
+    <li><span class="n">2</span><span class="t">Studio</span></li>
+    <li><span class="n">3</span><span class="t">Verification</span></li>
+    <li><span class="n">4</span><span class="t">Plan</span></li>
+   </ol>
+   <form id="rf" name="studio-registration" method="POST" action="/studio-thanks.html" enctype="multipart/form-data" data-netlify="true" netlify-honeypot="company_site" novalidate>
+    <input type="hidden" name="form-name" value="studio-registration">
+    <p class="hp"><label>Leave this empty <input name="company_site"></label></p>
+
+    <section class="pane on" data-step="1">
+     <h2>Contact person</h2>
+     <p class="sub">The person we will call to verify the studio.</p>
+     <div class="g2">
+      <div class="fd"><label for="r1">Full name <i>*</i></label><input id="r1" name="full_name" required autocomplete="name"></div>
+      <div class="fd"><label for="r2">Role <i>*</i></label><select id="r2" name="role" required><option value="">Choose</option><option>Owner or founder</option><option>Partner or director</option><option>Design lead</option><option>Sales or business development</option><option>Other</option></select></div>
+      <div class="fd"><label for="r3">Mobile / WhatsApp <i>*</i></label><input id="r3" name="phone" type="tel" required autocomplete="tel" placeholder="+971 5x xxx xxxx"></div>
+      <div class="fd"><label for="r4">Business email <i>*</i></label><input id="r4" name="email" type="email" required autocomplete="email" placeholder="name@yourstudio.com"></div>
+      <div class="fd"><label for="r5">Country <i>*</i></label><select id="r5" name="country" required><option>United Arab Emirates</option><option>India</option><option>Other</option></select></div>
+      <div class="fd"><label for="r6">City <i>*</i></label><input id="r6" name="city" required placeholder="Dubai"></div>
+     </div>
+    </section>
+
+    <section class="pane" data-step="2">
+     <h2>Studio details</h2>
+     <p class="sub">This becomes your storefront on Decora. You can edit it later.</p>
+     <div class="g2">
+      <div class="fd"><label for="s1">Registered company name <i>*</i></label><input id="s1" name="company_name" required autocomplete="organization"><small>As shown on your trade licence</small></div>
+      <div class="fd"><label for="s2">Studio display name</label><input id="s2" name="display_name"><small>If different, e.g. your brand name</small></div>
+      <div class="fd"><label for="s3">Year established <i>*</i></label><input id="s3" name="year_established" required inputmode="numeric" maxlength="4" placeholder="2018"></div>
+      <div class="fd"><label for="s4">Team size <i>*</i></label><select id="s4" name="team_size" required><option value="">Choose</option><option>1 – 5</option><option>6 – 20</option><option>21 – 50</option><option>51 – 200</option><option>200+</option></select></div>
+     </div>
+     <fieldset class="fd" style="margin-top:18px" data-req="services"><legend>Services <i>*</i></legend><div class="chips">
+      <label><input type="checkbox" name="services" value="Kitchens"><span>Kitchens</span></label><label><input type="checkbox" name="services" value="Wardrobes"><span>Wardrobes</span></label><label><input type="checkbox" name="services" value="Full home interiors"><span>Full home interiors</span></label><label><input type="checkbox" name="services" value="Joinery manufacturing"><span>Joinery manufacturing</span></label><label><input type="checkbox" name="services" value="Fit-out"><span>Fit-out</span></label><label><input type="checkbox" name="services" value="Commercial"><span>Commercial</span></label><label><input type="checkbox" name="services" value="Design only"><span>Design only</span></label>
+     </div></fieldset>
+     <fieldset class="fd" data-req="areas"><legend>Areas you serve <i>*</i></legend><div class="chips">
+      <label><input type="checkbox" name="areas" value="Dubai"><span>Dubai</span></label><label><input type="checkbox" name="areas" value="Abu Dhabi"><span>Abu Dhabi</span></label><label><input type="checkbox" name="areas" value="Sharjah"><span>Sharjah</span></label><label><input type="checkbox" name="areas" value="Ajman"><span>Ajman</span></label><label><input type="checkbox" name="areas" value="Ras Al Khaimah"><span>Ras Al Khaimah</span></label><label><input type="checkbox" name="areas" value="Fujairah"><span>Fujairah</span></label><label><input type="checkbox" name="areas" value="Umm Al Quwain"><span>Umm Al Quwain</span></label><label><input type="checkbox" name="areas" value="Outside UAE"><span>Outside UAE</span></label>
+     </div></fieldset>
+     <div class="g2">
+      <div class="fd"><label for="s5">Typical project value <i>*</i></label><select id="s5" name="project_value" required><option value="">Choose</option><option>Under AED 50,000</option><option>AED 50,000 – 150,000</option><option>AED 150,000 – 500,000</option><option>Over AED 500,000</option></select></div>
+      <div class="fd"><label for="s6">Website or Instagram</label><input id="s6" name="link" placeholder="@yourstudio"></div>
+     </div>
+     <div class="fd" style="margin-top:18px"><label for="s7">About your studio</label><textarea id="s7" name="about" maxlength="600" placeholder="What you are known for, materials you work with, notable projects"></textarea></div>
+    </section>
+
+    <section class="pane" data-step="3">
+     <h2>Verification</h2>
+     <p class="sub">Every studio on Decora is checked before homeowners see it. This is what earns your Verified badge.</p>
+     <div class="g2">
+      <div class="fd"><label for="v1">Trade licence number <i>*</i></label><input id="v1" name="licence_number" required></div>
+      <div class="fd"><label for="v2">Issued by <i>*</i></label><select id="v2" name="licence_authority" required><option value="">Choose</option><option>Dubai Economy and Tourism (DET)</option><option>Abu Dhabi Department of Economic Development</option><option>Sharjah Economic Development Department</option><option>Other emirate's economic department</option><option>A free zone authority</option><option>Outside UAE (e.g. India GST / Shop Act)</option></select></div>
+      <div class="fd"><label for="v3">Licence expiry date <i>*</i></label><input id="v3" name="licence_expiry" type="date" required></div>
+      <div class="fd"><label for="v4">Licensed activity</label><input id="v4" name="licence_activity" placeholder="e.g. Interior design implementation works"></div>
+     </div>
+     <div class="fd" style="margin-top:18px"><label for="v5">Trade licence copy</label>
+      <div class="up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 17v-6M9 14l3-3 3 3"/></svg><input id="v5" name="licence_file" type="file" accept=".pdf,.jpg,.jpeg,.png"></div>
+      <small>PDF or photo. If you prefer, send it on WhatsApp after registering.</small></div>
+     <div class="fd"><label for="v6">Photo of a completed project</label>
+      <div class="up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg><input id="v6" name="project_photo" type="file" accept=".jpg,.jpeg,.png,.webp"></div>
+      <small>Keep both files under 8 MB in total. We will collect your full portfolio during setup.</small></div>
+    </section>
+
+    <section class="pane" data-step="4">
+     <h2>Choose your plan</h2>
+     <p class="sub">Founding studios pay nothing for 3 months, then 50% off for the rest of the first year. No card needed today.</p>
+     <div class="plans">
+      <label class="plan"><input type="radio" name="plan" value="Listed"><span class="pc"><b>Listed</b><div class="pr">AED 149<small style="font-size:13px;font-weight:500;color:var(--mute)"> /mo</small></div><s>AED 299</s><ul><li>Studio storefront</li><li>Verified badge</li><li>Standard brief matching</li></ul></span></label>
+      <label class="plan"><input type="radio" name="plan" value="Pro" checked><span class="pc"><span class="tag">Recommended</span><b>Pro</b><div class="pr">AED 349<small style="font-size:13px;font-weight:500;color:var(--mute)"> /mo</small></div><s>AED 699</s><ul><li>Everything in Listed</li><li>Priority brief matching</li><li>Featured in search</li></ul></span></label>
+      <label class="plan"><input type="radio" name="plan" value="Premium"><span class="pc"><b>Premium</b><div class="pr">AED 749<small style="font-size:13px;font-weight:500;color:var(--mute)"> /mo</small></div><s>AED 1,499</s><ul><li>Everything in Pro</li><li>First pick of briefs</li><li>Dedicated account manager</li></ul></span></label>
+     </div>
+     <div class="rv" id="review"></div>
+     <label class="agree"><input type="checkbox" name="confirm_accurate" value="yes" id="a1">I confirm the details above are accurate and that I am authorised to register this studio.</label>
+     <label class="agree"><input type="checkbox" name="agree_verification" value="yes" id="a2">I agree that Decora may verify my trade licence and contact me by phone, WhatsApp or email about this registration.</label>
+    </section>
+
+    <p class="err" id="err" role="alert"></p>
+    <div class="nav-b">
+     <button type="button" class="bt g" id="back" hidden>Back</button>
+     <span></span>
+     <button type="button" class="bt p" id="next">Continue</button>
+    </div>
+   </form>
+  </div>
+
+  <aside class="side">
+   <div class="card offer"><div class="k">Founding studio offer</div><p>3 months free for the first 50 UAE studios</p><small>Then 50% off for the rest of your first year.</small></div>
+   <div class="card">
+    <h3>What happens next</h3>
+    <ul>
+     <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5 9-10"/></svg><span>We review your registration<small>Within 2 working days</small></span></li>
+     <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5 9-10"/></svg><span>Verification call with the owner<small>Licence and 3 real projects checked</small></span></li>
+     <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5 9-10"/></svg><span>Your storefront goes live<small>With your Verified badge</small></span></li>
+     <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5 9-10"/></svg><span>You receive Amwi briefs<small>Layout, sizes, materials and budget</small></span></li>
+    </ul>
+   </div>
+   <div class="card">
+    <h3>Founding studio</h3>
+    <div class="fsr"><div class="ph" style="background-image:url(rizwan.webp)" role="img" aria-label="Rizwan"></div><div><b>Rizwan <span class="vbadge"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 1.5l2.6 1.9 3.2-.1 1 3.1 2.6 1.9-1 3.1 1 3.1-2.6 1.9-1 3.1-3.2-.1L12 22.5l-2.6-1.9-3.2.1-1-3.1-2.6-1.9 1-3.1-1-3.1 2.6-1.9 1-3.1 3.2.1z"/><path d="M7.5 12.2l3 3 6-6.2" fill="none" stroke="#5C1A2E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Verified</span></b><small>Founder, Royalfinish Interiors</small></div></div>
+   </div>
+   <div class="card"><h3>Questions?</h3><p style="margin:0;font-size:14px;color:var(--mute)">Talk to our studio team on <a href="https://wa.me/971502933886" style="color:var(--m);font-weight:600">WhatsApp +971 50 293 3886</a>.</p></div>
+  </aside>
+ </div>
+</main>
+<footer><div class="wrap"><img src="logo-white.svg" alt="Decora"><p>© 2026 Decora Interior Design Studio · decorastudio.space</p></div></footer>
+<script>
+const b=document.getElementById('burger'),m=document.getElementById('mnav');if(b)b.onclick=()=>m.classList.toggle('open');
+(()=>{const f=document.getElementById('rf'),panes=[...f.querySelectorAll('.pane')],st=[...document.querySelectorAll('#steps li')],nx=document.getElementById('next'),bk=document.getElementById('back'),er=document.getElementById('err');let i=0;
+const q=new URLSearchParams(location.search).get('plan');if(q){const r=f.querySelector(`input[name=plan][value="${q}"]`);if(r)r.checked=true}
+function show(){panes.forEach((p,k)=>p.classList.toggle('on',k===i));st.forEach((s,k)=>{s.classList.toggle('on',k===i);s.classList.toggle('done',k<i)});bk.hidden=i===0;nx.textContent=i===panes.length-1?'Submit for verification':'Continue';er.textContent='';if(i===3)review();window.scrollTo({top:f.closest('.card').offsetTop-90,behavior:'smooth'})}
+function ok(){const p=panes[i];let good=true,first=null;p.querySelectorAll('[required]').forEach(el=>{let v=el.value.trim();let bad=!v||(el.type==='email'&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v))||(el.name==='year_established'&&!/^(19|20)\d\d$/.test(v));el.classList.toggle('bad',bad);if(bad){good=false;first=first||el}});p.querySelectorAll('[data-req]').forEach(fs=>{if(!fs.querySelector('input:checked')){good=false;first=first||fs.querySelector('input')}});if(i===3&&!(f.a1.checked&&f.a2.checked)){good=false;er.textContent='Please tick both boxes to submit.';return false}if(i===2){let t=0;f.querySelectorAll('input[type=file]').forEach(x=>{if(x.files[0])t+=x.files[0].size});if(t>8e6){er.textContent='Files are over 8 MB in total. Please use smaller files or send them on WhatsApp.';return false}}if(!good){er.textContent='Please complete the highlighted fields.';if(first&&first.focus)first.focus()}return good}
+function review(){const g=n=>[...f.querySelectorAll(`[name="${n}"]`)].filter(x=>x.type!=='checkbox'||x.checked).map(x=>x.value).join(', ')||'—';document.getElementById('review').innerHTML=[['Studio',g('company_name')],['Contact',g('full_name')+' · '+g('phone')],['Services',g('services')],['Areas',g('areas')],['Trade licence',g('licence_number')+' · '+g('licence_authority')]].map(([a,v])=>`<div><b>${a}</b>${v.replace(/</g,'&lt;')}</div>`).join('')}
+f.a1=document.getElementById('a1');f.a2=document.getElementById('a2');
+f.addEventListener('input',e=>{e.target.classList&&e.target.classList.remove('bad');er.textContent=''});f.addEventListener('change',()=>{er.textContent=''});
+nx.onclick=()=>{if(!ok())return;if(i<panes.length-1){i++;show()}else{nx.disabled=true;nx.textContent='Submitting…';f.submit()}};
+bk.onclick=()=>{if(i>0){i--;show()}};
+f.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName!=='TEXTAREA'){e.preventDefault();nx.click()}});
+})();
+</script>
+</body>
+</html>
