@@ -130,7 +130,7 @@ nav.main{gap:16px}nav.main a,.hd-r .btn{white-space:nowrap}@media(max-width:1280
 .chips input:checked+span{background:#5C1A2E;border-color:#5C1A2E;color:#fff}.chips input:focus-visible+span{outline:2px solid #E8C77A}
 .up{border:2px dashed #D9CFD2;border-radius:14px;padding:22px;text-align:center;cursor:pointer;background:#FBF7F8;display:block}
 .up b{display:block;font-size:15.5px;color:#5C1A2E}.up small{color:#7a6f73;font-size:13px}
-.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;margin-top:12px}.thumbs i{aspect-ratio:1;border-radius:10px;background:center/cover;display:block;position:relative}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;margin-top:12px}.thumbs i{aspect-ratio:1;border-radius:10px;background:center/cover;display:block;position:relative}.thumbs i b{position:absolute;top:4px;right:4px;width:22px;height:22px;border-radius:50%;background:rgba(0,0,0,.65);color:#fff;font:700 14px/22px inherit;text-align:center;cursor:pointer;font-family:inherit}
 .thumbs i.me{border-radius:50%}
 .df-send{width:100%;margin-top:22px;background:#5C1A2E;color:#fff;border:0;border-radius:14px;padding:18px;font:inherit;font-size:17px;font-weight:700;cursor:pointer}
 .df-send:disabled{opacity:.6}
@@ -237,11 +237,11 @@ nav.main{gap:16px}nav.main a,.hd-r .btn{white-space:nowrap}@media(max-width:1280
 <label class="up" for="pp"><b>Upload a clear photo of yourself</b><small>Face clearly visible, looking at the camera</small></label>
 <input type="file" id="pp" accept="image/*" hidden><input type="file" name="profile_photo" accept="image/*" hidden>
 <div class="thumbs" id="ppt"></div>
-<label class="q">Portfolio photos (up to 10) <i>*</i></label>
-<label class="up" for="pj"><b>Upload completed projects and 3D renders</b><small>Pick your best 5–10 photos</small></label>
-<input type="file" id="pj" accept="image/*" multiple hidden><input type="file" name="project1" accept="image/*" hidden><input type="file" name="project2" accept="image/*" hidden><input type="file" name="project3" accept="image/*" hidden><input type="file" name="project4" accept="image/*" hidden><input type="file" name="project5" accept="image/*" hidden><input type="file" name="project6" accept="image/*" hidden><input type="file" name="project7" accept="image/*" hidden><input type="file" name="project8" accept="image/*" hidden><input type="file" name="project9" accept="image/*" hidden><input type="file" name="project10" accept="image/*" hidden>
+<label class="q">Portfolio photos (minimum 10, up to 25) <i>*</i></label>
+<label class="up" for="pj"><b>Upload completed projects and 3D renders</b><small>Add at least 10 of your best photos · you can add more in batches</small></label>
+<input type="file" id="pj" accept="image/*" multiple hidden><input type="file" name="project1" accept="image/*" hidden><input type="file" name="project2" accept="image/*" hidden><input type="file" name="project3" accept="image/*" hidden><input type="file" name="project4" accept="image/*" hidden><input type="file" name="project5" accept="image/*" hidden><input type="file" name="project6" accept="image/*" hidden><input type="file" name="project7" accept="image/*" hidden><input type="file" name="project8" accept="image/*" hidden><input type="file" name="project9" accept="image/*" hidden><input type="file" name="project10" accept="image/*" hidden><input type="file" name="project11" accept="image/*" hidden><input type="file" name="project12" accept="image/*" hidden><input type="file" name="project13" accept="image/*" hidden><input type="file" name="project14" accept="image/*" hidden><input type="file" name="project15" accept="image/*" hidden><input type="file" name="project16" accept="image/*" hidden><input type="file" name="project17" accept="image/*" hidden><input type="file" name="project18" accept="image/*" hidden><input type="file" name="project19" accept="image/*" hidden><input type="file" name="project20" accept="image/*" hidden><input type="file" name="project21" accept="image/*" hidden><input type="file" name="project22" accept="image/*" hidden><input type="file" name="project23" accept="image/*" hidden><input type="file" name="project24" accept="image/*" hidden><input type="file" name="project25" accept="image/*" hidden>
 <div class="thumbs" id="pjt"></div>
-<p class="df-note" style="text-align:left">More than 10 photos? Send the rest to us on WhatsApp after submitting.</p>
+<p class="df-note" id="pjc" style="text-align:left;font-weight:700;color:#5C1A2E">0 of 25 added · at least 10 needed</p>
 </section>
 
 <div class="err" id="er"></div>
@@ -263,16 +263,19 @@ nav.main{gap:16px}nav.main a,.hd-r .btn{white-space:nowrap}@media(max-width:1280
  <div class="bt2"><span>© 2026 Decora Interior Design Studio · Dubai, UAE</span><span><a href="help.html?a=sponsored">How listings are ranked</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></span></div>
 </div></footer><script>const b=document.getElementById("burger"),m=document.getElementById("mnav");if(b)b.onclick=()=>m.classList.toggle("open");</script><script>
 (()=>{const $=id=>document.getElementById(id),fm=$('fm');let me=null,pics=[];
-const shrink=f=>new Promise(r=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const k=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);c.toBlob(b=>{URL.revokeObjectURL(u);r(new File([b],f.name.replace(/\.[^.]+$/,'')+'.jpg',{type:'image/jpeg'}))},'image/jpeg',.8)};im.onerror=()=>r(f);im.src=u});
+const shrink=f=>new Promise(r=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const k=Math.min(1,1400/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);c.toBlob(b=>{URL.revokeObjectURL(u);r(new File([b],f.name.replace(/\.[^.]+$/,'')+'.jpg',{type:'image/jpeg'}))},'image/jpeg',.74)};im.onerror=()=>r(f);im.src=u});
 const th=(el,list,cls)=>{el.innerHTML=list.map(f=>`<i class="${cls||''}" style="background-image:url(${URL.createObjectURL(f)})"></i>`).join('')};
 $('pp').onchange=async e=>{const f=e.target.files[0];if(!f)return;me=await shrink(f);th($('ppt'),[me],'me')};
-$('pj').onchange=async e=>{const fs=[...e.target.files];for(const f of fs){if(pics.length>=10)break;pics.push(await shrink(f))}th($('pjt'),pics);e.target.value=''};
+const cnt=()=>{const n=pics.length,c=$('pjc');c.textContent=n+' of 25 added'+(n<10?' · at least '+(10-n)+' more needed':' ✓');c.style.color=n<10?'#C0392B':'#1E7A46'};
+const drawP=()=>{$('pjt').innerHTML=pics.map((f,i)=>`<i style="background-image:url(${URL.createObjectURL(f)})"><b data-i="${i}" title="Remove">×</b></i>`).join('');cnt()};
+$('pjt').onclick=e=>{const x=e.target.closest('b');if(x){pics.splice(+x.dataset.i,1);drawP()}};
+$('pj').onchange=async e=>{const fs=[...e.target.files];for(const f of fs){if(pics.length>=25)break;pics.push(await shrink(f))}drawP();e.target.value=''};
 fm.onsubmit=async e=>{e.preventDefault();const er=$('er');er.style.display='none';
  const need=(n,m)=>{if(!fm.querySelector(`[name="${n}"]:checked`)){er.textContent=m;er.style.display='block';return false}return true};
  if(!need('services','Please choose what you do in section 2.')||!need('regions','Please choose where you can take projects in section 2.'))return;
  if(!me){er.textContent='Please add your profile photo in section 5.';er.style.display='block';return}
- if(!pics.length){er.textContent='Please add at least one portfolio photo in section 5.';er.style.display='block';return}
- const fd=new FormData(fm);fd.delete('profile_photo');for(let i=1;i<=10;i++)fd.delete('project'+i);
+ if(pics.length<10){er.textContent='Please add at least 10 portfolio photos in section 5 (you have '+pics.length+').';er.style.display='block';return}
+ const fd=new FormData(fm);fd.delete('profile_photo');for(let i=1;i<=25;i++)fd.delete('project'+i);
  fd.append('profile_photo',me);pics.forEach((p,i)=>fd.append('project'+(i+1),p));
  const b=$('go');b.disabled=true;b.textContent='Sending…';
  try{const r=await fetch('/',{method:'POST',body:fd});if(!r.ok)throw 0;$('df').classList.add('sent');scrollTo({top:0,behavior:'smooth'})}
