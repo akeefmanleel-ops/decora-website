@@ -200,14 +200,29 @@ nav.main{gap:16px}nav.main a,.hd-r .btn{white-space:nowrap}@media(max-width:1280
 .hx h1{font-family:var(--serif);font-weight:500;font-size:clamp(34px,3.6vw,52px);line-height:1.1;margin:18px 0 14px;color:#fff;letter-spacing:-.01em}
 .hx p.s{font-size:17.5px;line-height:1.6;color:rgba(255,255,255,.86);margin:0 0 26px;max-width:600px}
 .tb{display:flex;gap:4px}
+.sx{background:#fff;border-radius:0 18px 18px 18px;padding:10px;box-shadow:0 24px 60px rgba(0,0,0,.35);color:var(--ink)}
+.sx .fx{display:flex;align-items:stretch}
+.sx .hf{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;padding:8px 16px;border-radius:12px;cursor:pointer;transition:background .2s}
+.sx .hf.w2{flex:1.25}.sx .fx .hf+.hf{border-left:1px solid #ECE8E4}
+.sx .hf:hover{background:#F7F4F1}
+.sx .hf span{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#8b8085}
+.sx select,.sx input:not([type=checkbox]){border:0;outline:none;font:inherit;font-size:15.5px;font-weight:600;width:100%;padding:5px 0 3px;background:none;color:var(--ink);min-width:0;cursor:pointer;-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235C1A2E' stroke-width='2.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right center;background-size:14px;padding-right:20px;text-overflow:ellipsis}
+.sx input:not([type=checkbox]){background-image:none;padding-right:0;cursor:text;font-weight:500}
+.sx #sb{font:inherit;font-weight:800;font-size:14px;letter-spacing:.06em;text-transform:uppercase;background:var(--m);color:#fff;border:0;border-radius:12px;padding:0 22px;cursor:pointer;display:flex;align-items:center;gap:9px;margin-left:8px}
+.sx #sb svg{width:18px;height:18px}.sx #sb:hover{background:#3E0F1E}
+.sx .mf{display:flex;align-items:center;gap:14px;padding:8px 6px 2px;border-top:1px solid #F0ECE8;margin-top:8px}
+.sx #mfb{font:inherit;font-size:13.5px;font-weight:700;color:var(--m);background:none;border:0;display:inline-flex;align-items:center;gap:7px;cursor:pointer;padding:4px 6px}
+.sx #mfb svg{width:17px;height:17px}.sx #mfb b:not(:empty){background:var(--m);color:#fff;border-radius:999px;font-size:11px;min-width:18px;height:18px;display:inline-grid;place-items:center;padding:0 5px}
+.sx .cnt{font-size:13px;color:#6b6064;margin-left:auto;padding-right:6px}
+.sx .more{display:flex;flex-wrap:wrap;gap:10px;padding:8px 0 4px;align-items:center}.sx .more .hf{flex:0 0 240px}
+.sx .more[hidden]{display:none}.sx .more .hf{border:1px solid #ECE8E4}
+.sx .ck{flex:1;display:flex;flex-wrap:wrap;gap:8px;padding:0 6px}
+.sx .ck label{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;border:1px solid #E4DED8;border-radius:999px;padding:7px 12px;cursor:pointer}
+.sx .ck input{accent-color:var(--m);width:15px;height:15px;margin:0}
+.sx .ck label:has(input:checked){border-color:var(--m);background:#F7EEF1;color:var(--m)}
+@media(max-width:980px){.sx .fx{display:grid;grid-template-columns:1fr 1fr;gap:6px}.sx .hf.w2{grid-column:1/-1}.sx .fx .hf+.hf{border-left:0}.sx .hf{background:#F7F5F2;padding:9px 13px}.sx #sb{grid-column:1/-1;margin:2px 0 0;justify-content:center;padding:15px}.sx .more .hf{flex:1 1 100%}.sx .ck{padding:2px 0}.sx .cnt{font-size:12px}}
 .tb button{font:inherit;font-size:14px;font-weight:700;border:0;background:rgba(255,255,255,.14);color:#fff;padding:11px 18px;border-radius:12px 12px 0 0;cursor:pointer;backdrop-filter:blur(6px)}
 .tb button.on{background:#fff;color:var(--m)}
-.sx{display:flex;background:#fff;border-radius:0 16px 16px 16px;padding:8px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
-.sx label{flex:1;display:flex;align-items:center;gap:10px;padding:0 14px;min-width:0}.sx label+label{border-left:1px solid #EAEAE7;flex:.5}
-.sx svg{width:19px;height:19px;color:#8b8085;flex-shrink:0}
-.sx input,.sx select{border:0;outline:none;font:inherit;font-size:16px;width:100%;padding:15px 0;background:none;color:var(--ink);min-width:0}
-.sx button{font:inherit;font-weight:700;font-size:13.5px;letter-spacing:.08em;text-transform:uppercase;background:var(--m);color:#fff;border:0;border-radius:12px;padding:0 30px;cursor:pointer;display:flex;align-items:center;gap:8px}
-.sx button:hover{background:#3E0F1E}
 .pp{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px;font-size:13.5px;color:rgba(255,255,255,.75)}
 .pp a{border:1px solid rgba(255,255,255,.35);border-radius:20px;padding:6px 13px;color:#fff;text-decoration:none;font-weight:600;transition:.15s}
 .pp a:hover{background:#fff;color:var(--m)}
@@ -431,7 +446,6 @@ nav.main{gap:16px}nav.main a,.hd-r .btn{white-space:nowrap}@media(max-width:1280
 @media(max-width:980px){.sg{grid-template-columns:1fr 1fr}.pr,.pro .w,.am,.fq,.fin{grid-template-columns:1fr}.hw{grid-template-columns:1fr}.ft2 .g{grid-template-columns:1fr 1fr}}
 @media(max-width:640px){.hp .w,.ft2 .w{padding:0 16px}.hp section{padding:56px 0}
 .hx{min-height:0;padding:44px 0 64px!important}.hx h1{font-size:31px}.hx p.s{font-size:15.5px}.hx .dots{left:16px;bottom:26px}
-.sx{flex-wrap:wrap}.sx label,.sx label+label{flex:1 1 100%}.sx label+label{border-left:0;border-top:1px solid #EAEAE7}.sx button{flex:1;padding:15px;justify-content:center}
 .tb button{padding:10px 12px;font-size:13px}
 .rail{margin-top:-64px}.rl{display:flex;overflow-x:auto;scrollbar-width:none;margin-right:-16px;padding:0 16px 14px 0}.rc{flex:0 0 150px}.rc i{height:96px}
 .sg,.dg{grid-template-columns:1fr}.pb{padding:24px}.pb h3{font-size:22px}.gal{columns:2;column-gap:10px}.gi{margin-bottom:10px}
@@ -518,10 +532,23 @@ nav.main{gap:16px}nav.main a,.hd-r .btn{white-space:nowrap}@media(max-width:1280
   <h1>Hire an interior designer you can actually trust</h1>
   <p class="s">Verified studios, kitchen makers and designers across the UAE, with real projects, upfront prices and reviews from confirmed hires. One brief gets you up to 5 quotes in 48 hours.</p>
   <div class="tb" role="tablist"><button type="button" class="on" data-t="studios">Studios</button><button type="button" data-t="designers">Designers</button><button type="button" data-t="quote">Get quotes</button></div>
-  <form class="sx" id="sx">
-   <label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" placeholder="What are you planning? Kitchen, villa, wardrobes…" aria-label="What are you planning?"></label>
-   <label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.9-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><select id="e" aria-label="Emirate"><option value="">All emirates</option><option>Dubai</option><option>Abu Dhabi</option><option>Sharjah</option><option>Ajman</option><option>Ras Al Khaimah</option><option>Fujairah</option><option>Umm Al Quwain</option></select></label>
-   <button type="submit" id="sb">Search</button>
+  <form class="sx" id="sx" autocomplete="off">
+   <div class="fx">
+    <label class="hf w2"><span>Looking for</span><select id="fq" aria-label="Looking for"></select></label>
+    <label class="hf"><span>Location</span><select id="e" aria-label="Location"></select></label>
+    <label class="hf"><span id="lb">Budget</span><select id="fb" aria-label="Budget"></select></label>
+    <label class="hf"><span id="lw">Ready in</span><select id="fw" aria-label="Timeline"></select></label>
+    <button type="submit" id="sb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>Search</span></button>
+   </div>
+   <div class="mf">
+    <button type="button" id="mfb" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M7 12h10M10 18h4"/></svg>More filters<b id="mfn"></b></button>
+    <span class="cnt" id="fc"></span>
+   </div>
+   <div class="more" id="more" hidden>
+    <label class="hf"><span>Property</span><select id="fp"><option value="">Any property</option><option>Apartment</option><option>Villa or townhouse</option><option>Office</option><option>Retail or shop</option><option>Restaurant or café</option></select></label>
+    <label class="hf"><span>Keyword</span><input id="q" placeholder="e.g. handleless, walnut, majlis"></label>
+    <div class="ck" id="ck"></div>
+   </div>
   </form>
   <div class="pp">Popular: <a href="studios.html?q=Kitchens">Kitchens</a><a href="studios.html?q=Wardrobes">Wardrobes</a><a href="studios.html?q=Full%20home">Villa interiors</a><a href="freelancers.html?role=3D%20visualiser">3D renders</a><a href="freelancers.html?role=Architect">Architects</a></div>
   <a class="wl" href="#how" id="wlink"><i><svg viewBox="0 0 24 24" fill="#fff"><path d="M6 4l14 8-14 8z"/></svg></i>Watch how Decora works · 30 sec</a>
@@ -675,11 +702,39 @@ const clk='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wid
 // hero slideshow
 const sl=[...$('sl').children],dt=[...$('dots').children];let k=0;setInterval(()=>{sl[k].classList.remove('on');dt[k].classList.remove('on');k=(k+1)%sl.length;sl[k].classList.add('on');dt[k].classList.add('on')},5500);
 // search tabs
-let tab='studios';const PH={studios:'What are you planning? Kitchen, villa, wardrobes…',designers:'3D renders, architect, space planning…',quote:'Describe your project, e.g. L-shaped kitchen'};
-document.querySelectorAll('.tb button').forEach(x=>x.onclick=()=>{document.querySelectorAll('.tb button').forEach(y=>y.classList.toggle('on',y===x));tab=x.dataset.t;$('q').placeholder=PH[tab];$('sb').textContent=tab==='quote'?'Get quotes':'Search'});
-$('sx').onsubmit=e=>{e.preventDefault();const q=$('q').value.trim(),em=$('e').value;
- if(tab==='quote'){location.href='request-quote.html'+(q?'?need='+encodeURIComponent(q):'');return}
- location.href=(tab==='designers'?'freelancers.html':'studios.html')+'?q='+encodeURIComponent(q)+(em?'&em='+encodeURIComponent(em):'')};
+let tab='studios';
+const EMI=['Dubai','Abu Dhabi','Sharjah','Ajman','Ras Al Khaimah','Fujairah','Umm Al Quwain'];
+const OPT={
+ studios:{q:[['','Any service'],['Kitchens','Kitchen'],['Wardrobes','Wardrobes and closets'],['Full home','Full apartment or villa'],['Joinery','Joinery and doors'],['Design only','Design only'],['Architecture','Architecture'],['3D renders','3D renders']],
+  e:[['','All of the UAE']].concat(EMI.map(x=>[x,x])),lb:'Budget',b:[['any','Any'],['u30','Under AED 30,000'],['30','AED 30,000 – 60,000'],['60','AED 60,000 – 120,000'],['120','Over AED 120,000']],
+  lw:'Ready in',w:[['','Any time'],['3','Within 3 weeks'],['6','Within 6 weeks'],['12','Within 3 months']],
+  ck:[['v','Verified only',1],['ws','Own workshop'],['ar','Arabic speaking'],['r45','Rated 4.5+']]},
+ designers:{q:[['','Any designer'],['Interior designer','Interior designer'],['Kitchen designer','Kitchen designer'],['3D visualiser','3D renders'],['Architect','Architect']],
+  e:[['','Anywhere'],['Outside UAE','Works remotely']].concat(EMI.map(x=>[x,x])),lb:'Design fee',b:[['','Any fee'],['0-1000','Under AED 1,000'],['1000-3000','AED 1,000 – 3,000'],['3000-6000','AED 3,000 – 6,000'],['6000-1e9','Over AED 6,000']],
+  lw:'Can start',w:[['','Any time'],['now','Available now'],['2w','Within 2 weeks'],['1m','Within a month']],
+  ck:[['top','Top rated'],['real','New real profiles']]},
+ quote:{q:[['','What do you need?'],['Kitchen','Kitchen'],['Wardrobes','Wardrobes'],['Full interior','Full interior'],['Design and 3D only','Design and 3D only'],['Joinery','Joinery'],['Architecture','Architecture']],
+  e:[['','Choose emirate']].concat(EMI.map(x=>[x,x])).concat([['Al Ain','Al Ain']]),lb:'Budget',b:[['','Choose budget'],['Under AED 10,000','Under AED 10,000'],['AED 10,000 – 50,000','AED 10,000 – 50,000'],['AED 50,000 – 150,000','AED 50,000 – 150,000'],['AED 150,000 – 500,000','AED 150,000 – 500,000'],['Over AED 500,000','Over AED 500,000'],['Not sure yet','Not sure yet']],
+  lw:'Start',w:[['','When to start?'],['As soon as possible','As soon as possible'],['Within 1 month','Within 1 month'],['In 1 – 3 months','In 1 – 3 months'],['In 3 – 6 months','In 3 – 6 months'],['Just exploring','Just exploring']],ck:[]}};
+const fill=(id,a)=>{$(id).innerHTML=a.map(o=>`<option value="${o[0]}">${o[1]}</option>`).join('')};
+function setTab(t){tab=t;const o=OPT[t];fill('fq',o.q);fill('e',o.e);fill('fb',o.b);fill('fw',o.w);$('lb').textContent=o.lb;$('lw').textContent=o.lw;
+ $('ck').innerHTML=o.ck.map(c=>`<label><input type="checkbox" value="${c[0]}"${c[2]?' checked':''}>${c[1]}</label>`).join('');
+ $('sb').querySelector('span').textContent=t==='quote'?'Get quotes':'Search';$('fp').closest('.hf').style.display=t==='quote'?'':'none';sync()}
+function sync(){const sel=['fq','e','fb','fw'].filter(id=>$(id).value&&$(id).value!=='any').length,more=[...$('ck').querySelectorAll('input')].filter(i=>i.checked&&i.value!=='v').length+($('fp').value?1:0)+($('q').value.trim()?1:0);
+ $('mfn').textContent=more?more:'';
+ let n='';if(tab==='studios'){const D=(window.DIRECTORY||[]);n=D.filter(d=>(!$('fq').value||(d.svc||[]).includes($('fq').value))&&(!$('e').value||d.em===$('e').value)).length+' studios'}
+ else if(tab==='designers'){const P=(window.PROS||[]);n=P.filter(p=>(!$('fq').value||p.role===$('fq').value)&&(!$('e').value||p.em===$('e').value)).length+' designers'}
+ else n='Free · up to 5 quotes in 48 hours';$('fc').textContent=sel&&tab!=='quote'?n+' match so far':(tab==='quote'?n:'')}
+['fq','e','fb','fw','fp'].forEach(id=>$(id).addEventListener('change',sync));$('q').addEventListener('input',sync);$('ck').addEventListener('change',sync);
+$('mfb').onclick=()=>{const m=$('more');m.hidden=!m.hidden;$('mfb').setAttribute('aria-expanded',String(!m.hidden))};
+document.querySelectorAll('.tb button').forEach(x=>x.onclick=()=>{document.querySelectorAll('.tb button').forEach(y=>y.classList.toggle('on',y===x));setTab(x.dataset.t)});
+setTab('studios');
+$('sx').onsubmit=e=>{e.preventDefault();const U=new URLSearchParams(),v=id=>$(id).value,ck=[...$('ck').querySelectorAll('input:checked')].map(i=>i.value);
+ if(tab==='quote'){[['need','fq'],['location','e'],['budget','fb'],['start','fw'],['space','fp']].forEach(([k,id])=>{if(v(id))U.set(k,v(id))});location.href='request-quote.html'+(U.toString()?'?'+U:'');return}
+ if(v('q').trim())U.set('q',v('q').trim());if(v('e'))U.set('em',v('e'));
+ if(tab==='designers'){if(v('fq'))U.set('role',v('fq'));if(v('fb'))U.set('fee',v('fb'));if(v('fw'))U.set('av',v('fw'));ck.forEach(c=>U.set(c,'1'));location.href='freelancers.html?'+U;return}
+ if(v('fq'))U.set('svc',v('fq'));if(v('fb')&&v('fb')!=='any')U.set('pr',v('fb'));if(v('fw'))U.set('wk',v('fw'));if(!ck.includes('v'))U.set('v','0');['ws','ar','r45'].forEach(c=>{if(ck.includes(c))U.set(c,'1')});
+ location.href='studios.html?'+U};
 // rail
 const cnt=t=>D.filter(d=>d.type===t).length;
 const R=(window.CATS||[]).map(c=>[c.href,c.ic,c.n,c.id==='studios'?cnt('Interior design studio')+' verified':c.id==='joinery'?cnt('Kitchen and joinery maker')+' makers':c.id==='architects'?P.filter(p=>p.role==='Architect').length+' verified':c.s]);

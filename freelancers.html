@@ -259,6 +259,8 @@ nav.main{gap:16px}nav.main a,.hd-r .btn{white-space:nowrap}@media(max-width:1280
   <div class="cnt" id="cnt"></div>
   <label class="tg"><input type="checkbox" id="fa"> Available now</label>
   <label class="tg"><input type="checkbox" id="ft"> Top rated</label>
+  <select id="ffee" aria-label="Design fee"><option value="">Any design fee</option><option value="0-1000">Under AED 1,000</option><option value="1000-3000">AED 1,000 – 3,000</option><option value="3000-6000">AED 3,000 – 6,000</option><option value="6000-1e9">Over AED 6,000</option></select>
+  <select id="fav" aria-label="Can start"><option value="">Can start any time</option><option value="now">Available now</option><option value="2w">Within 2 weeks</option><option value="1m">Within a month</option></select>
   <select id="fr" aria-label="Hourly rate"><option value="">Any rate</option><option value="0-150">Under AED 150 / hr</option><option value="150-220">AED 150 – 220 / hr</option><option value="220-999">Over AED 220 / hr</option></select>
   <select id="sort" aria-label="Sort"><option value="rec">Recommended</option><option value="rat">Highest rated</option><option value="jobs">Most jobs done</option><option value="low">Rate: low to high</option><option value="high">Rate: high to low</option></select>
  </div>
@@ -288,13 +290,15 @@ const b=document.getElementById('burger'),m=document.getElementById('mnav');if(b
 (()=>{const $=id=>document.getElementById(id),P=window.PROS||[],esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ROLES=[['','All designers','pro-studio.webp'],['Interior designer','Interior designers','req-apartment.jpg'],['Architect','Architects','pro-architect.webp'],['3D visualiser','3D visualisers','hero-2.jpg'],['Kitchen designer','Kitchen designers','k1-2.jpg']];
 const TIER={Premium:0,Pro:1,Listed:2},AV={now:['Available now',''],'2w':['Available in 2 weeks','w'],'1m':['Available next month','w']};
-const UQ=new URLSearchParams(location.search);const st={role:UQ.get('role')||'',q:UQ.get('q')||'',em:UQ.get('em')||'',av:false,top:false,rate:'',sort:'rec',n:9};
+const UQ=new URLSearchParams(location.search);const st={role:UQ.get('role')||'',q:UQ.get('q')||'',em:UQ.get('em')||'',av:false,avw:UQ.get('av')||'',fee:UQ.get('fee')||'',top:!!UQ.get('top'),real:!!UQ.get('real'),rate:'',sort:'rec',n:9};
 let saved=[];try{saved=JSON.parse(localStorage.getItem('decoraSavedPros')||'[]')}catch(e){}
 $('mos').innerHTML=P.slice(0,6).map(p=>`<div class="t"><i style="background-image:url(${p.cover})"></i><div><img src="${p.photo}" alt="" style="object-position:${p.pos||'center'}"><span><b>${esc(p.name.split(' ')[0])}</b><small>${esc(p.role)}</small></span></div></div>`).join('');
 $('sN').textContent=P.length;
 function drawRoles(){$('roles').innerHTML=ROLES.map(r=>`<button type="button" class="rl${st.role===r[0]?' on':''}" data-r="${r[0]}"><i style="background-image:url(${r[2]})"></i><span><b>${r[1]}</b><small>${r[0]?P.filter(p=>p.role===r[0]).length:P.length} verified</small></span></button>`).join('');
  $('roles').querySelectorAll('.rl').forEach(x=>x.onclick=()=>{st.role=x.dataset.r;st.n=9;drawRoles();draw()})}
-function list(){let L=P.filter(p=>(!st.role||p.role===st.role)&&(!st.em||p.em===st.em)&&(!st.av||p.avail==='now')&&(!st.top||p.top));
+function list(){let L=P.filter(p=>(!st.role||p.role===st.role)&&(!st.em||p.em===st.em)&&(!st.av||p.avail==='now')&&(!st.top||p.top)&&(!st.real||p.real));
+ if(st.avw){const ok={now:['now'],'2w':['now','2w'],'1m':['now','2w','1m']}[st.avw]||[];L=L.filter(p=>ok.includes(p.avail))}
+ if(st.fee){const[a,z]=st.fee.split('-').map(Number);L=L.filter(p=>{const f=p.startFrom||p.from||0;return f>=a&&f<z})}
  if(st.rate){const[a,z]=st.rate.split('-').map(Number);L=L.filter(p=>p.rate>=a&&p.rate<z)}
  if(st.q){const q=st.q.toLowerCase();L=L.filter(p=>[p.name,p.title,p.role,p.city,...p.skills,...p.work].join(' ').toLowerCase().includes(q))}
  const S={rec:(a,b)=>(TIER[a.tier]??-1)-(TIER[b.tier]??-1)||b.rating-a.rating,rat:(a,b)=>b.rating-a.rating||b.rev-a.rev,jobs:(a,b)=>b.jobs-a.jobs,low:(a,b)=>a.rate-b.rate,high:(a,b)=>b.rate-a.rate};return L.sort(S[st.sort])}
@@ -316,7 +320,7 @@ function draw(){const L=list(),sh=L.slice(0,st.n);let h=sh.map(card);if(h.length
 $('sb').onsubmit=e=>{e.preventDefault();st.q=$('q').value.trim();st.em=$('qe').value;st.n=9;draw()};
 $('qe').onchange=()=>{st.em=$('qe').value;draw()};
 $('fa').onchange=e=>{st.av=e.target.checked;draw()};$('ft').onchange=e=>{st.top=e.target.checked;draw()};
-$('fr').onchange=e=>{st.rate=e.target.value;draw()};$('sort').onchange=e=>{st.sort=e.target.value;draw()};
+$('fr').onchange=e=>{st.rate=e.target.value;draw()};$('ffee').value=st.fee;$('fav').value=st.avw;$('ffee').onchange=e=>{st.fee=e.target.value;draw()};$('fav').onchange=e=>{st.avw=e.target.value;draw()};if(st.top&&$('ft'))$('ft').checked=true;$('sort').onchange=e=>{st.sort=e.target.value;draw()};
 $('mb').onclick=()=>{st.n+=9;draw()};
 if(st.q)$('q').value=st.q;if(st.em)$('qe').value=st.em;drawRoles();draw();
 window.AMWI_HELLO="Hi, I'm Amwi. Tell me what you're designing and I'll point you to the right designer.";

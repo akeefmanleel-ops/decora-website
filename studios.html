@@ -280,6 +280,7 @@ nav.main{gap:16px}nav.main a,.hd-r .btn{white-space:nowrap}@media(max-width:1280
     <div class="fg"><h4>Profession</h4><div id="fty"></div></div>
     <div class="fg"><h4>Services</h4><div id="fsv"></div></div>
     <div class="fg"><h4>Starting price</h4><div id="fpr"></div></div>
+    <div class="fg"><h4>Ready in</h4><div id="fwk"></div></div>
     <div class="fg"><h4>Rating</h4><div id="frt"></div></div>
     <div class="fg"><h4>Highlights</h4><div id="fft"></div></div>
     <div class="fg"><h4>Languages</h4><div id="fln"></div></div>
@@ -321,16 +322,17 @@ const EMS=['Dubai','Abu Dhabi','Sharjah','Ajman','Ras Al Khaimah','Fujairah','Um
 const TYPES=[['Interior design studio','Design studios','pro-studio.webp'],['Kitchen and joinery maker','Kitchen and joinery','pro-joinery.webp'],['Independent interior designer','Interior designers','req-apartment.jpg'],['Architect or architecture firm','Architects','pro-architect.webp'],['3D visualiser','3D visualisers','hero-2.jpg']];
 const SVCS=['Kitchens','Wardrobes','Full home','Joinery','Design only','Architecture','3D renders'];
 const PRICES=[['any','Any budget'],['u30','Under AED 30,000',0,30000],['30','AED 30,000 – 60,000',30000,60000],['60','AED 60,000 – 120,000',60000,120000],['120','Over AED 120,000',120000,1e9]];
+const WKS=[['any','Any time'],['3','Within 3 weeks',3],['6','Within 6 weeks',6],['12','Within 3 months',12]];
 const RATS=[['any','Any rating',0],['45','4.5 and above',4.5],['4','4.0 and above',4]];
 const FEATS=['Own workshop','3D design','Arabic speaking','Replies within 1 hour'];
 const LANGS=['English','Arabic','Hindi','Urdu','Malayalam'];
 const TIER={Premium:0,Founding:1,Pro:2,Listed:3};
-const st={q:'',em:new Set(),ty:new Set(),sv:new Set(),pr:'any',rt:'any',ft:new Set(),ln:new Set(),v:true};
+const st={q:'',em:new Set(),ty:new Set(),sv:new Set(),pr:'any',wk:'any',rt:'any',ft:new Set(),ln:new Set(),v:true};
 const cnt=(fn)=>D.filter(fn).length;
 const cb=(id,arr,set,lab=x=>x,val=x=>x,count)=>{$(id).innerHTML=arr.map(x=>`<label><input type="checkbox" value="${val(x)}">${lab(x)}${count?`<span>${count(x)}</span>`:''}</label>`).join('');$(id).querySelectorAll('input').forEach(i=>i.onchange=()=>{i.checked?set.add(i.value):set.delete(i.value);shown=PAGE;draw()})};
 const rd=(id,arr,key)=>{$(id).innerHTML=arr.map((x,i)=>`<label><input type="radio" name="${id}" value="${x[0]}" ${i===0?'checked':''}>${x[1]}</label>`).join('');$(id).querySelectorAll('input').forEach(i=>i.onchange=()=>{st[key]=i.value;shown=PAGE;draw()})};
 cb('fem',EMS,st.em,x=>x,x=>x,x=>cnt(d=>d.em===x));cb('fty',TYPES,st.ty,x=>x[1],x=>x[0],x=>cnt(d=>d.type===x[0]));cb('fsv',SVCS,st.sv,x=>x,x=>x,x=>cnt(d=>d.svc.includes(x)));
-rd('fpr',PRICES,'pr');rd('frt',RATS,'rt');cb('fft',FEATS,st.ft);cb('fln',LANGS,st.ln);
+rd('fpr',PRICES,'pr');rd('fwk',WKS,'wk');rd('frt',RATS,'rt');cb('fft',FEATS,st.ft);cb('fln',LANGS,st.ln);
 $('qe').innerHTML='<option value="">All emirates</option>'+EMS.map(e=>`<option>${e}</option>`).join('');
 $('cats').innerHTML=`<button type="button" class="on" data-t=""><i style="background:#2B1B20"></i>All</button>`+TYPES.map(t=>`<button type="button" data-t="${t[0]}"><i style="background-image:url(${t[2]})"></i>${t[1]}</button>`).join('');
 $('cats').querySelectorAll('button').forEach(x=>x.onclick=()=>{$('cats').querySelectorAll('button').forEach(y=>y.classList.toggle('on',y===x));st.ty.clear();if(x.dataset.t)st.ty.add(x.dataset.t);$('fty').querySelectorAll('input').forEach(i=>i.checked=st.ty.has(i.value));shown=PAGE;draw()});
@@ -338,7 +340,7 @@ $('sbar').onsubmit=e=>{e.preventDefault();st.q=$('q').value.trim().toLowerCase()
 $('q').oninput=()=>{st.q=$('q').value.trim().toLowerCase();shown=PAGE;draw()};
 $('fv').onchange=()=>{st.v=$('fv').checked;draw()};$('sort').onchange=()=>draw();
 document.querySelectorAll('.vt button').forEach(x=>x.onclick=()=>{view=x.dataset.v;document.querySelectorAll('.vt button').forEach(y=>y.classList.toggle('on',y===x));$('res').className='res '+view});
-$('clr').onclick=()=>{st.q='';$('q').value='';$('qe').value='';['em','ty','sv','ft','ln'].forEach(k=>st[k].clear());st.pr='any';st.rt='any';document.querySelectorAll('#flt input[type=checkbox]').forEach(i=>{if(i.id!=='fv')i.checked=false});document.querySelectorAll('#flt input[type=radio]').forEach(i=>i.checked=i.value==='any');$('cats').querySelectorAll('button').forEach((y,i)=>y.classList.toggle('on',i===0));shown=PAGE;draw()};
+$('clr').onclick=()=>{st.q='';$('q').value='';$('qe').value='';['em','ty','sv','ft','ln'].forEach(k=>st[k].clear());st.pr='any';st.wk='any';st.rt='any';document.querySelectorAll('#flt input[type=checkbox]').forEach(i=>{if(i.id!=='fv')i.checked=false});document.querySelectorAll('#flt input[type=radio]').forEach(i=>i.checked=i.value==='any');$('cats').querySelectorAll('button').forEach((y,i)=>y.classList.toggle('on',i===0));shown=PAGE;draw()};
 $('mf').onclick=()=>{$('flt').classList.add('on');$('ov').classList.add('on')};$('ov').onclick=()=>{$('flt').classList.remove('on');$('ov').classList.remove('on')};
 $('moreBtn').onclick=()=>{shown+=PAGE;draw()};
 const star=f=>`<svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.5 1.1 6.3L12 17.3l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" fill="${f?'#D4A72C':'#E1E1DE'}"/></svg>`;
@@ -349,6 +351,7 @@ const ini=n=>n.split(' ').filter(w=>w[0]&&w[0]===w[0].toUpperCase()&&w!=='&').ma
 function pass(d){if(st.q&&!(d.name+' '+d.type+' '+d.svc.join(' ')+' '+d.area+' '+d.em+' '+d.head).toLowerCase().includes(st.q))return false;
  if(st.em.size&&!st.em.has(d.em))return false;if(st.ty.size&&!st.ty.has(d.type))return false;if(st.sv.size&&![...st.sv].every(s=>d.svc.includes(s)))return false;
  const p=PRICES.find(x=>x[0]===st.pr);if(p&&p[2]!==undefined&&!(d.from>=p[2]&&d.from<p[3]))return false;
+ const w=WKS.find(x=>x[0]===st.wk);if(w&&w[2]&&!(d.weeks&&d.weeks<=w[2]))return false;
  const r=RATS.find(x=>x[0]===st.rt);if(r&&r[2]&&d.rating<r[2])return false;
  for(const f of st.ft){if(f==='Replies within 1 hour'){if(d.reply!=='1 hour')return false}else if(!d.feat.includes(f))return false}
  if(st.ln.size&&![...st.ln].every(l=>d.langs.includes(l)))return false;return true}
@@ -368,10 +371,10 @@ function card(d){const href=d.href||d.ig||('studio.html?studio='+d.id),ext=d.ig?
  <div class="bt2"><small>Projects from</small><b>${fmt(d.from)}</b>${d.reply?`<span class="rp">Replies within ${d.reply}</span>`:''}<a class="p" href="${href}"${ext}>View profile</a><a class="g" href="request-quote.html?to=${encodeURIComponent(d.name)}">Request a quote</a></div></article>`}
 function draw(){const L=D.filter(pass).filter(d=>!st.v||true).sort(sorter);const vis=L.slice(0,shown);
  $('cnt').innerHTML=`<b>${L.length}</b> ${L.length===1?'studio':'studios'} found`;
- const chips=[...st.em,...[...st.ty].map(t=>(TYPES.find(x=>x[0]===t)||[0,t])[1]),...st.sv,...st.ft,...st.ln].concat(st.pr!=='any'?[PRICES.find(x=>x[0]===st.pr)[1]]:[]).concat(st.rt!=='any'?[RATS.find(x=>x[0]===st.rt)[1]]:[]).concat(st.q?['“'+st.q+'”']:[]);
+ const chips=[...st.em,...[...st.ty].map(t=>(TYPES.find(x=>x[0]===t)||[0,t])[1]),...st.sv,...st.ft,...st.ln].concat(st.pr!=='any'?[PRICES.find(x=>x[0]===st.pr)[1]]:[]).concat(st.wk!=='any'?[WKS.find(x=>x[0]===st.wk)[1]]:[]).concat(st.rt!=='any'?[RATS.find(x=>x[0]===st.rt)[1]]:[]).concat(st.q?['“'+st.q+'”']:[]);
  $('act').innerHTML=chips.map(c=>`<button type="button" data-c="${c}">${c} ✕</button>`).join('');
- $('act').querySelectorAll('button').forEach(x=>x.onclick=()=>{const c=x.dataset.c;['em','sv','ft','ln'].forEach(k=>st[k].delete(c));const t=TYPES.find(y=>y[1]===c);if(t)st.ty.delete(t[0]);if(PRICES.some(p=>p[1]===c))st.pr='any';if(RATS.some(r=>r[1]===c))st.rt='any';if(c==='“'+st.q+'”'){st.q='';$('q').value=''}
-  document.querySelectorAll('#flt input[type=checkbox]').forEach(i=>{if(i.id!=='fv')i.checked=st.em.has(i.value)||st.ty.has(i.value)||st.sv.has(i.value)||st.ft.has(i.value)||st.ln.has(i.value)});document.querySelectorAll('#flt input[type=radio]').forEach(i=>i.checked=i.value===(i.name==='fpr'?st.pr:st.rt));draw()});
+ $('act').querySelectorAll('button').forEach(x=>x.onclick=()=>{const c=x.dataset.c;['em','sv','ft','ln'].forEach(k=>st[k].delete(c));const t=TYPES.find(y=>y[1]===c);if(t)st.ty.delete(t[0]);if(PRICES.some(p=>p[1]===c))st.pr='any';if(RATS.some(r=>r[1]===c))st.rt='any';if(WKS.some(r=>r[1]===c))st.wk='any';if(c==='“'+st.q+'”'){st.q='';$('q').value=''}
+  document.querySelectorAll('#flt input[type=checkbox]').forEach(i=>{if(i.id!=='fv')i.checked=st.em.has(i.value)||st.ty.has(i.value)||st.sv.has(i.value)||st.ft.has(i.value)||st.ln.has(i.value)});document.querySelectorAll('#flt input[type=radio]').forEach(i=>i.checked=i.value===(i.name==='fpr'?st.pr:i.name==='fwk'?st.wk:st.rt));draw()});
  let html='',lastT=null;const rec=$('sort').value==='rec';
  vis.forEach((d,i)=>{const grp=d.tier==='Premium'?'Featured studios':d.tier==='Founding'?'Founding studios':d.tier==='Pro'?'Pro studios':'More verified studios';
   
@@ -381,8 +384,12 @@ function draw(){const L=D.filter(pass).filter(d=>!st.v||true).sort(sorter);const
  $('more').style.display=L.length?'flex':'none';$('moreTxt').textContent=`Showing ${vis.length} of ${L.length} studios`;$('moreBar').style.width=(vis.length/Math.max(1,L.length)*100)+'%';$('moreBtn').style.display=vis.length<L.length?'':'none'}
 {const U=new URLSearchParams(location.search),uq=U.get('q'),ue=U.get('em'),ut=U.get('type');
  if(uq){$('q').value=uq;st.q=uq.toLowerCase()}if(ue&&EMS.includes(ue)){st.em.add(ue);$('qe').value=ue}
+ const usv=U.get('svc');if(usv&&SVCS.includes(usv))st.sv.add(usv);
+ const upr=U.get('pr');if(upr&&PRICES.some(p=>p[0]===upr))st.pr=upr;const uwk=U.get('wk');if(uwk&&WKS.some(p=>p[0]===uwk))st.wk=uwk;
+ if(U.get('v')==='0'){st.v=false;$('fv').checked=false}if(U.get('ws'))st.ft.add('Own workshop');if(U.get('ar'))st.ft.add('Arabic speaking');if(U.get('r45'))st.rt='45';
+ document.querySelectorAll('#flt input[type=radio]').forEach(i=>i.checked=i.value===(i.name==='fpr'?st.pr:i.name==='fwk'?st.wk:st.rt));
  if(ut&&TYPES.some(t=>t[0]===ut)){st.ty.add(ut);$('cats').querySelectorAll('button').forEach(y=>y.classList.toggle('on',y.dataset.t===ut))}
- document.querySelectorAll('#flt input[type=checkbox]').forEach(i=>{if(i.id!=='fv')i.checked=st.em.has(i.value)||st.ty.has(i.value)})}
+ document.querySelectorAll('#flt input[type=checkbox]').forEach(i=>{if(i.id!=='fv')i.checked=st.em.has(i.value)||st.ty.has(i.value)||st.sv.has(i.value)||st.ft.has(i.value)})}
 draw();
 window.AMWI_HELLO="Hi, I'm Amwi. Tell me what you're planning, your emirate and budget, and I'll suggest studios to look at.";
 window.AMWI_QA=['Find a kitchen maker in Dubai','Who designs full villas?','Studios under AED 40,000'];

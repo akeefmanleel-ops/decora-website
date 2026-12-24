@@ -330,6 +330,7 @@ if(to){const d=(window.DIRECTORY||[]).find(x=>x.name===to)||{};$('to').hidden=fa
 if(pk)$('pkg').value=pk;
 const sp=qp.get('space');if(sp){const x=f.querySelector(`input[name=space][value="${sp}"]`);if(x)x.checked=true}
 if(need){const x=f.querySelector(`input[name=need][value="${need}"]`);if(x)x.checked=true}
+['budget','start','location'].forEach(n=>{const v=qp.get(n),el=f.querySelector(`select[name=${n}]`);if(v&&el&&[...el.options].some(o=>o.text===v))el.value=v});{const sp=qp.get('space');if(sp){const x=f.querySelector(`input[name=space][value="${sp}"]`);if(x)x.checked=true}}
 f.querySelector('input[name=plan]').onchange=e=>{$('upN').textContent=e.target.files[0]?e.target.files[0].name:'Upload a file'};
 function show(){panes.forEach((p,k)=>p.classList.toggle('on',k===i));$('sn').textContent=i+1;$('pb').style.width=((i+1)/3*100)+'%';$('bk').hidden=i===0;$('nx').textContent=i===2?'Send my brief':'Continue';$('err').textContent='';
  if(i===2){const v=n=>[...f.querySelectorAll(`[name="${n}"]`)].filter(x=>(x.type!=='checkbox'&&x.type!=='radio')||x.checked).map(x=>x.value).join(', ')||'—';
