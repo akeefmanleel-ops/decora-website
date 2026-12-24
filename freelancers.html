@@ -292,7 +292,7 @@ const ROLES=[['','All designers','pro-studio.webp'],['Interior designer','Interi
 const TIER={Premium:0,Pro:1,Listed:2},AV={now:['Available now',''],'2w':['Available in 2 weeks','w'],'1m':['Available next month','w']};
 const UQ=new URLSearchParams(location.search);const st={role:UQ.get('role')||'',q:UQ.get('q')||'',em:UQ.get('em')||'',av:false,avw:UQ.get('av')||'',fee:UQ.get('fee')||'',top:!!UQ.get('top'),real:!!UQ.get('real'),rate:'',sort:'rec',n:9};
 let saved=[];try{saved=JSON.parse(localStorage.getItem('decoraSavedPros')||'[]')}catch(e){}
-$('mos').innerHTML=P.slice(0,6).map(p=>`<div class="t"><i style="background-image:url(${p.cover})"></i><div><img src="${p.photo}" alt="" style="object-position:${p.pos||'center'}"><span><b>${esc(p.name.split(' ')[0])}</b><small>${esc(p.role)}</small></span></div></div>`).join('');
+$('mos').innerHTML=P.slice(0,6).map(p=>`<div class="t"><i style="background-image:url(${p.cover})"></i><div>${avImg(p)}<span><b>${esc(p.name.split(' ')[0])}</b><small>${esc(p.role)}</small></span></div></div>`).join('');
 $('sN').textContent=P.length;
 function drawRoles(){$('roles').innerHTML=ROLES.map(r=>`<button type="button" class="rl${st.role===r[0]?' on':''}" data-r="${r[0]}"><i style="background-image:url(${r[2]})"></i><span><b>${r[1]}</b><small>${r[0]?P.filter(p=>p.role===r[0]).length:P.length} verified</small></span></button>`).join('');
  $('roles').querySelectorAll('.rl').forEach(x=>x.onclick=()=>{st.role=x.dataset.r;st.n=9;drawRoles();draw()})}
@@ -305,7 +305,7 @@ function list(){let L=P.filter(p=>(!st.role||p.role===st.role)&&(!st.em||p.em===
 const tick='<svg viewBox="0 0 24 24"><path d="M12 2l2.4 1.8 3-.2.9 2.9 2.5 1.7-1 2.8 1 2.8-2.5 1.7-.9 2.9-3-.2L12 22l-2.4-1.8-3 .2-.9-2.9-2.5-1.7 1-2.8-1-2.8 2.5-1.7.9-2.9 3 .2z" fill="#1D72D8"/><path d="M8 12l3 3 5-6" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>';
 function card(p){const a=AV[p.avail],tg=p.tier==='Premium'?'<span class="tag pm">Premium</span>':p.tier==='Founding'?'<span class="tag pm">Founding designer</span>':p.top?'<span class="tag pr">Top rated</span>':'',prof=p.href||'freelancer.html?p='+p.id;
  return `<article class="pc"><div class="cv" style="background-image:url(${p.cover})">${tg}<button type="button" class="sv${saved.includes(p.id)?' on':''}" data-id="${p.id}" aria-label="Save ${esc(p.name)}"><svg viewBox="0 0 24 24" fill="none" stroke="#5C1A2E" stroke-width="2"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg></button></div>
- <div class="bd"><img class="av" src="${p.photo}" alt=""><div class="nm"><b>${esc(p.name)}</b>${p.real?'':tick}</div><div class="ti">${esc(p.title)}</div>
+ <div class="bd">${avImg(p,'av')}<div class="nm"><b>${esc(p.name)}</b>${p.real?'':tick}</div><div class="ti">${esc(p.title)}</div>
  <div class="mt"><span class="st">★ ${p.rating?p.rating.toFixed(1)+' <em>('+p.rev+')</em>':'New'}</span>${p.jobs?`<span>${p.jobs} jobs</span>`:''}<span>${esc(p.city)}</span></div>
  <div class="av2 ${a[1]}"><i></i>${a[0]} · replies in ${esc(p.reply)}</div>
  <div class="sk">${p.skills.slice(0,4).map(s=>`<span>${esc(s)}</span>`).join('')}</div>

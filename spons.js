@@ -8,7 +8,7 @@ const fmt=n=>n?'AED '+Number(n).toLocaleString('en-US'):'';
  const THEMES=[['#5C1A2E','#2B1B20','#E8C77A'],['#1F3D36','#13241F','#E8C77A'],['#23324A','#141C2B','#F0C987'],['#6B4026','#3A2214','#F3D9A4'],['#4A2F45','#261725','#EBC1D2']];
  function items(scope){
   const D=(window.DIRECTORY||[]).filter(d=>d.tier==='Premium'||d.tier==='Founding').map(d=>({n:d.name,k:d.type,loc:[d.area,d.em].filter(Boolean).join(', '),h1:d.tier==='Founding'?'Kitchens, wardrobes and full homes':(d.svc&&d.svc[0]==='Kitchens'?'Free 3D design with your new kitchen':'Free first consultation for your home'),t:d.head||'',lg:d.logo,c:d.color,img:d.cover,from:d.from,h:d.href||d.ig||('studio.html?studio='+d.id),real:d.tier==='Founding',ext:!!d.ig,cta:'View studio'}));
-  const P=(window.PROS||[]).filter(p=>p.real||p.tier==='Premium').slice(0,6).map(p=>({n:p.name,k:p.role,loc:p.city,h1:p.real?'Interior design packages for your home':(p.work||[])[0]+' by a top-rated pro',t:p.title,ph:p.photo,pos:p.pos,img:p.cover,from:p.startFrom||p.from,h:'freelancer.html?p='+p.id,real:!!p.real,cta:'View profile'}));
+  const P=(window.PROS||[]).filter(p=>p.real||p.tier==='Premium').slice(0,6).map(p=>({n:p.name,k:p.role,loc:p.city,h1:p.real?'Interior design packages for your home':(p.work||[])[0]+' by a top-rated pro',t:p.title,ph:p.photo,pos:p.pos,face:p.face,img:p.cover,from:p.startFrom||p.from,h:'freelancer.html?p='+p.id,real:!!p.real,cta:'View profile'}));
   const S=(window.SUPPLIERS||[]).filter(s=>s.sp).map(s=>{const pr=PROMO[s.cat]||[s.head,'',s.cat];return {n:s.name,k:'Supplier',loc:[s.area,s.em].filter(Boolean).join(', '),h1:pr[0],t:pr[1],c:s.color,art:'ic-'+pr[2]+'.webp',h:'supplier.html?id='+s.id,cat:s.cat,cta:'Get the offer'}});
   if(scope==='studios')return D;if(scope==='designers')return P;
   if(scope&&scope.indexOf('cat:')===0){const c=scope.slice(4);const a=S.filter(s=>s.cat===c);return a.concat(S.filter(s=>s.cat!==c).slice(0,3))}
@@ -16,7 +16,7 @@ const fmt=n=>n?'AED '+Number(n).toLocaleString('en-US'):'';
  }
  function card(x,i){
   const th=THEMES[i%THEMES.length];
-  const logo=x.lg?`style="background-image:url(${esc(x.lg)});background-color:#fff"`:x.ph?`style="background-image:url(${esc(x.ph)});background-position:${esc(x.pos||'center')}"`:`style="background-color:${esc(th[2])};color:${esc(th[1])}"`;
+  const logo=x.lg?`style="background-image:url(${esc(x.lg)});background-color:#fff"`:x.ph?(x.face?`style="background-image:url(${esc(x.ph)});background-size:${esc(x.face.size)} auto;background-position:${esc(x.face.pos)};background-repeat:no-repeat"`:`style="background-image:url(${esc(x.ph)});background-position:${esc(x.pos||'center')}"`):`style="background-color:${esc(th[2])};color:${esc(th[1])}"`;
   const art=x.img?`<span class="sp-ph" style="background-image:url(${esc(x.img)})"></span>`:x.art?`<span class="sp-art"><i></i><img src="${esc(x.art)}" alt="" loading="lazy" draggable="false"></span>`:'';
   return `<a class="sp-c" href="${esc(x.h)}"${x.ext?' target="_blank" rel="noopener"':''} style="--a:${th[0]};--b:${th[1]};--c:${th[2]}" draggable="false">
    ${art}<span class="sp-sh"></span>

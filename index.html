@@ -205,9 +205,10 @@ nav.main{gap:16px}nav.main a,.hd-r .btn{white-space:nowrap}@media(max-width:1280
 .sx .hf{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;padding:8px 16px;border-radius:12px;cursor:pointer;transition:background .2s}
 .sx .hf.w2{flex:1.25}.sx .fx .hf+.hf{border-left:1px solid #ECE8E4}
 .sx .hf:hover{background:#F7F4F1}
-.sx .hf span{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#8b8085}
-.sx select,.sx input:not([type=checkbox]){border:0;outline:none;font:inherit;font-size:15.5px;font-weight:600;width:100%;padding:5px 0 3px;background:none;color:var(--ink);min-width:0;cursor:pointer;-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235C1A2E' stroke-width='2.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right center;background-size:14px;padding-right:20px;text-overflow:ellipsis}
-.sx select.ph{color:#9C9296;font-weight:500}
+.sx .hf>span{display:none;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#8b8085}
+.sx select,.sx input:not([type=checkbox]){border:0;outline:none;font:inherit;font-size:15.5px;font-weight:600;width:100%;padding:5px 0 3px;background:none;color:var(--ink);min-width:0;cursor:pointer;-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232B1B20' stroke-width='2.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right center;background-size:14px;padding-right:20px;text-overflow:ellipsis}
+.sx select.ph{color:#8E8488;font-weight:500}
+.sx .hf{padding-top:14px;padding-bottom:14px}
 .sx input:not([type=checkbox]){background-image:none;padding-right:0;cursor:text;font-weight:500}
 .sx #sb{font:inherit;font-weight:800;font-size:14px;letter-spacing:.06em;text-transform:uppercase;background:var(--m);color:#fff;border:0;border-radius:12px;padding:0 22px;cursor:pointer;display:flex;align-items:center;gap:9px;margin-left:8px}
 .sx #sb svg{width:18px;height:18px}.sx #sb:hover{background:#3E0F1E}
@@ -546,8 +547,8 @@ nav.main{gap:16px}nav.main a,.hd-r .btn{white-space:nowrap}@media(max-width:1280
     <span class="cnt" id="fc"></span>
    </div>
    <div class="more" id="more" hidden>
-    <label class="hf"><span>Property</span><select id="fp"><option value="">Any property</option><option>Apartment</option><option>Villa or townhouse</option><option>Office</option><option>Retail or shop</option><option>Restaurant or café</option></select></label>
-    <label class="hf"><span>Keyword</span><input id="q" placeholder="e.g. handleless, walnut, majlis"></label>
+    <label class="hf"><span>Property</span><select id="fp"><option value="">Property type</option><option>Apartment</option><option>Villa or townhouse</option><option>Office</option><option>Retail or shop</option><option>Restaurant or café</option></select></label>
+    <label class="hf"><span>Keyword</span><input id="q" placeholder="Keyword, e.g. walnut"></label>
     <div class="ck" id="ck"></div>
    </div>
   </form>
@@ -706,17 +707,17 @@ const sl=[...$('sl').children],dt=[...$('dots').children];let k=0;setInterval(()
 let tab='studios';
 const EMI=['Dubai','Abu Dhabi','Sharjah','Ajman','Ras Al Khaimah','Fujairah','Umm Al Quwain'];
 const OPT={
- studios:{q:[['','Any service'],['Kitchens','Kitchen'],['Wardrobes','Wardrobes and closets'],['Full home','Full apartment or villa'],['Joinery','Joinery and doors'],['Design only','Design only'],['Architecture','Architecture'],['3D renders','3D renders']],
-  e:[['','All of the UAE']].concat(EMI.map(x=>[x,x])),lb:'Budget',b:[['any','Any'],['u30','Under AED 30,000'],['30','AED 30,000 – 60,000'],['60','AED 60,000 – 120,000'],['120','Over AED 120,000']],
-  lw:'Ready in',w:[['','Any time'],['3','Within 3 weeks'],['6','Within 6 weeks'],['12','Within 3 months']],
+ studios:{q:[['','Looking for'],['Kitchens','Kitchen'],['Wardrobes','Wardrobes and closets'],['Full home','Full apartment or villa'],['Joinery','Joinery and doors'],['Design only','Design only'],['Architecture','Architecture'],['3D renders','3D renders']],
+  e:[['','Location']].concat(EMI.map(x=>[x,x])),lb:'Budget',b:[['any','Budget'],['u30','Under AED 30,000'],['30','AED 30,000 – 60,000'],['60','AED 60,000 – 120,000'],['120','Over AED 120,000']],
+  lw:'Ready in',w:[['','Ready in'],['3','Within 3 weeks'],['6','Within 6 weeks'],['12','Within 3 months']],
   ck:[['v','Verified only',1],['ws','Own workshop'],['ar','Arabic speaking'],['r45','Rated 4.5+']]},
- designers:{q:[['','Any designer'],['Interior designer','Interior designer'],['Kitchen designer','Kitchen designer'],['3D visualiser','3D renders'],['Architect','Architect']],
-  e:[['','Anywhere'],['Outside UAE','Works remotely']].concat(EMI.map(x=>[x,x])),lb:'Design fee',b:[['','Any fee'],['0-1000','Under AED 1,000'],['1000-3000','AED 1,000 – 3,000'],['3000-6000','AED 3,000 – 6,000'],['6000-1e9','Over AED 6,000']],
-  lw:'Can start',w:[['','Any time'],['now','Available now'],['2w','Within 2 weeks'],['1m','Within a month']],
+ designers:{q:[['','Designer type'],['Interior designer','Interior designer'],['Kitchen designer','Kitchen designer'],['3D visualiser','3D renders'],['Architect','Architect']],
+  e:[['','Location'],['Outside UAE','Works remotely']].concat(EMI.map(x=>[x,x])),lb:'Design fee',b:[['','Design fee'],['0-1000','Under AED 1,000'],['1000-3000','AED 1,000 – 3,000'],['3000-6000','AED 3,000 – 6,000'],['6000-1e9','Over AED 6,000']],
+  lw:'Can start',w:[['','Can start'],['now','Available now'],['2w','Within 2 weeks'],['1m','Within a month']],
   ck:[['top','Top rated'],['real','New real profiles']]},
- quote:{q:[['','What do you need?'],['Kitchen','Kitchen'],['Wardrobes','Wardrobes'],['Full interior','Full interior'],['Design and 3D only','Design and 3D only'],['Joinery','Joinery'],['Architecture','Architecture']],
-  e:[['','Choose emirate']].concat(EMI.map(x=>[x,x])).concat([['Al Ain','Al Ain']]),lb:'Budget',b:[['','Choose budget'],['Under AED 10,000','Under AED 10,000'],['AED 10,000 – 50,000','AED 10,000 – 50,000'],['AED 50,000 – 150,000','AED 50,000 – 150,000'],['AED 150,000 – 500,000','AED 150,000 – 500,000'],['Over AED 500,000','Over AED 500,000'],['Not sure yet','Not sure yet']],
-  lw:'Start',w:[['','When to start?'],['As soon as possible','As soon as possible'],['Within 1 month','Within 1 month'],['In 1 – 3 months','In 1 – 3 months'],['In 3 – 6 months','In 3 – 6 months'],['Just exploring','Just exploring']],ck:[]}};
+ quote:{q:[['','What do you need'],['Kitchen','Kitchen'],['Wardrobes','Wardrobes'],['Full interior','Full interior'],['Design and 3D only','Design and 3D only'],['Joinery','Joinery'],['Architecture','Architecture']],
+  e:[['','Location']].concat(EMI.map(x=>[x,x])).concat([['Al Ain','Al Ain']]),lb:'Budget',b:[['','Budget'],['Under AED 10,000','Under AED 10,000'],['AED 10,000 – 50,000','AED 10,000 – 50,000'],['AED 50,000 – 150,000','AED 50,000 – 150,000'],['AED 150,000 – 500,000','AED 150,000 – 500,000'],['Over AED 500,000','Over AED 500,000'],['Not sure yet','Not sure yet']],
+  lw:'Start',w:[['','Start date'],['As soon as possible','As soon as possible'],['Within 1 month','Within 1 month'],['In 1 – 3 months','In 1 – 3 months'],['In 3 – 6 months','In 3 – 6 months'],['Just exploring','Just exploring']],ck:[]}};
 const fill=(id,a)=>{$(id).innerHTML=a.map(o=>`<option value="${o[0]}">${o[1]}</option>`).join('')};
 function setTab(t){tab=t;const o=OPT[t];fill('fq',o.q);fill('e',o.e);fill('fb',o.b);fill('fw',o.w);$('lb').textContent=o.lb;$('lw').textContent=o.lw;
  $('ck').innerHTML=o.ck.map(c=>`<label><input type="checkbox" value="${c[0]}"${c[2]?' checked':''}>${c[1]}</label>`).join('');
@@ -760,7 +761,7 @@ $('sf').querySelectorAll('button').forEach(x=>x.onclick=()=>{$('sf').querySelect
 // designers
 const AV={now:['Available now',''],'2w':['Available in 2 weeks','w'],'1m':['Available next month','w']};
 $('dg').innerHTML=P.slice().sort((a,b)=>(a.real?-1:a.tier==='Premium'?0:1)-(b.real?-1:b.tier==='Premium'?0:1)||b.rating-a.rating).map(p=>{const a=AV[p.avail]||AV.now;const pf=p.href||'freelancer.html?p='+p.id;return `<article class="dc" data-href="${pf}" style="cursor:pointer"><div class="cv" style="background-image:url(${p.cover})">${p.top?'<span class="tg">Top rated</span>':''}<span class="pr2">${p.from?'From AED '+p.from.toLocaleString('en'):'Custom quote'}</span></div>
- <div class="bd"><div class="me"><img src="${p.photo}" alt="" style="object-position:${p.pos||'center'}"><span><b>${esc(p.name)} ${p.real?'':tick}</b><small>${esc(p.role)} · ${esc(p.em)}</small></span></div>
+ <div class="bd"><div class="me">${avImg(p)}<span><b>${esc(p.name)} ${p.real?'':tick}</b><small>${esc(p.role)} · ${esc(p.em)}</small></span></div>
  <p>${esc(p.title)}</p><div class="rw"><span class="sr">★ ${p.rating?p.rating.toFixed(1)+' <em>('+p.rev+')</em>':'New'}</span>${p.jobs?`<span>${p.jobs} jobs done</span>`:`<span>${p.yrs?p.yrs+' years experience':'New on Decora'}</span>`}</div>
  <div class="av ${a[1]}"><i></i>${a[0]}</div>
  <div class="ft"><div><small>${p.startFrom?'Starting from':p.rate?'Hourly':'Pricing'}</small><b>${p.startFrom?'AED '+p.startFrom:p.rate?'AED '+p.rate:'Custom quote'}</b></div><a href="${pf}">View profile</a></div></div></article>`}).join('');
