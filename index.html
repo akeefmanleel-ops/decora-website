@@ -110,7 +110,7 @@ nav.main{gap:16px}nav.main a,.hd-r .btn{white-space:nowrap}@media(max-width:1280
 .dpro-side a:hover{background:var(--m)}
 @media(max-width:1240px){.dpro-in{grid-template-columns:1fr 280px;padding:28px 24px}.dpro-cards{display:none}}@media(max-width:860px){.dpro-m{display:none}}@media(hover:none){.dpro-m{display:none}}
 @media(max-width:640px){.dpro{display:none}}
-.dpro-side .pro{position:relative;width:96px;height:96px}.dpro-side .ph{width:96px;height:96px;border-radius:50%;background:#ddd center/cover;box-shadow:0 8px 20px rgba(92,26,46,.18)}.dpro-side .lg{position:absolute;right:-8px;bottom:-4px;width:40px;height:40px;border-radius:50%;background:#fff center/cover;border:3px solid #fff;box-shadow:0 3px 8px rgba(0,0,0,.15)}.dpro-side small b{color:var(--ink);font-weight:600}.dpro-side a.ig{margin:12px 0 20px;background:none;color:var(--m);padding:0;letter-spacing:0;text-transform:none;font-size:13.5px;display:inline-block}.dpro-side a.ig:hover{background:none;text-decoration:underline}.dpro-side .nm{display:flex;align-items:center;gap:10px;margin:16px 0 6px}.dpro-side .nm p{margin:0}.vbadge{display:inline-flex;align-items:center;gap:5px;background:var(--m);color:#fff;border-radius:20px;padding:4px 10px 4px 6px;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-family:var(--sans,inherit)}.vbadge svg{width:15px;height:15px}.dpro-side .ph-wrap .tick{position:absolute;left:-4px;top:-4px}@media(max-width:760px){.pro .dash{display:none!important}}</style>
+.dpro-side .pro{position:relative;width:96px;height:96px}.dpro-side .ph{width:96px;height:96px;border-radius:50%;background:#ddd center/cover;box-shadow:0 8px 20px rgba(92,26,46,.18)}.dpro-side .lg{position:absolute;right:-8px;bottom:-4px;width:40px;height:40px;border-radius:50%;background:#fff center/cover;border:3px solid #fff;box-shadow:0 3px 8px rgba(0,0,0,.15)}.dpro-side small b{color:var(--ink);font-weight:600}.dpro-side a.ig{margin:12px 0 20px;background:none;color:var(--m);padding:0;letter-spacing:0;text-transform:none;font-size:13.5px;display:inline-block}.dpro-side a.ig:hover{background:none;text-decoration:underline}.dpro-side .nm{display:flex;align-items:center;gap:10px;margin:16px 0 6px}.dpro-side .nm p{margin:0}.vbadge{display:inline-flex;align-items:center;gap:5px;background:var(--m);color:#fff;border-radius:20px;padding:4px 10px 4px 6px;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-family:var(--sans,inherit)}.vbadge svg{width:15px;height:15px}.dpro-side .ph-wrap .tick{position:absolute;left:-4px;top:-4px}@media(max-width:760px){.pro .dash{display:none!important}}.avf{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#F7F5F2;border:1px solid #ECE8E3;box-shadow:0 18px 40px rgba(43,27,32,.12);align-self:center;width:100%}.avf video{width:100%;height:100%;display:block;object-fit:cover}.avp{position:absolute;left:14px;bottom:14px;display:inline-flex;align-items:center;gap:9px;border:0;border-radius:999px;background:#5C1A2E;color:#fff;font:inherit;font-size:13.5px;font-weight:700;padding:6px 14px 6px 6px;cursor:pointer;box-shadow:0 8px 20px rgba(92,26,46,.3)}.avp i{width:30px;height:30px;border-radius:50%;background:#fff;color:#5C1A2E;display:grid;place-items:center}.avp svg{width:14px;height:14px;margin-left:2px}.avf.on .avp{display:none}@media(max-width:640px){.avp{left:auto;right:10px;bottom:10px;padding:5px}.avp span{display:none}.avp i{width:32px;height:32px}}</style>
 <link rel="stylesheet" href="nav.css">
 </head>
 <body>
@@ -629,13 +629,7 @@ nav.main{gap:16px}nav.main a,.hd-r .btn{white-space:nowrap}@media(max-width:1280
   <ul><li><img src="i-space.webp" alt="">Reads your floor plan</li><li><img src="i-cabinets.webp" alt="">Plans the layout</li><li><img src="b-3d.webp" alt="">Finishes and colours</li><li><img src="i-estimate.webp" alt="">Instant estimate</li></ul>
   <a class="b p" href="design-my-kitchen.html">Design my kitchen</a>
  </div>
- <div class="mk" aria-hidden="true"><div class="tp"><i></i><i></i><i></i></div><div class="in"><div class="pic"></div><div class="chat">
-  <div class="av"><img src="amwal-ai-lg.webp" alt="">Amwi</div>
-  <div class="bub a">I read your plan: an L-shape, 3.2 m by 2.4 m. Shall I put the sink under the window?</div>
-  <div class="bub u">Yes, and add a tall pantry</div>
-  <div class="bub a">Done. Walnut and white, with a 90 cm hob. Here's your estimate:</div>
-  <div class="est">Estimated kitchen<b>AED 48,000 – 56,000</b></div>
- </div></div></div>
+ <div class="avf"><video id="avv" src="amvi-film.mp4" poster="amvi-poster.jpg" preload="none" playsinline></video><button type="button" class="avp" id="avp" aria-label="Play the Amvi film"><i><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></i><span>Watch Amvi in action · 40 sec</span></button></div>
 </div></section>
 
 
@@ -745,5 +739,5 @@ window.AMWI_QA=['Find me a kitchen studio in Dubai','How do free quotes work?','
 })();
 </script>
 <script src="spons.js" defer></script><script src="decora-float.js" defer></script>
-</body>
+<script>(()=>{const v=document.getElementById('avv'),b=document.getElementById('avp');if(!v)return;b.onclick=()=>{v.controls=true;v.closest('.avf').classList.add('on');v.play()}})();</script></body>
 </html>
