@@ -290,7 +290,7 @@ const ROLES=[['','All designers','pro-studio.webp'],['Interior designer','Interi
 const TIER={Premium:0,Pro:1,Listed:2},AV={now:['Available now',''],'2w':['Available in 2 weeks','w'],'1m':['Available next month','w']};
 const UQ=new URLSearchParams(location.search);const st={role:UQ.get('role')||'',q:UQ.get('q')||'',em:UQ.get('em')||'',av:false,top:false,rate:'',sort:'rec',n:9};
 let saved=[];try{saved=JSON.parse(localStorage.getItem('decoraSavedPros')||'[]')}catch(e){}
-$('mos').innerHTML=P.slice(0,6).map(p=>`<div class="t"><i style="background-image:url(${p.cover})"></i><div><img src="${p.photo}" alt=""><span><b>${esc(p.name.split(' ')[0])}</b><small>${esc(p.role)}</small></span></div></div>`).join('');
+$('mos').innerHTML=P.slice(0,6).map(p=>`<div class="t"><i style="background-image:url(${p.cover})"></i><div><img src="${p.photo}" alt="" style="object-position:${p.pos||'center'}"><span><b>${esc(p.name.split(' ')[0])}</b><small>${esc(p.role)}</small></span></div></div>`).join('');
 $('sN').textContent=P.length;
 function drawRoles(){$('roles').innerHTML=ROLES.map(r=>`<button type="button" class="rl${st.role===r[0]?' on':''}" data-r="${r[0]}"><i style="background-image:url(${r[2]})"></i><span><b>${r[1]}</b><small>${r[0]?P.filter(p=>p.role===r[0]).length:P.length} verified</small></span></button>`).join('');
  $('roles').querySelectorAll('.rl').forEach(x=>x.onclick=()=>{st.role=x.dataset.r;st.n=9;drawRoles();draw()})}
