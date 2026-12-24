@@ -321,7 +321,7 @@ $('mb').onclick=()=>{st.n+=9;draw()};
 if(st.q)$('q').value=st.q;if(st.em)$('qe').value=st.em;drawRoles();draw();
 window.AMWI_HELLO="Hi, I'm Amwi. Tell me what you're designing and I'll point you to the right designer.";
 window.AMWI_QA=['Who is good for a kitchen?','I need 3D renders','Architect for a villa in Abu Dhabi?'];
-window.AMWI_CTX='Page: Decora freelancer directory (Explore designers). Ashham Motiya (ashham.html) is a real founding designer; the others are SAMPLE demo profiles, not real people.\n'+P.map(p=>`${p.name} — ${p.role}, ${p.city}; AED ${p.rate}/hr, packages from AED ${p.from}; rating ${p.rating} (${p.rev}); work: ${p.work.join(', ')}; software: ${p.skills.join(', ')}; profile: freelancer.html?p=${p.id}`).join('\n');
+window.AMWI_CTX='Page: Decora freelancer directory (Explore designers). Ashham Motiya (freelancer.html?p=ashham) is a real founding designer; the others are SAMPLE demo profiles, not real people.\n'+P.map(p=>`${p.name} — ${p.role}, ${p.city}; AED ${p.rate}/hr, packages from AED ${p.from}; rating ${p.rating} (${p.rev}); work: ${p.work.join(', ')}; software: ${p.skills.join(', ')}; profile: freelancer.html?p=${p.id}`).join('\n');
 })();
 </script>
 <script src="spons.js" defer></script><script src="decora-float.js" defer></script>
