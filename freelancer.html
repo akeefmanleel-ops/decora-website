@@ -357,7 +357,7 @@ $('sv').onclick=()=>{$('sv').textContent=$('sv').textContent==='Save'?'Saved':'S
 const lb=$('lb');function lbBind(){document.querySelectorAll('[data-s]').forEach(x=>x.onclick=()=>{lb.querySelector('img').src=x.dataset.s;lb.querySelector('p').textContent=x.dataset.t;lb.classList.add('on')})}
 lb.onclick=e=>{if(e.target===lb||e.target.tagName==='BUTTON')lb.classList.remove('on')};pf();
 document.querySelectorAll('.hs[data-auto]').forEach(h=>{const t=h.querySelector('.hs-t');t.innerHTML+=t.innerHTML;if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;let pause=0,x=0;const stop=()=>{pause=Date.now()+3500};['pointerdown','touchstart','wheel','mouseenter','mousemove'].forEach(e=>h.addEventListener(e,stop,{passive:true}));h.addEventListener('scroll',()=>{if(Date.now()<pause)x=h.scrollLeft},{passive:true});(function st(){if(Date.now()>pause){x+=0.45;const half=t.scrollWidth/2;if(x>=half)x-=half;h.scrollLeft=x}requestAnimationFrame(st)})()});
-if(F.real){const sm=$('smp');if(sm)sm.remove();const vs=document.querySelector('h1 svg');if(vs)vs.remove();
+if(F.real){if(F.rateLabel)document.querySelector('.rate small').textContent=F.rateLabel;const sm=$('smp');if(sm)sm.remove();const vs=document.querySelector('h1 svg');if(vs)vs.remove();
  const kl=(e,v,l)=>{$(e).textContent=v;$(e).nextElementSibling.textContent=l};kl('kR','New','On Decora');kl('kJ',F.portfolio.length,'Portfolio pieces');kl('kP','Founding','Member');
  $('wk').closest('section').remove();if(!F.social.length)$('soc').remove();
  $('reviews').innerHTML='<h2>Reviews</h2><p class="lead">'+F.name.split(' ')[0]+' is new on Decora, so there are no reviews yet. Clients who hire him through Decora can leave a review here.</p>';

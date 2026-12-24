@@ -731,7 +731,7 @@ $('dg').innerHTML=P.slice().sort((a,b)=>(a.real?-1:a.tier==='Premium'?0:1)-(b.re
  <div class="bd"><div class="me"><img src="${p.photo}" alt=""><span><b>${esc(p.name)} ${p.real?'':tick}</b><small>${esc(p.role)} · ${esc(p.em)}</small></span></div>
  <p>${esc(p.title)}</p><div class="rw"><span class="sr">★ ${p.rating?p.rating.toFixed(1)+' <em>('+p.rev+')</em>':'New'}</span>${p.jobs?`<span>${p.jobs} jobs done</span>`:'<span>Founding designer</span>'}</div>
  <div class="av ${a[1]}"><i></i>${a[0]}</div>
- <div class="ft"><div><small>${p.rate?'Hourly':'Pricing'}</small><b>${p.rate?'AED '+p.rate:'Custom quote'}</b></div><a href="${pf}">View profile</a></div></div></article>`}).join('');
+ <div class="ft"><div><small>${p.startFrom?'Starting from':p.rate?'Hourly':'Pricing'}</small><b>${p.startFrom?'AED '+p.startFrom:p.rate?'AED '+p.rate:'Custom quote'}</b></div><a href="${pf}">View profile</a></div></div></article>`}).join('');
 $('dg').querySelectorAll('.dc').forEach(c=>c.addEventListener('click',e=>{if(!e.target.closest('a'))location.href=c.dataset.href}));
 $('sg').addEventListener('click',e=>{if(e.target.closest('a,button'))return;const c=e.target.closest('.st');if(c){const a=c.querySelector('.bt .a');if(a)location.href=a.href}});
 // gallery
