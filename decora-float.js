@@ -42,9 +42,9 @@
     fab=document.createElement('button');fab.type='button';fab.className='amf';fab.setAttribute('aria-label',"Chat with Amwi, Decora's AI design assistant");
     fab.innerHTML='<span class="amhi">Hi, I\'m <span class="amn">Amwi</span>!</span><span class="amv"><img src="amwal-ai-lg.webp" alt="">'+HAND+'</span>';document.body.appendChild(fab);
     var dr=document.createElement('div');dr.className='amd';dr.setAttribute('role','dialog');dr.setAttribute('aria-label','Chat with Amwi');
-    dr.innerHTML='<header><span class="avw"><img src="amwal-ai.webp" alt=""></span><div><b class="amn">Amwi</b><small>Decora\'s AI design assistant · online</small></div><button type="button" aria-label="Close chat">×</button></header><div class="amms"></div><div class="amch"></div><div class="amat"></div><form><button class="atb" type="button" aria-label="Attach a photo or file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5l-8.6 8.6a5.5 5.5 0 0 1-7.8-7.8l8.6-8.6a3.7 3.7 0 0 1 5.2 5.2l-8.6 8.6a1.8 1.8 0 0 1-2.6-2.6l7.9-7.9"/></svg></button><input type="file" class="atf" accept="image/*,application/pdf" hidden><input class="tx" autocomplete="off" placeholder="Message Amwi" aria-label="Message to Amwi"><button class="micb" type="button" aria-label="Speak your message"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button class="sendb" type="submit" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></form>';
+    dr.innerHTML='<header><span class="avw"><img src="amwal-ai.webp" alt=""></span><div><b class="amn">Amwi</b><small>Decora\'s AI design assistant · online</small></div><button type="button" aria-label="Close chat">×</button></header><div class="amms"></div><div class="amch"></div><div class="amat"></div><form><button class="atb" type="button" aria-label="Attach a photo or file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5l-8.6 8.6a5.5 5.5 0 0 1-7.8-7.8l8.6-8.6a3.7 3.7 0 0 1 5.2 5.2l-8.6 8.6a1.8 1.8 0 0 1-2.6-2.6l7.9-7.9"/></svg></button><input type="file" class="atf" accept="image/*,application/pdf" hidden><textarea class="tx" rows="1" autocomplete="off" placeholder="Message Amwi" aria-label="Message to Amwi"></textarea><button class="micb" type="button" aria-label="Speak your message"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button class="sendb" type="submit" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></form>';
     document.body.appendChild(dr);
-    var ms=dr.querySelector('.amms'),qs=dr.querySelector('.amch'),fm=dr.querySelector('form'),inp=fm.querySelector('input.tx'),hist=[],busy=false,att=null,at=dr.querySelector('.amat');
+    var ms=dr.querySelector('.amms'),qs=dr.querySelector('.amch'),fm=dr.querySelector('form'),inp=fm.querySelector('.tx'),hist=[],busy=false,att=null,at=dr.querySelector('.amat');
     var pro=/register-studio|for-studios|studio-thanks|pricing/.test(location.pathname);
     var QA=window.AMWI_QA||(pro?['How do Decora Pro plans work?','What is the founding offer?','How does verification work?']:['Design my kitchen','How much does a kitchen cost?','Book a free consultation']);
     function link(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML.replace(/\*\*(.+?)\*\*/g,'$1').replace(/(https?:\/\/[^\s)]+|decorastudio\.space\/[\w\-?=.]+)/g,function(x){var h=x.indexOf('http')===0?x:'https://'+x;return '<a href="'+h+'" target="_blank" rel="noopener">'+x+'</a>'})}
@@ -60,6 +60,8 @@
       .then(function(){busy=false;ms.scrollTop=ms.scrollHeight;
         // keep history light: after the reply, replace sent files with a short note
         hist.forEach(function(h){if(Array.isArray(h.content)){var tx=h.content.filter(function(p){return p.type==='text'}).map(function(p){return p.text}).join(' ');h.content='[I attached a '+(h.content.some(function(p){return p.type==='document'})?'PDF':'photo')+' earlier] '+tx}})})}
+    function grow(){inp.style.height='auto';inp.style.height=Math.min(inp.scrollHeight,132)+'px';inp.scrollTop=inp.scrollHeight}
+    inp.addEventListener('input',grow);inp.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();fm.requestSubmit?fm.requestSubmit():fm.dispatchEvent(new Event('submit',{cancelable:true}))}});
     var atb=fm.querySelector('.atb'),atf=fm.querySelector('.atf');atb.onclick=function(){atf.click()};
     atf.onchange=function(){var fl=atf.files[0];atf.value='';if(!fl)return;
       if(fl.type==='application/pdf'){if(fl.size>4e6){add('That PDF is too large. Please send one under 4 MB, or a photo of the page.','a');return}var rd=new FileReader();rd.onload=function(){att={kind:'pdf',name:fl.name,data:String(rd.result).split(',')[1]};chip()};rd.readAsDataURL(fl);return}
@@ -69,7 +71,7 @@
     function micOff(){listening=false;micb.classList.remove('on');inp.placeholder='Message Amwi';if(rec){try{rec.stop()}catch(x){}}}
     function startRec(){rec=new SR();rec.lang=navigator.language||'en-US';rec.interimResults=true;rec.continuous=true;rec.maxAlternatives=1;
       rec.onresult=function(e){var fin='',tmp='';for(var i=e.resultIndex;i<e.results.length;i++){var r=e.results[i];if(r.isFinal)fin+=r[0].transcript;else tmp+=r[0].transcript}
-        if(fin){said=(said+' '+fin).replace(/\s+/g,' ').trim()}inp.value=(said+' '+tmp).replace(/\s+/g,' ').trim()};
+        if(fin){said=(said+' '+fin).replace(/\s+/g,' ').trim()}inp.value=(said+' '+tmp).replace(/\s+/g,' ').trim();grow()};
       rec.onerror=function(e){if(e.error==='not-allowed'||e.error==='service-not-allowed'){add('Please allow microphone access to speak to me.','a');micOff()}};
       rec.onend=function(){rec=null;if(listening&&Date.now()-t0<120000){setTimeout(function(){if(listening)try{startRec()}catch(x){micOff()}},150)}else{micOff();if(inp.value.trim())inp.focus()}};
       rec.start()}
@@ -78,7 +80,7 @@
       said=inp.value.trim();listening=true;t0=Date.now();micb.classList.add('on');inp.placeholder='Listening… tap the mic to stop';
       try{startRec()}catch(x){micOff()}};
     fm.addEventListener('submit',function(){if(listening)micOff()},true);
-    fm.addEventListener('submit',function(e){e.preventDefault();var t=inp.value;inp.value='';send(t)});
+    fm.addEventListener('submit',function(e){e.preventDefault();var t=inp.value;inp.value='';grow();send(t)});
     function open(){dr.classList.add('on');fab.style.display='none';stack.style.display='none';if(!ms.children.length){add(window.AMWI_HELLO||(pro?"Hi, I'm Amwi. I can explain Decora Pro plans, the founding offer and how verification works. What would you like to know?":"Hi, I'm Amwi, Decora's AI design assistant. I can help you plan a kitchen, explain costs or book a free consultation. What are you working on?"),'a');chips()}setTimeout(function(){inp.focus()},50)}
     function close(){dr.classList.remove('on');fab.style.display='';stack.style.display=''}
     fab.addEventListener('click',open);dr.querySelector('header button').addEventListener('click',close);
