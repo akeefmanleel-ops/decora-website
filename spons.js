@@ -21,11 +21,11 @@ const fmt=n=>n?'AED '+Number(n).toLocaleString('en-US'):'';
   return `<a class="sp-c" href="${esc(x.h)}"${x.ext?' target="_blank" rel="noopener"':''} style="--a:${th[0]};--b:${th[1]};--c:${th[2]}" draggable="false">
    ${art}<span class="sp-sh"></span>
    <span class="sp-bd">
-    <span class="sp-tg">${x.real?(x.k==='Interior design studio'?'Founding studio':'Featured pro'):'Sample ad'}</span>
+    ${x.real?'':'<span class="sp-tg">Sample</span>'}
     <span class="sp-hd"><span class="sp-lg" ${logo}>${x.lg||x.ph?'':esc(x.n[0])}</span><span class="sp-nm"><b>${esc(x.n)}</b><small>${esc(x.k)}${x.loc?' · '+esc(x.loc):''}</small></span></span>
     <span class="sp-h1">${esc(x.h1)}</span>
     <span class="sp-tx">${esc(x.t)}</span>
-    <span class="sp-ft"><span class="sp-cta">${esc(x.cta)} →</span>${x.from?`<span class="sp-pr">Starts from <b>${fmt(x.from)}</b></span>`:''}</span>
+    <span class="sp-ft"><span class="sp-cta">${esc(x.cta)} →</span>${x.from?`<span class="sp-pr">From<b>${fmt(x.from)}</b></span>`:''}</span>
    </span></a>`;
  }
  const ad=`<a class="sp-c sp-ad" href="pricing.html#ads"><span class="sp-bd"><span class="sp-lb2">Your business here</span><b>Advertise on Decora</b><span class="sp-tx">Put your studio in front of UAE homeowners planning kitchens, villas and fit-outs.</span><span class="sp-go">See ad options →</span></span></a>`;
