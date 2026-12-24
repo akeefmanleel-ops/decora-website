@@ -297,15 +297,15 @@ function drawRoles(){$('roles').innerHTML=ROLES.map(r=>`<button type="button" cl
 function list(){let L=P.filter(p=>(!st.role||p.role===st.role)&&(!st.em||p.em===st.em)&&(!st.av||p.avail==='now')&&(!st.top||p.top));
  if(st.rate){const[a,z]=st.rate.split('-').map(Number);L=L.filter(p=>p.rate>=a&&p.rate<z)}
  if(st.q){const q=st.q.toLowerCase();L=L.filter(p=>[p.name,p.title,p.role,p.city,...p.skills,...p.work].join(' ').toLowerCase().includes(q))}
- const S={rec:(a,b)=>TIER[a.tier]-TIER[b.tier]||b.rating-a.rating,rat:(a,b)=>b.rating-a.rating||b.rev-a.rev,jobs:(a,b)=>b.jobs-a.jobs,low:(a,b)=>a.rate-b.rate,high:(a,b)=>b.rate-a.rate};return L.sort(S[st.sort])}
+ const S={rec:(a,b)=>(TIER[a.tier]??-1)-(TIER[b.tier]??-1)||b.rating-a.rating,rat:(a,b)=>b.rating-a.rating||b.rev-a.rev,jobs:(a,b)=>b.jobs-a.jobs,low:(a,b)=>a.rate-b.rate,high:(a,b)=>b.rate-a.rate};return L.sort(S[st.sort])}
 const tick='<svg viewBox="0 0 24 24"><path d="M12 2l2.4 1.8 3-.2.9 2.9 2.5 1.7-1 2.8 1 2.8-2.5 1.7-.9 2.9-3-.2L12 22l-2.4-1.8-3 .2-.9-2.9-2.5-1.7 1-2.8-1-2.8 2.5-1.7.9-2.9 3 .2z" fill="#1D72D8"/><path d="M8 12l3 3 5-6" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>';
-function card(p){const a=AV[p.avail],tg=p.tier==='Premium'?'<span class="tag pm">Premium</span>':p.top?'<span class="tag pr">Top rated</span>':'',prof='freelancer.html?p='+p.id;
+function card(p){const a=AV[p.avail],tg=p.tier==='Premium'?'<span class="tag pm">Premium</span>':p.tier==='Founding'?'<span class="tag pm">Founding designer</span>':p.top?'<span class="tag pr">Top rated</span>':'',prof=p.href||'freelancer.html?p='+p.id;
  return `<article class="pc"><div class="cv" style="background-image:url(${p.cover})">${tg}<button type="button" class="sv${saved.includes(p.id)?' on':''}" data-id="${p.id}" aria-label="Save ${esc(p.name)}"><svg viewBox="0 0 24 24" fill="none" stroke="#5C1A2E" stroke-width="2"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg></button></div>
- <div class="bd"><img class="av" src="${p.photo}" alt=""><div class="nm"><b>${esc(p.name)}</b>${tick}</div><div class="ti">${esc(p.title)}</div>
- <div class="mt"><span class="st">★ ${p.rating.toFixed(1)} <em>(${p.rev})</em></span><span>${p.jobs} jobs</span><span>${esc(p.city)}</span></div>
+ <div class="bd"><img class="av" src="${p.photo}" alt=""><div class="nm"><b>${esc(p.name)}</b>${p.real?'':tick}</div><div class="ti">${esc(p.title)}</div>
+ <div class="mt"><span class="st">★ ${p.rating?p.rating.toFixed(1)+' <em>('+p.rev+')</em>':'New'}</span>${p.jobs?`<span>${p.jobs} jobs</span>`:''}<span>${esc(p.city)}</span></div>
  <div class="av2 ${a[1]}"><i></i>${a[0]} · replies in ${esc(p.reply)}</div>
  <div class="sk">${p.skills.slice(0,4).map(s=>`<span>${esc(s)}</span>`).join('')}</div>
- <div class="ft"><div><small>Hourly rate</small><b>AED ${p.rate} <span>/ hr</span></b></div><div style="text-align:right"><small>Packages from</small><b>AED ${p.from.toLocaleString('en')}</b></div></div>
+ <div class="ft"><div><small>Hourly rate</small><b>${p.rate?`AED ${p.rate} <span>/ hr</span>`:'Custom quote'}</b></div><div style="text-align:right"><small>Packages from</small><b>${p.from?'AED '+p.from.toLocaleString('en'):'On request'}</b></div></div>
  <div class="bt"><a class="a2" href="${prof}">View profile</a><a class="a1" href="request-quote.html?to=${encodeURIComponent(p.name)}">Request proposal</a></div></div></article>`}
 const promo=`<div class="promo"><div class="tx"><small>For designers and architects</small><h3>Are you a designer? Get hired on Decora.</h3><p>Show your work to homeowners and studios who are ready to start. Founding members get 3 months free.</p><ul><li>Verified profile with badge</li><li>Fixed-price packages</li><li>Proposal requests on WhatsApp</li><li>Zero commission on hires</li></ul><a href="register-studio.html?as=designer">Join as a designer</a></div><div class="im"></div></div>`;
 function draw(){const L=list(),sh=L.slice(0,st.n);let h=sh.map(card);if(h.length>=6)h.splice(6,0,promo);else h.push(promo);
@@ -321,7 +321,7 @@ $('mb').onclick=()=>{st.n+=9;draw()};
 if(st.q)$('q').value=st.q;if(st.em)$('qe').value=st.em;drawRoles();draw();
 window.AMWI_HELLO="Hi, I'm Amwi. Tell me what you're designing and I'll point you to the right designer.";
 window.AMWI_QA=['Who is good for a kitchen?','I need 3D renders','Architect for a villa in Abu Dhabi?'];
-window.AMWI_CTX='Page: Decora freelancer directory (Explore designers). These are SAMPLE demo profiles, not real people.\n'+P.map(p=>`${p.name} — ${p.role}, ${p.city}; AED ${p.rate}/hr, packages from AED ${p.from}; rating ${p.rating} (${p.rev}); work: ${p.work.join(', ')}; software: ${p.skills.join(', ')}; profile: freelancer.html?p=${p.id}`).join('\n');
+window.AMWI_CTX='Page: Decora freelancer directory (Explore designers). Ashham Motiya (ashham.html) is a real founding designer; the others are SAMPLE demo profiles, not real people.\n'+P.map(p=>`${p.name} — ${p.role}, ${p.city}; AED ${p.rate}/hr, packages from AED ${p.from}; rating ${p.rating} (${p.rev}); work: ${p.work.join(', ')}; software: ${p.skills.join(', ')}; profile: freelancer.html?p=${p.id}`).join('\n');
 })();
 </script>
 <script src="spons.js" defer></script><script src="decora-float.js" defer></script>

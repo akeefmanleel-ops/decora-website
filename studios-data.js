@@ -63,6 +63,8 @@ window.FREELANCERS={
 };
 /* Sample freelancer directory (demo listings) */
 window.PROS=[
+{id:'ashham',real:true,href:'ashham.html',name:'Ashham Motiya',role:'Interior designer',title:'Interior design, architectural planning and 3D visualisation',photo:'ashham/profile.webp',cover:'ashham/living-marble.webp',em:'Outside UAE',city:'Bhatkal, India',rate:0,rating:0,rev:0,jobs:0,avail:'now',tier:'Founding',top:false,reply:'a day',from:0,skills:['AutoCAD','SketchUp','Enscape','V-Ray'],work:['Interiors','Villas','3D renders'],langs:['English','Hindi','Urdu']},
+
  {id:'sara',name:'Sara Haddad',role:'Interior designer',title:'Interior designer and 3D visualiser',photo:'tm-maya.svg',cover:'hero-1.jpg',em:'Dubai',city:'Dubai Marina, Dubai',rate:180,rating:4.9,rev:23,jobs:41,avail:'now',tier:'Pro',top:true,reply:'1 hour',from:450,skills:['SketchUp','3ds Max','V-Ray','AutoCAD'],work:['Kitchens','Apartments','3D renders'],langs:['English','Arabic']},
  {id:'karim',name:'Karim Mansour',role:'Architect',title:'Licensed architect, villas and extensions',photo:'tm-karim.svg',cover:'req-villa.jpg',em:'Abu Dhabi',city:'Khalifa City, Abu Dhabi',rate:260,rating:4.8,rev:31,jobs:52,avail:'2w',tier:'Premium',top:true,reply:'2 hours',from:3500,skills:['Revit','AutoCAD','Rhino','Enscape'],work:['Villas','Extensions','Authority drawings'],langs:['English','Arabic','French']},
  {id:'elena',name:'Elena Petrova',role:'3D visualiser',title:'Photo-real 3D renders and walkthroughs',photo:'tm-elena.svg',cover:'hero-2.jpg',em:'Dubai',city:'JLT, Dubai',rate:150,rating:5.0,rev:44,jobs:96,avail:'now',tier:'Premium',top:true,reply:'30 min',from:400,skills:['3ds Max','Corona','Unreal','Photoshop'],work:['3D renders','Animations','Kitchens'],langs:['English','Russian']},

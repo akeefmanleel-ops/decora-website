@@ -727,11 +727,11 @@ let sf='';const ST=['Interior design studio','Kitchen and joinery maker','Archit
 $('sf').querySelectorAll('button').forEach(x=>x.onclick=()=>{$('sf').querySelectorAll('button').forEach(y=>y.classList.toggle('on',y===x));sf=x.dataset.f;drawS()});drawS();
 // designers
 const AV={now:['Available now',''],'2w':['Available in 2 weeks','w'],'1m':['Available next month','w']};
-$('dg').innerHTML=P.slice().sort((a,b)=>(a.tier==='Premium'?0:1)-(b.tier==='Premium'?0:1)||b.rating-a.rating).map(p=>{const a=AV[p.avail]||AV.now;const pf='freelancer.html?p='+p.id;return `<article class="dc" data-href="${pf}" style="cursor:pointer"><div class="cv" style="background-image:url(${p.cover})">${p.top?'<span class="tg">Top rated</span>':''}<span class="pr2">From AED ${p.from.toLocaleString('en')}</span></div>
- <div class="bd"><div class="me"><img src="${p.photo}" alt=""><span><b>${esc(p.name)} ${tick}</b><small>${esc(p.role)} · ${esc(p.em)}</small></span></div>
- <p>${esc(p.title)}</p><div class="rw"><span class="sr">★ ${p.rating.toFixed(1)} <em>(${p.rev})</em></span><span>${p.jobs} jobs done</span></div>
+$('dg').innerHTML=P.slice().sort((a,b)=>(a.real?-1:a.tier==='Premium'?0:1)-(b.real?-1:b.tier==='Premium'?0:1)||b.rating-a.rating).map(p=>{const a=AV[p.avail]||AV.now;const pf=p.href||'freelancer.html?p='+p.id;return `<article class="dc" data-href="${pf}" style="cursor:pointer"><div class="cv" style="background-image:url(${p.cover})">${p.top?'<span class="tg">Top rated</span>':''}<span class="pr2">${p.from?'From AED '+p.from.toLocaleString('en'):'Custom quote'}</span></div>
+ <div class="bd"><div class="me"><img src="${p.photo}" alt=""><span><b>${esc(p.name)} ${p.real?'':tick}</b><small>${esc(p.role)} · ${esc(p.em)}</small></span></div>
+ <p>${esc(p.title)}</p><div class="rw"><span class="sr">★ ${p.rating?p.rating.toFixed(1)+' <em>('+p.rev+')</em>':'New'}</span>${p.jobs?`<span>${p.jobs} jobs done</span>`:'<span>Founding designer</span>'}</div>
  <div class="av ${a[1]}"><i></i>${a[0]}</div>
- <div class="ft"><div><small>Hourly</small><b>AED ${p.rate}</b></div><a href="${pf}">View profile</a></div></div></article>`}).join('');
+ <div class="ft"><div><small>${p.rate?'Hourly':'Pricing'}</small><b>${p.rate?'AED '+p.rate:'Custom quote'}</b></div><a href="${pf}">View profile</a></div></div></article>`}).join('');
 $('dg').querySelectorAll('.dc').forEach(c=>c.addEventListener('click',e=>{if(!e.target.closest('a'))location.href=c.dataset.href}));
 $('sg').addEventListener('click',e=>{if(e.target.closest('a,button'))return;const c=e.target.closest('.st');if(c){const a=c.querySelector('.bt .a');if(a)location.href=a.href}});
 // gallery
