@@ -204,4 +204,5 @@ nav.main{gap:16px}nav.main a,.hd-r .btn{white-space:nowrap}@media(max-width:1280
 const G={};CATS.forEach(c=>(G[c.g]=G[c.g]||[]).push(c));
 const cnt=id=>{const s=(window.SUPPLIERS||[]).filter(x=>x.cat===id).length;if(s)return s+' companies';if(id==='studios'||id==='kitchens')return (window.DIRECTORY||[]).filter(d=>d.type==='Interior design studio').length+' studios';if(id==='joinery')return (window.DIRECTORY||[]).filter(d=>d.type==='Kitchen and joinery maker').length+' makers';return (window.PROS||[]).length?'Designers available':''};
 document.getElementById('groups').innerHTML=Object.keys(G).map(g=>`<div class="grp"><h2>${g}</h2><div class="cg">${G[g].map(c=>`<a href="${c.href}"><img src="ic-${c.ic}.webp" alt="" loading="lazy"><b>${c.n}</b><small>${c.s}</small><em>${cnt(c.id)}</em></a>`).join('')}</div></div>`).join('');
-</script><script src="spons.js"></script><script src="decora-float.js" defer></script></body></html>
+</script><script src="spons.js"></script><script src="decora-float.js" defer></script><script src="founding.js" defer></script>
+</body></html>

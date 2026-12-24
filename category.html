@@ -234,4 +234,5 @@ function draw(){const e=em.value;const L=SUPPLIERS.filter(s=>s.cat===id&&(!e||s.
 chips.onclick=e=>{const b=e.target.closest('button');if(!b)return;tag=b.dataset.t;[...chips.children].forEach(x=>x.classList.toggle('on',x===b));draw()};em.onchange=draw;draw();
 rel.innerHTML=CATS.filter(c=>c.g===C.g&&c.id!==id).concat(CATS.filter(c=>c.g!==C.g).slice(0,3)).map(c=>`<a href="${c.href}"><img src="ic-${c.ic}.webp" alt="">${c.n}</a>`).join('');
 }
-</script><script src="spons.js"></script><script src="decora-float.js" defer></script></body></html>
+</script><script src="spons.js"></script><script src="decora-float.js" defer></script><script src="founding.js" defer></script>
+</body></html>

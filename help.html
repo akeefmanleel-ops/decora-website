@@ -239,4 +239,5 @@ if(A){document.title=A.t+' · Decora Help';hub.hidden=true;hh.style.padding='26p
 hq.addEventListener('input',()=>{const q=hq.value.toLowerCase().trim();if(A&&q){location.href='help.html?q='+encodeURIComponent(q);return}const L=q?ART.filter(x=>(x.t+' '+x.b).toLowerCase().includes(q)):ART;hub(L);res.textContent=q?L.length+' article'+(L.length===1?'':'s')+' found':''});
 const q0=new URLSearchParams(location.search).get('q');if(q0&&!A){hq.value=q0;hq.dispatchEvent(new Event('input'))}
 cf.addEventListener('submit',e=>{e.preventDefault();fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(cf)).toString()}).catch(()=>{});[...cf.elements].forEach(x=>x.disabled=true);ok.style.display='block'});
-</script><script src="decora-float.js" defer></script></body></html>
+</script><script src="decora-float.js" defer></script><script src="founding.js" defer></script>
+</body></html>

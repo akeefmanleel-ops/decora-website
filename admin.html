@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Decora Admin · Approvals</title>
+<link rel="icon" href="favicon.ico">
+<style>
+:root{--m:#5C1A2E;--d:#2B1B20;--g:#F3F1EE;--l:#E6DFDA;--s:#6A5E62;--ok:#1E7A46;--gold:#C9A253}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--g);color:var(--d)}
+header{background:#fff;border-bottom:1px solid var(--l);padding:14px 20px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:5}
+header img{height:34px}header h1{font-size:17px;margin:0;flex:1}
+main{max-width:1100px;margin:0 auto;padding:20px}
+.gate{max-width:420px;margin:60px auto;background:#fff;border:1px solid var(--l);border-radius:16px;padding:28px}
+.gate h2{margin:0 0 6px;color:var(--m)}.gate p{color:var(--s);font-size:14px;line-height:1.5}
+input,select{font:inherit;padding:12px 14px;border:1px solid var(--l);border-radius:10px;width:100%;background:#fff}
+.btn{font:inherit;font-weight:700;border:0;border-radius:10px;padding:10px 16px;cursor:pointer;background:var(--m);color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:6px;font-size:14px}
+.btn.gh{background:#fff;color:var(--m);border:1.5px solid var(--m)}.btn.ok{background:var(--ok)}.btn.no{background:#fff;color:#A33;border:1.5px solid #E3C3C3}.btn.wa{background:#1FA855}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.kpi{background:#fff;border:1px solid var(--l);border-radius:14px;padding:14px 16px}.kpi b{display:block;font-size:28px;color:var(--m)}.kpi span{font-size:13px;color:var(--s)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.bar button{font:inherit;font-size:13px;font-weight:600;border:1px solid var(--l);background:#fff;border-radius:999px;padding:8px 14px;cursor:pointer}.bar button.on{background:var(--m);color:#fff;border-color:var(--m)}
+.card{background:#fff;border:1px solid var(--l);border-radius:16px;padding:18px;margin-bottom:14px}
+.top{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.top h3{margin:0;font-size:18px;flex:1;min-width:200px}
+.tag{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:#F5ECEE;color:var(--m)}
+.st{font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px}.st.new{background:#FFF3D6;color:#8A6200}.st.approved{background:#E3F3EA;color:var(--ok)}.st.live{background:var(--ok);color:#fff}.st.rejected{background:#F6E3E3;color:#A33}
+.meta{font-size:13px;color:var(--s);margin:6px 0 12px}
+dl{display:grid;grid-template-columns:180px 1fr;gap:6px 14px;margin:0 0 12px;font-size:14px}dt{color:var(--s)}dd{margin:0;word-break:break-word}
+.ph{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;margin:8px 0 14px}.ph a{display:block;aspect-ratio:1;border-radius:8px;overflow:hidden;background:var(--g)}.ph img{width:100%;height:100%;object-fit:cover}
+.act{display:flex;gap:8px;flex-wrap:wrap}
+details summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--m);margin-bottom:8px}
+.empty{text-align:center;color:var(--s);padding:50px 10px}
+.msg{background:#FFF8E6;border:1px solid #F0DFAE;border-radius:12px;padding:12px 14px;font-size:14px;margin-bottom:14px;line-height:1.5}
+@media(max-width:700px){.kpis{grid-template-columns:1fr 1fr}dl{grid-template-columns:1fr}dt{font-weight:700;color:var(--d)}}
+</style>
+</head>
+<body>
+<header><img src="logo-maroon.svg" alt="Decora" onerror="this.style.display='none'"><h1>Admin · Approvals</h1><button class="btn gh" id="out" hidden>Lock</button></header>
+<main id="app">
+ <form class="gate" id="gate">
+  <h2>Enter your admin key</h2>
+  <p>This is the key you saved as <b>ADMIN_KEY</b> in Netlify. It stays on this device only until you close the tab.</p>
+  <input type="password" id="k" autocomplete="current-password" placeholder="Admin key" required>
+  <p id="err" style="color:#A33"></p>
+  <button class="btn" style="width:100%;justify-content:center">Open approvals</button>
+ </form>
+</main>
+<script>
+(()=>{
+const app=document.getElementById('app'),LBL={'designer-intake':'Designer','studio-registration':'Studio','account-signup':'Account','quote-request':'Quote request','consultation':'Consultation'};
+let KEY='',ITEMS=[],F='new',seen=0;
+try{KEY=sessionStorage.getItem('dk')||''}catch(e){}
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fileUrl=v=>v&&typeof v==='object'?v.url:(typeof v==='string'&&/^https:\/\//.test(v)?v:'');
+const name=d=>d.name||d.full_name||d.studio||d.business||d.company||d.email||'No name';
+const phone=d=>String(d.whatsapp||d.phone||d.mobile||'').replace(/[^\d+]/g,'');
+async function api(method,body){
+ const r=await fetch('/api/admin',{method,headers:{'x-admin-key':KEY,'content-type':'application/json'},body:body?JSON.stringify(body):undefined});
+ const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||('Error '+r.status));return j;
+}
+async function load(first){
+ try{const j=await api('GET');ITEMS=j.items||[];try{sessionStorage.setItem('dk',KEY)}catch(e){}
+  document.getElementById('out').hidden=false;
+  const nNew=ITEMS.filter(i=>i.status==='new').length;
+  document.title=(nNew?'('+nNew+') ':'')+'Decora Admin · Approvals';
+  if(!first&&nNew>seen&&'Notification'in window&&Notification.permission==='granted')new Notification('Decora: new submission',{body:nNew+' waiting for approval'});
+  seen=nNew;render();
+ }catch(e){if(first){KEY='';try{sessionStorage.removeItem('dk')}catch(_){}gate(e.message)}}
+}
+function gate(m){app.innerHTML=document.getElementById('gate')?app.innerHTML:'';location.reload()}
+function card(i){
+ const d=i.data||{},ph=Object.keys(d).filter(k=>/^project\d+$/.test(k)).map(k=>fileUrl(d[k])).filter(Boolean);
+ const other=Object.entries(d).filter(([k,v])=>!/^project\d+$/.test(k)&&k!=='form-name'&&v!==''&&v!=null);
+ const p=phone(d),first=esc(String(name(d)).split(' ')[0]);
+ const wa=p?`https://wa.me/${p.replace(/^\+/,'')}?text=${encodeURIComponent(`Hi ${String(name(d)).split(' ')[0]}! 🎉 Welcome to Decora. Your profile has been approved and will be live on decorastudio.space shortly. — Akeef, Decora`)}`:'';
+ return `<div class="card"><div class="top"><span class="tag">${esc(LBL[i.form]||i.form)}</span><h3>${esc(name(d))}</h3><span class="st ${esc(i.status)}">${esc(i.status)}</span></div>
+ <div class="meta">${new Date(i.created_at).toLocaleString('en-GB',{timeZone:'Asia/Dubai',dateStyle:'medium',timeStyle:'short'})} Dubai time${ph.length?' · '+ph.length+' photos':''}</div>
+ ${ph.length?`<div class="ph">${ph.map(u=>`<a href="${esc(u)}" target="_blank" rel="noopener"><img src="${esc(u)}" alt="" loading="lazy"></a>`).join('')}</div>`:''}
+ <details${i.status==='new'?' open':''}><summary>All answers</summary><dl>${other.map(([k,v])=>`<dt>${esc(k.replace(/[_-]/g,' '))}</dt><dd>${fileUrl(v)?`<a href="${esc(fileUrl(v))}" target="_blank" rel="noopener">Open file</a>`:esc(typeof v==='object'?JSON.stringify(v):v)}</dd>`).join('')}</dl></details>
+ <div class="act">
+  ${i.status!=='approved'?`<button class="btn ok" data-s="approved" data-id="${esc(i.id)}">✓ Approve</button>`:''}
+  ${i.status!=='live'&&i.form!=='quote-request'&&i.form!=='consultation'?`<button class="btn gh" data-s="live" data-id="${esc(i.id)}">Mark as live</button>`:''}
+  ${i.status!=='rejected'?`<button class="btn no" data-s="rejected" data-id="${esc(i.id)}">Reject</button>`:''}
+  ${i.status!=='new'?`<button class="btn gh" data-s="new" data-id="${esc(i.id)}">Move back to new</button>`:''}
+  ${wa?`<a class="btn wa" href="${wa}" target="_blank" rel="noopener">WhatsApp ${first}</a>`:''}
+  ${d.email?`<a class="btn gh" href="mailto:${esc(d.email)}">Email</a>`:''}
+ </div></div>`;
+}
+function render(){
+ const c=s=>ITEMS.filter(i=>i.status===s).length,list=F==='all'?ITEMS:ITEMS.filter(i=>i.status===F);
+ app.innerHTML=`<div class="kpis"><div class="kpi"><b>${c('new')}</b><span>Waiting for approval</span></div><div class="kpi"><b>${c('approved')}</b><span>Approved</span></div><div class="kpi"><b>${c('live')}</b><span>Live on site</span></div><div class="kpi"><b>${ITEMS.length}</b><span>All submissions</span></div></div>
+ ${'Notification'in window&&Notification.permission==='default'?'<div class="msg">Keep this page open and get a pop-up when someone new applies. <button class="btn gh" id="nt" style="margin-left:6px">Turn on pop-ups</button></div>':''}
+ <div class="bar">${['new','approved','live','rejected','all'].map(s=>`<button data-f="${s}" class="${F===s?'on':''}">${s[0].toUpperCase()+s.slice(1)}</button>`).join('')}</div>
+ ${list.length?list.map(card).join(''):'<div class="empty">Nothing here yet. New form submissions appear here by themselves.</div>'}`;
+}
+app.addEventListener('click',async e=>{
+ const f=e.target.closest('[data-f]');if(f){F=f.dataset.f;render();return}
+ if(e.target.id==='nt'){Notification.requestPermission().then(render);return}
+ const b=e.target.closest('[data-s]');if(!b)return;b.disabled=true;
+ try{const j=await api('POST',{id:b.dataset.id,status:b.dataset.s});ITEMS=ITEMS.map(i=>i.id===j.item.id?j.item:i);seen=ITEMS.filter(i=>i.status==='new').length;render()}catch(err){alert(err.message);b.disabled=false}
+});
+document.getElementById('out').onclick=()=>{try{sessionStorage.removeItem('dk')}catch(e){}location.reload()};
+const g=document.getElementById('gate');
+g.addEventListener('submit',async e=>{e.preventDefault();KEY=document.getElementById('k').value.trim();
+ try{await api('GET');load(true)}catch(err){document.getElementById('err').textContent=err.message;KEY=''}});
+if(KEY)load(true);
+setInterval(()=>{if(KEY&&document.visibilityState==='visible')load(false)},60000);
+})();
+</script>
+</body>
+</html>
