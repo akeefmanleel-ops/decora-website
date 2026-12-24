@@ -107,7 +107,16 @@ nav.main{gap:22px}nav.main a,.hd-r .btn{white-space:nowrap}@media(max-width:1280
 @media(max-width:640px){.dpro{display:none}}
 .dpro-side .pro{position:relative;width:96px;height:96px}.dpro-side .ph{width:96px;height:96px;border-radius:50%;background:#ddd center/cover;box-shadow:0 8px 20px rgba(92,26,46,.18)}.dpro-side .lg{position:absolute;right:-8px;bottom:-4px;width:40px;height:40px;border-radius:50%;background:#fff center/cover;border:3px solid #fff;box-shadow:0 3px 8px rgba(0,0,0,.15)}.dpro-side small b{color:var(--ink);font-weight:600}.dpro-side a.ig{margin:12px 0 20px;background:none;color:var(--m);padding:0;letter-spacing:0;text-transform:none;font-size:13.5px;display:inline-block}.dpro-side a.ig:hover{background:none;text-decoration:underline}.dpro-side .nm{display:flex;align-items:center;gap:10px;margin:16px 0 6px}.dpro-side .nm p{margin:0}.vbadge{display:inline-flex;align-items:center;gap:5px;background:var(--m);color:#fff;border-radius:20px;padding:4px 10px 4px 6px;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-family:var(--sans,inherit)}.vbadge svg{width:15px;height:15px}.dpro-side .ph-wrap .tick{position:absolute;left:-4px;top:-4px}</style>
 <link rel="stylesheet" href="nav.css">
-</head>
+<style>
+.pfs{position:relative}#pfg{display:flex!important;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;grid-template-columns:none!important;padding-bottom:2px}#pfg::-webkit-scrollbar{display:none}
+#pfg .pfi{flex:0 0 calc(50% - 8px);scroll-snap-align:start;display:block;border:0;padding:0;background:none!important;text-align:left;cursor:zoom-in;font:inherit;height:auto!important;aspect-ratio:auto!important;border-radius:0!important}
+#pfg .pfi::before,#pfg .pfi::after{display:none!important}#pfg .pfi,#pfg .pfi:hover{transform:none!important;margin:0!important;box-shadow:none!important;align-self:flex-start}
+#pfg .pfi i{display:block;aspect-ratio:4/5;border-radius:6px;background:center/cover;background-color:#eee}
+#pfg .pfi span{position:static!important;background:none!important;padding:10px 2px 0!important;display:block;color:#2B1B20!important}#pfg .pfi b{display:block;font-size:16px;font-weight:700;line-height:1.3;color:#2B1B20}#pfg .pfi small{display:block;font-size:13px;color:#7a6f73;margin-top:3px}
+.pfa{position:absolute;top:calc(50% - 30px);transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:0;background:#fff;color:#2B1B20;font-size:26px;line-height:1;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.22);z-index:2}.pfa.p{left:-8px}.pfa.n{right:-8px}
+.pfbar{height:4px;border-radius:4px;background:#EAE3DD;margin-top:18px;overflow:hidden}.pfbar i{display:block;height:100%;width:0;background:#5C1A2E;transition:width .3s}
+@media(max-width:700px){#pfg .pfi{flex-basis:84%}#pfg{gap:12px}.pfa{width:40px;height:40px;font-size:22px}.pfa.p{left:-4px}.pfa.n{right:-4px}}
+</style></head>
 <body>
 <div class="topbar">Founding studio offer · 3 months free for the first 50 UAE studios<a href="register-studio.html">Register →</a></div>
 
@@ -290,7 +299,7 @@ nav.main{gap:22px}nav.main a,.hd-r .btn{white-space:nowrap}@media(max-width:1280
   <div>
    <div class="show" id="show"></div>
    <section class="card about"><h2>About</h2><p class="hl" id="hd"></p><div id="ab"></div><div class="tags" id="ex"></div></section>
-   <section class="card" id="portfolio"><h2>Portfolio <small id="pfc"></small></h2><p class="lead">Renders, drawings, mood boards and built projects.</p><div class="pf-f" id="pff"></div><div class="pfg" id="pfg"></div></section>
+   <section class="card" id="portfolio"><h2>Portfolio <small id="pfc"></small></h2><p class="lead">Renders, drawings, mood boards and built projects.</p><div class="pf-f" id="pff"></div><div class="pfs"><div class="pfg" id="pfg"></div><button type="button" class="pfa p" id="pfp" aria-label="Previous">‹</button><button type="button" class="pfa n" id="pfn" aria-label="Next">›</button></div><div class="pfbar"><i id="pfb"></i></div></section>
    <section class="card" id="packages"><h2>Services and prices</h2><p class="lead">Fixed prices, so you know the cost before you start.</p><div class="pk" id="pk"></div></section>
    <a class="promo" href="register-studio.html?as=designer"><span><b>Are you a designer, architect or 3D visualiser?</b><span>Show your work on Decora and get hired by homeowners and studios.</span></span><em>Create your profile →</em></a>
    <section class="card"><h2>Software and skills</h2><p class="lead">Tools used for drawings and renders.</p><div class="sk" id="sk"></div></section>
@@ -325,7 +334,9 @@ $('show').innerHTML=F.portfolio.filter(p=>p[2]!=='Mood boards').slice(0,3).map(p
 $('hd').textContent=F.head;$('ab').innerHTML=F.about.map(x=>`<p>${x}</p>`).join('');$('ex').innerHTML=F.expertise.map(x=>`<span>${x}</span>`).join('');
 const cats=['All',...new Set(F.portfolio.map(p=>p[2]))];let cur='All';
 function pf(){$('pff').innerHTML=cats.map(c=>`<button type="button" class="${c===cur?'on':''}">${c}</button>`).join('');[...$('pff').children].forEach((x,i)=>x.onclick=()=>{cur=cats[i];pf()});
- $('pfg').innerHTML=F.portfolio.filter(p=>cur==='All'||p[2]===cur).map(p=>`<button type="button" class="pfi" style="background-image:url(${p[0]})" data-s="${p[0]}" data-t="${p[1]}"><span><b>${p[1]}</b><small>${p[2]}</small></span></button>`).join('');lbBind()}
+ $('pfg').innerHTML=F.portfolio.filter(p=>cur==='All'||p[2]===cur).map(p=>`<button type="button" class="pfi" data-s="${p[0]}" data-t="${p[1]}"><i style="background-image:url(${p[0]})"></i><span><b>${p[1]}</b><small>${p[2]}</small></span></button>`).join('');lbBind();$('pfg').scrollLeft=0;pbar()}
+const pW=()=>{const c=$('pfg').children;return c.length>1?c[1].offsetLeft-c[0].offsetLeft:$('pfg').clientWidth};function pbar(){const g=$('pfg'),n=g.children.length;if(!n)return;const per=Math.max(1,Math.round(g.clientWidth/pW())),i=Math.round(g.scrollLeft/pW());$('pfb').style.width=Math.min(100,(i+per)/n*100)+'%'}
+$('pfg').addEventListener('scroll',()=>requestAnimationFrame(pbar));$('pfp').onclick=()=>{const g=$('pfg');g.scrollLeft<=4?g.scrollTo({left:g.scrollWidth}):g.scrollBy({left:-pW()})};$('pfn').onclick=()=>{const g=$('pfg');g.scrollLeft+g.clientWidth>=g.scrollWidth-4?g.scrollTo({left:0}):g.scrollBy({left:pW()})};
 $('pfc').textContent=F.portfolio.length+' pieces';
 $('pk').innerHTML=F.packages.map((k,i)=>`<div class="pkc${i===1?' pop':''}">${i===1?'<span class="tag">Most booked</span>':''}<h3>${k[0]}</h3><div class="d">${k[1]}</div><div class="p">${k[2]}<small> fixed</small></div><ul>${k[3].map(x=>`<li>${x}</li>`).join('')}</ul><button type="button" class="${i===1?'b1':'b2'} pick" data-k="${k[0]}">Choose ${k[0]}</button></div>`).join('');
 $('sk').innerHTML=F.skills.map(s=>`<div><span>${s[0]}<small>${s[1]>=85?'Expert':s[1]>=70?'Advanced':'Good'}</small></span><i><u style="width:${s[1]}%"></u></i></div>`).join('');
