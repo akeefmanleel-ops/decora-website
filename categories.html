@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>All categories · Decora</title>
+
+
+<link rel="icon" href="favicon.png">
+<style>@font-face{font-family:DecoraSans;src:url(Bricolage-400.woff2) format("woff2");font-weight:400;font-display:swap}@font-face{font-family:DecoraSans;src:url(Bricolage-500.woff2) format("woff2");font-weight:500;font-display:swap}@font-face{font-family:DecoraSans;src:url(Bricolage-600.woff2) format("woff2");font-weight:600;font-display:swap}@font-face{font-family:DecoraSans;src:url(Bricolage-700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Amwi;src:url(amwi.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:DecoraSerif;src:url(serif.woff2) format("woff2");font-weight:300 700;font-display:swap}
+
+
+
+:root{--m:#5C1A2E;--m2:#71243a;--ink:#2B1B20;--mute:#6B5558;--line:rgba(92,26,46,.14);--tint:#FBF5F6;--tint2:#F4E6E9;--rose:#B8697D;--cream:#F6EFE6;--dark:#2a1016;--ok:#2f7a4f;--warn:#a8481c;--serif:DecoraSerif,"Noto Serif",Georgia,DecoraSans,serif;--sans:DecoraSans,Arial,sans-serif;color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:var(--sans);color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased;line-height:1.6;overflow-x:clip;font-size:15px}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+.sec{padding:96px 0}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.32em;text-transform:uppercase;color:var(--m)}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:500;line-height:1.08}
+h2.title{font-size:clamp(32px,4.2vw,52px);margin-top:12px}
+.lead{font-size:15.5px;line-height:1.65;color:var(--mute);max-width:600px;margin-top:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 26px;border-radius:6px;font:600 13px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;cursor:pointer;border:1.5px solid var(--m);background:var(--m);color:#fff;transition:background .2s,transform .2s}
+.btn:hover{background:var(--m2);transform:translateY(-1px)}
+.btn.o{background:#fff;color:var(--m)}
+.btn.o:hover{background:var(--tint)}
+.btn.w{background:#fff;color:var(--m);border-color:#fff}
+.btn.gh{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
+.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+.amwi{font-family:Amwi,cursive;font-weight:400;letter-spacing:0;text-transform:none;font-size:1.75em;line-height:.9;color:var(--m)}
+.btn .amwi{color:inherit;font-size:2.1em;line-height:.6;margin-left:4px;vertical-align:-.12em}
+.drawer header .amwi{color:#fff;font-family:Amwi,cursive;font-size:36px;line-height:1;font-weight:400}
+.tipb .amwi{font-size:24px;line-height:1}
+.faq .amwi{margin-left:5px}
+.fab .amwi{font-size:1.9em;line-height:.6;vertical-align:-.1em}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* top bar + header: same as the main website */
+.topbar{background:var(--m);color:var(--cream);font-size:12.5px;letter-spacing:.08em;text-align:center;padding:9px 16px}
+.topbar a{color:#fff;font-weight:700;margin-left:8px}
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;justify-content:space-between;height:76px}
+.hd .logo img{height:64px;width:auto;margin-left:-14px}
+nav.main{display:flex;gap:22px}nav.main a[href$="#process"]{display:none}
+nav.main a{text-decoration:none;font-size:13px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
+nav.main a:hover,nav.main a[aria-current]{color:var(--m)}
+nav.main a[aria-current]{border-bottom:2px solid var(--m);padding-bottom:4px}
+.hd-r{display:flex;align-items:center;gap:14px}
+.hd-r .wa{width:42px;height:42px;border-radius:6px;display:grid;place-items:center;border:1px solid var(--line);color:var(--m)}
+.hd-r .wa svg{width:20px;height:20px}
+.hd-r .btn{min-height:44px;padding:0 18px;font-size:12px}
+.burger{display:none;width:42px;height:42px;border:1px solid var(--line);border-radius:6px;background:#fff;cursor:pointer;place-items:center}
+.burger span,.burger span::before,.burger span::after{display:block;width:18px;height:1.5px;background:var(--ink);position:relative;content:""}
+.burger span::before{position:absolute;top:-6px}.burger span::after{position:absolute;top:6px}
+.mnav{display:none;flex-direction:column;padding:8px 32px 24px;border-top:1px solid var(--line)}
+.mnav a{padding:14px 0;border-bottom:1px solid var(--line);text-decoration:none;font-size:14px;letter-spacing:.12em;text-transform:uppercase}
+.mnav.open{display:flex}
+@media(max-width:1100px){nav.main{display:none}.burger{display:grid}}
+@media(max-width:640px){body{font-size:14.5px}.lead{font-size:14.5px}h2.title{font-size:clamp(21px,6vw,26px)}.facts b{font-size:13.5px}.wrap{padding:0 20px}.sec{padding:72px 0}.topbar{font-size:11.5px}.hd{height:66px}.hd .logo img{height:54px;margin-left:-10px}.hd-r .btn{display:none}}
+
+/* footer: same as the main website */
+footer{background:#2a1016;color:#CDB8B0;font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding-top:30px;padding-bottom:30px}
+footer img{height:56px;width:auto}
+
+nav.main{gap:16px}nav.main a,.hd-r .btn{white-space:nowrap}@media(max-width:1280px){nav.main{display:none}.burger{display:grid}}
+/* Decora Pro mega menu */
+.dpro{position:static}
+.dpro-b{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 16px;border:1.5px solid var(--m);border-radius:8px;color:var(--m);text-decoration:none;font-family:inherit;font-weight:600;font-size:12px;line-height:1;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;background:#fff}
+.dpro-b svg{width:16px;height:16px}
+.dpro:hover .dpro-b,.dpro:focus-within .dpro-b{background:var(--m);color:#fff}
+.dpro-m{position:absolute;left:0;right:0;top:100%;background:#fff;border-top:1px solid var(--line);box-shadow:0 30px 60px rgba(42,16,22,.14);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .18s,transform .18s,visibility .18s;z-index:60}
+.dpro-m::before{content:"";position:absolute;left:0;right:0;top:-18px;height:18px}
+.dpro:hover .dpro-m,.dpro:focus-within .dpro-m{opacity:1;visibility:visible;transform:none}
+.dpro-in{max-width:1240px;margin:0 auto;padding:34px 32px 38px;display:grid;grid-template-columns:230px 1fr 300px;gap:36px;text-transform:none;letter-spacing:0}
+.dpro-cards{display:flex;flex-direction:column;gap:10px}
+.dpro-card{display:block;text-decoration:none;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#fff}
+.dpro-card i{display:block;height:84px;background:#eee center/cover}
+.dpro-card span{display:block;padding:9px 12px;font-size:13px;font-weight:600;color:var(--ink);text-align:center}
+.dpro-card:hover{border-color:var(--m)}
+.dpro-k{font-size:11.5px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--mute,#6B5558);margin-bottom:16px}
+.dpro-mid{display:grid;grid-template-columns:1fr 1fr;gap:10px 36px;align-content:start}.dpro-h{grid-column:1/3;margin:-4px 0 14px}.hd .logo{flex-shrink:0}
+.dpro-h .dpro-k{margin-bottom:6px}
+.dpro-h b{font-family:var(--serif,inherit);font-size:24px;font-weight:500;color:var(--ink)}
+.dpro-col a.it{display:block;text-decoration:none;padding:9px 10px;margin:0 -10px 4px;border-radius:8px}
+.dpro-col a.it:hover{background:var(--tint,#FBF5F6)}
+.dpro-col a.it b{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;color:var(--ink)}
+.dpro-col a.it small{display:block;font-size:13px;color:var(--mute,#6B5558);margin-top:3px;line-height:1.45}
+.dpro-soon{font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--m);background:var(--tint2,#F4E6E9);border-radius:20px;padding:3px 8px}
+.dpro-more{display:inline-flex;margin-top:8px;font-size:13.5px;font-weight:600;color:var(--m);text-decoration:none}
+.dpro-ct{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600;color:var(--ink);text-decoration:none;margin:10px 0}
+.dpro-ct svg{width:18px;height:18px;color:var(--m)}
+.dpro-side{background:#F4F4F2;border-radius:14px;padding:24px;display:flex;flex-direction:column}
+.dpro-side .av{width:64px;height:64px;border-radius:50%;background:#fff url(amwal-ai-lg.webp) center/cover;box-shadow:0 6px 16px rgba(92,26,46,.18)}
+.dpro-side p{font-family:var(--serif,inherit);font-size:21px;line-height:1.3;color:var(--ink);margin:16px 0 6px}
+.dpro-side small{font-size:13px;color:var(--mute,#6B5558);line-height:1.5}
+.dpro-side a{margin-top:auto;display:flex;justify-content:space-between;align-items:center;background:var(--ink,#2B1B20);color:#fff;text-decoration:none;border-radius:8px;padding:14px 18px;font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.dpro-side a:hover{background:var(--m)}
+@media(max-width:1240px){.dpro-in{grid-template-columns:1fr 280px;padding:28px 24px}.dpro-cards{display:none}}@media(max-width:860px){.dpro-m{display:none}}@media(hover:none){.dpro-m{display:none}}
+@media(max-width:640px){.dpro{display:none}}
+.dpro-side .pro{position:relative;width:96px;height:96px}.dpro-side .ph{width:96px;height:96px;border-radius:50%;background:#ddd center/cover;box-shadow:0 8px 20px rgba(92,26,46,.18)}.dpro-side .lg{position:absolute;right:-8px;bottom:-4px;width:40px;height:40px;border-radius:50%;background:#fff center/cover;border:3px solid #fff;box-shadow:0 3px 8px rgba(0,0,0,.15)}.dpro-side small b{color:var(--ink);font-weight:600}.dpro-side a.ig{margin:12px 0 20px;background:none;color:var(--m);padding:0;letter-spacing:0;text-transform:none;font-size:13.5px;display:inline-block}.dpro-side a.ig:hover{background:none;text-decoration:underline}.dpro-side .nm{display:flex;align-items:center;gap:10px;margin:16px 0 6px}.dpro-side .nm p{margin:0}.vbadge{display:inline-flex;align-items:center;gap:5px;background:var(--m);color:#fff;border-radius:20px;padding:4px 10px 4px 6px;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-family:var(--sans,inherit)}.vbadge svg{width:15px;height:15px}.dpro-side .ph-wrap .tick{position:absolute;left:-4px;top:-4px}</style>
+<style>.lg2{background:#F4F4F2;padding:50px 0 80px;color:var(--ink)}.lg2 .w{max-width:820px;margin:0 auto;padding:0 28px}.lg2 .k{font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--m)}.lg2 h1{font-family:var(--serif);font-weight:500;font-size:clamp(32px,4vw,44px);margin:10px 0 6px}.lg2 .d{color:var(--mute);margin:0 0 26px}.lg2 .c{background:#fff;border:1px solid #E6E6E3;border-radius:20px;padding:34px 38px}.lg2 h2{font-size:19px;margin:26px 0 8px}.lg2 h2:first-child{margin-top:0}.lg2 p,.lg2 li{line-height:1.7;font-size:15.5px;color:#3d2a2f}.lg2 a{color:var(--m);font-weight:600}@media(max-width:640px){.lg2 .c{padding:24px 20px}}</style><link rel="stylesheet" href="nav.css">
+<meta name="description" content="Every interiors category in the UAE: studios, kitchens, joinery, designers, lighting, flooring, furniture and more.">
+<style>.cx{background:#F4F3F1;padding:0 0 70px}.cx .w{max-width:1240px;margin:0 auto;padding:0 32px}
+.bc{font-size:13px;color:#8a7f83;padding:22px 0 0}.bc a{color:#8a7f83;text-decoration:none}.bc a:hover{color:#5C1A2E}
+.ey{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#5C1A2E}
+.cx h1{font-family:DecoraSerif,Georgia,serif;font-weight:500;font-size:clamp(30px,3vw,44px);line-height:1.1;margin:10px 0 10px;color:#2B1B20}
+.lede{color:#6b6064;font-size:16.5px;line-height:1.6;max-width:640px;margin:0}
+.smp{font-size:12.5px;color:#8a7f83;margin-top:14px}
+.bx{background:#fff;border-radius:22px;padding:26px}
+.btn1{display:inline-flex;align-items:center;justify-content:center;background:#5C1A2E;color:#fff;border-radius:12px;padding:13px 20px;font-weight:700;font-size:14px;text-decoration:none;border:0;cursor:pointer}
+.btn2{display:inline-flex;align-items:center;justify-content:center;border:1.5px solid #5C1A2E;color:#5C1A2E;border-radius:12px;padding:12px 18px;font-weight:700;font-size:14px;text-decoration:none;background:#fff}
+@media(max-width:720px){.cx .w{padding:0 16px}}
+.cgh{padding:34px 0 26px}
+.grp{margin-top:30px}.grp h2{font-family:DecoraSerif,Georgia,serif;font-weight:500;font-size:26px;margin:0 0 14px;color:#2B1B20}
+.cg{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.cg a{background:#fff;border:1px solid #ECEAE6;border-radius:18px;padding:20px 12px;text-align:center;text-decoration:none;color:#2B1B20;display:flex;flex-direction:column;align-items:center;gap:3px;transition:.2s}
+.cg a:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(43,27,32,.1)}
+.cg img{width:78px;height:78px;object-fit:contain;margin-bottom:8px}.cg b{font-size:15px;font-weight:600}.cg small{color:#7a7075;font-size:12.5px}
+.cg em{font-style:normal;font-size:11.5px;color:#1e7a46;font-weight:700;margin-top:4px}
+.jn{margin-top:40px;background:linear-gradient(120deg,#5C1A2E,#2B1B20);color:#fff;border-radius:24px;padding:32px;display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.jn h3{font-family:DecoraSerif,Georgia,serif;font-weight:500;font-size:28px;margin:0 0 6px}.jn p{margin:0;opacity:.85}
+.jn a{margin-left:auto;background:#fff;color:#5C1A2E;padding:14px 22px;border-radius:12px;font-weight:700;text-decoration:none}
+@media(max-width:1000px){.cg{grid-template-columns:repeat(3,1fr)}}@media(max-width:600px){.cg{grid-template-columns:repeat(2,1fr)}.jn a{margin-left:0}}</style>
+</head>
+<body>
+<div class="topbar">Founding studio offer · 3 months free for the first 50 UAE studios<a href="register-studio.html">Register →</a></div>
+
+<header>
+  <div class="wrap hd">
+    <a class="logo" href="index.html"><img src="logo-maroon.svg" alt="Decora Interior Design Studio"></a>
+    <nav class="main">
+      <a href="studios.html">Explore studios</a><a href="freelancers.html">Explore designers</a><div class="nv-dd"><a href="categories.html">Categories</a><div class="nv-mm"><div class="nv-in"><div class="nv-col"><div class="nv-k">Design</div><a href="studios.html?type=Interior%20design%20studio"><img src="ic-studio.webp" alt="" loading="lazy"><span><b>Interior design studios</b><small>Full design and fit-out</small></span></a><a href="studios.html?q=Kitchens"><img src="ic-kitchen.webp" alt="" loading="lazy"><span><b>Kitchens</b><small>From AED 30,000</small></span></a><a href="freelancers.html?role=Interior%20designer"><img src="ic-designers.webp" alt="" loading="lazy"><span><b>Interior designers</b><small>From AED 120/hr</small></span></a><a href="freelancers.html?role=Architect"><img src="ic-architect.webp" alt="" loading="lazy"><span><b>Architects</b><small>Villas, extensions, permits</small></span></a><a href="freelancers.html?role=3D%20visualiser"><img src="ic-viz.webp" alt="" loading="lazy"><span><b>3D visualisers</b><small>Renders from AED 300</small></span></a></div><div class="nv-col"><div class="nv-k">Build and make</div><a href="studios.html?type=Kitchen%20and%20joinery%20maker"><img src="ic-joinery.webp" alt="" loading="lazy"><span><b>Joinery and wardrobes</b><small>Made to measure</small></span></a><a href="category.html?c=gypsum"><img src="ic-ceiling.webp" alt="" loading="lazy"><span><b>Gypsum and ceilings</b><small>False ceilings, partitions</small></span></a><a href="category.html?c=glass"><img src="ic-glass.webp" alt="" loading="lazy"><span><b>Glass and aluminium</b><small>Doors, partitions, showers</small></span></a><a href="category.html?c=paint"><img src="ic-paint.webp" alt="" loading="lazy"><span><b>Paint and wallpaper</b><small>Painters and finishes</small></span></a><a href="category.html?c=smart"><img src="ic-smart.webp" alt="" loading="lazy"><span><b>Smart home</b><small>Lighting, AC, security</small></span></a></div><div class="nv-col"><div class="nv-k">Materials and products</div><a href="category.html?c=lighting"><img src="ic-lighting.webp" alt="" loading="lazy"><span><b>Lighting</b><small>Design and fittings</small></span></a><a href="category.html?c=plywood"><img src="ic-plywood.webp" alt="" loading="lazy"><span><b>Plywood and boards</b><small>Plywood, MDF, laminates</small></span></a><a href="category.html?c=fixtures"><img src="ic-fixtures.webp" alt="" loading="lazy"><span><b>Fixtures and sanitaryware</b><small>Taps, basins, showers</small></span></a><a href="category.html?c=flooring"><img src="ic-flooring.webp" alt="" loading="lazy"><span><b>Flooring and tiles</b><small>Porcelain, wood, vinyl</small></span></a><a href="category.html?c=stone"><img src="ic-stone.webp" alt="" loading="lazy"><span><b>Marble and stone</b><small>Worktops and cladding</small></span></a><a href="category.html?c=furniture"><img src="ic-furniture.webp" alt="" loading="lazy"><span><b>Furniture</b><small>Sofas, beds, dining</small></span></a><a href="category.html?c=curtains"><img src="ic-curtains.webp" alt="" loading="lazy"><span><b>Curtains and blinds</b><small>Made to measure</small></span></a><a href="category.html?c=appliances"><img src="ic-appliances.webp" alt="" loading="lazy"><span><b>Appliances</b><small>Built-in and freestanding</small></span></a></div><div class="nv-side"><span style="font-size:11px;letter-spacing:.16em;font-weight:700;color:#E8C77A">ONE BRIEF, UP TO 5 QUOTES</span><b>Not sure who you need?</b><p>Tell us about your project and we will match you with the right studios and suppliers.</p><a href="request-quote.html">Get free quotes</a></div><div class="nv-all"><a href="categories.html">See all categories →</a><a href="design-my-kitchen.html">Design my kitchen with Amwi →</a><a href="studio-projects.html">Browse projects →</a></div></div></div></div><a href="studio-projects.html">Projects</a><a href="pricing.html">Pricing</a><a href="help.html">Help</a>
+    </nav>
+    <div class="hd-r">
+      <div class="dpro">
+        <a class="dpro-b" href="for-studios.html" aria-haspopup="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg>Decora Pro</a>
+        <div class="dpro-m" role="menu" aria-label="Decora Pro">
+          <div class="dpro-in">
+            <div class="dpro-cards">
+              <a class="dpro-card" href="register-studio.html?as=studio"><i style="background-image:url(pro-studio.webp?v=2)"></i><span>For interior design studios</span></a>
+              <a class="dpro-card" href="register-studio.html?as=joinery"><i style="background-image:url(pro-joinery.webp?v=2)"></i><span>For kitchen and joinery makers</span></a>
+              <a class="dpro-card" href="register-studio.html?as=designer"><i style="background-image:url(pro-architect.webp?v=2)"></i><span>For interior designers and architects</span></a>
+            </div>
+            <div class="dpro-mid"><div class="dpro-h"><div class="dpro-k">Decora Pro</div><b>For studios, designers, architects and joinery makers</b></div>
+            <div class="dpro-col">
+              <div class="dpro-k">Features</div>
+              <a class="it" href="for-studios.html#brief"><b>Receive Amwi briefs</b><small>Layout, sizes, appliances and budget before you reply</small></a>
+              <a class="it" href="design-my-kitchen.html"><b>Give clients a 3D view</b><small>Their kitchen in 3D with an itemised estimate</small></a>
+              <a class="it" href="for-studios.html#how"><b>Get verified</b><small>A Decora badge homeowners trust</small></a>
+              <a class="it" href="for-studios.html"><b>Get paid safely <span class="dpro-soon">Soon</span></b><small>Milestone payments held by Decora Assurance</small></a>
+              <a class="it" href="for-studios.html"><b>Branded proposals <span class="dpro-soon">Soon</span></b><small>Turn an Amwi brief into a quote in minutes</small></a>
+            </div>
+            <div class="dpro-col">
+              <div class="dpro-k">Pro resources</div>
+              <a class="it" href="design-my-kitchen.html"><b>See Amwi in action</b><small>Try the kitchen designer your clients use</small></a>
+              <a class="it" href="for-studios.html#how"><b>How it works</b><small>From application to your first brief</small></a>
+              <div class="dpro-k" style="margin-top:22px">Talk to us</div>
+              <a class="dpro-ct" href="https://wa.me/971502933886" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>+971 50 293 3886</a>
+              <a class="dpro-ct" href="https://wa.me/971502933886?text=Hi%20Decora%2C%20I%27d%20like%20a%20demo%20of%20Decora%20Pro%20for%20my%20studio." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Book a demo</a>
+              <a class="dpro-more" href="pricing.html">See pricing ›</a>
+            </div>
+            </div>
+            <div class="dpro-side">
+              <div class="dpro-k" style="margin-bottom:14px">Founding studio</div>
+              <div class="pro"><div class="ph" style="background-image:url(rizwan.webp)" role="img" aria-label="Rizwan"></div><div class="lg" style="background-image:url(royalfinish-logo.webp)" role="img" aria-label="Royalfinish Interiors logo"></div></div>
+              <div class="nm"><p>Rizwan</p><span class="vbadge"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 1.5l2.6 1.9 3.2-.1 1 3.1 2.6 1.9-1 3.1 1 3.1-2.6 1.9-1 3.1-3.2-.1L12 22.5l-2.6-1.9-3.2.1-1-3.1-2.6-1.9 1-3.1-1-3.1 2.6-1.9 1-3.1 3.2.1z"/><path d="M7.5 12.2l3 3 6-6.2" fill="none" stroke="#5C1A2E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Verified</span></div>
+              <small><b>Founder, Royalfinish Interiors</b><br>Kitchens, wardrobes and full home interiors in Bangalore and Bhatkal</small>
+              <a class="ig" href="https://www.instagram.com/royalfinishinteriors/" target="_blank" rel="noopener">View studio ›</a>
+              <a href="register-studio.html">Register now <span>→</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <a class="btn" href="request-quote.html">Get free quotes</a>
+      <button class="burger" type="button" aria-label="Menu" id="burger"><span></span></button>
+    </div>
+  </div>
+  <div class="mnav" id="mnav"><a href="studios.html">Explore studios</a><a href="freelancers.html">Explore designers</a><a href="categories.html">All categories</a><a href="studio-projects.html">Projects</a><a href="design-my-kitchen.html">Design my kitchen</a><a href="request-quote.html">Get free quotes</a><div class="mn-k">For professionals</div><a href="for-studios.html">Decora Pro</a><a href="pricing.html">Pricing</a><a href="join.html?pro=1">Join as a pro</a><div class="mn-k">Support</div><a href="help.html">Help centre</a><a href="help.html#contact">Contact us</a>
+  </div>
+</header><main class="cx"><div class="spx" data-spx="all"></div><div class="w">
+<div class="bc"><a href="index.html">Decora</a> › All categories</div>
+<div class="cgh"><div class="ey">All categories</div><h1>Everything for your interior</h1><p class="lede">Designers, makers and suppliers for every part of your home or business, from the first sketch to the last light fitting.</p></div>
+<div id="groups"></div>
+<div class="jn"><div><h3>Do you supply or install interiors?</h3><p>List your company in the right category and get quote requests from homeowners and studios.</p></div><a href="join.html?pro=1">List my business free</a></div>
+</div></main><footer class="ft2"><div class="w">
+ <div class="g">
+  <div><img src="logo-white.svg" alt="Decora"><p>The UAE's marketplace for interiors. Verified studios, designers, makers and suppliers, all in one place.</p>
+   <div class="so"><a href="https://instagram.com/decorastudio_co" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a><a href="https://wa.me/971502933886" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.8-1.1-4.6-4-4.8-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.6-.1 1.2z"/></svg></a></div></div>
+  <div><h4>For homeowners</h4><a href="studios.html">Explore studios</a><a href="freelancers.html">Explore designers</a><a href="categories.html">All categories</a><a href="request-quote.html">Get free quotes</a><a href="design-my-kitchen.html">Design my kitchen</a><a href="join.html">Create an account</a></div>
+  <div><h4>For professionals</h4><a href="join.html?pro=1">Join Decora Pro</a><a href="pricing.html">Plans and pricing</a><a href="for-studios.html">Why Decora Pro</a><a href="help.html?a=advertising">Advertise on Decora</a><a href="pro.html?demo=1">Pro dashboard demo</a><a href="signin.html">Sign in</a></div>
+  <div><h4>Popular categories</h4><a href="studios.html?q=Kitchens">Kitchens</a><a href="studios.html?type=Kitchen%20and%20joinery%20maker">Joinery and wardrobes</a><a href="category.html?c=lighting">Lighting</a><a href="category.html?c=flooring">Flooring and tiles</a><a href="category.html?c=furniture">Furniture</a><a href="category.html?c=stone">Marble and stone</a></div>
+  <div><h4>Help and support</h4><a href="help.html">Help centre</a><a href="help.html?a=verification">How we verify pros</a><a href="help.html?a=safety">Staying safe</a><a href="help.html?a=report">Report a problem</a><a href="help.html#contact">Contact us</a><a href="https://wa.me/971502933886">WhatsApp +971 50 293 3886</a></div>
+ </div>
+ <div class="bt2"><span>© 2026 Decora Interior Design Studio · Dubai, UAE</span><span><a href="help.html?a=sponsored">How listings are ranked</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></span></div>
+</div></footer><script>const b=document.getElementById("burger"),m=document.getElementById("mnav");if(b)b.onclick=()=>m.classList.toggle("open");</script><script src="studios-data.js"></script><script src="cats.js"></script><script>
+const G={};CATS.forEach(c=>(G[c.g]=G[c.g]||[]).push(c));
+const cnt=id=>{const s=(window.SUPPLIERS||[]).filter(x=>x.cat===id).length;if(s)return s+' companies';if(id==='studios'||id==='kitchens')return (window.DIRECTORY||[]).filter(d=>d.type==='Interior design studio').length+' studios';if(id==='joinery')return (window.DIRECTORY||[]).filter(d=>d.type==='Kitchen and joinery maker').length+' makers';return (window.PROS||[]).length?'Designers available':''};
+document.getElementById('groups').innerHTML=Object.keys(G).map(g=>`<div class="grp"><h2>${g}</h2><div class="cg">${G[g].map(c=>`<a href="${c.href}"><img src="ic-${c.ic}.webp" alt="" loading="lazy"><b>${c.n}</b><small>${c.s}</small><em>${cnt(c.id)}</em></a>`).join('')}</div></div>`).join('');
+</script><script src="spons.js"></script><script src="decora-float.js" defer></script></body></html>
