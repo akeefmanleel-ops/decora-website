@@ -65,13 +65,19 @@
       if(fl.type==='application/pdf'){if(fl.size>4e6){add('That PDF is too large. Please send one under 4 MB, or a photo of the page.','a');return}var rd=new FileReader();rd.onload=function(){att={kind:'pdf',name:fl.name,data:String(rd.result).split(',')[1]};chip()};rd.readAsDataURL(fl);return}
       var u=URL.createObjectURL(fl),im=new Image();im.onload=function(){var k=Math.min(1,1400/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);var d=c.toDataURL('image/jpeg',.82);att={kind:'image',name:fl.name,url:d,data:d.split(',')[1]};URL.revokeObjectURL(u);chip()};im.onerror=function(){add('I could not open that file. Please try a JPG or PNG photo.','a')};im.src=u};
     function chip(){at.innerHTML=(att.kind==='image'?'<img src="'+att.url+'" alt="">':'<span class="pdf">PDF</span>')+'<b>'+att.name.replace(/</g,'').slice(0,40)+'</b><button type="button" aria-label="Remove">×</button>';at.querySelector('button').onclick=function(){att=null;at.innerHTML=''};inp.placeholder='Add a message (optional)';inp.focus()}
-    var micb=fm.querySelector('.micb'),SR=window.SpeechRecognition||window.webkitSpeechRecognition,rec=null,base='';
+    var micb=fm.querySelector('.micb'),SR=window.SpeechRecognition||window.webkitSpeechRecognition,rec=null,listening=false,said='',t0=0;
+    function micOff(){listening=false;micb.classList.remove('on');inp.placeholder='Message Amwi';if(rec){try{rec.stop()}catch(x){}}}
+    function startRec(){rec=new SR();rec.lang=navigator.language||'en-US';rec.interimResults=true;rec.continuous=true;rec.maxAlternatives=1;
+      rec.onresult=function(e){var fin='',tmp='';for(var i=e.resultIndex;i<e.results.length;i++){var r=e.results[i];if(r.isFinal)fin+=r[0].transcript;else tmp+=r[0].transcript}
+        if(fin){said=(said+' '+fin).replace(/\s+/g,' ').trim()}inp.value=(said+' '+tmp).replace(/\s+/g,' ').trim()};
+      rec.onerror=function(e){if(e.error==='not-allowed'||e.error==='service-not-allowed'){add('Please allow microphone access to speak to me.','a');micOff()}};
+      rec.onend=function(){rec=null;if(listening&&Date.now()-t0<120000){setTimeout(function(){if(listening)try{startRec()}catch(x){micOff()}},150)}else{micOff();if(inp.value.trim())inp.focus()}};
+      rec.start()}
     micb.onclick=function(){if(!SR){add('Voice typing is not available in this browser. Tap the microphone on your phone keyboard to speak instead.','a');return}
-      if(rec){rec.stop();return}rec=new SR();rec.lang=navigator.language||'en-US';rec.interimResults=true;rec.continuous=false;base=inp.value?inp.value+' ':'';
-      rec.onresult=function(e){var tx='';for(var i=0;i<e.results.length;i++)tx+=e.results[i][0].transcript;inp.value=base+tx};
-      rec.onerror=function(e){if(e.error==='not-allowed')add('Please allow microphone access to speak to me.','a')};
-      rec.onend=function(){micb.classList.remove('on');rec=null;if(inp.value.trim())inp.focus()};
-      micb.classList.add('on');try{rec.start()}catch(x){micb.classList.remove('on');rec=null}};
+      if(listening){micOff();return}
+      said=inp.value.trim();listening=true;t0=Date.now();micb.classList.add('on');inp.placeholder='Listening… tap the mic to stop';
+      try{startRec()}catch(x){micOff()}};
+    fm.addEventListener('submit',function(){if(listening)micOff()},true);
     fm.addEventListener('submit',function(e){e.preventDefault();var t=inp.value;inp.value='';send(t)});
     function open(){dr.classList.add('on');fab.style.display='none';stack.style.display='none';if(!ms.children.length){add(window.AMWI_HELLO||(pro?"Hi, I'm Amwi. I can explain Decora Pro plans, the founding offer and how verification works. What would you like to know?":"Hi, I'm Amwi, Decora's AI design assistant. I can help you plan a kitchen, explain costs or book a free consultation. What are you working on?"),'a');chips()}setTimeout(function(){inp.focus()},50)}
     function close(){dr.classList.remove('on');fab.style.display='';stack.style.display=''}
