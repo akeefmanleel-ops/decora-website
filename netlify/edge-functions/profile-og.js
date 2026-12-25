@@ -3,6 +3,7 @@
 const P = {
   ashham: { n: 'Ashham Motiya', job: 'Interior designer, architectural planning and 3D visualisation', city: 'Bhatkal', country: 'IN', img: 'ashham/headshot.webp', t: 'Ashham Motiya has joined Decora as a founding designer', d: 'Interior design, architectural planning and 3D visualisation. See his portfolio on Decora.', i: 'og-ashham.jpg' },
   amwal: { n: 'Amwal Patel', job: 'Interior designer and interior architect', city: 'Bangalore', country: 'IN', img: 'amwal/headshot.webp', t: 'Amwal Patel has joined Decora', d: 'Interior designer and interior architect · 6 years · design, 3D and turnkey. See his portfolio on Decora.', i: 'og-amwal.jpg' },
+  rizwan: { n: 'Rizwan Akrami', job: 'Interior designer and 3D visualiser, Royalfinish Interiors', city: 'Bangalore', country: 'IN', img: 'rizwan/headshot.webp', t: 'Rizwan Akrami of Royalfinish Interiors has joined Decora', d: 'Interior designer and 3D visualiser · Bangalore and Bhatkal · watch his 3D walkthroughs on Decora.', i: 'og-rizwan.jpg' },
   khizer: { n: 'Khizer Khalifa', job: 'Interior designer', city: 'Bangalore', country: 'IN', t: 'Khizer Khalifa has joined Decora', d: 'Interior designer · Bangalore · 8 years of residential interiors and turnkey execution. See his portfolio on Decora.', i: 'og-khizer.jpg' },
   nagaraj: { n: 'Nagaraj Magadum', job: 'Interior designer, Wood Theory', city: 'Bangalore', country: 'IN', t: 'Nagaraj Magadum has joined Decora', d: 'Interior designer · Wood Theory, Bangalore · 6 years of theme-based interiors and exteriors.', i: 'og-nagaraj.jpg' }
 };
