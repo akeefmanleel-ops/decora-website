@@ -24,7 +24,7 @@ const st=await D.init('home',seed);if(!st)return;
 const S=()=>D.state,sum=a=>a.reduce((x,y)=>x+y,0);
 const pro=id=>DIR.find(d=>d.id===id)||DIR.find(d=>d.name===id)||{name:id,type:'Studio',cover:'hero-1.jpg',rating:0,rev:0};
 const lsGet=k=>{try{return JSON.parse(localStorage.getItem(k)||'[]')}catch(e){return[]}},lsPut=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-function savedStudios(){const ids=lsGet('decoraSaved');return (ids.length?ids:(D.demo?['sample','s3','royalfinish','s2']:[])).map(i=>DIR.find(d=>d.id===i)).filter(Boolean)}
+function savedStudios(){const ids=lsGet('decoraSaved');return (ids.length?ids:(D.demo?['sample','s3','s2','s4']:[])).map(i=>DIR.find(d=>d.id===i)).filter(Boolean)}
 function savedPros(){const ids=lsGet('decoraSavedPros');return (ids.length?ids:(D.demo?['sara','elena','karim']:[])).map(i=>PROS.find(p=>p.id===i)).filter(Boolean)}
 const NAV=[['home','Home','home'],['projects','My projects','brief'],['quotes','Quotes','doc'],['saved','Saved','heart'],['designs','Kitchen designs','kit'],['profile','Profile','user']];
 let route=(location.hash.slice(1)||'home');
