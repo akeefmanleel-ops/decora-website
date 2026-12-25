@@ -341,7 +341,10 @@ const b=document.getElementById('burger'),m=document.getElementById('mnav');if(b
 const qp=new URLSearchParams(location.search),to=qp.get('to'),pk=qp.get('pkg'),need=qp.get('need');
 if(to){const d=(window.DIRECTORY||[]).find(x=>x.name===to)||{};$('to').hidden=false;$('toN').textContent=to;$('toS').textContent=pk?pk+' package':(d.type||'Verified on Decora');
  const img=d.photo||d.logo;if(img){$('toA').style.backgroundImage=`url(${img})`}else{$('toA').style.background='#5C1A2E';$('toA').textContent='';}
- $('sendTo').value=to;document.querySelector('.rq-l h1').textContent='Request a quote from '+to;document.querySelector('.rq-l p').textContent='Answer three quick questions so '+to+' can send you an accurate quote.'}
+ $('sendTo').value=to;
+ const pr=(window.PROS||[]).find(x=>x.name===to),dd=(window.DIRECTORY||[]).find(x=>x.name===to),sample=(dd&&dd.tier!=='Founding')||(pr&&!pr.real);
+ if(sample){$('sendTo').value=to+' (sample listing, match with real studios)';$('toS').textContent='Sample listing';document.querySelector('.rq-l h1').textContent='Get quotes for a project like this';document.querySelector('.rq-l p').textContent=to+' is a sample listing that shows how Decora works. Send your brief and the Decora team will match you with real, verified studios, usually within 48 hours.'}
+ else{document.querySelector('.rq-l h1').textContent='Request a quote from '+to;document.querySelector('.rq-l p').textContent='Answer three quick questions so '+to+' can send you an accurate quote.'}}
 if(pk)$('pkg').value=pk;
 const sp=qp.get('space');if(sp){const x=f.querySelector(`input[name=space][value="${sp}"]`);if(x)x.checked=true}
 if(need){const x=f.querySelector(`input[name=need][value="${need}"]`);if(x)x.checked=true}
