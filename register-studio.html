@@ -739,7 +739,8 @@ function live(){const v=n=>(f.querySelector(`[name="${n}"]`)||{}).value||'';cons
  document.querySelectorAll('.jsCov').forEach(e=>{if(urls.cover)e.style.backgroundImage=`url(${urls.cover})`})}
 f.addEventListener('input',live);f.addEventListener('change',()=>setTimeout(live,50));
 
-if(new URLSearchParams(location.search).get('demo')){const set=(id,v)=>{const e=$(id);if(e)e.value=v};
+const DEMO=!!new URLSearchParams(location.search).get('demo');
+if(DEMO){const set=(id,v)=>{const e=$(id);if(e)e.value=v};
  f.querySelector('input[name=profile_type][value="Interior design studio"]').checked=true;applyType();
  set('r1','Your name');set('r2','Owner or founder');set('r3','+971 50 000 0000');set('r4','hello@yourstudio.ae');set('r6','Dubai');
  set('s1','Your Studio LLC');set('s2','Your Studio');set('s3','2018');set('s4','6 – 20');set('s5','AED 50,000 – 150,000');
@@ -752,6 +753,7 @@ if(new URLSearchParams(location.search).get('demo')){const set=(id,v)=>{const e=
 f.a1=document.getElementById('a1');f.a2=document.getElementById('a2');
 f.addEventListener('input',e=>{e.target.classList&&e.target.classList.remove('bad');er.textContent=''});f.addEventListener('change',e=>{er.textContent='';const fs=e.target.closest('[data-req]');if(fs)fs.classList.remove('bad')});
 nx.onclick=()=>{if(busy){er.textContent='Still preparing your photos, one moment.';return}if(!ok())return;if(i<panes.length-1){i++;show()}else{nx.disabled=true;nx.textContent='Submitting…';f.submit()}};
+if(DEMO){nx.textContent='Start your registration';nx.onclick=()=>{location.href='register-studio.html'};f.addEventListener('submit',e=>{e.preventDefault();e.stopImmediatePropagation()},true)}
 bk.onclick=()=>{if(i>0){i--;show()}};
 f.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName!=='TEXTAREA'){e.preventDefault();nx.click()}});
 })();
