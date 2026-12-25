@@ -3,6 +3,7 @@
 const P = {
   ashham: { t: 'Ashham Motiya has joined Decora as a founding designer', d: 'Interior design, architectural planning and 3D visualisation. See his portfolio on Decora.', i: 'og-ashham.jpg' },
   amwal: { t: 'Amwal Patel has joined Decora', d: 'Interior designer and interior architect · 6 years · design, 3D and turnkey. See his portfolio on Decora.', i: 'og-amwal.jpg' },
+  khizer: { t: 'Khizer Khalifa has joined Decora', d: 'Interior designer · Bangalore · 8 years of residential interiors and turnkey execution. See his portfolio on Decora.', i: 'og-khizer.jpg' },
   nagaraj: { t: 'Nagaraj Magadum has joined Decora', d: 'Interior designer · Wood Theory, Bangalore · 6 years of theme-based interiors and exteriors.', i: 'og-nagaraj.jpg' }
 };
 const esc = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');

@@ -1,6 +1,6 @@
 /* Founding counter: the real number of professionals live on Decora.
    Update TAKEN when a new studio or designer goes live. */
-window.DECORA_FOUNDING={taken:3,total:50};
+window.DECORA_FOUNDING={taken:4,total:50};
 (function(){
   var f=window.DECORA_FOUNDING,left=f.total-f.taken;
   function run(){

@@ -260,7 +260,7 @@ nav.main{gap:16px}nav.main a,.hd-r .btn{white-space:nowrap}@media(max-width:1280
   <h1>Plans that pay for themselves<br>with one project</h1>
   <p>Get verified, open your storefront and receive ready Amwi briefs from UAE homeowners. No commission on the projects you win.</p>
   <div class="pp-who"><span>Interior design studios</span><span>Kitchen and joinery makers</span><span>Interior designers</span><span>Architects</span></div>
-  <div class="pp-offer"><div style="flex:1"><b>Founding offer: 3 months free, then 50% off your first year</b><small>Open to the first 50 professionals in the UAE. No card needed to register.</small></div><div class="bar"><i><span id="fBar"></span></i><small><b id="fLeft">47</b> of 50 spots left</small></div></div>
+  <div class="pp-offer"><div style="flex:1"><b>Founding offer: 3 months free, then 50% off your first year</b><small>Open to the first 50 professionals in the UAE. No card needed to register.</small></div><div class="bar"><i><span id="fBar"></span></i><small><b id="fLeft">46</b> of 50 spots left</small></div></div>
  </div></section>
 
  <section><div class="wrap">
@@ -421,7 +421,7 @@ nav.main{gap:16px}nav.main a,.hd-r .btn{white-space:nowrap}@media(max-width:1280
 </footer>
 <script>
 const b=document.getElementById('burger'),m=document.getElementById('mnav');if(b)b.onclick=()=>m.classList.toggle('open');
-(()=>{const $=id=>document.getElementById(id);const TAKEN=(window.DECORA_FOUNDING||{taken:3}).taken,SPOTS={'Dubai|Homepage spotlight':1};
+(()=>{const $=id=>document.getElementById(id);const TAKEN=(window.DECORA_FOUNDING||{taken:4}).taken,SPOTS={'Dubai|Homepage spotlight':1};
  $('fLeft').textContent=50-TAKEN;$('fBar').style.width=Math.max(2,TAKEN*2)+'%';
  let mode='f';document.querySelectorAll('.tg button').forEach(x=>x.onclick=()=>{mode=x.dataset.mode;document.querySelectorAll('.tg button').forEach(y=>y.classList.toggle('on',y===x));
   document.querySelectorAll('.pl .pr').forEach(p=>{p.firstChild.textContent='AED '+(mode==='f'?p.dataset.f:p.dataset.s)});
