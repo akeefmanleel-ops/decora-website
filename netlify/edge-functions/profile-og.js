@@ -1,10 +1,10 @@
 // Gives each designer profile link (freelancer.html?p=ID) its own WhatsApp / social share card.
 // Link previews are made by bots that don't run page scripts, so the tags are set here, on the server.
 const P = {
-  ashham: { t: 'Ashham Motiya has joined Decora as a founding designer', d: 'Interior design, architectural planning and 3D visualisation. See his portfolio on Decora.', i: 'og-ashham.jpg' },
-  amwal: { t: 'Amwal Patel has joined Decora', d: 'Interior designer and interior architect · 6 years · design, 3D and turnkey. See his portfolio on Decora.', i: 'og-amwal.jpg' },
-  khizer: { t: 'Khizer Khalifa has joined Decora', d: 'Interior designer · Bangalore · 8 years of residential interiors and turnkey execution. See his portfolio on Decora.', i: 'og-khizer.jpg' },
-  nagaraj: { t: 'Nagaraj Magadum has joined Decora', d: 'Interior designer · Wood Theory, Bangalore · 6 years of theme-based interiors and exteriors.', i: 'og-nagaraj.jpg' }
+  ashham: { n: 'Ashham Motiya', job: 'Interior designer, architectural planning and 3D visualisation', city: 'Bhatkal', country: 'IN', img: 'ashham/headshot.webp', t: 'Ashham Motiya has joined Decora as a founding designer', d: 'Interior design, architectural planning and 3D visualisation. See his portfolio on Decora.', i: 'og-ashham.jpg' },
+  amwal: { n: 'Amwal Patel', job: 'Interior designer and interior architect', city: 'Bangalore', country: 'IN', img: 'amwal/headshot.webp', t: 'Amwal Patel has joined Decora', d: 'Interior designer and interior architect · 6 years · design, 3D and turnkey. See his portfolio on Decora.', i: 'og-amwal.jpg' },
+  khizer: { n: 'Khizer Khalifa', job: 'Interior designer', city: 'Bangalore', country: 'IN', t: 'Khizer Khalifa has joined Decora', d: 'Interior designer · Bangalore · 8 years of residential interiors and turnkey execution. See his portfolio on Decora.', i: 'og-khizer.jpg' },
+  nagaraj: { n: 'Nagaraj Magadum', job: 'Interior designer, Wood Theory', city: 'Bangalore', country: 'IN', t: 'Nagaraj Magadum has joined Decora', d: 'Interior designer · Wood Theory, Bangalore · 6 years of theme-based interiors and exteriors.', i: 'og-nagaraj.jpg' }
 };
 const esc = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
@@ -13,15 +13,27 @@ export default async (request, context) => {
   const id = (url.searchParams.get('p') || '').toLowerCase();
   const res = await context.next();
   const x = P[id];
-  if (!x || !(res.headers.get('content-type') || '').includes('text/html')) return res;
+  if (!(res.headers.get('content-type') || '').includes('text/html')) return res;
+  if (!x) { // sample or unknown profile: keep it out of search results
+    let h = await res.text();
+    h = h.replace('</head>', '<meta name="robots" content="noindex"></head>');
+    const hh = new Headers(res.headers); hh.delete('content-length');
+    return new Response(h, { status: res.status, headers: hh });
+  }
   const img = 'https://decorastudio.space/' + x.i;
   const link = 'https://decorastudio.space/freelancer.html?p=' + id;
   const tags = `<meta property="og:type" content="profile"><meta property="og:site_name" content="Decora"><meta property="og:title" content="${esc(x.t)}"><meta property="og:description" content="${esc(x.d)}"><meta property="og:url" content="${link}"><meta property="og:image" content="${img}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${img}">`;
+  const ld = [{ '@context': 'https://schema.org', '@type': 'Person', name: x.n, jobTitle: x.job, url: link, image: x.img ? 'https://decorastudio.space/' + x.img : img, address: { '@type': 'PostalAddress', addressLocality: x.city, addressCountry: x.country }, description: x.d, worksFor: { '@type': 'Organization', name: 'Decora', url: 'https://decorastudio.space/' } },
+    { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Decora', item: 'https://decorastudio.space/' }, { '@type': 'ListItem', position: 2, name: 'Interior designers', item: 'https://decorastudio.space/freelancers.html' }, { '@type': 'ListItem', position: 3, name: x.n, item: link }] }];
+  const seo = `<link rel="canonical" href="${link}"><script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>`;
+  const ssr = `<noscript><h1>${esc(x.n)}</h1><p>${esc(x.job)} · ${esc(x.city)}</p><p>${esc(x.d)}</p><p><a href="https://decorastudio.space/request-quote.html?to=${encodeURIComponent(x.n)}">Request a quote</a></p></noscript>`;
   let html = await res.text();
-  html = html.replace(/<title>[^<]*<\/title>/, `<title>${esc(x.t)}</title>`)
+  html = html.replace(/<title>[^<]*<\/title>/, `<title>${esc(x.n)} · ${esc(x.job)} · ${esc(x.city)} | Decora</title>`)
              .replace(/<meta name="description"[^>]*>/, `<meta name="description" content="${esc(x.d)}">`)
              .replace(/<meta property="og:[^>]*>|<meta name="twitter:[^>]*>/g, '')
-             .replace('</head>', tags + '</head>');
+             .replace(/<link rel="canonical"[^>]*>/, '')
+             .replace('</head>', tags + seo + '</head>')
+             .replace(/<body([^>]*)>/, '<body$1>' + ssr);
   const h = new Headers(res.headers); h.delete('content-length');
   return new Response(html, { status: res.status, headers: h });
 };
