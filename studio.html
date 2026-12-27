@@ -350,11 +350,11 @@ nav.main{gap:16px}nav.main a,.hd-r .btn{white-space:nowrap}@media(max-width:1280
 @media(max-width:760px){.trust{grid-template-columns:1fr 1fr}.tg{grid-template-columns:1fr 1fr}.promo{grid-template-columns:1fr;padding:22px}.promo-i{display:none}.promo-b{justify-self:start}.tws{flex-direction:column;align-items:flex-start}.tws i{width:100%;height:140px}}
 
 .soc{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:18px}
-.so{display:flex;flex-direction:column;align-items:flex-start;gap:8px;border:1px solid #ECECEA;border-radius:14px;padding:14px;text-decoration:none;color:inherit;background:#FAFAF9;transition:.15s}
+.sox{display:flex;flex-direction:column;align-items:flex-start;gap:8px;border:1px solid #ECECEA;border-radius:14px;padding:14px;text-decoration:none;color:inherit;background:#FAFAF9;transition:.15s}
 .so:hover{border-color:var(--m);background:#fff}
-.so i{width:38px;height:38px;border-radius:10px;background:#2B1B20;display:grid;place-items:center}
-.so i svg{width:20px;height:20px;fill:#EFEBE2}
-.so b{font-size:15px}.so small{font-size:12px;color:var(--mute);margin-top:-6px}
+.sox i{width:38px;height:38px;border-radius:10px;background:#2B1B20;display:grid;place-items:center}
+.sox i svg{width:20px;height:20px;fill:#EFEBE2}
+.sox b{font-size:15px}.sox small{font-size:12px;color:var(--mute);margin-top:-6px}
 .igh{display:flex;align-items:center;gap:12px;margin-bottom:12px}
 .igh-a{width:46px;height:46px;border-radius:50%;padding:2px;background:linear-gradient(45deg,#5C1A2E,#B08D57);flex-shrink:0}
 .igh-a::after{content:"AN";display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:#2B1B20;color:#EFEBE2;font-family:var(--serif);font-size:15px;border:2px solid #fff;box-sizing:border-box}
@@ -490,7 +490,7 @@ nav.main{gap:16px}nav.main a,.hd-r .btn{white-space:nowrap}@media(max-width:1280
    <aside class="side">
     <div class="sc" id="quote">
      <h3>Request a quote</h3>
-     <p class="s">Free, no obligation. The studio replies on WhatsApp.</p>
+     <p class="s" id="qSub">Free, no obligation. The studio replies on WhatsApp.</p>
      <div class="qf" id="qf">
       <form name="studio-quote" method="POST" data-netlify="true" netlify-honeypot="bot">
        <input type="hidden" name="form-name" value="studio-quote"><input type="hidden" name="studio" id="qStudio">
@@ -568,6 +568,7 @@ const SVC={kitchens:['Kitchens','Design, supply and installation of complete kit
 const ALLSVC=['kitchens','wardrobes','full','joinery','design3d','supervision','architecture'];
 const $=id=>document.getElementById(id);
 const id=new URLSearchParams(location.search).get('studio')||'sample';const S=STUDIOS[id]||STUDIOS.sample;
+if(S.real){S.wa='971502933886';S.phone='+971 50 293 3886';S.email='project@decorastudio.space'}
 if(S.real){Object.entries({rating:0,reviewCount:0,cats:[],reviews:[],quote:['','',''],creds:[],team_members:[],checks:[],trust:[],social:[['instagram','','']],ig:{posts:0,grid:[]},visit:{addr:'',q:S.city,hours:'',parking:''},communities:[],emirates:{}}).forEach(([k,v])=>{if(S[k]===undefined)S[k]=v})}
 document.title=S.name+(S.real?' · Studio on Decora':' · Verified studio on Decora');
 $('nm').textContent=S.name;$('crNm').textContent=S.name;$('typ').textContent=S.type;$('hl').textContent=S.headline;$('city').textContent=S.city;$('resp').textContent=S.resp;$('lang').textContent=S.lang;
@@ -611,6 +612,7 @@ if(S.real){const hide=e=>{if(e)e.style.display='none'};const tabHide=k=>{hide($(
  if(!S.resp)hide($('resp').parentNode);if(!S.lang)hide($('lang').parentNode);
  $('crEm').textContent=S.region?S.region.name:S.city.split(', ').pop();
  document.querySelector('#projects .lead').textContent='Completed homes and 3D designs shared by the studio.';
+ $('qSub').textContent='Free, no obligation. Decora passes your request to the studio and connects you, usually the same day.';const okp=document.querySelector('#qf .ok p');if(okp)okp.textContent='Decora will connect you with '+S.name+' on WhatsApp, usually the same day.';
  if(S.region){const P={Bhatkal:[13.97,74.56],Shiroor:[13.92,74.60],Byndoor:[13.86,74.63],Murdeshwar:[14.09,74.48],Kundapura:[13.63,74.69],Udupi:[13.34,74.75],Mangalore:[12.91,74.86],Bangalore:[12.97,77.59]};
   const X=lo=>Math.round(110+(lo-74.4)*220),Y=la=>Math.round(40+(14.2-la)*230);
   const coast=[[74.28,14.25],[74.40,14.15],[74.47,14.06],[74.54,13.96],[74.61,13.84],[74.67,13.64],[74.72,13.42],[74.77,13.15],[74.83,12.92],[74.87,12.72]];
@@ -654,7 +656,7 @@ const SI={instagram:'<svg viewBox="0 0 24 24"><path d="M12 7a5 5 0 1 0 0 10 5 5 
  facebook:'<svg viewBox="0 0 24 24"><path d="M14 8V6.2c0-.8.2-1.2 1.4-1.2H17V2h-2.6C11.3 2 10 3.5 10 6.1V8H8v3h2v11h4V11h2.6l.4-3z"/></svg>',
  linkedin:'<svg viewBox="0 0 24 24"><path d="M4.5 3a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM3 8.5h3V21H3zM9 8.5h2.9v1.7c.4-.8 1.4-1.9 3.3-1.9 3.5 0 4.1 2.3 4.1 5.3V21h-3v-6.6c0-1.6 0-3.6-2.2-3.6s-2.5 1.7-2.5 3.5V21H9z"/></svg>',
  youtube:'<svg viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.8 15.1V8.9l5.8 3.1z"/></svg>'};
-$('soc').innerHTML=S.social.map(x=>`<a class="so" href="#" onclick="return false" title="Demo profile"><i>${SI[x[0]]}</i><b>${x[2]}</b><small>${x[1]}</small></a>`).join('');
+$('soc').innerHTML=S.social.map(x=>`<a class="sox" href="#" onclick="return false" title="Demo profile"><i>${SI[x[0]]}</i><b>${x[2]}</b><small>${x[1]}</small></a>`).join('');
 $('igName').textContent=S.social[0][1];$('igMeta').textContent=S.social[0][2]+' followers · '+S.ig.posts+' posts';$('igBtn').onclick=e=>e.preventDefault();
 $('igg').innerHTML=S.ig.grid.map((g,i)=>`<i class="${g[1]?'rl':''}" style="background-image:url(${g[0]})">${g[1]?`<span>▶ ${g[1]}</span>`:''}</i>`).join('');
 $('vAddr').textContent=S.visit.addr;$('vHrs').textContent=S.visit.hours;$('vPark').textContent=S.visit.parking;
@@ -663,7 +665,7 @@ $('qStudio').value=S.name;document.querySelectorAll('.rqL').forEach(a=>a.href='r
 const simHtml=SIM.map(s=>`<a class="si" href="#" onclick="return false"><i style="background-image:url(${s[3]})"></i><span><b>${s[1]}</b><small>${s[2]}</small><em>✓ Verified</em></span></a>`).join('');$('sim').innerHTML=simHtml+simHtml;
 function track(a){try{fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({'form-name':'studio-contact',studio:S.name,action:a,page:location.pathname+location.search}).toString()})}catch(e){}}
 document.querySelectorAll('[data-c]').forEach(btn=>btn.addEventListener('click',()=>{const c=btn.dataset.c;track(c);
- if(c==='whatsapp')window.open('https://wa.me/'+S.wa+'?text='+encodeURIComponent(`Hi ${S.name}, I found you on Decora and would like to discuss a project.`),'_blank','noopener');
+ if(c==='whatsapp')window.open('https://wa.me/'+S.wa+'?text='+encodeURIComponent(S.real?`Hi Decora, I'd like to discuss a project with ${S.name}. ${location.origin}/studio.html?studio=${id}`:`Hi ${S.name}, I found you on Decora and would like to discuss a project.`),'_blank','noopener');
  if(c==='call'){const sp=btn.querySelector('span');if(sp.textContent==='Call'){sp.textContent=S.phone}else{location.href='tel:'+S.phone.replace(/\s/g,'')}}
  if(c==='email'){const sp=btn.querySelector('span');if(sp.textContent==='Show email'){sp.textContent=S.email}else{location.href='mailto:'+S.email}}}));
 const qf=$('qf');qf.querySelector('form').addEventListener('submit',e=>{e.preventDefault();const f=e.target;fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()}).catch(()=>{});qf.classList.add('sent');track('quote')});
