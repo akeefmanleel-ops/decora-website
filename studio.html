@@ -567,11 +567,12 @@ const SVC={kitchens:['Kitchens','Design, supply and installation of complete kit
 const ALLSVC=['kitchens','wardrobes','full','joinery','design3d','supervision','architecture'];
 const $=id=>document.getElementById(id);
 const id=new URLSearchParams(location.search).get('studio')||'sample';const S=STUDIOS[id]||STUDIOS.sample;
-document.title=S.name+' · Verified studio on Decora';
+if(S.real){Object.entries({rating:0,reviewCount:0,cats:[],reviews:[],quote:['','',''],creds:[],team_members:[],checks:[],trust:[],social:[['instagram','','']],ig:{posts:0,grid:[]},visit:{addr:'',q:S.city,hours:'',parking:''},communities:[],emirates:{}}).forEach(([k,v])=>{if(S[k]===undefined)S[k]=v})}
+document.title=S.name+(S.real?' · Studio on Decora':' · Verified studio on Decora');
 $('nm').textContent=S.name;$('crNm').textContent=S.name;$('typ').textContent=S.type;$('hl').textContent=S.headline;$('city').textContent=S.city;$('resp').textContent=S.resp;$('lang').textContent=S.lang;
 $('tier').textContent=S.tier+' studio';$('fnd').style.display=S.founding?'':'none';
 $('cov').style.backgroundImage=`url(${S.cover})`;
-const dp=$('dp');if(S.logo){dp.style.backgroundImage=`url(${S.logo})`}else{dp.style.background='#2B1B20';dp.innerHTML=`<svg viewBox="0 0 120 120" width="100%" height="100%"><text x="60" y="74" text-anchor="middle" font-family="Noto Serif, serif" font-size="46" fill="#EFEBE2">${S.name.split(' ').map(w=>w[0]).slice(0,2).join('')}</text><path d="M34 86h52" stroke="#A9A59F" stroke-width="2"/></svg>`}
+const dp=$('dp');if(S.logo){dp.style.backgroundImage=`url(${S.logo})`;if(S.logoStyle)dp.style.cssText+=';'+S.logoStyle}else{dp.style.background='#2B1B20';dp.innerHTML=`<svg viewBox="0 0 120 120" width="100%" height="100%"><text x="60" y="74" text-anchor="middle" font-family="Noto Serif, serif" font-size="46" fill="#EFEBE2">${S.name.split(' ').map(w=>w[0]).slice(0,2).join('')}</text><path d="M34 86h52" stroke="#A9A59F" stroke-width="2"/></svg>`}
 const yrs=new Date().getFullYear()-S.est;$('est').textContent=`${S.est} · ${yrs} years`;$('team').textContent=S.team;$('tjc').textContent=S.tjc.replace('AED ','AED ');$('tjc2').textContent=S.tjc;$('tjcN').textContent=S.tjcNote;$('pc').textContent=S.projects.length;$('frate').innerHTML=`★ ${S.rating.toFixed(1)} <span style="font-weight:500;color:var(--mute);font-size:14px">(${S.reviewCount})</span>`;
 $('aboutTxt').innerHTML=S.about.map(p=>`<p>${p}</p>`).join('');
 const tick='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l5 5 9-10"/></svg>';
@@ -600,9 +601,17 @@ $('rvl').innerHTML=S.reviews.map(r=>`<article class="rc"><div class="gold">${gst
 $('tqT').textContent='“'+S.quote[0]+'”';$('tqS').innerHTML=gstars(5);$('tqN').textContent=S.quote[1];$('tqP').textContent=S.quote[2];
 $('creds').innerHTML=S.creds.map(c=>`<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="9" r="6"/><path d="M8.5 14l-1.5 7 5-3 5 3-1.5-7"/></svg>${c}</span>`).join('');
 
+if(S.real){const hide=e=>{if(e)e.style.display='none'};
+ ['trust','areas','verification','reviews','social','visit','people'].forEach(k=>{hide($(k));hide(document.querySelector('#tabs a[href="#'+k+'"]'))});
+ hide(document.querySelector('.vb'));hide(document.querySelector('.sample'));if(matchMedia('(min-width:901px)').matches)$('frate').parentNode.parentNode.style.gridTemplateColumns='repeat(4,1fr)';hide(document.querySelector('.sc.tq'));hide($('frate').parentNode);
+ if(!S.creds.length){hide(document.querySelector('#about h4.ch'));hide($('creds'))}
+ if(!S.resp)hide($('resp').parentNode);if(!S.lang)hide($('lang').parentNode);
+ $('crEm').textContent=S.city.split(', ').pop();
+ document.querySelector('#projects .lead').textContent='Work shared by the studio.';}
+
 window.AMWI_HELLO=`Hi, I'm Amwi. Ask me anything about ${S.name}: their work, prices, areas or how to get a quote.`;
 window.AMWI_QA=['What does this studio specialise in?','How much is a kitchen with them?','Which areas do they cover?'];
-window.AMWI_CTX=[`Studio: ${S.name} (sample demo profile on Decora)`,`Type: ${S.type}. Tier: ${S.tier}. Verified by Decora.`,`Headline: ${S.headline}`,`Location: ${S.city}. Replies within ${S.resp}. Languages: ${S.lang}.`,`Established ${S.est}. Team: ${S.team}.`,`Typical project cost: ${S.tjc}. ${S.tjcNote}`,`About: ${S.about.join(' ')}`,`Highlights: ${S.highlights.join(', ')}. Credentials: ${S.creds.join(', ')}.`,`Services: ${S.services.map(k=>SVC[k]?SVC[k][0]:k).join(', ')}.`,`Emirates covered: ${Object.entries(S.emirates).filter(e=>e[1]).map(e=>e[0]).join(', ')}. Communities: ${S.communities.join(', ')}.`,`Rating ${S.rating} from ${S.reviewCount} reviews. Scores: ${S.cats.map(c=>c[0]+' '+c[1]).join(', ')}.`,`Recent projects: ${S.projects.slice(0,8).map(p=>p[1]+' ('+p[2]+')').join('; ')}.`,`Team: ${S.team_members.map(m=>m[1]+', '+m[2]).join('; ')}.`,`Verification: ${S.checks.map(c=>c[0]).join('; ')}.`].join('\n');
+window.AMWI_CTX=[`Studio: ${S.name} ${S.real?'(real studio listed on Decora; reviews and verification not yet completed)':'(sample demo profile on Decora)'}`,`Type: ${S.type}. Tier: ${S.tier}.${S.real?'':' Verified by Decora.'}`,`Headline: ${S.headline}`,`Location: ${S.city}. Replies within ${S.resp}. Languages: ${S.lang}.`,`Established ${S.est}. Team: ${S.team}.`,`Typical project cost: ${S.tjc}. ${S.tjcNote}`,`About: ${S.about.join(' ')}`,`Highlights: ${S.highlights.join(', ')}. Credentials: ${S.creds.join(', ')}.`,`Services: ${S.services.map(k=>SVC[k]?SVC[k][0]:k).join(', ')}.`,`Emirates covered: ${Object.entries(S.emirates).filter(e=>e[1]).map(e=>e[0]).join(', ')}. Communities: ${S.communities.join(', ')}.`,`Rating ${S.rating} from ${S.reviewCount} reviews. Scores: ${S.cats.map(c=>c[0]+' '+c[1]).join(', ')}.`,`Recent projects: ${S.projects.slice(0,8).map(p=>p[1]+' ('+p[2]+')').join('; ')}.`,`Team: ${S.team_members.map(m=>m[1]+', '+m[2]).join('; ')}.`,`Verification: ${S.checks.map(c=>c[0]).join('; ')}.`].join('\n');
 
 const SI={instagram:'<svg viewBox="0 0 24 24"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM21.9 7.9c-.1-1.6-.4-3-1.6-4.2S17.7 2.2 16.1 2.1C14.5 2 9.5 2 7.9 2.1 6.3 2.2 4.9 2.5 3.7 3.7S2.2 6.3 2.1 7.9C2 9.5 2 14.5 2.1 16.1c.1 1.6.4 3 1.6 4.2s2.6 1.5 4.2 1.6c1.6.1 6.6.1 8.2 0 1.6-.1 3-.4 4.2-1.6s1.5-2.6 1.6-4.2c.1-1.6.1-6.6 0-8.2zM19.8 18a3.2 3.2 0 0 1-1.8 1.8c-1.3.5-4.3.4-5.7.4s-4.4.1-5.7-.4A3.2 3.2 0 0 1 4.8 18c-.5-1.3-.4-4.3-.4-5.7s-.1-4.4.4-5.7A3.2 3.2 0 0 1 6.6 4.8c1.3-.5 4.3-.4 5.7-.4s4.4-.1 5.7.4a3.2 3.2 0 0 1 1.8 1.8c.5 1.3.4 4.3.4 5.7s.1 4.4-.4 5.7z"/></svg>',
  tiktok:'<svg viewBox="0 0 24 24"><path d="M16.6 3c.3 2.3 1.7 3.9 4 4.1v3.2c-1.5.1-2.9-.4-4-1.2v6.1c0 3.9-3.6 6.5-7.2 5.4-3.6-1.1-4.7-5.8-2.1-8.5 1.2-1.3 3-1.9 4.8-1.6v3.3c-.9-.3-2 0-2.6.7-1 1.1-.5 3 1 3.4 1.4.4 2.8-.6 2.8-2.1V3z"/></svg>',
@@ -627,7 +636,7 @@ lb.onclick=e=>{if(e.target===lb||e.target.tagName==='BUTTON')lb.classList.remove
 $('shr').onclick=async()=>{try{if(navigator.share)await navigator.share({title:S.name,url:location.href});else{await navigator.clipboard.writeText(location.href);$('shr').lastChild.textContent='Link copied'}}catch(e){}};
 $('sav').onclick=()=>{const s=$('sav').querySelector('span');s.textContent=s.textContent==='Save'?'Saved':'Save'};
 
-document.querySelectorAll('.hs[data-auto]').forEach(h=>{const t=h.querySelector('.hs-t');t.innerHTML+=t.innerHTML;t.querySelectorAll('[data-i]').forEach(x=>x.onclick=()=>{const d=S.projects[+x.dataset.i];lb.querySelector('img').src=d[0];lb.querySelector('p').textContent=d[1]+' · '+d[2];lb.classList.add('on')});
+document.querySelectorAll('.hs[data-auto]').forEach(h=>{const t=h.querySelector('.hs-t');if(t.children.length<3)return;t.innerHTML+=t.innerHTML;t.querySelectorAll('[data-i]').forEach(x=>x.onclick=()=>{const d=S.projects[+x.dataset.i];lb.querySelector('img').src=d[0];lb.querySelector('p').textContent=d[1]+' · '+d[2];lb.classList.add('on')});
  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;let pause=0,x=0;h.classList.add('auto');
  const stop=()=>{pause=Date.now()+3500};['pointerdown','touchstart','wheel','mouseenter'].forEach(e=>h.addEventListener(e,stop,{passive:true}));h.addEventListener('mousemove',stop,{passive:true});
  h.addEventListener('scroll',()=>{if(Date.now()<pause)x=h.scrollLeft},{passive:true});
