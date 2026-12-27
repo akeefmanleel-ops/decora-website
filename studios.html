@@ -162,7 +162,7 @@ nav.main{gap:16px}nav.main a,.hd-r .btn{white-space:nowrap}@media(max-width:1280
       <a class="mcta" href="signin.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Sign in</a><button class="burger" type="button" aria-label="Menu" id="burger"><span></span></button>
     </div>
   </div>
-  <div class="mnav" id="mnav"><a href="studios.html">Explore studios</a><a href="freelancers.html">Explore designers</a><a href="categories.html">All categories</a><a href="studio-projects.html">Projects</a><a href="design-my-kitchen.html">Design my kitchen</a><a href="request-quote.html">Get free quotes</a><div class="mn-k">For professionals</div><a href="for-studios.html">Decora Pro</a><a href="pricing.html">Pricing</a><a href="join.html?pro=1">Join as a pro</a><div class="mn-k">Support</div><a href="about.html">About Decora</a><a href="help.html">Help centre</a><a href="help.html#contact">Contact us</a>
+  <div class="mnav" id="mnav"><a href="studios.html">Explore studios</a><a href="freelancers.html">Explore designers</a><a href="categories.html">All categories</a><a href="studio-projects.html">Projects</a><a href="design-my-kitchen.html">Design my kitchen</a><a href="request-quote.html">Get free quotes</a><div class="mn-k">For professionals</div><a href="for-studios.html">Decora Pro</a><a href="pricing.html">Pricing</a><a href="join.html?pro=1">Join as a pro</a><div class="mn-k">Support</div><a href="help.html">Help centre</a><a href="help.html#contact">Contact us</a>
   </div>
 </header>
 <div class="spx" data-spx="studios"></div>
@@ -267,7 +267,7 @@ nav.main{gap:16px}nav.main a,.hd-r .btn{white-space:nowrap}@media(max-width:1280
    <p>Studios, kitchen makers, interior designers, architects and 3D visualisers across the UAE. Every listing is checked by Decora.</p>
    <form class="sbar" id="sbar" role="search">
     <label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" placeholder="Search studios, services or styles" aria-label="Search"></label>
-    <label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.9-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><select id="qe" aria-label="Emirate"><option value="">All emirates</option></select></label>
+    <label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.9-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><select id="qe" aria-label="Emirate"><option value="">All locations</option></select></label>
     <button type="submit">Search</button>
    </form>
    <div class="cats" id="cats"></div>
@@ -334,7 +334,7 @@ nav.main{gap:16px}nav.main a,.hd-r .btn{white-space:nowrap}@media(max-width:1280
 <script>
 const b=document.getElementById('burger'),m=document.getElementById('mnav');if(b)b.onclick=()=>m.classList.toggle('open');
 (()=>{const $=id=>document.getElementById(id);const D=window.DIRECTORY;const PAGE=9;let shown=PAGE,view='grid';
-const EMS=['Dubai','Abu Dhabi','Sharjah','Ajman','Ras Al Khaimah','Fujairah','Umm Al Quwain','Outside UAE'];
+const EMS=['Dubai','Abu Dhabi','Sharjah','Ajman','Ras Al Khaimah','Fujairah','Umm Al Quwain','India','Outside UAE'];
 const TYPES=[['Interior design studio','Design studios','pro-studio.webp'],['Kitchen and joinery maker','Kitchen and joinery','pro-joinery.webp'],['Independent interior designer','Interior designers','req-apartment.jpg'],['Architect or architecture firm','Architects','pro-architect.webp'],['3D visualiser','3D visualisers','hero-2.jpg']];
 const SVCS=['Kitchens','Wardrobes','Full home','Joinery','Design only','Architecture','3D renders'];
 const PRICES=[['any','Any budget'],['u30','Under AED 30,000',0,30000],['30','AED 30,000 – 60,000',30000,60000],['60','AED 60,000 – 120,000',60000,120000],['120','Over AED 120,000',120000,1e9]];
@@ -349,7 +349,7 @@ const cb=(id,arr,set,lab=x=>x,val=x=>x,count)=>{$(id).innerHTML=arr.map(x=>`<lab
 const rd=(id,arr,key)=>{$(id).innerHTML=arr.map((x,i)=>`<label><input type="radio" name="${id}" value="${x[0]}" ${i===0?'checked':''}>${x[1]}</label>`).join('');$(id).querySelectorAll('input').forEach(i=>i.onchange=()=>{st[key]=i.value;shown=PAGE;draw()})};
 cb('fem',EMS,st.em,x=>x,x=>x,x=>cnt(d=>d.em===x));cb('fty',TYPES,st.ty,x=>x[1],x=>x[0],x=>cnt(d=>d.type===x[0]));cb('fsv',SVCS,st.sv,x=>x,x=>x,x=>cnt(d=>d.svc.includes(x)));
 rd('fpr',PRICES,'pr');rd('fwk',WKS,'wk');rd('frt',RATS,'rt');cb('fft',FEATS,st.ft);cb('fln',LANGS,st.ln);
-$('qe').innerHTML='<option value="">All emirates</option>'+EMS.map(e=>`<option>${e}</option>`).join('');
+$('qe').innerHTML='<option value="">All locations</option>'+EMS.map(e=>`<option>${e}</option>`).join('');
 $('cats').innerHTML=`<button type="button" class="on" data-t=""><i style="background:#2B1B20"></i>All</button>`+TYPES.map(t=>`<button type="button" data-t="${t[0]}"><i style="background-image:url(${t[2]})"></i>${t[1]}</button>`).join('');
 $('cats').querySelectorAll('button').forEach(x=>x.onclick=()=>{$('cats').querySelectorAll('button').forEach(y=>y.classList.toggle('on',y===x));st.ty.clear();if(x.dataset.t)st.ty.add(x.dataset.t);$('fty').querySelectorAll('input').forEach(i=>i.checked=st.ty.has(i.value));shown=PAGE;draw()});
 $('sbar').onsubmit=e=>{e.preventDefault();st.q=$('q').value.trim().toLowerCase();st.em.clear();if($('qe').value)st.em.add($('qe').value);$('fem').querySelectorAll('input').forEach(i=>i.checked=st.em.has(i.value));shown=PAGE;draw()};

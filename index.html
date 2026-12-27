@@ -167,7 +167,7 @@ nav.main{gap:16px}nav.main a,.hd-r .btn{white-space:nowrap}@media(max-width:1280
       <a class="mcta" href="signin.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Sign in</a><button class="burger" type="button" aria-label="Menu" id="burger"><span></span></button>
     </div>
   </div>
-  <div class="mnav" id="mnav"><a href="studios.html">Explore studios</a><a href="freelancers.html">Explore designers</a><a href="categories.html">All categories</a><a href="studio-projects.html">Projects</a><a href="design-my-kitchen.html">Design my kitchen</a><a href="request-quote.html">Get free quotes</a><div class="mn-k">For professionals</div><a href="for-studios.html">Decora Pro</a><a href="pricing.html">Pricing</a><a href="join.html?pro=1">Join as a pro</a><div class="mn-k">Support</div><a href="about.html">About Decora</a><a href="help.html">Help centre</a><a href="help.html#contact">Contact us</a>
+  <div class="mnav" id="mnav"><a href="studios.html">Explore studios</a><a href="freelancers.html">Explore designers</a><a href="categories.html">All categories</a><a href="studio-projects.html">Projects</a><a href="design-my-kitchen.html">Design my kitchen</a><a href="request-quote.html">Get free quotes</a><div class="mn-k">For professionals</div><a href="for-studios.html">Decora Pro</a><a href="pricing.html">Pricing</a><a href="join.html?pro=1">Join as a pro</a><div class="mn-k">Support</div><a href="help.html">Help centre</a><a href="help.html#contact">Contact us</a>
   </div>
 </header>
 <link rel="stylesheet" href="amwi-chat.css">
@@ -762,16 +762,16 @@ $('rail').innerHTML=R.map(r=>`<a href="${r[0]}"><img src="ic-${r[1]}.webp" alt="
 // studios
 let saved=[];try{saved=JSON.parse(localStorage.getItem('decoraSaved')||'[]')}catch(e){}
 const TO={Premium:0,Founding:1,Pro:2,Listed:3};
-function scard(d){const th=(d.thumbs||[]).concat([d.cover,d.cover]);const href=d.href||'studio.html?studio=sample';const yrs=d.est?(2026-d.est)+' yrs':'';
+function scard(d){const th=(d.thumbs||[]).concat([d.cover,d.cover]);const href=d.href||('studio.html?studio='+((window.STUDIOS||{})[d.id]?d.id:'sample'));const yrs=d.est?(2026-d.est)+' yrs':'';
  return `<article class="st"><div class="mo"><i style="background-image:url(${d.cover})"></i><i style="background-image:url(${th[0]})"></i><i style="background-image:url(${th[1]})"></i>${d.tier==='Premium'?'<span class="tg">Premium</span>':d.tier==='Founding'?'<span class="tg f">Founding studio</span>':''}<button type="button" class="hv${saved.includes(d.id)?' on':''}" data-id="${d.id}" aria-label="Save"><svg viewBox="0 0 24 24" fill="none" stroke="#5C1A2E" stroke-width="2"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg></button></div>
- <div class="bd"><span class="lg" style="${d.logo?`background-image:url(${d.logo});background-color:#fff`:`background-color:${d.color||'#2B1B20'}`}">${d.logo?'':esc(d.name[0])}</span>
- <h3>${esc(d.name)} ${tick}</h3><div class="ty">${esc(d.type)}</div>
+ <div class="bd"><span class="lg" style="${d.logo?`background-image:url(${d.logo});background-color:#fff;${d.logoStyle||''}`:`background-color:${d.color||'#2B1B20'}`}">${d.logo?'':esc(d.name[0])}</span>
+ <h3>${esc(d.name)} ${d.real?'':tick}</h3><div class="ty">${esc(d.type)}</div>
  <div class="rw"><span class="sr">★ ${d.rating?d.rating.toFixed(1):'New'} ${d.rev?`<em>(${d.rev} reviews)</em>`:''}</span><span>${pin}${esc(d.area||d.em)}</span>${yrs?`<span>${clk}${yrs} in business</span>`:''}</div>
  <p class="hd">${esc(d.head||'')}</p>
  <div class="ch">${(d.svc||[]).slice(0,3).concat((d.feat||[]).slice(0,1)).map(s=>`<span>${esc(s)}</span>`).join('')}</div>
  <div class="ft"><div><small>Projects from</small><b>${d.from?'AED '+d.from.toLocaleString('en'):'On request'}</b></div><span class="re"><i></i>Replies in ${esc(d.reply||'a day')}</span></div>
  <div class="bt"><a class="a" href="${href}">View profile</a><a class="q" href="request-quote.html?to=${encodeURIComponent(d.name)}">Request a quote</a></div></div></article>`}
-let sf='';const ST=['Interior design studio','Kitchen and joinery maker','Architect or architecture firm'];function drawS(){const L=D.filter(d=>ST.includes(d.type)).filter(d=>!sf||d.type===sf||(d.svc||[]).includes(sf)).sort((a,b)=>(TO[a.tier]??4)-(TO[b.tier]??4)||b.rating-a.rating).slice(0,9);$('sg').innerHTML=L.map(scard).join('');$('sg').querySelectorAll('.st').forEach(c=>c.style.cursor='pointer');$('sg').scrollLeft=0;
+let sf='';const ST=['Interior design studio','Kitchen and joinery maker','Architect or architecture firm'];function drawS(){const L=D.filter(d=>ST.includes(d.type)).filter(d=>!sf||d.type===sf||(d.svc||[]).includes(sf)).sort((a,b)=>(b.real?1:0)-(a.real?1:0)||(TO[a.tier]??4)-(TO[b.tier]??4)||b.rating-a.rating).slice(0,9);$('sg').innerHTML=L.map(scard).join('');$('sg').querySelectorAll('.st').forEach(c=>c.style.cursor='pointer');$('sg').scrollLeft=0;
  $('sg').querySelectorAll('.hv').forEach(x=>x.onclick=()=>{const i=x.dataset.id;saved=saved.includes(i)?saved.filter(y=>y!==i):saved.concat(i);x.classList.toggle('on');try{localStorage.setItem('decoraSaved',JSON.stringify(saved))}catch(e){}})}
 $('sf').querySelectorAll('button').forEach(x=>x.onclick=()=>{$('sf').querySelectorAll('button').forEach(y=>y.classList.toggle('on',y===x));sf=x.dataset.f;drawS()});drawS();
 // designers

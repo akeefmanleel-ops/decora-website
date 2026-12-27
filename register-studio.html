@@ -161,7 +161,7 @@ nav.main{gap:16px}nav.main a,.hd-r .btn{white-space:nowrap}@media(max-width:1280
       <a class="mcta" href="signin.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Sign in</a><button class="burger" type="button" aria-label="Menu" id="burger"><span></span></button>
     </div>
   </div>
-  <div class="mnav" id="mnav"><a href="studios.html">Explore studios</a><a href="freelancers.html">Explore designers</a><a href="categories.html">All categories</a><a href="studio-projects.html">Projects</a><a href="design-my-kitchen.html">Design my kitchen</a><a href="request-quote.html">Get free quotes</a><div class="mn-k">For professionals</div><a href="for-studios.html">Decora Pro</a><a href="pricing.html">Pricing</a><a href="join.html?pro=1">Join as a pro</a><div class="mn-k">Support</div><a href="about.html">About Decora</a><a href="help.html">Help centre</a><a href="help.html#contact">Contact us</a>
+  <div class="mnav" id="mnav"><a href="studios.html">Explore studios</a><a href="freelancers.html">Explore designers</a><a href="categories.html">All categories</a><a href="studio-projects.html">Projects</a><a href="design-my-kitchen.html">Design my kitchen</a><a href="request-quote.html">Get free quotes</a><div class="mn-k">For professionals</div><a href="for-studios.html">Decora Pro</a><a href="pricing.html">Pricing</a><a href="join.html?pro=1">Join as a pro</a><div class="mn-k">Support</div><a href="help.html">Help centre</a><a href="help.html#contact">Contact us</a>
   </div>
 </header>
 <style>
@@ -438,6 +438,8 @@ fieldset.fd{border:0;padding:0;margin:0 0 18px}
       <div class="fd"><label for="r4">Business email <i>*</i></label><input id="r4" name="email" type="email" required autocomplete="email" placeholder="name@yourstudio.com"></div>
       <div class="fd"><label for="r5">Country <i>*</i></label><select id="r5" name="country" required><option>United Arab Emirates</option><option>India</option><option>Other</option></select></div>
       <div class="fd"><label for="r6">City <i>*</i></label><input id="r6" name="city" required placeholder="Dubai"></div>
+      <div class="fd hide" id="stF"><label for="r7">State <i>*</i></label><select id="r7" name="state"><option value="">Choose your state</option><option>Andhra Pradesh</option><option>Arunachal Pradesh</option><option>Assam</option><option>Bihar</option><option>Chhattisgarh</option><option>Goa</option><option>Gujarat</option><option>Haryana</option><option>Himachal Pradesh</option><option>Jharkhand</option><option>Karnataka</option><option>Kerala</option><option>Madhya Pradesh</option><option>Maharashtra</option><option>Manipur</option><option>Meghalaya</option><option>Mizoram</option><option>Nagaland</option><option>Odisha</option><option>Punjab</option><option>Rajasthan</option><option>Sikkim</option><option>Tamil Nadu</option><option>Telangana</option><option>Tripura</option><option>Uttar Pradesh</option><option>Uttarakhand</option><option>West Bengal</option><option>Andaman and Nicobar Islands</option><option>Chandigarh</option><option>Dadra and Nagar Haveli and Daman and Diu</option><option>Delhi</option><option>Jammu and Kashmir</option><option>Ladakh</option><option>Lakshadweep</option><option>Puducherry</option></select></div>
+      <div class="fd hide" id="pinF"><label for="r8">PIN code</label><input id="r8" name="pin_code" inputmode="numeric" maxlength="6" placeholder="e.g. 576101"></div>
      </div>
     </section>
 
@@ -453,8 +455,11 @@ fieldset.fd{border:0;padding:0;margin:0 0 18px}
      <fieldset class="fd" style="margin-top:18px" data-req="services"><legend>Services <i>*</i></legend><div class="chips">
       <label><input type="checkbox" name="services" value="Kitchens"><span>Kitchens</span></label><label><input type="checkbox" name="services" value="Wardrobes"><span>Wardrobes</span></label><label><input type="checkbox" name="services" value="Full home interiors"><span>Full home interiors</span></label><label><input type="checkbox" name="services" value="Joinery manufacturing"><span>Joinery manufacturing</span></label><label><input type="checkbox" name="services" value="Fit-out"><span>Fit-out</span></label><label><input type="checkbox" name="services" value="Commercial"><span>Commercial</span></label><label><input type="checkbox" name="services" value="Design only"><span>Design only</span></label><label><input type="checkbox" name="services" value="Architecture"><span>Architecture</span></label><label><input type="checkbox" name="services" value="Space planning"><span>Space planning</span></label><label><input type="checkbox" name="services" value="3D visualisation"><span>3D visualisation</span></label><label><input type="checkbox" name="services" value="Site supervision"><span>Site supervision</span></label><label><input type="checkbox" name="services" value="Landscape"><span>Landscape</span></label>
      </div></fieldset>
-     <fieldset class="fd" data-req="areas"><legend>Areas you serve <i>*</i></legend><div class="chips">
+     <fieldset class="fd" data-req="areas" id="arUAE"><legend>Areas you serve <i>*</i></legend><div class="chips">
       <label><input type="checkbox" name="areas" value="Dubai"><span>Dubai</span></label><label><input type="checkbox" name="areas" value="Abu Dhabi"><span>Abu Dhabi</span></label><label><input type="checkbox" name="areas" value="Sharjah"><span>Sharjah</span></label><label><input type="checkbox" name="areas" value="Ajman"><span>Ajman</span></label><label><input type="checkbox" name="areas" value="Ras Al Khaimah"><span>Ras Al Khaimah</span></label><label><input type="checkbox" name="areas" value="Fujairah"><span>Fujairah</span></label><label><input type="checkbox" name="areas" value="Umm Al Quwain"><span>Umm Al Quwain</span></label><label><input type="checkbox" name="areas" value="Outside UAE"><span>Outside UAE</span></label>
+     </div></fieldset>
+     <fieldset class="fd hide" id="arIN"><legend>Areas you serve <i>*</i></legend><div class="chips">
+      <label><input type="checkbox" name="areas" value="Within my city" disabled><span>Within my city</span></label><label><input type="checkbox" name="areas" value="Across my state" disabled><span>Across my state</span></label><label><input type="checkbox" name="areas" value="Anywhere in India" disabled><span>Anywhere in India</span></label><label><input type="checkbox" name="areas" value="UAE projects too" disabled><span>UAE projects too</span></label>
      </div></fieldset>
      <div class="g2">
       <div class="fd"><label for="s5">Typical project value <i>*</i></label><select id="s5" name="project_value" required><option value="">Choose</option><option>Under AED 50,000</option><option>AED 50,000 – 150,000</option><option>AED 150,000 – 500,000</option><option>Over AED 500,000</option></select></div>
@@ -465,7 +470,7 @@ fieldset.fd{border:0;padding:0;margin:0 0 18px}
 
     <section class="pane" data-step="3">
      <h2>Photos and verification</h2>
-     <p class="sub">Your cover photo becomes the header of your storefront. Your trade licence earns your Verified badge.</p>
+     <p class="sub">Your cover photo becomes the header of your storefront. Licence and tax details are optional. Add them now or later to earn your Verified badge.</p>
 
      <div class="drops">
       <label class="drop big" data-for="cover">
@@ -480,7 +485,7 @@ fieldset.fd{border:0;padding:0;margin:0 0 18px}
         <span class="pv"></span>
        </label>
        <label class="drop" data-for="lic">
-        <input type="file" id="lic" name="licence_file" accept=".pdf,image/*" required>
+        <input type="file" id="lic" name="licence_file" accept=".pdf,image/*">
         <span class="dz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><b id="licT">Trade licence copy <i>*</i></b><small id="licS">PDF or clear photo</small><em>Upload licence</em></span>
         <span class="pv"></span>
        </label>
@@ -488,9 +493,10 @@ fieldset.fd{border:0;padding:0;margin:0 0 18px}
      </div>
 
      <div class="g2" style="margin-top:26px">
-      <div class="fd"><label for="v1" id="v1L">Trade licence number <i>*</i></label><input id="v1" name="licence_number" required></div>
-      <div class="fd"><label for="v2">Issued by <i>*</i></label><select id="v2" name="licence_authority" required><option value="">Choose</option><option>Dubai Economy and Tourism (DET)</option><option>Abu Dhabi Department of Economic Development</option><option>Sharjah Economic Development Department</option><option>Other emirate's economic department</option><option>A free zone authority</option><option>Freelance permit (e.g. GoFreelance, Dubai Development Authority)</option><option>Outside UAE (e.g. India GST / Shop Act)</option></select></div>
-      <div class="fd"><label for="v3">Licence expiry date <i>*</i></label><input id="v3" name="licence_expiry" type="date" required></div>
+      <div class="fd"><label for="v1" id="v1L">Trade licence number</label><input id="v1" name="licence_number"></div>
+      <div class="fd"><label for="v2">Issued by</label><select id="v2" name="licence_authority"><option value="">Choose</option><option>Dubai Economy and Tourism (DET)</option><option>Abu Dhabi Department of Economic Development</option><option>Sharjah Economic Development Department</option><option>Other emirate's economic department</option><option>A free zone authority</option><option>Freelance permit (e.g. GoFreelance, Dubai Development Authority)</option><option>Outside UAE (e.g. India GST / Shop Act)</option></select></div>
+      <div class="fd"><label for="v3">Licence expiry date</label><input id="v3" name="licence_expiry" type="date"></div>
+      <div class="fd"><label for="v7" id="v7L">VAT / TRN number</label><input id="v7" name="tax_number" placeholder="Optional"></div>
       <div class="fd"><label for="v4">Licensed activity</label><input id="v4" name="licence_activity" placeholder="e.g. Interior design implementation works"></div>
       <div class="fd hide" id="regF"><label for="v5">Professional registration</label><input id="v5" name="professional_registration" placeholder="e.g. Society of Engineers UAE, RIBA, Council of Architecture no."></div>
       <div class="fd hide" id="qualF"><label for="v6">Design qualification</label><input id="v6" name="qualification" placeholder="e.g. BA Interior Design, NIFT, KLC"></div>
@@ -691,7 +697,7 @@ const b=document.getElementById('burger'),m=document.getElementById('mnav');if(b
 (()=>{const f=document.getElementById('rf'),panes=[...f.querySelectorAll('.pane')],st=[...document.querySelectorAll('#steps li')],nx=document.getElementById('next'),bk=document.getElementById('back'),er=document.getElementById('err');let i=0;
 const q=new URLSearchParams(location.search).get('plan');if(q){const r=f.querySelector(`input[name=plan][value="${q}"]`);if(r)r.checked=true}
 function show(){panes.forEach((p,k)=>p.classList.toggle('on',k===i));st.forEach((s,k)=>{s.classList.toggle('on',k===i);s.classList.toggle('done',k<i)});bk.hidden=i===0;nx.textContent=i===panes.length-1?'Submit for verification':'Continue';er.textContent='';if(i===3)preview();window.scrollTo({top:f.closest('.card').offsetTop-90,behavior:'smooth'})}
-function ok(){const p=panes[i];let good=true,first=null;p.querySelectorAll('[required]').forEach(el=>{let v=el.value.trim();let bad=!v||(el.type==='email'&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v))||(el.name==='year_established'&&!/^(19|20)\d\d$/.test(v));el.classList.toggle('bad',bad);if(bad){good=false;first=first||el}});p.querySelectorAll('[data-req]').forEach(fs=>{if(!fs.querySelector('input:checked')){fs.classList.add('bad');good=false;first=first||fs.querySelector('input')}});if(i===3&&!(f.a1.checked&&f.a2.checked)){good=false;er.textContent='Please tick both boxes to submit.';return false}if(i===2){let miss=false;['cover','lic'].forEach(id=>{const x=document.getElementById(id),d=x.closest('.drop');if(!x.files[0]){d.classList.add('bad');miss=true}});if(miss){er.textContent=busy?'Still preparing your photos, one moment.':'Please add your cover photo and trade licence copy.';if(!good)er.textContent='Please complete the highlighted fields and uploads.';return false}let t=0;f.querySelectorAll('input[type=file]').forEach(x=>{if(x.files[0])t+=x.files[0].size});if(t>8e6){er.textContent='Your files are over 8 MB in total. Please upload a smaller licence file.';return false}}if(!good){er.textContent='Please complete the highlighted fields.';if(first&&first.focus)first.focus()}return good}
+function ok(){const p=panes[i];let good=true,first=null;p.querySelectorAll('[required]').forEach(el=>{let v=el.value.trim();let bad=!v||(el.type==='email'&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v))||(el.name==='year_established'&&!/^(19|20)\d\d$/.test(v));el.classList.toggle('bad',bad);if(bad){good=false;first=first||el}});p.querySelectorAll('[data-req]').forEach(fs=>{if(!fs.querySelector('input:checked')){fs.classList.add('bad');good=false;first=first||fs.querySelector('input')}});if(i===3&&!(f.a1.checked&&f.a2.checked)){good=false;er.textContent='Please tick both boxes to submit.';return false}if(i===2){let miss=false;['cover'].forEach(id=>{const x=document.getElementById(id),d=x.closest('.drop');if(!x.files[0]){d.classList.add('bad');miss=true}});if(miss){er.textContent=busy?'Still preparing your photos, one moment.':'Please add your cover photo.';if(!good)er.textContent='Please complete the highlighted fields and uploads.';return false}let t=0;f.querySelectorAll('input[type=file]').forEach(x=>{if(x.files[0])t+=x.files[0].size});if(t>8e6){er.textContent='Your files are over 8 MB in total. Please upload a smaller licence file.';return false}}if(!good){er.textContent='Please complete the highlighted fields.';if(first&&first.focus)first.focus()}return good}
 function reviewOld(){const g=n=>[...f.querySelectorAll(`[name="${n}"]`)].filter(x=>x.type!=='checkbox'||x.checked).map(x=>x.value).join(', ')||'—';document.getElementById('review').innerHTML=[['Studio',g('company_name')],['Contact',g('full_name')+' · '+g('phone')],['Services',g('services')],['Areas',g('areas')],['Trade licence',g('licence_number')+' · '+g('licence_authority')]].map(([a,v])=>`<div><b>${a}</b>${v.replace(/</g,'&lt;')}</div>`).join('')}
 
 let busy=0;const urls={};
@@ -725,7 +731,7 @@ const $=id=>document.getElementById(id);const star=' <i>*</i>';
 function applyType(){const t=(f.querySelector('input[name=profile_type]:checked')||{}).value;const c=PT[t];if(!c)return;
  $('cpSub').textContent=c.cp;$('sdH').textContent=c.sd;$('s1L').innerHTML=c.s1+star;$('s1S').textContent=c.s1s;$('s2L').textContent=c.s2;
  $('teamF').classList.toggle('hide',!c.team);const ts=$('s4');if(!c.team){ts.value='Just me';ts.removeAttribute('required')}else{ts.setAttribute('required','');if(ts.value==='Just me')ts.value=''}
- $('covT').innerHTML=c.cov+star;$('covS').textContent=c.covs;$('logoT').textContent=c.logo;$('licT').innerHTML=c.lic+star;$('v1L').innerHTML=c.v1+star;
+ $('covT').innerHTML=c.cov+star;$('covS').textContent=c.covs;$('logoT').textContent=c.logo;$('licT').innerHTML=c.lic+' (optional)';$('v1L').textContent=c.v1;
  $('regF').classList.toggle('hide',!c.reg);$('qualF').classList.toggle('hide',!c.qual);}
 f.querySelectorAll('input[name=profile_type]').forEach(r=>r.addEventListener('change',()=>{applyType();document.querySelector('.ptypes').classList.remove('bad')}));
 try{const J=JSON.parse(sessionStorage.getItem('decoraJoin')||'null');if(J)Object.entries(J).forEach(([k,v])=>{const el=f.querySelector(`[name="${k}"]`);if(el&&v&&!el.value&&el.type!=='file'){if(el.tagName==='SELECT'){const o=[...el.options].find(o=>o.text===v||o.value===v);if(o)el.value=o.value}else el.value=v}})}catch(e){}
@@ -758,6 +764,21 @@ if(DEMO){nx.textContent='Start your registration';nx.onclick=()=>{location.href=
 bk.onclick=()=>{if(i>0){i--;show()}};
 f.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName!=='TEXTAREA'){e.preventDefault();nx.click()}});
 })();
+</script>
+
+<script>
+(()=>{const g=id=>document.getElementById(id);const c=g('r5');if(!c)return;
+const PV={uae:['Under AED 50,000','AED 50,000 – 150,000','AED 150,000 – 500,000','Over AED 500,000'],in:['Under ₹10 lakh','₹10 – 30 lakh','₹30 lakh – ₹1 crore','Over ₹1 crore']};
+function setC(){const inn=c.value==='India',uae=c.value==='United Arab Emirates';
+ g('stF').classList.toggle('hide',!inn);g('pinF').classList.toggle('hide',!inn);if(inn)g('r7').setAttribute('required','');else{g('r7').removeAttribute('required');g('r7').classList.remove('bad')}
+ const A=g('arUAE'),B=g('arIN');A.classList.toggle('hide',inn);B.classList.toggle('hide',!inn);
+ if(inn){A.removeAttribute('data-req');B.setAttribute('data-req','areas')}else{B.removeAttribute('data-req');A.setAttribute('data-req','areas')}
+ A.querySelectorAll('input').forEach(x=>x.disabled=inn);B.querySelectorAll('input').forEach(x=>x.disabled=!inn);
+ g('r6').placeholder=inn?'e.g. Udupi, Bangalore, Mumbai':(uae?'Dubai':'Your city');g('r3').placeholder=inn?'+91 9xxxx xxxxx':'+971 5x xxx xxxx';
+ g('v7L').textContent=inn?'GST number':(uae?'VAT / TRN number':'Tax registration number');
+ const pv=g('s5'),cur=pv.selectedIndex;pv.innerHTML='<option value="">Choose</option>'+PV[inn?'in':'uae'].map(o=>`<option>${o}</option>`).join('');if(cur>0)pv.selectedIndex=cur;
+ if(inn){g('v2').value='Outside UAE (e.g. India GST / Shop Act)'}else if(g('v2').value==='Outside UAE (e.g. India GST / Shop Act)')g('v2').value=''}
+c.addEventListener('change',setC);setC();})();
 </script>
 <script src="decora-float.js" defer></script>
 <script src="founding.js" defer></script>
