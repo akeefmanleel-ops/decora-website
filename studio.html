@@ -525,6 +525,7 @@ nav.main{gap:16px}nav.main a,.hd-r .btn{white-space:nowrap}@media(max-width:1280
  <div class="mbar"><a class="b1 rqL" href="request-quote.html">Request a quote</a><button type="button" class="b2" data-c="whatsapp">WhatsApp</button></div>
 </main>
 <div class="lb" id="lb" role="dialog" aria-label="Project photo"><button type="button" aria-label="Close">×</button><img alt=""><p></p></div>
+<form name="studio-review" data-netlify="true" netlify-honeypot="bot" hidden><input name="studio"><input name="rating"><input name="name"><input name="project"><textarea name="review"></textarea><input name="phone"><input name="bot"></form>
 <form name="studio-contact" data-netlify="true" hidden><input name="studio"><input name="action"><input name="page"></form>
 <footer class="ft2"><div class="w">
  <form class="fnl" name="newsletter" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="fnl">
@@ -601,13 +602,48 @@ $('rvl').innerHTML=S.reviews.map(r=>`<article class="rc"><div class="gold">${gst
 $('tqT').textContent='“'+S.quote[0]+'”';$('tqS').innerHTML=gstars(5);$('tqN').textContent=S.quote[1];$('tqP').textContent=S.quote[2];
 $('creds').innerHTML=S.creds.map(c=>`<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="9" r="6"/><path d="M8.5 14l-1.5 7 5-3 5 3-1.5-7"/></svg>${c}</span>`).join('');
 
-if(S.real){const hide=e=>{if(e)e.style.display='none'};
- ['trust','areas','verification','reviews','social','visit','people'].forEach(k=>{hide($(k));hide(document.querySelector('#tabs a[href="#'+k+'"]'))});
- hide(document.querySelector('.vb'));hide(document.querySelector('.sample'));if(matchMedia('(min-width:901px)').matches)$('frate').parentNode.parentNode.style.gridTemplateColumns='repeat(4,1fr)';hide(document.querySelector('.sc.tq'));hide($('frate').parentNode);
+if(S.real){const hide=e=>{if(e)e.style.display='none'};const tabHide=k=>{hide($(k));hide(document.querySelector('#tabs a[href="#'+k+'"]'))};
+ const off=['social','visit'];if(!S.checks.length)off.push('verification');if(!S.team_members.length)off.push('people');if(!S.region&&!Object.keys(S.emirates).length)off.push('areas');if(!S.google)off.push('reviews');
+ off.forEach(tabHide);if(!S.trust.length)hide($('trust'));
+ if(!S.verified)hide(document.querySelector('.vb'));hide(document.querySelector('.sample'));hide(document.querySelector('.sc.tq'));
+ if(S.google){$('frate').innerHTML=`★ ${S.google.rating.toFixed(1)} <span style="font-weight:500;color:var(--mute);font-size:14px">(${S.google.count} on Google)</span>`}else{hide($('frate').parentNode);if(matchMedia('(min-width:901px)').matches)$('frate').parentNode.parentNode.style.gridTemplateColumns='repeat(4,1fr)'}
  if(!S.creds.length){hide(document.querySelector('#about h4.ch'));hide($('creds'))}
  if(!S.resp)hide($('resp').parentNode);if(!S.lang)hide($('lang').parentNode);
- $('crEm').textContent=S.city.split(', ').pop();
- document.querySelector('#projects .lead').textContent='Work shared by the studio.';}
+ $('crEm').textContent=S.region?S.region.name:S.city.split(', ').pop();
+ document.querySelector('#projects .lead').textContent='Completed homes and 3D designs shared by the studio.';
+ if(S.region){const P={Bhatkal:[13.97,74.56],Shiroor:[13.92,74.60],Byndoor:[13.86,74.63],Murdeshwar:[14.09,74.48],Kundapura:[13.63,74.69],Udupi:[13.34,74.75],Mangalore:[12.91,74.86],Bangalore:[12.97,77.59]};
+  const X=lo=>Math.round(110+(lo-74.4)*220),Y=la=>Math.round(40+(14.2-la)*230);
+  const coast=[[74.28,14.25],[74.40,14.15],[74.47,14.06],[74.54,13.96],[74.61,13.84],[74.67,13.64],[74.72,13.42],[74.77,13.15],[74.83,12.92],[74.87,12.72]];
+  const cpath=coast.map((c,i)=>(i?'L':'M')+X(c[0])+' '+Y(c[1])).join(' ');
+  const land=cpath+` L520 ${Y(12.72)} L520 ${Y(14.25)} Z`;
+  const LY={Murdeshwar:52,Bhatkal:86,Shiroor:120,Byndoor:154,Kundapura:196,Udupi:248,Mangalore:316};
+  const coastP=S.region.places.filter(n=>P[n]&&LY[n]);
+  const dots=coastP.map(n=>{const x=X(P[n][1]),y=Y(P[n][0]),ly=LY[n],bd=n==='Byndoor';return `<path d="M${x+7} ${y} L${262} ${ly}" stroke="#5C1A2E" stroke-opacity=".35" stroke-width="1"/><circle cx="${x}" cy="${y}" r="${bd?10:7}" fill="#5C1A2E" fill-opacity=".15"/><circle cx="${x}" cy="${y}" r="${bd?5.5:4.5}" fill="#5C1A2E"/><text x="268" y="${ly+4}" font-family="DecoraSans,Arial" font-size="${bd?14:13}" font-weight="${bd?700:600}" fill="#2B1B20">${n}${bd?' · Studio':''}</text>`}).join('');
+  const hasB=S.region.places.includes('Bangalore');const mx=X(74.86),my=Y(12.91);
+  const blr=hasB?`<path d="M${mx+8} ${my} C 360 ${my+10}, 420 ${my-10}, 466 ${my-4}" fill="none" stroke="#5C1A2E" stroke-opacity=".45" stroke-width="2" stroke-dasharray="5 5"/><circle cx="472" cy="${my-4}" r="7" fill="#5C1A2E"/><text x="472" y="${my-18}" text-anchor="middle" font-family="DecoraSans,Arial" font-size="13" font-weight="600" fill="#2B1B20">Bangalore</text><text x="472" y="${my+16}" text-anchor="middle" font-family="DecoraSans,Arial" font-size="10.5" fill="#8A847C">also covered</text>`:'';
+  $('map').innerHTML=`<svg viewBox="0 0 520 380" role="img" aria-label="Map of coastal Karnataka and Bangalore showing the areas this studio covers"><defs><pattern id="wv2" width="14" height="8" patternUnits="userSpaceOnUse"><path d="M0 4q3.5-3 7 0t7 0" fill="none" stroke="#E3E3DF" stroke-width="1"/></pattern></defs><rect width="520" height="380" fill="url(#wv2)" rx="14"/><path d="${land}" fill="#fff" stroke="#BDBDB8" stroke-width="2" stroke-linejoin="round"/><text x="24" y="250" font-family="DecoraSans,Arial" font-size="12" fill="#A9A59F">Arabian Sea</text><text x="380" y="60" font-family="DecoraSans,Arial" font-size="11" letter-spacing="3" fill="#C9C6C0">KARNATAKA</text>${dots}${blr}</svg>`;
+  $('em').innerHTML=S.region.places.map(e=>`<div>${e}<span>Covers</span></div>`).join('');
+  document.querySelector('#areas .lead').textContent='Towns and cities this studio works in.';
+  hide(document.querySelector('#areas h4.ch'));hide($('comm'))}
+ if(S.checks.length){document.querySelector('#verification .lead').textContent='Checked by the Decora team in December 2026.'}
+ if(S.team_members.length){const av=n=>'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><rect width="96" height="96" fill="#2B1B20"/><text x="48" y="58" text-anchor="middle" font-family="Georgia,serif" font-size="32" fill="#EFEBE2">${n.split(' ').map(w=>w[0]).join('').slice(0,2)}</text></svg>`);
+  $('tg').innerHTML=S.team_members.map(t=>`<div class="tm"><img src="${t[0]||av(t[1])}" alt="${t[1]}, ${t[2]}"><div><b>${t[1]}</b><small>${t[2]}</small><em>${t[3]}</em></div></div>`).join('');hide(document.querySelector('#people .tws'));
+  document.querySelector('#people .lead').textContent='The people who will design and manage your project.'}
+ if(S.google){const R=$('reviews');R.querySelector('h2').innerHTML='Reviews <small>From Google, plus reviews sent through Decora</small>';
+  R.querySelector('.rsum').innerHTML=`<div class="rsum-a"><b>${S.google.rating.toFixed(1)}</b><div><div class="gold">${gstars(S.google.rating)}</div><small>${S.google.count} reviews on Google</small></div></div><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:flex-end"><a class="b2" href="${S.google.url}" target="_blank" rel="noopener" style="padding:11px 16px">See reviews on Google</a><button type="button" class="b1" id="wrBtn" style="padding:11px 16px;border:0;cursor:pointer">Write a review</button></div>`;
+  const hsr=R.querySelector('.hs');hsr.outerHTML=`<p class="lead" style="margin-top:18px">Worked with ${S.name}? Share your experience. Reviews sent through Decora are checked by our team before they appear here.</p>
+  <form id="wrF" name="studio-review" method="POST" data-netlify="true" netlify-honeypot="bot" style="display:none;gap:10px;margin-top:14px;max-width:620px">
+   <input type="hidden" name="form-name" value="studio-review"><input type="hidden" name="studio" value="${S.name}"><p style="display:none"><label>Leave empty <input name="bot"></label></p>
+   <label style="font-weight:600;font-size:14px">Your rating</label><select name="rating" required style="padding:12px;border:1px solid var(--line);border-radius:10px;font:inherit"><option value="">Choose</option><option>5 · Excellent</option><option>4 · Good</option><option>3 · Average</option><option>2 · Poor</option><option>1 · Very poor</option></select>
+   <input name="name" required placeholder="Your name" style="padding:12px;border:1px solid var(--line);border-radius:10px;font:inherit">
+   <input name="project" placeholder="Project and town, e.g. Kitchen, Udupi" style="padding:12px;border:1px solid var(--line);border-radius:10px;font:inherit">
+   <textarea name="review" required placeholder="What was it like working with them?" style="padding:12px;border:1px solid var(--line);border-radius:10px;font:inherit;min-height:110px"></textarea>
+   <input name="phone" type="tel" placeholder="Mobile (only used to confirm your review)" style="padding:12px;border:1px solid var(--line);border-radius:10px;font:inherit">
+   <button class="b1" type="submit" style="border:0;cursor:pointer;justify-self:start;padding:13px 22px">Send review</button></form>
+  <p id="wrOk" hidden style="margin-top:14px;font-weight:600;color:var(--ok,#2f7a4f)">Thank you. Your review was sent and will appear after a quick check.</p>`;
+  const F=$('wrF');const open=()=>{F.style.display='grid';F.scrollIntoView({behavior:'smooth',block:'center'})};$('wrBtn').onclick=open;if(location.hash==='#write-review')setTimeout(open,400);
+  F.addEventListener('submit',e=>{e.preventDefault();fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(F)).toString()}).then(()=>{F.style.display='none';$('wrOk').hidden=false}).catch(()=>{F.style.display='none';$('wrOk').hidden=false})})}
+}
 
 window.AMWI_HELLO=`Hi, I'm Amwi. Ask me anything about ${S.name}: their work, prices, areas or how to get a quote.`;
 window.AMWI_QA=['What does this studio specialise in?','How much is a kitchen with them?','Which areas do they cover?'];
