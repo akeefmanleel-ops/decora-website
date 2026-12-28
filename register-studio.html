@@ -623,14 +623,14 @@ fieldset.fd{border:0;padding:0;margin:0 0 18px}
        <div><b>AED 50–85k</b><small>Typical mid-range kitchen remodel in Dubai</small></div>
        <div><b id="pfVisits">20+</b><small>Homeowners opened Amwi in the last 24 hours</small></div>
        <div><b>5</b><small>Spotlight spots per emirate, no more</small></div>
-       <div><b>0%</b><small>Decora fee in your founding year</small></div></div></div>
+       <div><b>0%</b><small>Decora fee for your first 3 months</small></div></div></div>
       <div class="pf-q" id="pfQuote"><h4>Why studios join Decora</h4><blockquote id="pfText">Upfront prices and homeowners across the UAE who already know their budget.</blockquote></div>
      </div>
 
      <div class="agrees">
       <label class="agree"><input type="checkbox" name="confirm_accurate" value="yes" id="a1"><span>I confirm the details are accurate and that I am authorised to register this studio.</span></label>
       <label class="agree"><input type="checkbox" name="agree_verification" value="yes" id="a2"><span>I agree that Decora may verify my trade licence and contact me by phone, WhatsApp or email about this registration.</span></label>
-      <label class="agree"><input type="checkbox" name="agree_fee" value="yes" id="a3"><span>I agree to the <a href="terms.html#fee" target="_blank" rel="noopener">Decora fee</a>: <span id="feeT">5% of projects I win from Decora clients</span>, after my founding year.</span></label>
+      <label class="agree"><input type="checkbox" name="agree_fee" value="yes" id="a3"><span>I agree to the <a href="terms.html#fee" target="_blank" rel="noopener">Decora fee</a>: <span id="feeT">5% of projects I win from Decora clients</span>, after my first 3 months.</span></label>
      </div>
     </section>
 
@@ -746,7 +746,7 @@ function applyType(){const t=(f.querySelector('input[name=profile_type]:checked'
  $('teamF').classList.toggle('hide',!c.team);const ts=$('s4');if(!c.team){ts.value='Just me';ts.removeAttribute('required')}else{ts.setAttribute('required','');if(ts.value==='Just me')ts.value=''}
  $('covT').innerHTML=c.cov+star;$('covS').textContent=c.covs;$('logoT').textContent=c.logo;$('licT').innerHTML=c.lic+' (optional)';$('v1L').textContent=c.v1;
  $('regF').classList.toggle('hide',!c.reg);$('qualF').classList.toggle('hide',!c.qual);
- const D=t==='Independent interior designer',pk=f.querySelector('input[name=plan]:checked');$('plDes').hidden=!D;$('plStu').hidden=D;$('plSub').textContent=D?'Free to join. Founding designers pay no Decora fee in their first year.':'Founding studios pay nothing for 3 months, then 50% off for the rest of the first year. No card needed today.';
+ const D=t==='Independent interior designer',pk=f.querySelector('input[name=plan]:checked');$('plDes').hidden=!D;$('plStu').hidden=D;$('plSub').textContent=D?'Free to join. Founding designers pay no Decora fee for their first 3 months.':'Founding studios pay nothing for 3 months, then 50% off for the rest of the first year. No card needed today.';
  $('feeT').textContent=D?'20% of design and 3D packages I sell to Decora clients':'5% of projects I win from Decora clients';
  if(!pk||D!==/^Designer/.test(pk.value))f.querySelector('input[name=plan][value="'+(D?'Designer Free':'Pro')+'"]').checked=true;
  document.querySelectorAll('.side .offer,.side .spot').forEach(e=>e.style.display=D?'none':'')}
