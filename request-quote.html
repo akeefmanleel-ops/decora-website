@@ -229,7 +229,7 @@ nav.main{gap:22px}nav.main a,.hd-r .btn{white-space:nowrap}@media(max-width:1280
  <section class="rq-l">
   <div class="k">Request a quote</div>
   <h1>One brief. Up to 5 quotes from verified pros, in 48 hours.</h1>
-  <p>Describe your space once. Decora matches you with studios and designers by style, budget and emirate.</p>
+  <p>Describe your space once. Decora matches you with studios and designers by style, budget and location.</p>
   <div class="pills"><span>Free for homeowners</span><span>Zero commission</span><span>Verified pros only</span></div>
   <div class="why">
    <div><i><svg viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z" fill="#5C1A2E"/><path d="M8 12l3 3 5-6" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg></i><span><b>Verified professionals only</b><small>Every studio and designer is checked by Decora: licence, owner and real projects.</small></span></div>
@@ -258,7 +258,7 @@ nav.main{gap:22px}nav.main a,.hd-r .btn{white-space:nowrap}@media(max-width:1280
       <label class="tl"><input type="radio" name="space" value="Other"><span><svg viewBox="0 0 32 32" fill="none" stroke="#5C1A2E" stroke-width="2"><circle cx="9" cy="16" r="2"/><circle cx="16" cy="16" r="2"/><circle cx="23" cy="16" r="2"/></svg>Other</span></label>
      </div>
      <div class="g2">
-      <div class="fd"><label class="lbl" for="loc">Location <i>*</i></label><select id="loc" name="location" required><option value="">Choose one</option><option>Dubai</option><option>Abu Dhabi</option><option>Sharjah</option><option>Ajman</option><option>Ras Al Khaimah</option><option>Fujairah</option><option>Umm Al Quwain</option><option>Al Ain</option></select></div>
+      <div class="fd"><label class="lbl" for="loc">Location <i>*</i></label><select id="loc" name="location" required><option value="">Choose one</option><optgroup label="UAE" id="locAE"><option>Dubai</option><option>Abu Dhabi</option><option>Sharjah</option><option>Ajman</option><option>Ras Al Khaimah</option><option>Fujairah</option><option>Umm Al Quwain</option><option>Al Ain</option></optgroup><optgroup label="India" id="locIN"><option>Bengaluru</option><option>Mangalore</option><option>Udupi</option><option>Bhatkal</option><option>Mumbai</option><option>Delhi NCR</option><option>Hyderabad</option><option>Chennai</option><option>Other city in India</option></optgroup><optgroup label="Elsewhere"><option>Another country</option></optgroup></select></div>
       <div class="fd"><label class="lbl" for="area">Community or area</label><input id="area" name="community" placeholder="e.g. Dubai Hills"></div>
       <div class="fd"><label class="lbl" for="size">Approximate size <i>*</i></label><select id="size" name="size" required><option value="">Choose one</option><option>Single room or kitchen</option><option>Studio or 1 bedroom</option><option>2 – 3 bedrooms</option><option>4+ bedrooms or villa</option><option>Commercial under 2,000 sq ft</option><option>Commercial over 2,000 sq ft</option></select></div>
       <div class="fd"><label class="lbl" for="start">When do you want to start? <i>*</i></label><select id="start" name="start" required><option value="">Choose one</option><option>As soon as possible</option><option>Within 1 month</option><option>In 1 – 3 months</option><option>In 3 – 6 months</option><option>Just exploring</option></select></div>
@@ -343,13 +343,13 @@ const qp=new URLSearchParams(location.search),to=qp.get('to'),pk=qp.get('pkg'),n
 if(to){const d=(window.DIRECTORY||[]).find(x=>x.name===to)||{};$('to').hidden=false;$('toN').textContent=to;$('toS').textContent=pk?pk+' package':(d.type||'Verified on Decora');
  const img=d.photo||d.logo;if(img){$('toA').style.backgroundImage=`url(${img})`}else{$('toA').style.background='#5C1A2E';$('toA').textContent='';}
  $('sendTo').value=to;
- const pr=(window.PROS||[]).find(x=>x.name===to),dd=(window.DIRECTORY||[]).find(x=>x.name===to),sample=(dd&&dd.tier!=='Founding')||(pr&&!pr.real);
- if(sample){$('sendTo').value=to+' (sample listing, match with real studios)';$('toS').textContent='Sample listing';document.querySelector('.rq-l h1').textContent='Get quotes for a project like this';document.querySelector('.rq-l p').textContent=to+' is a sample listing that shows how Decora works. Send your brief and the Decora team will match you with real, verified studios, usually within 48 hours.'}
+ const pr=(window.PROS||[]).find(x=>x.name===to),dd=(window.DIRECTORY||[]).find(x=>x.name===to),sample=(dd&&!dd.real)||(pr&&!pr.real);
+ if(sample){$('sendTo').value=to+' (demo listing, match with real studios)';$('toS').textContent='Demo listing';document.querySelector('.rq-l h1').textContent='Get quotes for a project like this';document.querySelector('.rq-l p').textContent=to+' is a demo listing that shows how Decora works. Send your brief and the Decora team will match you with real, verified studios, usually within 48 hours.'}
  else{document.querySelector('.rq-l h1').textContent='Request a quote from '+to;document.querySelector('.rq-l p').textContent='Answer three quick questions so '+to+' can send you an accurate quote.'}}
 if(pk)$('pkg').value=pk;
 const sp=qp.get('space');if(sp){const x=f.querySelector(`input[name=space][value="${sp}"]`);if(x)x.checked=true}
 if(need){const x=f.querySelector(`input[name=need][value="${need}"]`);if(x)x.checked=true}
-['budget','start','location'].forEach(n=>{const v=qp.get(n),el=f.querySelector(`select[name=${n}]`);if(v&&el&&[...el.options].some(o=>o.text===v))el.value=v});{const sp=qp.get('space');if(sp){const x=f.querySelector(`input[name=space][value="${sp}"]`);if(x)x.checked=true}}
+['budget','start','location'].forEach(n=>{const v=qp.get(n),el=f.querySelector(`select[name=${n}]`);if(v&&el&&1){const o=[...el.options].find(o=>o.text===v||o.value===v||o.dataset.aed===v);if(o)o.selected=true}});{const sp=qp.get('space');if(sp){const x=f.querySelector(`input[name=space][value="${sp}"]`);if(x)x.checked=true}}
 f.querySelector('input[name=plan]').onchange=e=>{$('upN').textContent=e.target.files[0]?e.target.files[0].name:'Upload a file'};
 function show(){panes.forEach((p,k)=>p.classList.toggle('on',k===i));$('sn').textContent=i+1;$('pb').style.width=((i+1)/3*100)+'%';$('bk').hidden=i===0;$('nx').textContent=i===2?'Send my brief':'Continue';$('err').textContent='';
  if(i===2){const v=n=>[...f.querySelectorAll(`[name="${n}"]`)].filter(x=>(x.type!=='checkbox'&&x.type!=='radio')||x.checked).map(x=>x.value).join(', ')||'—';
@@ -370,7 +370,8 @@ window.AMWI_HELLO="Hi, I'm Amwi. Not sure what to put in your brief? Ask me, I c
 window.AMWI_QA=['What budget should I expect for a kitchen?','What should I write in my brief?','How do quotes work?'];
 })();
 </script>
-<script src="decora-float.js" defer></script>
+<script src="decora-float.js" defer></script><script src="currency.js" defer></script>
+<script>document.addEventListener('decora:cur',e=>{const d=e.detail;if(d.country!=='IN')return;const a=document.getElementById('locAE'),i=document.getElementById('locIN');a.before(i);const c=document.querySelector('[name=community]'),p=document.querySelector('#rf [name=phone]');if(c)c.placeholder='e.g. Indiranagar';if(p)p.placeholder='+91'});</script>
 <script src="founding.js" defer></script>
 </body>
 </html>

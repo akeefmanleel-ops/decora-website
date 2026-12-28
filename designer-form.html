@@ -224,7 +224,7 @@ nav.main{gap:16px}nav.main a,.hd-r .btn{white-space:nowrap}@media(max-width:1280
 </section>
 
 <section class="df-card"><h2><b>3</b>Pricing</h2><p class="lead">A starting price helps clients contact you.</p>
-<div class="two"><div><label class="q" for="f9">Starting price in AED <i>*</i></label><input type="number" id="f9" name="starting_price" min="0" step="50" required placeholder="e.g. 1000"></div>
+<div class="two"><div><label class="q" for="f9">Starting price <i>*</i></label><div style="display:grid;grid-template-columns:110px 1fr;gap:8px" data-nocur><select id="f9c" name="price_currency" aria-label="Currency"><option>AED</option><option>INR</option><option>USD</option></select><input type="number" id="f9" name="starting_price" min="0" step="50" required placeholder="Your lowest package price"></div></div>
 <div><label class="q" for="f10">Usual delivery time</label><select id="f10" name="delivery"><option value="">Choose</option><option>Within 1 week</option><option>1–2 weeks</option><option>2–4 weeks</option><option>Depends on the project</option></select></div></div>
 </section>
 
@@ -297,5 +297,5 @@ fm.onsubmit=async e=>{e.preventDefault();const er=$('er');er.style.display='none
  try{const r=await fetch('/',{method:'POST',body:fd});if(!r.ok)throw 0;$('df').classList.add('sent');scrollTo({top:0,behavior:'smooth'})}
  catch(x){b.disabled=false;b.textContent='Send my details';er.textContent='Could not send. Please check your connection and try again, or message us on WhatsApp.';er.style.display='block'}};
 })();
-</script><script src="decora-float.js" defer></script><script src="founding.js" defer></script>
+</script><script src="decora-float.js" defer></script><script src="currency.js" defer></script><script>document.addEventListener('decora:cur',e=>{const s=document.getElementById('f9c');if(!s.dataset.t){s.value=e.detail.currency;s.onchange=()=>s.dataset.t=1}});</script><script src="founding.js" defer></script>
 </body></html>

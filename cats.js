@@ -51,9 +51,9 @@ window.CAT_INFO={
   glass:[['Clearview Glass and Aluminium','Al Qusais','Dubai',1],['Frameless Shower Studio','Al Quoz','Dubai'],['Sliding Systems UAE','Industrial Area 10','Sharjah'],['Glazeworks Abu Dhabi','Mussafah','Abu Dhabi']]
  };
  const COL=['#5C1A2E','#2B1B20','#6E5A4B','#3E5A4C','#4A4E69','#7A4B2A'];
- const R=[4.9,4.7,4.8,4.6],RV=[38,21,17,12],Y=[12,8,15,6],F=[0,0,0,0],RP=['1 hour','3 hours','a day','2 hours'];
+ const Y=[12,8,15,6],F=[0,0,0,0],RP=['1 hour','3 hours','a day','2 hours'];
  window.SUPPLIERS=[];let k=0;
  Object.keys(N).forEach(c=>{const info=window.CAT_INFO[c];N[c].forEach((x,i)=>{k++;
-  window.SUPPLIERS.push({id:c+'-'+(i+1),cat:c,name:x[0],area:x[1],em:x[2],sp:!!x[3],rating:R[i],rev:RV[i],est:2026-Y[i],reply:RP[i],color:COL[k%COL.length],
+  window.SUPPLIERS.push({id:c+'-'+(i+1),cat:c,name:x[0],area:x[1],em:x[2],demo:true,sp:!!x[3],rating:0,rev:0,est:2026-Y[i],reply:RP[i],color:COL[k%COL.length],
    svc:info.t.slice(i%2,i%2+3),head:i===0?info.p:['Supply and installation across the UAE.','Trade and retail prices, quick quotes on WhatsApp.','Site visit and measurement included in the quote.'][i%3]})})});
 })();

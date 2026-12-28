@@ -189,7 +189,6 @@ nav.main{gap:16px}nav.main a,.hd-r .btn{white-space:nowrap}@media(max-width:1280
   <div class="mnav" id="mnav"><a href="studios.html">Explore studios</a><a href="freelancers.html">Explore designers</a><a href="categories.html">All categories</a><a href="studio-projects.html">Projects</a><a href="design-my-kitchen.html">Design my kitchen</a><a href="request-quote.html">Get free quotes</a><div class="mn-k">For professionals</div><a href="for-studios.html">Decora Pro</a><a href="pricing.html">Pricing</a><a href="join.html?pro=1">Join as a pro</a><div class="mn-k">Support</div><a href="help.html">Help centre</a><a href="help.html#contact">Contact us</a>
   </div>
 </header><main class="cx"><div class="w">
-<div class="note">Sample listing. This company shows how supplier profiles will look on Decora at launch.</div>
 <div class="bc"><a href="index.html">Decora</a> › <a href="categories.html">Categories</a> › <a id="bcc"></a> › <span id="bcn"></span></div>
 <div class="sh"><div class="cv"><img id="ic" alt=""></div><div class="bd"><div><span class="lg" id="lg"></span><h1 id="nm"></h1><div class="rw" id="rw"></div></div><div class="acts"><a class="btn1" id="rq">Request a quote</a><a class="btn2" id="wa" target="_blank" rel="noopener">WhatsApp</a></div></div></div>
 <div class="g2"><div class="bx"><h2>About</h2><p id="ab" style="margin:0 0 16px;color:#4a4044;line-height:1.65"></p><h2>Products and services</h2><div class="ch" id="sv"></div></div>
@@ -225,10 +224,10 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const S=SUPPLIERS.find(s=>s.id===new URLSearchParams(location.search).get('id'));
 if(!S)location.replace('categories.html');else{const C=CATS.find(c=>c.id===S.cat),I=CAT_INFO[S.cat];
 document.title=S.name+' · Decora';bcc.textContent=C.n;bcc.href=C.href;bcn.textContent=S.name;ic.src='ic-'+C.ic+'.webp';lg.style.background=S.color;lg.textContent=S.name[0];
-nm.innerHTML=esc(S.name)+' '+VT;rw.innerHTML=`<span><b>★ ${S.rating.toFixed(1)}</b> (${S.rev} reviews)</span><span>${esc(C.n)}</span><span>${esc(S.area)}, ${esc(S.em)}</span><span>Replies in ${esc(S.reply)}</span>`;
-rq.href='request-quote.html?to='+encodeURIComponent(S.name)+'&need='+encodeURIComponent(C.n);wa.href='https://wa.me/971502933886?text='+encodeURIComponent('Hi Decora, I would like a quote from '+S.name);
+nm.innerHTML=esc(S.name)+' '+(S.demo?DEMO_TAG:VT);rw.innerHTML=`${S.rev?`<span><b>★ ${S.rating.toFixed(1)}</b> (${S.rev} reviews)</span>`:''}<span>${esc(C.n)}</span><span>${esc(S.area)}, ${esc(S.em)}</span><span>Replies in ${esc(S.reply)}</span>`;
+rq.href='request-quote.html?need='+encodeURIComponent(C.n);wa.href='https://wa.me/971502933886?text='+encodeURIComponent('Hi Decora, I would like a quote for '+C.n.toLowerCase());
 ab.textContent=S.name+' is a '+C.n.toLowerCase()+' company based in '+S.area+', '+S.em+'. '+I.p+' '+S.head;
 sv.innerHTML=I.t.map(t=>`<span>${esc(t)}</span>`).join('');
-fl.innerHTML=[['Based in',S.area+', '+S.em],['In business since',S.est],['Covers','All emirates'],['Response time',S.reply],['Licence','Checked by Decora'],['Category',C.n]].map(x=>`<div><small>${x[0]}</small><b>${esc(x[1])}</b></div>`).join('');}
-</script><script src="decora-float.js" defer></script><script src="founding.js" defer></script>
+fl.innerHTML=[['Based in',S.area+', '+S.em],['In business since',S.est],['Covers','All emirates'],['Response time',S.reply],['Licence','Shown after Decora checks it'],['Category',C.n]].map(x=>`<div><small>${x[0]}</small><b>${esc(x[1])}</b></div>`).join('');}
+</script><script src="decora-float.js" defer></script><script src="currency.js" defer></script><script src="founding.js" defer></script>
 </body></html>

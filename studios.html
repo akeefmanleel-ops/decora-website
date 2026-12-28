@@ -258,13 +258,12 @@ nav.main{gap:16px}nav.main a,.hd-r .btn{white-space:nowrap}@media(max-width:1280
 @media(max-width:900px){.lay2{grid-template-columns:1fr}.flt{position:fixed;left:0;top:0;bottom:0;width:min(330px,88vw);max-height:none;border-radius:0 16px 16px 0;z-index:200;transform:translateX(-105%);transition:transform .25s}.flt.on{transform:none}.ov.on{display:block;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:150}.mf{display:inline-block}.sbar{grid-template-columns:1fr}.sbar label{border-right:0;border-bottom:1px solid #ECECEA}.sbar button{padding:14px}}
 @media(max-width:640px){.dx .wrap{padding:0 14px}.res.grid{grid-template-columns:1fr}.res.list .sc2{grid-template-columns:1fr}.res.list .cv{min-height:170px}.rbar .r{margin-left:0;width:100%}.rbar select{flex:1}.promo2{flex-direction:column;align-items:flex-start}.promo2 em{margin-left:0}.cats{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.cats button{flex-shrink:0}}
 </style>
-<div class="sample">Coreal Spaces and Mauve Interiors are live listings. The other studios are demo listings showing how Decora's directory will look.</div>
 <main class="dx">
  <div class="wrap">
   <section class="dh">
    <div class="k">Explore studios</div>
-   <h1>Find a verified studio or designer</h1>
-   <p>Studios, kitchen makers, interior designers, architects and 3D visualisers across the UAE. Every listing is checked by Decora.</p>
+   <h1>Find a studio or designer</h1>
+   <p>Studios, kitchen makers, interior designers, architects and 3D visualisers in the UAE and India.</p>
    <form class="sbar" id="sbar" role="search">
     <label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" placeholder="Search studios, services or styles" aria-label="Search"></label>
     <label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.9-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><select id="qe" aria-label="Emirate"><option value="">All locations</option></select></label>
@@ -276,7 +275,7 @@ nav.main{gap:16px}nav.main a,.hd-r .btn{white-space:nowrap}@media(max-width:1280
   <div class="lay2">
    <aside class="flt" id="flt" aria-label="Filters">
     <div class="flt-h"><b>Filters</b><button type="button" id="clr">Clear all</button></div>
-    <div class="fg"><label class="tgl">Verified studios only<input type="checkbox" id="fv" checked></label></div>
+    <div class="fg"><label class="tgl">Verified studios only<input type="checkbox" id="fv"></label></div>
     <div class="fg"><h4>Emirate</h4><div id="fem"></div></div>
     <div class="fg"><h4>Profession</h4><div id="fty"></div></div>
     <div class="fg"><h4>Services</h4><div id="fsv"></div></div>
@@ -343,7 +342,7 @@ const RATS=[['any','Any rating',0],['45','4.5 and above',4.5],['4','4.0 and abov
 const FEATS=['Own workshop','3D design','Arabic speaking','Replies within 1 hour'];
 const LANGS=['English','Arabic','Hindi','Urdu','Malayalam'];
 const TIER={Premium:0,Founding:1,Pro:2,Listed:3};
-const st={q:'',em:new Set(),ty:new Set(),sv:new Set(),pr:'any',wk:'any',rt:'any',ft:new Set(),ln:new Set(),v:true};
+const st={q:'',em:new Set(),ty:new Set(),sv:new Set(),pr:'any',wk:'any',rt:'any',ft:new Set(),ln:new Set(),v:false};
 const cnt=(fn)=>D.filter(fn).length;
 const cb=(id,arr,set,lab=x=>x,val=x=>x,count)=>{$(id).innerHTML=arr.map(x=>`<label><input type="checkbox" value="${val(x)}">${lab(x)}${count?`<span>${count(x)}</span>`:''}</label>`).join('');$(id).querySelectorAll('input').forEach(i=>i.onchange=()=>{i.checked?set.add(i.value):set.delete(i.value);shown=PAGE;draw()})};
 const rd=(id,arr,key)=>{$(id).innerHTML=arr.map((x,i)=>`<label><input type="radio" name="${id}" value="${x[0]}" ${i===0?'checked':''}>${x[1]}</label>`).join('');$(id).querySelectorAll('input').forEach(i=>i.onchange=()=>{st[key]=i.value;shown=PAGE;draw()})};
@@ -377,15 +376,15 @@ function sorter(a,b){const s=$('sort').value;
 function card(d){const href=d.href||d.ig||('studio.html?studio='+d.id),ext=d.ig?' target="_blank" rel="noopener"':'';
  const ribs=(d.tier==='Premium'?'<span class="f">★ Featured</span>':'')+(d.tier==='Founding'?'<span class="f">Founding studio</span>':'')+(d.tier==='Pro'?'<span>Pro</span>':'');
  const logo=d.photo?`style="background-image:url(${d.photo});background-color:#F4F4F2;border-radius:50%"`:d.logo?`style="background-image:url(${d.logo});background-color:#fff;${d.logoStyle||''}"`:`style="background:${d.color}"`;
- const rate=d.rev?`<div class="rt"><span class="st">${[1,2,3,4,5].map(i=>star(i<=Math.round(d.rating))).join('')}</span><b>${d.rating.toFixed(1)}</b><small>(${d.rev} ${d.revSrc?d.revSrc+' ':''}reviews)</small></div>`:`<div class="rt"><small>New on Decora</small></div>`;
+ const rate=d.rev?`<div class="rt"><span class="st">${[1,2,3,4,5].map(i=>star(i<=Math.round(d.rating))).join('')}</span><b>${d.rating.toFixed(1)}</b><small>(${d.rev} ${d.revSrc?d.revSrc+' ':''}reviews)</small></div>`:`<div class="rt"><small>${d.demo?'Client ratings show here':'New on Decora'}</small></div>`;
  return `<article class="sc2${d.tier==='Premium'?' prem':''}"><a class="cv" href="${href}"${ext} style="background-image:url(${d.cover})" aria-label="${d.name}"><span class="rib">${ribs}</span></a><button type="button" class="sv" aria-label="Save ${d.name}" style="position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.94);border:0;display:grid;place-items:center;cursor:pointer"><svg viewBox="0 0 24 24" width="17" height="17"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="none" stroke="#5C1A2E" stroke-width="2"/></svg></button>
- <div class="bd"><div class="top"><div class="lg" ${logo}>${d.logo||d.photo?'':ini(d.name)}</div><div><div class="nm"><b>${d.name}</b>${d.real&&!d.verified?'':vb}</div><div class="ty">${d.type}${d.est?' · Since '+d.est:''}</div></div></div>
+ <div class="bd"><div class="top"><div class="lg" ${logo}>${d.logo||d.photo?'':ini(d.name)}</div><div><div class="nm"><b>${d.name}</b>${d.demo?DEMO_TAG:d.verified?vb:''}</div><div class="ty">${d.type}${d.est?' · Since '+d.est:''}</div></div></div>
  ${rate}<div class="lc">${pin}${d.area}, ${d.em}</div><div class="hd2">${d.head}</div>
  <div class="tg2">${d.svc.slice(0,3).map(s=>`<span>${s}</span>`).join('')}</div>
  <div class="th3">${d.thumbs.map(t=>`<i style="background-image:url(${t})"></i>`).join('')}</div>
  <div class="ft"><div><small>${d.photo?'Services from':'Projects from'}</small><b>${fmt(d.from)}</b></div><a href="${href}"${ext}>View profile</a></div></div>
- <div class="bt2"><small>Projects from</small><b>${fmt(d.from)}</b>${d.reply?`<span class="rp">Replies within ${d.reply}</span>`:''}<a class="p" href="${href}"${ext}>View profile</a><a class="g" href="request-quote.html?to=${encodeURIComponent(d.name)}">Request a quote</a></div></article>`}
-function draw(){const L=D.filter(pass).filter(d=>!st.v||true).sort(sorter);const vis=L.slice(0,shown);
+ <div class="bt2"><small>Projects from</small><b>${fmt(d.from)}</b>${d.reply?`<span class="rp">Replies within ${d.reply}</span>`:''}<a class="p" href="${href}"${ext}>View profile</a><a class="g" href="request-quote.html${d.demo?'':'?to='+encodeURIComponent(d.name)}">Request a quote</a></div></article>`}
+function draw(){const L=D.filter(pass).filter(d=>!st.v||d.verified).sort(sorter);const vis=L.slice(0,shown);
  $('cnt').innerHTML=`<b>${L.length}</b> ${L.length===1?'studio':'studios'} found`;
  const chips=[...st.em,...[...st.ty].map(t=>(TYPES.find(x=>x[0]===t)||[0,t])[1]),...st.sv,...st.ft,...st.ln].concat(st.pr!=='any'?[PRICES.find(x=>x[0]===st.pr)[1]]:[]).concat(st.wk!=='any'?[WKS.find(x=>x[0]===st.wk)[1]]:[]).concat(st.rt!=='any'?[RATS.find(x=>x[0]===st.rt)[1]]:[]).concat(st.q?['“'+st.q+'”']:[]);
  $('act').innerHTML=chips.map(c=>`<button type="button" data-c="${c}">${c} ✕</button>`).join('');
@@ -402,17 +401,17 @@ function draw(){const L=D.filter(pass).filter(d=>!st.v||true).sort(sorter);const
  if(uq){$('q').value=uq;st.q=uq.toLowerCase()}if(ue&&EMS.includes(ue)){st.em.add(ue);$('qe').value=ue}
  const usv=U.get('svc');if(usv&&SVCS.includes(usv))st.sv.add(usv);
  const upr=U.get('pr');if(upr&&PRICES.some(p=>p[0]===upr))st.pr=upr;const uwk=U.get('wk');if(uwk&&WKS.some(p=>p[0]===uwk))st.wk=uwk;
- if(U.get('v')==='0'){st.v=false;$('fv').checked=false}if(U.get('ws'))st.ft.add('Own workshop');if(U.get('ar'))st.ft.add('Arabic speaking');if(U.get('r45'))st.rt='45';
+ if(U.get('v')==='1'){st.v=true;$('fv').checked=true}if(U.get('ws'))st.ft.add('Own workshop');if(U.get('ar'))st.ft.add('Arabic speaking');if(U.get('r45'))st.rt='45';
  document.querySelectorAll('#flt input[type=radio]').forEach(i=>i.checked=i.value===(i.name==='fpr'?st.pr:i.name==='fwk'?st.wk:st.rt));
  if(ut&&TYPES.some(t=>t[0]===ut)){st.ty.add(ut);$('cats').querySelectorAll('button').forEach(y=>y.classList.toggle('on',y.dataset.t===ut))}
  document.querySelectorAll('#flt input[type=checkbox]').forEach(i=>{if(i.id!=='fv')i.checked=st.em.has(i.value)||st.ty.has(i.value)||st.sv.has(i.value)||st.ft.has(i.value)})}
 draw();
 window.AMWI_HELLO="Hi, I'm Amwi. Tell me what you're planning, your emirate and budget, and I'll suggest studios to look at.";
 window.AMWI_QA=['Find a kitchen maker in Dubai','Who designs full villas?','Studios under AED 40,000'];
-window.AMWI_CTX='Sample studio directory on Decora (demo listings):\n'+D.map(d=>`${d.name} | ${d.type} | ${d.area}, ${d.em} | ${d.svc.join(', ')} | from ${fmt(d.from)} | rating ${d.rating||'new'} (${d.rev} reviews) | ${d.tier}`).join('\n');
+window.AMWI_CTX='Studios on Decora. Listings marked REAL are real businesses you can recommend. Listings marked DEMO are examples, not real businesses: never recommend them, offer the quote form instead.\n'+D.map(d=>`${d.demo?'DEMO':'REAL'+(d.verified?', verified by Decora':', verification in progress')} | ${d.name} | ${d.type} | ${d.area}, ${d.em} | ${d.svc.join(', ')} | from ${fmt(d.from)} | rating ${d.rating||'new'} (${d.rev} reviews) | ${d.tier}`).join('\n');
 })();
 </script>
-<script src="spons.js" defer></script><script src="decora-float.js" defer></script>
+<script src="spons.js" defer></script><script src="decora-float.js" defer></script><script src="currency.js" defer></script>
 <script src="founding.js" defer></script>
 </body>
 </html>

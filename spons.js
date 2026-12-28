@@ -1,6 +1,6 @@
 /* Sponsored carousel: auto-scrolling rectangular cards for paid placements.
    Usage: <div class="spx" data-spx="studios|designers|cat:lighting|all"></div>
-   Demo businesses carry a "Sample" tag until real sponsors sign up. */
+   Demo businesses carry a "Demo" tag until real sponsors sign up. */
 (function(){
  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 const fmt=n=>n?'AED '+Number(n).toLocaleString('en-US'):'';
@@ -21,7 +21,7 @@ const fmt=n=>n?'AED '+Number(n).toLocaleString('en-US'):'';
   return `<a class="sp-c" href="${esc(x.h)}"${x.ext?' target="_blank" rel="noopener"':''} style="--a:${th[0]};--b:${th[1]};--c:${th[2]}" draggable="false">
    ${art}<span class="sp-sh"></span>
    <span class="sp-bd">
-    ${x.real?'':'<span class="sp-tg">Sample</span>'}
+    ${x.real?'':'<span class="sp-tg">Demo</span>'}
     <span class="sp-hd"><span class="sp-lg" ${logo}>${x.lg||x.ph?'':esc(x.n[0])}</span><span class="sp-nm"><b>${esc(x.n)}</b><small>${esc(x.k)}${x.loc?' · '+esc(x.loc):''}</small></span></span>
     <span class="sp-h1">${esc(x.h1)}</span>
     <span class="sp-tx">${esc(x.t)}</span>

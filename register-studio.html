@@ -462,7 +462,7 @@ fieldset.fd{border:0;padding:0;margin:0 0 18px}
       <label><input type="checkbox" name="areas" value="Within my city" disabled><span>Within my city</span></label><label><input type="checkbox" name="areas" value="Across my state" disabled><span>Across my state</span></label><label><input type="checkbox" name="areas" value="Anywhere in India" disabled><span>Anywhere in India</span></label><label><input type="checkbox" name="areas" value="UAE projects too" disabled><span>UAE projects too</span></label>
      </div></fieldset>
      <div class="g2">
-      <div class="fd"><label for="s5">Typical project value <i>*</i></label><select id="s5" name="project_value" required><option value="">Choose</option><option>Under AED 50,000</option><option>AED 50,000 – 150,000</option><option>AED 150,000 – 500,000</option><option>Over AED 500,000</option></select></div>
+      <div class="fd"><label for="s5">Typical project value <i>*</i></label><select id="s5" data-nocur name="project_value" required><option value="">Choose</option><option>Under AED 50,000</option><option>AED 50,000 – 150,000</option><option>AED 150,000 – 500,000</option><option>Over AED 500,000</option></select></div>
       <div class="fd"><label for="s6">Website or Instagram</label><input id="s6" name="link" placeholder="@yourstudio"></div>
      </div>
      <div class="fd" style="margin-top:18px"><label for="s7">About your studio</label><textarea id="s7" name="about" maxlength="600" placeholder="What you are known for, materials you work with, notable projects"></textarea></div>
@@ -768,7 +768,7 @@ f.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName!=='TEXTARE
 
 <script>
 (()=>{const g=id=>document.getElementById(id);const c=g('r5');if(!c)return;
-const PV={uae:['Under AED 50,000','AED 50,000 – 150,000','AED 150,000 – 500,000','Over AED 500,000'],in:['Under ₹10 lakh','₹10 – 30 lakh','₹30 lakh – ₹1 crore','Over ₹1 crore']};
+const PV={uae:['Under AED 50,000','AED 50,000 – 150,000','AED 150,000 – 500,000','Over AED 500,000'],in:['Under ₹10 lakh','₹10 – 30 lakh','₹30 lakh – ₹1 crore','Over ₹1 crore'],us:['Under $14,000','$14,000 – 40,000','$40,000 – 135,000','Over $135,000']};
 function setC(){const inn=c.value==='India',uae=c.value==='United Arab Emirates';
  g('stF').classList.toggle('hide',!inn);g('pinF').classList.toggle('hide',!inn);if(inn)g('r7').setAttribute('required','');else{g('r7').removeAttribute('required');g('r7').classList.remove('bad')}
  const A=g('arUAE'),B=g('arIN');A.classList.toggle('hide',inn);B.classList.toggle('hide',!inn);
@@ -776,11 +776,13 @@ function setC(){const inn=c.value==='India',uae=c.value==='United Arab Emirates'
  A.querySelectorAll('input').forEach(x=>x.disabled=inn);B.querySelectorAll('input').forEach(x=>x.disabled=!inn);
  g('r6').placeholder=inn?'e.g. Udupi, Bangalore, Mumbai':(uae?'Dubai':'Your city');g('r3').placeholder=inn?'+91 9xxxx xxxxx':'+971 5x xxx xxxx';
  g('v7L').textContent=inn?'GST number':(uae?'VAT / TRN number':'Tax registration number');
- const pv=g('s5'),cur=pv.selectedIndex;pv.innerHTML='<option value="">Choose</option>'+PV[inn?'in':'uae'].map(o=>`<option>${o}</option>`).join('');if(cur>0)pv.selectedIndex=cur;
+ const pv=g('s5'),cur=pv.selectedIndex;pv.innerHTML='<option value="">Choose</option>'+PV[inn?'in':uae?'uae':'us'].map(o=>`<option>${o}</option>`).join('');if(cur>0)pv.selectedIndex=cur;
  if(inn){g('v2').value='Outside UAE (e.g. India GST / Shop Act)'}else if(g('v2').value==='Outside UAE (e.g. India GST / Shop Act)')g('v2').value=''}
-c.addEventListener('change',setC);setC();})();
+const planCur=()=>{document.body.dataset.plancur=c.value==='India'?'INR':c.value==='United Arab Emirates'?'AED':'USD';if(window.decoraCur)decoraCur.refresh()};let touched=false;
+c.addEventListener('change',e=>{if(e.isTrusted)touched=true;setC();planCur()});setC();planCur();
+document.addEventListener('decora:cur',e=>{const k=e.detail.country;if(!touched&&k){c.value=k==='IN'?'India':k==='AE'?'United Arab Emirates':'Other';setC()}planCur()});})();
 </script>
-<script src="decora-float.js" defer></script>
+<script src="decora-float.js" defer></script><script src="currency.js" defer></script>
 <script src="founding.js" defer></script>
 </body>
 </html>

@@ -288,7 +288,7 @@ nav.main{gap:16px}nav.main a,.hd-r .btn{white-space:nowrap}@media(max-width:1280
     <h4>Everything in Pro, plus</h4><ul><li><b>Fixed homepage spotlight</b> in your emirate</li><li><b>24-hour first look</b> at briefs over AED 75,000</li><li>Top of search results in your emirates</li><li>Unlimited projects</li><li>Featured in a Decora Instagram reel every quarter</li><li>First access and 20% off ads</li><li>Dedicated account manager</li></ul>
    </div>
   </div>
-  <p class="pp-note">Prices exclude VAT. Cancel anytime. No commission on projects you win.</p>
+  <p class="pp-note">Prices exclude VAT or GST. Your plan price follows the country where your business is registered. Cancel anytime. No commission on projects you win.</p>
  </div></section>
 
  <section class="sec2"><div class="wrap">
@@ -433,15 +433,15 @@ const b=document.getElementById('burger'),m=document.getElementById('mnav');if(b
  const fmt=n=>'AED '+Math.round(n).toLocaleString('en-US');let plan=$('rPlan').querySelector('.on');
  $('rPlan').querySelectorAll('button').forEach(x=>x.onclick=()=>{plan=x;$('rPlan').querySelectorAll('button').forEach(y=>y.classList.toggle('on',y===x));roi()});
  function roi(){const v=+$('rVal').value,mg=+$('rMar').value,p=+$('rPro').value;$('rV').textContent=fmt(v);$('rM').textContent=mg+'%';$('rP').textContent=p;
-  const rev=v*p,prof=rev*mg/100,cost=mode==='f'?(+plan.dataset.p)*9:(+plan.dataset.s)*12;
+  const rev=v*p,prof=rev*mg/100,pa=n=>window.decoraCur?decoraCur.planAed(n):n,cost=mode==='f'?pa(+plan.dataset.p)*9:pa(+plan.dataset.s)*12;
   $('rOut').textContent=fmt(prof);$('rRev').textContent=fmt(rev);$('rCost').textContent=fmt(cost);
   document.querySelector('.rows div:nth-child(2) span').textContent='Plan cost, first year ('+(mode==='f'?'founding':'standard')+')';
   const x=prof/cost;$('rX').textContent=x>=1?`That is ${x>=10?Math.round(x):x.toFixed(1)}x the cost of your plan`:'Less than the cost of your plan';
   $('rBe').textContent=Math.max(1,Math.ceil(cost/(v*mg/100)))}
- ['rVal','rMar','rPro'].forEach(id=>$(id).oninput=roi);roi();
+ ['rVal','rMar','rPro'].forEach(id=>$(id).oninput=roi);roi();document.addEventListener('decora:cur',roi);
 })();
 </script>
-<script src="decora-float.js" defer></script>
+<script src="decora-float.js" defer></script><script src="currency.js" defer></script>
 <script src="founding.js" defer></script>
 </body>
 </html>

@@ -237,19 +237,18 @@ nav.main{gap:16px}nav.main a,.hd-r .btn{white-space:nowrap}@media(max-width:1280
 @media(max-width:640px){.fx .wrap{padding:0 14px}.fh{padding:26px 0 18px}.sb{flex-wrap:wrap}.sb label+label{border-left:0;border-top:1px solid #EAEAE7}.sb label{flex:1 1 100%}.sb button{flex:1;padding:13px}
 .roles{display:flex;overflow-x:auto;scrollbar-width:none;margin-right:-14px;padding-right:14px}.rl{flex:0 0 210px}.grid{grid-template-columns:1fr}.promo ul{grid-template-columns:1fr}.promo .tx{padding:24px}.stat{gap:18px}}
 </style>
-<div class="sample">Sample directory. These designers are demo listings showing how Decora's freelancer directory will look.</div>
 <main class="fx"><div class="wrap">
  <section class="fh">
   <div>
    <div class="k">Explore designers</div>
-   <h1>Hire verified interior designers, architects and 3D visualisers</h1>
-   <p>Independent professionals across the UAE, checked by Decora. See their real work, fixed-price packages and reviews, then request a proposal in two minutes.</p>
+   <h1>Hire interior designers, architects and 3D visualisers</h1>
+   <p>Independent professionals in the UAE and India. See their work and starting prices, then request a proposal in two minutes.</p>
    <form class="sb" id="sb" role="search">
     <label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" placeholder="Try kitchen, 3D renders, villa" aria-label="Search designers"></label>
-    <label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.9-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><select id="qe" aria-label="Emirate"><option value="">All emirates</option><option>Dubai</option><option>Abu Dhabi</option><option>Sharjah</option><option>Ajman</option><option>Ras Al Khaimah</option></select></label>
+    <label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.9-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><select id="qe" aria-label="Emirate"><option value="">All locations</option><option>Dubai</option><option>Abu Dhabi</option><option>Sharjah</option><option>Ajman</option><option>Ras Al Khaimah</option><option value="Outside UAE">India</option></select></label>
     <button type="submit">Search</button>
    </form>
-   <div class="stat"><div><b id="sN">12</b><span>Verified designers</span></div><div><b>4.8</b><span>Average rating</span></div><div><b>2 hrs</b><span>Typical reply</span></div></div>
+   <div class="stat"><div><b id="sN">6</b><span>Designers live now</span></div><div><b id="sF">AED 500</b><span>Packages from</span></div><div><b>Free</b><span>To request a proposal</span></div></div>
   </div>
   <div class="mos" id="mos" aria-hidden="true"></div>
  </section>
@@ -309,8 +308,8 @@ const TIER={Premium:0,Pro:1,Listed:2},AV={now:['Available now',''],'2w':['Availa
 const UQ=new URLSearchParams(location.search);const st={role:UQ.get('role')||'',q:UQ.get('q')||'',em:UQ.get('em')||'',av:false,avw:UQ.get('av')||'',fee:UQ.get('fee')||'',top:!!UQ.get('top'),real:!!UQ.get('real'),rate:'',sort:'rec',n:9};
 let saved=[];try{saved=JSON.parse(localStorage.getItem('decoraSavedPros')||'[]')}catch(e){}
 $('mos').innerHTML=P.slice(0,6).map(p=>`<div class="t"><i style="background-image:url(${p.cover})"></i><div>${avImg(p)}<span><b>${esc(p.name.split(' ')[0])}</b><small>${esc(p.role)}</small></span></div></div>`).join('');
-$('sN').textContent=P.length;
-function drawRoles(){$('roles').innerHTML=ROLES.map(r=>`<button type="button" class="rl${st.role===r[0]?' on':''}" data-r="${r[0]}"><i style="background-image:url(${r[2]})"></i><span><b>${r[1]}</b><small>${r[0]?P.filter(p=>p.role===r[0]).length:P.length} verified</small></span></button>`).join('');
+{const R=P.filter(p=>p.real);$('sN').textContent=R.length;$('sF').textContent='AED '+Math.min(...R.map(p=>p.startFrom)).toLocaleString('en')}
+function drawRoles(){$('roles').innerHTML=ROLES.map(r=>`<button type="button" class="rl${st.role===r[0]?' on':''}" data-r="${r[0]}"><i style="background-image:url(${r[2]})"></i><span><b>${r[1]}</b><small>${r[0]?P.filter(p=>p.role===r[0]).length:P.length} profiles</small></span></button>`).join('');
  $('roles').querySelectorAll('.rl').forEach(x=>x.onclick=()=>{st.role=x.dataset.r;st.n=9;drawRoles();draw()})}
 function list(){let L=P.filter(p=>(!st.role||p.role===st.role)&&(!st.em||p.em===st.em)&&(!st.av||p.avail==='now')&&(!st.top||p.top)&&(!st.real||p.real));
  if(st.avw){const ok={now:['now'],'2w':['now','2w'],'1m':['now','2w','1m']}[st.avw]||[];L=L.filter(p=>ok.includes(p.avail))}
@@ -321,12 +320,12 @@ function list(){let L=P.filter(p=>(!st.role||p.role===st.role)&&(!st.em||p.em===
 const tick='<svg viewBox="0 0 24 24"><path d="M12 2l2.4 1.8 3-.2.9 2.9 2.5 1.7-1 2.8 1 2.8-2.5 1.7-.9 2.9-3-.2L12 22l-2.4-1.8-3 .2-.9-2.9-2.5-1.7 1-2.8-1-2.8 2.5-1.7.9-2.9 3 .2z" fill="#1D72D8"/><path d="M8 12l3 3 5-6" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>';
 function card(p){const a=AV[p.avail],tg=p.tier==='Premium'?'<span class="tag pm">Premium</span>':p.tier==='Founding'?'<span class="tag pm">Founding designer</span>':p.top?'<span class="tag pr">Top rated</span>':'',prof=p.href||'freelancer.html?p='+p.id;
  return `<article class="pc"><div class="cv" style="background-image:url(${p.cover})">${tg}<button type="button" class="sv${saved.includes(p.id)?' on':''}" data-id="${p.id}" aria-label="Save ${esc(p.name)}"><svg viewBox="0 0 24 24" fill="none" stroke="#5C1A2E" stroke-width="2"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg></button></div>
- <div class="bd">${avImg(p,'av')}<div class="nm"><b>${esc(p.name)}</b>${p.real?'':tick}</div><div class="ti">${esc(p.title)}</div>
- <div class="mt"><span class="st">★ ${p.rating?p.rating.toFixed(1)+' <em>('+p.rev+')</em>':'New'}</span>${p.jobs?`<span>${p.jobs} jobs</span>`:''}<span>${esc(p.city)}</span></div>
+ <div class="bd">${avImg(p,'av')}<div class="nm"><b>${esc(p.name)}</b>${p.demo?DEMO_TAG:p.verified?tick:''}</div><div class="ti">${esc(p.title)}</div>
+ <div class="mt"><span class="st">★ ${p.rating?p.rating.toFixed(1)+' <em>('+p.rev+')</em>':p.demo?'Client rating':'New'}</span>${p.jobs?`<span>${p.jobs} jobs</span>`:''}<span>${esc(p.city)}</span></div>
  <div class="av2 ${a[1]}"><i></i>${a[0]} · replies in ${esc(p.reply)}</div>
  <div class="sk">${p.skills.slice(0,4).map(s=>`<span>${esc(s)}</span>`).join('')}</div>
- <div class="ft"><div>${p.startFrom?`<small>Starting from</small><b>AED ${p.startFrom}</b></div><div style="text-align:right"><small>Pricing</small><b>Custom quote</b></div>`:`<small>Hourly rate</small><b>${p.rate?`AED ${p.rate} <span>/ hr</span>`:'Custom quote'}</b></div><div style="text-align:right"><small>Packages from</small><b>${p.from?'AED '+p.from.toLocaleString('en'):'On request'}</b></div>`}</div>
- <div class="bt"><a class="a2" href="${prof}">View profile</a><a class="a1" href="request-quote.html?to=${encodeURIComponent(p.name)}">Request proposal</a></div></div></article>`}
+ <div class="ft"><div>${p.startFrom?`<small>Starting from</small><b>AED ${p.startFrom.toLocaleString('en')}</b></div><div style="text-align:right"><small>Pricing</small><b>Custom quote</b></div>`:`<small>Hourly rate</small><b>${p.rate?`AED ${p.rate} <span>/ hr</span>`:'Custom quote'}</b></div><div style="text-align:right"><small>Packages from</small><b>${p.from?'AED '+p.from.toLocaleString('en'):'On request'}</b></div>`}</div>
+ <div class="bt"><a class="a2" href="${prof}">View profile</a><a class="a1" href="request-quote.html${p.demo?'':'?to='+encodeURIComponent(p.name)}">Request proposal</a></div></div></article>`}
 const promo=`<div class="promo"><div class="tx"><small>For designers and architects</small><h3>Are you a designer? Get hired on Decora.</h3><p>Show your work to homeowners and studios who are ready to start. Founding members get 3 months free.</p><ul><li>Verified profile with badge</li><li>Fixed-price packages</li><li>Proposal requests on WhatsApp</li><li>Zero commission on hires</li></ul><a href="register-studio.html?as=designer">Join as a designer</a></div><div class="im"></div></div>`;
 function draw(){const L=list(),sh=L.slice(0,st.n);let h=sh.map(card);if(h.length>=6)h.splice(6,0,promo);else h.push(promo);
  $('grid').innerHTML=L.length?h.join(''):'<div class="empty">No designers match these filters yet. Try clearing a filter.</div>'+promo;
@@ -341,10 +340,10 @@ $('mb').onclick=()=>{st.n+=9;draw()};
 if(st.q)$('q').value=st.q;if(st.em)$('qe').value=st.em;drawRoles();draw();
 window.AMWI_HELLO="Hi, I'm Amwi. Tell me what you're designing and I'll point you to the right designer.";
 window.AMWI_QA=['Who is good for a kitchen?','I need 3D renders','Architect for a villa in Abu Dhabi?'];
-window.AMWI_CTX='Page: Decora freelancer directory (Explore designers). Ashham Motiya (freelancer.html?p=ashham) is a real designer; the others are SAMPLE demo profiles, not real people.\n'+P.map(p=>`${p.name} — ${p.role}, ${p.city}; ${p.startFrom?'starting from AED '+p.startFrom:'AED '+p.rate+'/hr, packages from AED '+p.from}; rating ${p.rating} (${p.rev}); work: ${p.work.join(', ')}; software: ${p.skills.join(', ')}; profile: freelancer.html?p=${p.id}`).join('\n');
+window.AMWI_CTX='Page: Decora freelancer directory (Explore designers). Profiles marked REAL are real designers you can recommend. Profiles marked DEMO are examples, not real people: never recommend them.\n'+P.map(p=>`${p.demo?'DEMO':'REAL'}: ${p.name} — ${p.role}, ${p.city}; ${p.startFrom?'starting from AED '+p.startFrom:'AED '+p.rate+'/hr, packages from AED '+p.from}; rating ${p.rating} (${p.rev}); work: ${p.work.join(', ')}; software: ${p.skills.join(', ')}; profile: freelancer.html?p=${p.id}`).join('\n');
 })();
 </script>
-<script src="spons.js" defer></script><script src="decora-float.js" defer></script>
+<script src="spons.js" defer></script><script src="decora-float.js" defer></script><script src="currency.js" defer></script>
 <script src="founding.js" defer></script>
 </body>
 </html>

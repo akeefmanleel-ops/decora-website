@@ -203,7 +203,6 @@ nav.main{gap:16px}nav.main a,.hd-r .btn{white-space:nowrap}@media(max-width:1280
 <div class="chips" id="chips"></div>
 <div class="tl"><select id="em" aria-label="Emirate"><option value="">All emirates</option><option>Dubai</option><option>Abu Dhabi</option><option>Sharjah</option><option>Ajman</option></select><span id="ct"></span></div>
 <div class="sg" id="sg"></div>
-<p class="smp">Sample listings show how companies will appear in this category at launch.</p>
 <div class="jn"><p><b>Is your company in this category?</b> Get listed and receive quote requests from homeowners and studios.</p><a class="btn1" href="join.html?pro=1">List my company</a></div>
 <div class="rel"><h2>Related categories</h2><div class="rl" id="rel"></div></div>
 </div></main><footer class="ft2"><div class="w">
@@ -244,11 +243,11 @@ const TINT=['#F3ECE6','#EEF1EC','#F1EDF2','#F4EFE3'];
 function draw(){const e=em.value;const L=SUPPLIERS.filter(s=>s.cat===id&&(!e||s.em===e)&&(!tag||s.svc.includes(tag))).sort((a,b)=>b.sp-a.sp||b.rating-a.rating);
  ct.textContent=L.length+' compan'+(L.length===1?'y':'ies')+(e?' in '+e:' across the UAE');
  sg.innerHTML=L.length?L.map((s,i)=>`<article class="sc${s.sp?' sp':''}">${s.sp?'<span class="tg">SPONSORED</span>':''}<div class="cv" style="background:${TINT[i%4]}"><span class="lg" style="background:${s.color}">${esc(s.name[0])}</span><img src="ic-${C.ic}.webp" alt=""></div>
- <div class="bd"><h3>${esc(s.name)} ${VT}</h3><div class="rw"><span><b>★ ${s.rating.toFixed(1)}</b> (${s.rev})</span><span>${esc(s.area)}, ${esc(s.em)}</span><span>${2026-s.est} yrs in business</span></div><p>${esc(s.head)}</p><div class="ch">${s.svc.map(x=>`<span>${esc(x)}</span>`).join('')}</div>
- <div class="ft"><a class="btn2" href="supplier.html?id=${s.id}">View profile</a><a class="btn1" href="request-quote.html?to=${encodeURIComponent(s.name)}&need=${encodeURIComponent(C.n)}">Request a quote</a></div></div></article>`).join(''):'<div class="bx">No companies match yet. <a href="request-quote.html">Send a brief</a> and we will find one for you.</div>';
+ <div class="bd"><h3>${esc(s.name)} ${s.demo?DEMO_TAG:VT}</h3><div class="rw">${s.rev?`<span><b>★ ${s.rating.toFixed(1)}</b> (${s.rev})</span>`:''}<span>${esc(s.area)}, ${esc(s.em)}</span><span>${2026-s.est} yrs in business</span></div><p>${esc(s.head)}</p><div class="ch">${s.svc.map(x=>`<span>${esc(x)}</span>`).join('')}</div>
+ <div class="ft"><a class="btn2" href="supplier.html?id=${s.id}">View profile</a><a class="btn1" href="request-quote.html?need=${encodeURIComponent(C.n)}">Request a quote</a></div></div></article>`).join(''):'<div class="bx">No companies match yet. <a href="request-quote.html">Send a brief</a> and we will find one for you.</div>';
 }
 chips.onclick=e=>{const b=e.target.closest('button');if(!b)return;tag=b.dataset.t;[...chips.children].forEach(x=>x.classList.toggle('on',x===b));draw()};em.onchange=draw;draw();
 rel.innerHTML=CATS.filter(c=>c.g===C.g&&c.id!==id).concat(CATS.filter(c=>c.g!==C.g).slice(0,3)).map(c=>`<a href="${c.href}"><img src="ic-${c.ic}.webp" alt="">${c.n}</a>`).join('');
 }
-</script><script src="spons.js"></script><script src="decora-float.js" defer></script><script src="founding.js" defer></script>
+</script><script src="spons.js"></script><script src="decora-float.js" defer></script><script src="currency.js" defer></script><script src="founding.js" defer></script>
 </body></html>

@@ -184,7 +184,6 @@ nav.main{gap:16px}nav.main a,.hd-r .btn{white-space:nowrap}@media(max-width:1280
 .lb{position:fixed;inset:0;background:rgba(14,6,8,.92);z-index:300;display:none;align-items:center;justify-content:center;padding:30px}.lb.on{display:flex}.lb img{max-width:100%;max-height:82vh;border-radius:10px}.lb p{position:absolute;left:0;right:0;bottom:24px;text-align:center;color:#fff}.lb button{position:absolute;top:18px;right:18px;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:22px;cursor:pointer}
 @media(max-width:640px){.ap .wrap{padding:0 14px}.ap-h{flex-wrap:wrap}.ap-h a.bk{margin-left:0}.grid{columns:1}}
 </style>
-<div style="background:#2B1B20;color:#EFEBE2;text-align:center;font-size:12.5px;padding:8px 16px">Sample storefront. Atelier Noor Interiors is a demo studio showing how a Decora profile will look.</div>
 <main class="ap"><div class="wrap">
  <div class="ap-h"><div class="dp" id="dp"></div><div><h1 id="nm"></h1><p id="sub"></p></div><a class="bk" id="bk" href="#">← Back to profile</a></div>
  <div class="flt" id="flt"></div>
@@ -222,7 +221,7 @@ nav.main{gap:16px}nav.main a,.hd-r .btn{white-space:nowrap}@media(max-width:1280
 <script>
 const b=document.getElementById('burger'),m=document.getElementById('mnav');if(b)b.onclick=()=>m.classList.toggle('open');
 const $=id=>document.getElementById(id);const id=new URLSearchParams(location.search).get('studio')||'sample';const S=STUDIOS[id]||STUDIOS.sample;
-document.title='Projects by '+S.name+' · Decora';$('nm').textContent=S.name;$('sub').textContent=S.projects.length+' completed projects · '+S.city;
+document.title='Projects by '+S.name+' · Decora';$('nm').textContent=S.name;if(S.demo)$('nm').insertAdjacentHTML('beforeend',DEMO_TAG);$('sub').textContent=S.projects.length+' projects · '+S.city;
 $('dp').textContent=S.name.split(' ').map(w=>w[0]).slice(0,2).join('');$('bk').href='studio.html?studio='+id;$('cq').href='studio.html?studio='+id+'#quote';
 const cats=['All',...new Set(S.projects.map(p=>p[2].split(' · ')[1]))];let cur='All';
 function draw(){$('flt').innerHTML=cats.map(c=>`<button type="button" class="${c===cur?'on':''}">${c}</button>`).join('');[...$('flt').children].forEach((x,i)=>x.onclick=()=>{cur=cats[i];draw()});
@@ -230,7 +229,7 @@ function draw(){$('flt').innerHTML=cats.map(c=>`<button type="button" class="${c
  document.querySelectorAll('.it').forEach(x=>x.onclick=()=>{$('lb').querySelector('img').src=x.dataset.s;$('lb').querySelector('p').textContent=x.dataset.t;$('lb').classList.add('on')})}
 draw();$('lb').onclick=e=>{if(e.target.id==='lb'||e.target.tagName==='BUTTON')$('lb').classList.remove('on')};
 </script>
-<script src="decora-float.js" defer></script>
+<script src="decora-float.js" defer></script><script src="currency.js" defer></script>
 <script src="founding.js" defer></script>
 </body>
 </html>
