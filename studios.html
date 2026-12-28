@@ -110,7 +110,7 @@ nav.main{gap:16px}nav.main a,.hd-r .btn{white-space:nowrap}@media(max-width:1280
 <link rel="canonical" href="https://decorastudio.space/studios.html">
 </head>
 <body>
-<div class="topbar">Founding studio offer · 3 months free for the first 50 UAE studios<a href="register-studio.html">Register →</a></div>
+<div class="topbar">Founding studio offer · 1 month free for the first 50 professionals<a href="register-studio.html">Register →</a></div>
 
 <header>
   <div class="wrap hd">
@@ -393,7 +393,7 @@ function draw(){const L=D.filter(pass).filter(d=>!st.v||d.verified).sort(sorter)
  let html='',lastT=null;const rec=$('sort').value==='rec';
  vis.forEach((d,i)=>{const grp=d.tier==='Premium'?'Featured studios':d.tier==='Founding'?'Founding studios':d.tier==='Pro'?'Pro studios':'More verified studios';
   
-  html+=card(d);if(i===5)html+=`<a class="promo2" href="register-studio.html"><span><b>Are you a studio, designer or architect?</b><span>List your business on Decora Pro. 3 months free for founding members.</span></span><em>List your business →</em></a>`});
+  html+=card(d);if(i===5)html+=`<a class="promo2" href="register-studio.html"><span><b>Are you a studio, designer or architect?</b><span>List your business on Decora Pro. 1 month free for founding members.</span></span><em>List your business →</em></a>`});
  $('res').innerHTML=html||`<div class="empty"><b style="font-size:17px">No studios match these filters</b><p style="color:var(--mute)">Try removing a filter, or ask Amwi to suggest a studio.</p></div>`;
  $('res').querySelectorAll('.sv').forEach(x=>x.onclick=e=>{e.preventDefault();const p=x.querySelector('path');const on=p.getAttribute('fill')!=='#5C1A2E';p.setAttribute('fill',on?'#5C1A2E':'none')});
  $('more').style.display=L.length?'flex':'none';$('moreTxt').textContent=`Showing ${vis.length} of ${L.length} studios`;$('moreBar').style.width=(vis.length/Math.max(1,L.length)*100)+'%';$('moreBtn').style.display=vis.length<L.length?'':'none'}

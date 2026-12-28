@@ -7,7 +7,7 @@ window.DECORA_FOUNDING={taken:5,total:50};
     document.querySelectorAll('.topbar').forEach(function(tb){
       var n=tb.firstChild;
       if(n&&n.nodeType===3&&/Founding studio offer/.test(n.nodeValue)){
-        n.nodeValue='Founding offer · '+f.taken+' of '+f.total+' spots taken · '+left+' left with 3 months free';
+        n.nodeValue='Founding offer · '+f.taken+' of '+f.total+' spots taken · '+left+' left with 1 month free';
       }
     });
     var fl=document.getElementById('fLeft'),fb=document.getElementById('fBar');
