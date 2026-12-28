@@ -7,8 +7,13 @@ window.DecoraPlace=(function(){
  var SOON=['Saudi Arabia','Qatar','Kuwait','Bahrain','Oman'];
  var OTHER=['United Kingdom','United States','Canada','Australia','Singapore','Another country'];
  var WA='https://wa.me/971502933886?text=';
- function force(){try{var q=(new URLSearchParams(location.search).get('country')||'').toUpperCase();if(/^[A-Z]{2}$/.test(q))sessionStorage.setItem('decoraTestCountry',q);return sessionStorage.getItem('decoraTestCountry')||''}catch(e){return ''}}
- function country(){var f=force();if(f)return f;try{var g=JSON.parse(localStorage.getItem('decoraGeo')||'null');return g&&g.c||''}catch(e){return ''}}
+ // ?country=XX works only on test links, never on the real website
+ var TEST=/^(localhost|127\.0\.0\.1)$|\.netlify\.app$/.test(location.hostname);
+ function force(){if(!TEST)return '';try{var q=(new URLSearchParams(location.search).get('country')||'').toUpperCase();if(/^[A-Z]{2}$/.test(q))sessionStorage.setItem('decoraTestCountry',q);return sessionStorage.getItem('decoraTestCountry')||''}catch(e){return ''}}
+ // The phone's own clock beats the internet address: an Indian SIM or a VPN can make a visitor in Dubai look like India.
+ function settle(ip){var z='';try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
+  if(z==='Asia/Dubai')return 'AE';if((z==='Asia/Kolkata'||z==='Asia/Calcutta')&&ip!=='AE')return 'IN';return ip||''}
+ function country(){var f=force();if(f)return f;var ip='';try{var g=JSON.parse(localStorage.getItem('decoraGeo')||'null');ip=g&&g.c||''}catch(e){}return settle(ip)}
  function region(){var c=country();return c==='IN'?'IN':(c===''||c==='AE')?'AE':'GL'}
  // which list does a saved value belong to
  function modeOf(v){return EMI.indexOf(v)>-1||v==='UAE'?'AE':STATES.indexOf(v)>-1||v==='India'?'IN':SOON.indexOf(v)>-1||OTHER.indexOf(v)>-1||v==='all'?'GL':''}
@@ -51,5 +56,5 @@ window.DecoraPlace=(function(){
  // test links: show clearly which country is being tested
  function bar(){var f=force();if(!f)return;var d=document.createElement('div');d.className='pl-test';d.style.cssText='position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:300;background:#1d1d20;color:#fff;border-radius:30px;padding:8px 8px 8px 18px;font:600 14px/1.3 DecoraSans,Arial,sans-serif;display:flex;align-items:center;gap:12px;white-space:nowrap;box-shadow:0 8px 24px rgba(0,0,0,.3)';d.innerHTML='<span></span><button type="button" style="font:inherit;border:0;border-radius:20px;min-height:36px;padding:0 16px;background:#fff;color:#1d1d20;cursor:pointer">Exit</button>';d.firstChild.textContent='Viewing as: '+nameOf(f);d.lastChild.onclick=function(){try{sessionStorage.removeItem('decoraTestCountry')}catch(e){}var u=new URL(location.href);u.searchParams.delete('country');location.href=u.href};document.body.appendChild(d)}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bar);else bar();
- return {countries:countries,nameOf:nameOf,dialOf:dialOf,regOf:regOf,onCountry:onCountry,pin:pin,CUR:CUR,CO:CO,EMI:EMI,STATES:STATES,country:country,region:region,modeOf:modeOf,fill:fill,hop:hop,inPlace:inPlace,note:note,budgets:budgets,fits:fits,START:START,NEEDS:NEEDS,doesNeed:doesNeed,onRegion:onRegion,force:force};
+ return {countries:countries,nameOf:nameOf,dialOf:dialOf,regOf:regOf,onCountry:onCountry,pin:pin,CUR:CUR,CO:CO,EMI:EMI,STATES:STATES,country:country,region:region,modeOf:modeOf,fill:fill,hop:hop,inPlace:inPlace,note:note,budgets:budgets,fits:fits,START:START,NEEDS:NEEDS,doesNeed:doesNeed,onRegion:onRegion,force:force,settle:settle};
 })();

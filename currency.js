@@ -10,8 +10,11 @@
   // Neat steps for ranges in filters and forms, so nobody sees "$13,615 – 40,844"
   var USD_STEP = { 1000: 300, 3000: 800, 6000: 1600, 10000: 3000, 25000: 7000, 30000: 8000, 50000: 14000, 60000: 16000, 75000: 20000, 120000: 33000, 150000: 40000, 200000: 55000, 500000: 135000 };
   var INR_FORM = { 10000: 2e5, 25000: 5e5, 50000: 1e6, 75000: 1.5e6, 150000: 3e6, 200000: 5e6, 500000: 1e7 };
-  var LABEL = { AED: 'AED', INR: '₹ INR', USD: '$ USD' }, KEY = 'decoraCur', GEO = 'decoraGeo';
+  var LABEL = { AED: 'AED', INR: '₹ INR', USD: '$ USD' }, KEY = 'decoraCurPick', GEO = 'decoraGeo';
   var cur = 'AED', country = '', store = new WeakMap(), selects = [];
+  // A currency picked by hand lasts for this visit only (3 hours), then the country decides again
+  function picked() { try { var p = JSON.parse(sessionStorage.getItem(KEY) || 'null'); return !fixed && p && LABEL[p.c] && Date.now() - p.t < 108e5 ? p.c : '' } catch (e) { return '' } }
+  var fixed = false; // plans page: what you pay to join depends on where you are, so no picking there
   function get(k) { try { return localStorage.getItem(k) } catch (e) { return null } }
   function set(k, v) { try { localStorage.setItem(k, v) } catch (e) { } }
   function forCountry(c) { return c === 'AE' ? 'AED' : c === 'IN' ? 'INR' : c ? 'USD' : 'AED' }
@@ -58,11 +61,11 @@
     var p = n.parentElement, s = store.get(n), raw = s && s.shown === n.data ? s.raw : n.data;
     if (raw.indexOf('AED') < 0 && raw.indexOf('₹') < 0) return;
     if (skip(p)) return;
-    var pin = p.closest('[data-plancur]'), c = cur;
-    if (pin && /AED\s?(499|999)(?![\d,])/.test(raw)) c = pin.dataset.plancur;
+    var pin = p.closest('[data-plancur]'), c = cur, pc = pin ? pin.dataset.plancur : forCountry(country); // plan prices follow the country
+    if (/AED\s?(499|999)(?![\d,])/.test(raw)) c = pc;
     var dp = p.closest('[data-dplan]');
     if (dp) {
-      if (pin) c = pin.dataset.plancur;
+      c = pc;
       var dout = c === 'AED' ? raw : raw.replace(/AED (250|500)(?!\d)/, function (_, n) { return money(DPLANS[n][c], c) });
       store.set(n, { raw: raw, shown: dout }); if (n.data !== dout) n.data = dout; return;
     }
@@ -81,7 +84,7 @@
   }
 
   function choose(c, save) {
-    cur = c; if (save) set(KEY, c);
+    cur = c; if (save) try { sessionStorage.setItem(KEY, JSON.stringify({ c: c, t: Date.now() })) } catch (e) { }
     document.documentElement.dataset.cur = c;
     walk(document.body);
     selects.forEach(function (s) { s.value = c });
@@ -95,6 +98,7 @@
     s.value = cur; s.onchange = function () { choose(s.value, true) }; l.appendChild(s); selects.push(s); return l;
   }
   function ui() {
+    if (fixed) return;
     var st = document.createElement('style');
     st.textContent = '.dcur{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;letter-spacing:.02em}.dcur select{font:inherit;font-weight:600;background:transparent;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:8px;padding:3px 8px;cursor:pointer}.dcur option{color:#2B1B20;background:#fff}.dcur.tb{position:absolute;left:28px;top:50%;transform:translateY(-50%)}.dcur.tb span{display:none}@media(max-width:980px){.dcur.tb{display:none}}.dcur.mn{display:flex;justify-content:space-between;padding:14px 0;font-size:14px;color:#2B1B20}.dcur.mn select{color:#5C1A2E;border-color:#5C1A2E;font-size:16px;padding:8px 10px}.dcur.ft{margin-right:18px}[data-curnote]{font-size:12.5px;color:#6B5558;margin-top:8px}';
     document.head.appendChild(st);
@@ -110,18 +114,20 @@
     planAed: function (n) { var p = PLANS[n]; return cur === 'AED' || !p ? n : p[cur] / RATE[cur] }
   };
   function start() {
+    fixed = document.body.hasAttribute('data-curplace');
     ui();
-    var saved = get(KEY), geo = null; try { geo = JSON.parse(get(GEO) || 'null') } catch (e) { }
-    if (geo && Date.now() - geo.t > 864e5) geo = null;
-    var test = window.DecoraPlace && DecoraPlace.force(); if (test) { geo = { c: test }; saved = null }
-    if (geo) country = geo.c;
+    try { localStorage.removeItem('decoraCur') } catch (e) { } // old choice that never expired
+    var P = window.DecoraPlace, test = P && P.force();
+    country = P ? P.country() : '';
     new MutationObserver(function (ms) {
       ms.forEach(function (m) { if (m.type === 'characterData') node(m.target); else m.addedNodes.forEach(walk) });
     }).observe(document.body, { childList: true, subtree: true, characterData: true });
-    choose(LABEL[saved] ? saved : forCountry(country), false);
-    if (!geo) fetch('/api/geo').then(function (r) { return r.json() }).then(function (d) {
-      if (!d.country) return; country = d.country; set(GEO, JSON.stringify({ c: country, t: Date.now() }));
-      choose(LABEL[get(KEY)] ? get(KEY) : forCountry(country), false);
+    choose(!test && picked() || forCountry(country), false);
+    // ask again on every page, so an old answer never sticks
+    if (!test) fetch('/api/geo').then(function (r) { return r.json() }).then(function (d) {
+      if (!d.country) return; set(GEO, JSON.stringify({ c: d.country, t: Date.now() }));
+      var now = P ? P.settle(d.country) : d.country; if (now === country) return; country = now;
+      choose(picked() || forCountry(country), false);
     }).catch(function () { });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
