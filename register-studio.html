@@ -125,7 +125,7 @@ nav.main{gap:16px}nav.main a,.hd-r .btn{white-space:nowrap}@media(max-width:1280
             <div class="dpro-cards">
               <a class="dpro-card" href="register-studio.html?as=studio"><i style="background-image:url(pro-studio.webp?v=2)"></i><span>For interior design studios</span></a>
               <a class="dpro-card" href="register-studio.html?as=joinery"><i style="background-image:url(pro-joinery.webp?v=2)"></i><span>For kitchen and joinery makers</span></a>
-              <a class="dpro-card" href="register-studio.html?as=designer"><i style="background-image:url(pro-architect.webp?v=2)"></i><span>For interior designers and architects</span></a>
+              <a class="dpro-card" href="designer-form.html"><i style="background-image:url(pro-architect.webp?v=2)"></i><span>For interior designers and architects</span></a>
             </div>
             <div class="dpro-mid"><div class="dpro-h"><div class="dpro-k">Decora Pro</div><b>For studios, designers, architects and joinery makers</b></div>
             <div class="dpro-col">
@@ -284,7 +284,7 @@ fieldset.fd{border:0;padding:0;margin:0 0 18px}
 .plan ul{list-style:none;padding:0;margin:14px 0 0;border-top:1px solid var(--line);padding-top:12px}
 .plan li{position:relative;padding-left:22px;font-size:13.5px;color:var(--ink);line-height:1.9}
 .plan li::before{content:"";position:absolute;left:2px;top:8px;width:10px;height:5px;border-left:2px solid var(--m);border-bottom:2px solid var(--m);transform:rotate(-45deg)}
-.agrees{margin-top:24px;border-top:1px solid var(--line);padding-top:18px}
+.plans[hidden]{display:none}#plDes{grid-template-columns:1fr 1fr}@media(max-width:760px){#plDes{grid-template-columns:1fr}}.agrees{margin-top:24px;border-top:1px solid var(--line);padding-top:18px}
 .rv{display:none}
 @media(max-width:640px){.drops{grid-template-columns:1fr}.drop.big{min-height:220px}.sfp-f{grid-template-columns:1fr 1fr}.sfp-f div:nth-child(2){border-right:0}.sfp-f div:nth-child(-n+2){border-bottom:1px solid var(--line)}.sfp-cov{height:150px}.sfp-n{font-size:18px;white-space:normal}.sfp-plan{display:none}}
 /* grey theme + richer plans + FOMO sidebar */
@@ -562,8 +562,20 @@ fieldset.fd{border:0;padding:0;margin:0 0 18px}
      </div>
 
      <h3 class="ph3">Choose your plan</h3>
-     <p class="sub" style="margin-bottom:16px">Founding studios pay nothing for 3 months, then 50% off for the rest of the first year. No card needed today.</p>
-     <div class="plans">
+     <p class="sub" id="plSub" style="margin-bottom:16px">Founding studios pay nothing for 3 months, then 50% off for the rest of the first year. No card needed today.</p>
+     <div class="plans" id="plDes" hidden>
+      <label class="plan"><input type="radio" name="plan" value="Designer Free"><span class="pc"><span class="rd"></span>
+       <b>Designer</b><span class="pl-d">Your own page on Decora</span>
+       <span class="pr">Free</span><s>No monthly payment</s>
+       <ul><li>Page with portfolio, services and prices</li><li>Up to 10 projects</li><li>Enquiries from Decora clients</li></ul>
+      </span></label>
+      <label class="plan"><input type="radio" name="plan" value="Designer Pro"><span class="pc"><span class="rd"></span>
+       <b>Designer Pro</b><span class="pl-d">Get seen first</span>
+       <span class="pr">AED 79<small>/mo</small></span><s>Cancel anytime</s>
+       <ul><li>Higher position in designer search</li><li>Featured tag</li><li>Up to 40 projects</li></ul>
+      </span></label>
+     </div>
+     <div class="plans" id="plStu">
       <label class="plan"><input type="radio" name="plan" value="Listed"><span class="pc"><span class="rd"></span>
        <b>Listed</b><span class="pl-d">Get found and verified</span>
        <span class="pr">AED 149<small>/mo</small></span><s>AED 299/mo after first year</s>
@@ -611,13 +623,14 @@ fieldset.fd{border:0;padding:0;margin:0 0 18px}
        <div><b>AED 50–85k</b><small>Typical mid-range kitchen remodel in Dubai</small></div>
        <div><b id="pfVisits">20+</b><small>Homeowners opened Amwi in the last 24 hours</small></div>
        <div><b>5</b><small>Spotlight spots per emirate, no more</small></div>
-       <div><b>0%</b><small>Commission on projects you win</small></div></div></div>
-      <div class="pf-q" id="pfQuote"><h4>Why studios join Decora</h4><blockquote id="pfText">0% commission, upfront prices and homeowners across the UAE who already know their budget.</blockquote></div>
+       <div><b>0%</b><small>Decora fee in your founding year</small></div></div></div>
+      <div class="pf-q" id="pfQuote"><h4>Why studios join Decora</h4><blockquote id="pfText">Upfront prices and homeowners across the UAE who already know their budget.</blockquote></div>
      </div>
 
      <div class="agrees">
       <label class="agree"><input type="checkbox" name="confirm_accurate" value="yes" id="a1"><span>I confirm the details are accurate and that I am authorised to register this studio.</span></label>
       <label class="agree"><input type="checkbox" name="agree_verification" value="yes" id="a2"><span>I agree that Decora may verify my trade licence and contact me by phone, WhatsApp or email about this registration.</span></label>
+      <label class="agree"><input type="checkbox" name="agree_fee" value="yes" id="a3"><span>I agree to the <a href="terms.html#fee" target="_blank" rel="noopener">Decora fee</a>: <span id="feeT">5% of projects I win from Decora clients</span>, after my founding year.</span></label>
      </div>
     </section>
 
@@ -680,7 +693,7 @@ fieldset.fd{border:0;padding:0;margin:0 0 18px}
  <div class="g">
   <div class="fbrand"><img src="logo-white.svg" alt="Decora"><p>The UAE’s marketplace for interiors. Verified studios, designers, makers and suppliers, all in one place.</p>
    <a class="fwap" href="https://wa.me/971502933886" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg><span><small>Questions? We reply fast</small><b>Chat on WhatsApp</b></span></a>
-   <ul class="ftr"><li>Licence-checked professionals</li><li>Upfront starting prices</li><li>0% commission on projects</li></ul>
+   <ul class="ftr"><li>Licence-checked professionals</li><li>Upfront starting prices</li><li>Always free for homeowners</li></ul>
    <div class="so"><a href="https://instagram.com/decorastudio_co" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a><a href="https://wa.me/971502933886" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.8-1.1-4.6-4-4.8-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.6-.1 1.2z"/></svg></a></div></div>
   <details class="fgp" open><summary><h4>For homeowners</h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg></summary><div class="fl"><a href="studios.html">Explore studios</a><a href="freelancers.html">Explore designers</a><a href="categories.html">All categories</a><a href="request-quote.html">Get free quotes</a><a href="design-my-kitchen.html">Design my kitchen</a><a href="join.html">Create an account</a></div></details>
   <details class="fgp" open><summary><h4>For professionals</h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg></summary><div class="fl"><a href="join.html?pro=1">Join Decora Pro</a><a href="pricing.html">Plans and pricing</a><a href="for-studios.html">Why Decora Pro</a><a href="pricing.html#ads">Advertise on Decora</a><a href="pro.html?demo=1">Pro dashboard demo</a><a href="signin.html">Sign in</a></div></details>
@@ -697,7 +710,7 @@ const b=document.getElementById('burger'),m=document.getElementById('mnav');if(b
 (()=>{const f=document.getElementById('rf'),panes=[...f.querySelectorAll('.pane')],st=[...document.querySelectorAll('#steps li')],nx=document.getElementById('next'),bk=document.getElementById('back'),er=document.getElementById('err');let i=0;
 const q=new URLSearchParams(location.search).get('plan');if(q){const r=f.querySelector(`input[name=plan][value="${q}"]`);if(r)r.checked=true}
 function show(){panes.forEach((p,k)=>p.classList.toggle('on',k===i));st.forEach((s,k)=>{s.classList.toggle('on',k===i);s.classList.toggle('done',k<i)});bk.hidden=i===0;nx.textContent=i===panes.length-1?'Submit for verification':'Continue';er.textContent='';if(i===3)preview();window.scrollTo({top:f.closest('.card').offsetTop-90,behavior:'smooth'})}
-function ok(){const p=panes[i];let good=true,first=null;p.querySelectorAll('[required]').forEach(el=>{let v=el.value.trim();let bad=!v||(el.type==='email'&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v))||(el.name==='year_established'&&!/^(19|20)\d\d$/.test(v));el.classList.toggle('bad',bad);if(bad){good=false;first=first||el}});p.querySelectorAll('[data-req]').forEach(fs=>{if(!fs.querySelector('input:checked')){fs.classList.add('bad');good=false;first=first||fs.querySelector('input')}});if(i===3&&!(f.a1.checked&&f.a2.checked)){good=false;er.textContent='Please tick both boxes to submit.';return false}if(i===2){let miss=false;['cover'].forEach(id=>{const x=document.getElementById(id),d=x.closest('.drop');if(!x.files[0]){d.classList.add('bad');miss=true}});if(miss){er.textContent=busy?'Still preparing your photos, one moment.':'Please add your cover photo.';if(!good)er.textContent='Please complete the highlighted fields and uploads.';return false}let t=0;f.querySelectorAll('input[type=file]').forEach(x=>{if(x.files[0])t+=x.files[0].size});if(t>8e6){er.textContent='Your files are over 8 MB in total. Please upload a smaller licence file.';return false}}if(!good){er.textContent='Please complete the highlighted fields.';if(first&&first.focus)first.focus()}return good}
+function ok(){const p=panes[i];let good=true,first=null;p.querySelectorAll('[required]').forEach(el=>{let v=el.value.trim();let bad=!v||(el.type==='email'&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v))||(el.name==='year_established'&&!/^(19|20)\d\d$/.test(v));el.classList.toggle('bad',bad);if(bad){good=false;first=first||el}});p.querySelectorAll('[data-req]').forEach(fs=>{if(!fs.querySelector('input:checked')){fs.classList.add('bad');good=false;first=first||fs.querySelector('input')}});if(i===3&&!(f.a1.checked&&f.a2.checked&&f.a3.checked)){good=false;er.textContent='Please tick all three boxes to submit.';return false}if(i===2){let miss=false;['cover'].forEach(id=>{const x=document.getElementById(id),d=x.closest('.drop');if(!x.files[0]){d.classList.add('bad');miss=true}});if(miss){er.textContent=busy?'Still preparing your photos, one moment.':'Please add your cover photo.';if(!good)er.textContent='Please complete the highlighted fields and uploads.';return false}let t=0;f.querySelectorAll('input[type=file]').forEach(x=>{if(x.files[0])t+=x.files[0].size});if(t>8e6){er.textContent='Your files are over 8 MB in total. Please upload a smaller licence file.';return false}}if(!good){er.textContent='Please complete the highlighted fields.';if(first&&first.focus)first.focus()}return good}
 function reviewOld(){const g=n=>[...f.querySelectorAll(`[name="${n}"]`)].filter(x=>x.type!=='checkbox'||x.checked).map(x=>x.value).join(', ')||'—';document.getElementById('review').innerHTML=[['Studio',g('company_name')],['Contact',g('full_name')+' · '+g('phone')],['Services',g('services')],['Areas',g('areas')],['Trade licence',g('licence_number')+' · '+g('licence_authority')]].map(([a,v])=>`<div><b>${a}</b>${v.replace(/</g,'&lt;')}</div>`).join('')}
 
 let busy=0;const urls={};
@@ -732,7 +745,11 @@ function applyType(){const t=(f.querySelector('input[name=profile_type]:checked'
  $('cpSub').textContent=c.cp;$('sdH').textContent=c.sd;$('s1L').innerHTML=c.s1+star;$('s1S').textContent=c.s1s;$('s2L').textContent=c.s2;
  $('teamF').classList.toggle('hide',!c.team);const ts=$('s4');if(!c.team){ts.value='Just me';ts.removeAttribute('required')}else{ts.setAttribute('required','');if(ts.value==='Just me')ts.value=''}
  $('covT').innerHTML=c.cov+star;$('covS').textContent=c.covs;$('logoT').textContent=c.logo;$('licT').innerHTML=c.lic+' (optional)';$('v1L').textContent=c.v1;
- $('regF').classList.toggle('hide',!c.reg);$('qualF').classList.toggle('hide',!c.qual);}
+ $('regF').classList.toggle('hide',!c.reg);$('qualF').classList.toggle('hide',!c.qual);
+ const D=t==='Independent interior designer',pk=f.querySelector('input[name=plan]:checked');$('plDes').hidden=!D;$('plStu').hidden=D;$('plSub').textContent=D?'Free to join. Founding designers pay no Decora fee in their first year.':'Founding studios pay nothing for 3 months, then 50% off for the rest of the first year. No card needed today.';
+ $('feeT').textContent=D?'20% of design and 3D packages I sell to Decora clients':'5% of projects I win from Decora clients';
+ if(!pk||D!==/^Designer/.test(pk.value))f.querySelector('input[name=plan][value="'+(D?'Designer Free':'Pro')+'"]').checked=true;
+ document.querySelectorAll('.side .offer,.side .spot').forEach(e=>e.style.display=D?'none':'')}
 f.querySelectorAll('input[name=profile_type]').forEach(r=>r.addEventListener('change',()=>{applyType();document.querySelector('.ptypes').classList.remove('bad')}));
 try{const J=JSON.parse(sessionStorage.getItem('decoraJoin')||'null');if(J)Object.entries(J).forEach(([k,v])=>{const el=f.querySelector(`[name="${k}"]`);if(el&&v&&!el.value&&el.type!=='file'){if(el.tagName==='SELECT'){const o=[...el.options].find(o=>o.text===v||o.value===v);if(o)el.value=o.value}else el.value=v}})}catch(e){}
 const qt=new URLSearchParams(location.search).get('as');if(qt){const m={designer:'Independent interior designer',architect:'Architect or architecture firm',joinery:'Kitchen and joinery maker',studio:'Interior design studio'}[qt];const r=m&&f.querySelector(`input[name=profile_type][value="${m}"]`);if(r)r.checked=true}
@@ -757,7 +774,7 @@ if(DEMO){const set=(id,v)=>{const e=$(id);if(e)e.value=v};
  urls.cover='k2-1.jpg';i=3;show();
  nx.textContent='Start your registration';nx.onclick=()=>{location.href='register-studio.html'};
  const n=document.createElement('p');n.className='err';n.style.color='var(--m)';n.textContent='This is a sample preview. Start your registration to see your own storefront.';er.replaceWith(n)}
-f.a1=document.getElementById('a1');f.a2=document.getElementById('a2');
+f.a1=document.getElementById('a1');f.a2=document.getElementById('a2');f.a3=document.getElementById('a3');
 f.addEventListener('input',e=>{e.target.classList&&e.target.classList.remove('bad');er.textContent=''});f.addEventListener('change',e=>{er.textContent='';const fs=e.target.closest('[data-req]');if(fs)fs.classList.remove('bad')});
 nx.onclick=()=>{if(busy){er.textContent='Still preparing your photos, one moment.';return}if(!ok())return;if(i<panes.length-1){i++;show()}else{nx.disabled=true;nx.textContent='Submitting…';f.submit()}};
 if(DEMO){nx.textContent='Start your registration';nx.onclick=()=>{location.href='register-studio.html'};f.addEventListener('submit',e=>{e.preventDefault();e.stopImmediatePropagation()},true)}

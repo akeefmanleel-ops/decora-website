@@ -5,6 +5,7 @@
 (function () {
   var RATE = { INR: 25, USD: 1 / 3.6725 };
   var PLANS = {
+    79: { INR: 799, USD: 19 },
     149: { INR: 1499, USD: 39 }, 299: { INR: 2999, USD: 79 },
     349: { INR: 3499, USD: 95 }, 699: { INR: 6999, USD: 189 },
     749: { INR: 7499, USD: 199 }, 1499: { INR: 14999, USD: 399 }
@@ -61,7 +62,7 @@
     if (raw.indexOf('AED') < 0 && raw.indexOf('₹') < 0) return;
     if (skip(p)) return;
     var pin = p.closest('[data-plancur]'), c = cur;
-    if (pin && /AED\s?(149|299|349|699|749|1,?499)(?![\d,])/.test(raw)) c = pin.dataset.plancur;
+    if (pin && /AED\s?(79|149|299|349|699|749|1,?499)(?![\d,])/.test(raw)) c = pin.dataset.plancur;
     var opt = p.tagName === 'OPTION', form = opt && !!p.closest('form') && !p.hasAttribute('value') || opt && p.dataset.aed !== undefined;
     var out = convert(raw, c, form);
     if (opt && form) { // the lead keeps both amounts

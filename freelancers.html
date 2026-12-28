@@ -126,7 +126,7 @@ nav.main{gap:16px}nav.main a,.hd-r .btn{white-space:nowrap}@media(max-width:1280
             <div class="dpro-cards">
               <a class="dpro-card" href="register-studio.html?as=studio"><i style="background-image:url(pro-studio.webp?v=2)"></i><span>For interior design studios</span></a>
               <a class="dpro-card" href="register-studio.html?as=joinery"><i style="background-image:url(pro-joinery.webp?v=2)"></i><span>For kitchen and joinery makers</span></a>
-              <a class="dpro-card" href="register-studio.html?as=designer"><i style="background-image:url(pro-architect.webp?v=2)"></i><span>For interior designers and architects</span></a>
+              <a class="dpro-card" href="designer-form.html"><i style="background-image:url(pro-architect.webp?v=2)"></i><span>For interior designers and architects</span></a>
             </div>
             <div class="dpro-mid"><div class="dpro-h"><div class="dpro-k">Decora Pro</div><b>For studios, designers, architects and joinery makers</b></div>
             <div class="dpro-col">
@@ -270,7 +270,7 @@ nav.main{gap:16px}nav.main a,.hd-r .btn{white-space:nowrap}@media(max-width:1280
  <section class="how">
   <div><i>1</i><b>Browse real work</b><p>Every profile shows projects, software, packages with fixed prices, and reviews from verified hires.</p></div>
   <div><i>2</i><b>Request a proposal</b><p>Describe your space once. The designer replies on WhatsApp, usually within a few hours.</p></div>
-  <div><i>3</i><b>Hire with confidence</b><p>Decora checks identity, qualifications and portfolio. Zero commission, no fees for homeowners.</p></div>
+  <div><i>3</i><b>Hire with confidence</b><p>Decora checks identity, qualifications and portfolio. No fees for homeowners.</p></div>
  </section>
 </div></main>
 <footer class="ft2"><div class="w">
@@ -287,7 +287,7 @@ nav.main{gap:16px}nav.main a,.hd-r .btn{white-space:nowrap}@media(max-width:1280
  <div class="g">
   <div class="fbrand"><img src="logo-white.svg" alt="Decora"><p>The UAE’s marketplace for interiors. Verified studios, designers, makers and suppliers, all in one place.</p>
    <a class="fwap" href="https://wa.me/971502933886" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg><span><small>Questions? We reply fast</small><b>Chat on WhatsApp</b></span></a>
-   <ul class="ftr"><li>Licence-checked professionals</li><li>Upfront starting prices</li><li>0% commission on projects</li></ul>
+   <ul class="ftr"><li>Licence-checked professionals</li><li>Upfront starting prices</li><li>Always free for homeowners</li></ul>
    <div class="so"><a href="https://instagram.com/decorastudio_co" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a><a href="https://wa.me/971502933886" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.8-1.1-4.6-4-4.8-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.6-.1 1.2z"/></svg></a></div></div>
   <details class="fgp" open><summary><h4>For homeowners</h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg></summary><div class="fl"><a href="studios.html">Explore studios</a><a href="freelancers.html">Explore designers</a><a href="categories.html">All categories</a><a href="request-quote.html">Get free quotes</a><a href="design-my-kitchen.html">Design my kitchen</a><a href="join.html">Create an account</a></div></details>
   <details class="fgp" open><summary><h4>For professionals</h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg></summary><div class="fl"><a href="join.html?pro=1">Join Decora Pro</a><a href="pricing.html">Plans and pricing</a><a href="for-studios.html">Why Decora Pro</a><a href="pricing.html#ads">Advertise on Decora</a><a href="pro.html?demo=1">Pro dashboard demo</a><a href="signin.html">Sign in</a></div></details>
@@ -326,7 +326,7 @@ function card(p){const a=AV[p.avail],tg=p.tier==='Premium'?'<span class="tag pm"
  <div class="sk">${p.skills.slice(0,4).map(s=>`<span>${esc(s)}</span>`).join('')}</div>
  <div class="ft"><div>${p.startFrom?`<small>Starting from</small><b>AED ${p.startFrom.toLocaleString('en')}</b></div><div style="text-align:right"><small>Pricing</small><b>Custom quote</b></div>`:`<small>Hourly rate</small><b>${p.rate?`AED ${p.rate} <span>/ hr</span>`:'Custom quote'}</b></div><div style="text-align:right"><small>Packages from</small><b>${p.from?'AED '+p.from.toLocaleString('en'):'On request'}</b></div>`}</div>
  <div class="bt"><a class="a2" href="${prof}">View profile</a><a class="a1" href="request-quote.html${p.demo?'':'?to='+encodeURIComponent(p.name)}">Request proposal</a></div></div></article>`}
-const promo=`<div class="promo"><div class="tx"><small>For designers and architects</small><h3>Are you a designer? Get hired on Decora.</h3><p>Show your work to homeowners and studios who are ready to start. Founding members get 3 months free.</p><ul><li>Verified profile with badge</li><li>Fixed-price packages</li><li>Proposal requests on WhatsApp</li><li>Zero commission on hires</li></ul><a href="register-studio.html?as=designer">Join as a designer</a></div><div class="im"></div></div>`;
+const promo=`<div class="promo"><div class="tx"><small>For designers and architects</small><h3>Are you a designer? Get hired on Decora.</h3><p>Show your work to homeowners and studios who are ready to start. Free to join.</p><ul><li>Verified profile with badge</li><li>Fixed-price packages</li><li>Proposal requests on WhatsApp</li><li>No Decora fee in your founding year</li></ul><a href="designer-form.html">Join as a designer</a></div><div class="im"></div></div>`;
 function draw(){const L=list(),sh=L.slice(0,st.n);let h=sh.map(card);if(h.length>=6)h.splice(6,0,promo);else h.push(promo);
  $('grid').innerHTML=L.length?h.join(''):'<div class="empty">No designers match these filters yet. Try clearing a filter.</div>'+promo;
  $('cnt').innerHTML=`${L.length} designer${L.length===1?'':'s'} <span>· sorted by ${$('sort').selectedOptions[0].text.toLowerCase()}</span>`;

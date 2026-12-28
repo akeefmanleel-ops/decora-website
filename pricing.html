@@ -125,7 +125,7 @@ nav.main{gap:16px}nav.main a,.hd-r .btn{white-space:nowrap}@media(max-width:1280
             <div class="dpro-cards">
               <a class="dpro-card" href="register-studio.html?as=studio"><i style="background-image:url(pro-studio.webp?v=2)"></i><span>For interior design studios</span></a>
               <a class="dpro-card" href="register-studio.html?as=joinery"><i style="background-image:url(pro-joinery.webp?v=2)"></i><span>For kitchen and joinery makers</span></a>
-              <a class="dpro-card" href="register-studio.html?as=designer"><i style="background-image:url(pro-architect.webp?v=2)"></i><span>For interior designers and architects</span></a>
+              <a class="dpro-card" href="designer-form.html"><i style="background-image:url(pro-architect.webp?v=2)"></i><span>For interior designers and architects</span></a>
             </div>
             <div class="dpro-mid"><div class="dpro-h"><div class="dpro-k">Decora Pro</div><b>For studios, designers, architects and joinery makers</b></div>
             <div class="dpro-col">
@@ -254,22 +254,57 @@ nav.main{gap:16px}nav.main a,.hd-r .btn{white-space:nowrap}@media(max-width:1280
 .closing a.p{background:var(--m);color:#fff}.closing a.g{color:var(--m)}
 @media(max-width:980px){.plans3{grid-template-columns:1fr;max-width:520px;margin:0 auto}.ads,.roi{grid-template-columns:1fr}.pp-offer{flex-direction:column;align-items:flex-start}.pp-offer .bar{flex:auto;width:100%}}
 @media(max-width:640px){.pp .wrap{padding:0 18px}.adt{grid-template-columns:1fr}.ads-l,.roi-in,.roi-out{padding:24px}.cmpt{overflow-x:auto}.cmpt table{min-width:620px}.cmpt thead th{position:static}.roi-out .big{font-size:38px}}
+[data-for][hidden]{display:none!important}
+.who{display:flex;justify-content:center;margin:28px auto 0}
+.who div{background:#fff;border:1px solid #E6E6E3;border-radius:16px;padding:6px;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;width:100%;max-width:700px}
+.who button{font:inherit;border:0;background:none;border-radius:12px;padding:13px 10px;cursor:pointer;color:var(--ink);font-weight:700;font-size:15px;line-height:1.25}
+.who button small{display:block;font-size:12.5px;font-weight:500;color:var(--mute);margin-top:3px}
+.who button[aria-pressed=true]{background:var(--m);color:#fff}.who button[aria-pressed=true] small{color:rgba(255,255,255,.85)}
+.plans3.two{grid-template-columns:repeat(2,1fr);max-width:820px;margin:0 auto}
+.pl .fee{border:1px solid #E9D5DB;background:#FBF5F6;border-radius:12px;padding:12px 14px;margin-top:16px;font-size:13.5px;line-height:1.45;color:var(--mute)}
+.pl .fee b{display:block;color:var(--ink);font-size:15px}
+.eg{background:#fff;border:1px solid #E6E6E3;border-radius:20px;display:grid;grid-template-columns:1fr 1fr;overflow:hidden;max-width:980px;margin:0 auto}
+.eg>div{padding:30px 34px}.eg>div+div{background:#FAFAF9;border-left:1px solid #ECECEA}
+.eg h3{font-family:var(--sans);font-size:17px;font-weight:700;margin-bottom:14px}
+.eg p{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid #ECECEA;font-size:15px;margin:0}
+.eg p:last-child{border:0;font-weight:700;color:var(--m);font-size:17px;padding-bottom:0}
+@media(max-width:980px){.plans3.two{grid-template-columns:1fr;max-width:520px}}
+@media(max-width:640px){.who button{font-size:13px;padding:11px 4px}.who button small{font-size:11px}.eg{grid-template-columns:1fr}.eg>div{padding:24px}.eg>div+div{border-left:0;border-top:1px solid #ECECEA}}
 </style>
 <main class="pp">
  <section class="pp-hero"><div class="wrap">
   <div class="pp-k">Decora Pro pricing</div>
-  <h1>Plans that pay for themselves<br>with one project</h1>
-  <p>Get verified, open your storefront and receive ready Amwi briefs from UAE homeowners. No commission on the projects you win.</p>
-  <div class="pp-who"><span>Interior design studios</span><span>Kitchen and joinery makers</span><span>Interior designers</span><span>Architects</span></div>
-  <div class="pp-offer"><div style="flex:1"><b>Founding offer: 3 months free, then 50% off your first year</b><small>Open to the first 50 professionals in the UAE. No card needed to register.</small></div><div class="bar"><i><span id="fBar"></span></i><small><b id="fLeft">45</b> of 50 spots left</small></div></div>
+  <h1>Simple prices for every<br>type of professional</h1>
+  <p>Choose what you do to see your price.</p>
+  <div class="who"><div role="group" aria-label="What do you do?" id="who"><button type="button" data-w="designer" aria-pressed="true">Designer<small>Freelance or solo</small></button><button type="button" data-w="studio" aria-pressed="false">Studio<small>Studios and firms</small></button><button type="button" data-w="joinery" aria-pressed="false">Kitchen and joinery<small>Makers and workshops</small></button></div></div>
+  <div class="pp-offer"><div style="flex:1"><span data-for="designer"><b>Founding offer: no Decora fee in your first year</b><small>Open to the first 50 professionals. Free to join, no card needed.</small></span><span data-for="studio joinery" hidden><b>Founding offer: 3 months free, then 50% off, and no Decora fee in your first year</b><small>Open to the first 50 professionals. No card needed to register.</small></span></div><div class="bar"><i><span id="fBar"></span></i><small><b id="fLeft">45</b> of 50 spots left</small></div></div>
  </div></section>
 
  <section><div class="wrap">
+  <div data-for="designer" style="padding-top:34px"><div class="plans3 two">
+   <div class="pl">
+    <h3>Designer</h3><p class="d">Your own page on Decora. For interior designers, architects and 3D artists.</p>
+    <div class="pr">Free</div><div class="was" style="visibility:visible">No monthly payment</div>
+    <div class="fee"><b>Decora fee: 20% when you sell</b>Only on design and 3D packages you sell to a Decora client. 0% in your founding year.</div>
+    <a class="cta" href="designer-form.html">Join free</a>
+    <h4>What you get</h4><ul><li>Your own page with portfolio, services and prices</li><li>Up to 10 projects in your portfolio</li><li>Enquiries from Decora clients</li><li>Verified badge after our checks</li><li>Listed in the designer directory</li></ul>
+   </div>
+   <div class="pl rec"><span class="tag">Get seen first</span>
+    <h3>Designer Pro</h3><p class="d">For designers who want more clients to find them.</p>
+    <div class="pr">AED 79<small> /month</small></div><div class="was" style="visibility:visible">Cancel anytime</div>
+    <div class="fee"><b>Decora fee: 20% when you sell</b>The same fee as the free plan. 0% in your founding year.</div>
+    <a class="cta" href="designer-form.html?plan=pro">Join with Designer Pro</a>
+    <h4>Everything in Designer, plus</h4><ul><li><b>Higher position</b> in designer search</li><li><b>Featured</b> tag on your page</li><li>Up to 40 projects in your portfolio</li></ul>
+   </div>
+  </div><p class="pp-note">Prices exclude VAT or GST. Clients pay you directly, and Decora invoices you for its fee afterwards.</p></div>
+
+  <div data-for="studio joinery" hidden>
   <div class="tg"><div role="group" aria-label="Show prices"><button type="button" class="on" data-mode="f">Founding price <small>50% off</small></button><button type="button" data-mode="s">Standard price</button></div></div>
   <div class="plans3">
    <div class="pl">
-    <h3>Listed</h3><p class="d">Get found and verified. For new and solo professionals.</p>
+    <h3>Listed</h3><p class="d">Get found and verified. For new businesses.</p>
     <div class="pr" data-f="149" data-s="299">AED 149<small> /month</small></div><div class="was"><s>AED 299</s>for your first year</div><span class="free">First 3 months free</span>
+    <div class="fee"><b>Decora fee: 5% when you win</b>Only on projects from a Decora client. 0% in your founding year.</div>
     <a class="cta" href="register-studio.html?plan=Listed">Register with Listed</a><a class="cta2" href="https://wa.me/971502933886?text=Hi%20Decora%2C%20I%27d%20like%20a%20demo%20of%20Decora%20Pro." target="_blank" rel="noopener">Book a demo</a>
     <h4>Storefront</h4><ul><li>Storefront with cover photo, logo and contact</li><li>Up to 10 projects in your portfolio</li><li>Verified badge after licence check</li></ul>
     <h4>Leads</h4><ul><li>Matched Amwi briefs in your emirates</li><li>Instant WhatsApp alert for every brief</li></ul>
@@ -278,17 +313,26 @@ nav.main{gap:16px}nav.main a,.hd-r .btn{white-space:nowrap}@media(max-width:1280
    <div class="pl rec"><span class="tag">Recommended</span>
     <h3>Pro</h3><p class="d">Win more briefs, faster. For growing studios and practices.</p>
     <div class="pr" data-f="349" data-s="699">AED 349<small> /month</small></div><div class="was"><s>AED 699</s>for your first year</div><span class="free">First 3 months free</span>
+    <div class="fee"><b>Decora fee: 5% when you win</b>Only on projects from a Decora client. 0% in your founding year.</div>
     <a class="cta" href="register-studio.html?plan=Pro">Register with Pro</a><a class="cta2" href="https://wa.me/971502933886?text=Hi%20Decora%2C%20I%27d%20like%20a%20demo%20of%20Decora%20Pro." target="_blank" rel="noopener">Book a demo</a>
     <h4>Everything in Listed, plus</h4><ul><li>Up to 40 projects in your portfolio</li><li><b>Priority matching:</b> briefs reach you before Listed</li><li><b>Featured</b> tag and higher ranking in search</li><li>Homepage spotlight in rotation</li><li>Monthly report: views, brief opens, enquiries</li><li>Branded proposals from Amwi briefs <em>Soon</em></li></ul>
    </div>
    <div class="pl">
     <h3>Premium</h3><p class="d">Own the first page. For established firms.</p>
     <div class="pr" data-f="749" data-s="1,499">AED 749<small> /month</small></div><div class="was"><s>AED 1,499</s>for your first year</div><span class="free">First 3 months free</span>
+    <div class="fee"><b>Decora fee: 5% when you win</b>Only on projects from a Decora client. 0% in your founding year.</div>
     <a class="cta" href="register-studio.html?plan=Premium">Register with Premium</a><a class="cta2" href="https://wa.me/971502933886?text=Hi%20Decora%2C%20I%27d%20like%20a%20demo%20of%20Decora%20Pro." target="_blank" rel="noopener">Book a demo</a>
     <h4>Everything in Pro, plus</h4><ul><li><b>Fixed homepage spotlight</b> in your emirate</li><li><b>24-hour first look</b> at briefs over AED 75,000</li><li>Top of search results in your emirates</li><li>Unlimited projects</li><li>Featured in a Decora Instagram reel every quarter</li><li>First access and 20% off ads</li><li>Dedicated account manager</li></ul>
    </div>
   </div>
-  <p class="pp-note">Prices exclude VAT or GST. Your plan price follows the country where your business is registered. Cancel anytime. No commission on projects you win.</p>
+  <p class="pp-note">Prices exclude VAT or GST. Your plan price follows the country where your business is registered. Cancel anytime. Clients pay you directly, and Decora invoices you for its fee afterwards.</p>
+  </div>
+ </div></section>
+
+ <section class="sec2"><div class="wrap">
+  <div class="sh2"><div class="pp-k">Decora fee</div><h2>What you keep</h2><p>You pay a fee only when a Decora client hires you and pays you. No sale, no fee.</p></div>
+  <div class="eg" data-nocur data-rate="20" data-for="designer"><div><h3>Founding year</h3><p><span>Client buys your 3D package</span><span>AED 1,000</span></p><p><span>Decora fee, 0%</span><span>AED 0</span></p><p><span>You keep</span><span>AED 1,000</span></p></div><div><h3>After your first year</h3><p><span>Client buys your 3D package</span><span>AED 1,000</span></p><p><span>Decora fee, 20%</span><span>AED 200</span></p><p><span>You keep</span><span>AED 800</span></p></div></div>
+  <div class="eg" data-nocur data-rate="5" data-for="studio joinery" hidden><div><h3>Founding year</h3><p><span>Client pays for your project</span><span>AED 60,000</span></p><p><span>Decora fee, 0%</span><span>AED 0</span></p><p><span>You receive</span><span>AED 60,000</span></p></div><div><h3>After your first year</h3><p><span>Client pays for your project</span><span>AED 60,000</span></p><p><span>Decora fee, 5%</span><span>AED 3,000</span></p><p><span>You receive</span><span>AED 57,000</span></p></div></div>
  </div></section>
 
  <section class="sec2"><div class="wrap">
@@ -319,7 +363,7 @@ nav.main{gap:16px}nav.main a,.hd-r .btn{white-space:nowrap}@media(max-width:1280
   </div>
  </div></section>
 
- <section class="sec2"><div class="wrap">
+ <section class="sec2" data-for="studio joinery" hidden><div class="wrap">
   <div class="sh2"><div class="pp-k">Return on investment</div><h2>What could one Decora project be worth?</h2><p>Move the sliders to match your business.</p></div>
   <div class="roi">
    <div class="roi-in">
@@ -331,18 +375,19 @@ nav.main{gap:16px}nav.main a,.hd-r .btn{white-space:nowrap}@media(max-width:1280
    <div class="roi-out">
     <small>Estimated profit from Decora projects in a year</small>
     <div class="big" id="rOut">AED 36,000</div>
-    <small id="rX">That is 12x the cost of your plan</small>
+    <small id="rX">That is 12x what you pay Decora</small>
     <div class="rows">
      <div><span>Revenue from Decora projects</span><b id="rRev">AED 180,000</b></div>
      <div><span>Plan cost, first year (founding)</span><b id="rCost">AED 3,141</b></div>
+     <div><span>Decora fee</span><b id="rFee">AED 0</b></div>
      <div><span>Projects needed to cover the plan</span><b id="rBe">1</b></div>
     </div>
-    <p>For illustration only. Your results depend on your work, prices and response time. First-year founding cost counts 3 free months and 9 months at 50% off.</p>
+    <p>For illustration only. Your results depend on your work, prices and response time. First-year founding cost counts 3 free months, 9 months at 50% off and no Decora fee. The standard price includes the 5% fee.</p>
    </div>
   </div>
  </div></section>
 
- <section class="sec2"><div class="wrap">
+ <section class="sec2" data-for="studio joinery" hidden><div class="wrap">
   <div class="sh2"><div class="pp-k">Compare</div><h2>Compare every feature</h2></div>
   <div class="cmpt"><table>
    <thead><tr><th></th><th>Listed<small>AED 299/mo</small></th><th>Pro<small>AED 699/mo</small></th><th>Premium<small>AED 1,499/mo</small></th></tr></thead>
@@ -351,12 +396,12 @@ nav.main{gap:16px}nav.main a,.hd-r .btn{white-space:nowrap}@media(max-width:1280
     <tr><td>Storefront with cover photo and logo</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
     <tr><td>Verified badge</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
     <tr><td>Portfolio projects</td><td>10</td><td>40</td><td>Unlimited</td></tr>
-    <tr><td>Profile types: studio, joinery, designer, architect</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
     <tr class="cat"><td colspan="4">Leads and briefs</td></tr>
     <tr><td>Matched Amwi briefs</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
     <tr><td>WhatsApp alert for every brief</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
     <tr><td>Brief priority</td><td>Standard</td><td>Priority</td><td>24-hour first look on briefs over AED 75,000</td></tr>
-    <tr><td>Commission on projects you win</td><td>0%</td><td>0%</td><td>0%</td></tr>
+    <tr><td>Decora fee on projects you win</td><td>5%</td><td>5%</td><td>5%</td></tr>
+    <tr><td>Decora fee in your founding year</td><td>0%</td><td>0%</td><td>0%</td></tr>
     <tr class="cat"><td colspan="4">Visibility and marketing</td></tr>
     <tr><td>Search ranking</td><td>Standard</td><td>Featured tag</td><td>Top of results</td></tr>
     <tr><td>Homepage spotlight</td><td class="n">—</td><td>Rotation</td><td>Fixed spot</td></tr>
@@ -377,10 +422,10 @@ nav.main{gap:16px}nav.main a,.hd-r .btn{white-space:nowrap}@media(max-width:1280
  <section class="sec2"><div class="wrap">
   <div class="sh2"><div class="pp-k">FAQ</div><h2>Questions about pricing</h2></div>
   <div class="faq">
-   <details><summary>Who is Decora Pro for?</summary><p>Interior design studios, kitchen and joinery makers, independent interior designers and architects working in the UAE. Each gets a storefront built for their type of work.</p></details>
-   <details><summary>How does the founding offer work?</summary><p>The first 50 professionals to register and pass verification pay nothing for 3 months, then 50% off the standard price for the rest of their first year. After that, the standard monthly price applies.</p></details>
-   <details><summary>Do I need a card to register?</summary><p>No. Register, get verified and use your free months first. We only ask for payment details when your first paid month starts.</p></details>
-   <details><summary>Does Decora take a commission on my projects?</summary><p>No. You keep 100% of what you charge for projects you win through Decora. When Decora Assurance milestone payments launch, they will be optional and carry their own small fee, shown before you use them.</p></details>
+   <details><summary>Who can join Decora?</summary><p>Freelance interior designers, architects and 3D artists, interior design studios, architecture firms, and kitchen and joinery makers. Each gets a storefront built for their type of work.</p></details>
+   <details><summary>How does the founding offer work?</summary><p>The first 50 professionals to register and pass verification pay no Decora fee for their first year. Studios and makers also get their monthly plan free for 3 months, then 50% off for the rest of the first year. After that, the standard price and fee apply.</p></details>
+   <details><summary>Do I need a card to register?</summary><p>No. Designers join free. Studios and makers use their free months first, and we only ask for payment details when the first paid month starts.</p></details>
+   <details open><summary>How does the Decora fee work?</summary><p>When a client from Decora hires you and pays you, you pay Decora a small part: 20% on design and 3D packages sold by designers, and 5% on projects won by studios, firms and makers. If a designer also takes on the building or fit-out work, that part is 5%. The client pays you directly, then Decora sends you an invoice. Homeowners never pay Decora. The full rules are in our <a href="terms.html#fee">Terms</a>.</p></details>
    <details><summary>What is an Amwi brief?</summary><p>Homeowners design their kitchen with Amwi, Decora's AI designer, before they contact anyone. The brief you receive includes the layout, wall sizes, appliances, finishes and an estimated budget.</p></details>
    <details><summary>How does verification work?</summary><p>We check your trade licence or freelance permit, review real projects and have a short call with the owner. Once approved, your Verified badge appears on your storefront and in search results.</p></details>
    <details><summary>How do advertising packages work?</summary><p>Ads are added on top of any plan and run in the emirates you choose. Spots are limited per emirate, so they open to founding professionals first. Message us for current availability and prices.</p></details>
@@ -390,8 +435,9 @@ nav.main{gap:16px}nav.main a,.hd-r .btn{white-space:nowrap}@media(max-width:1280
 
  <section class="closing"><div class="wrap">
   <h2>Claim your founding spot</h2>
-  <p>Five minutes to register. Our team verifies you within two working days.</p>
-  <div class="b"><a class="p" href="register-studio.html">Register on Decora Pro</a><a class="g" href="register-studio.html?demo=1">See your storefront preview</a></div>
+  <p>It takes about five minutes.</p>
+  <div class="b" data-for="designer"><a class="p" href="designer-form.html">Join free as a designer</a></div>
+  <div class="b" data-for="studio joinery" hidden><a class="p" href="register-studio.html">Register on Decora Pro</a><a class="g" href="register-studio.html?demo=1">See your storefront preview</a></div>
  </div></section>
 </main>
 <footer class="ft2"><div class="w">
@@ -408,7 +454,7 @@ nav.main{gap:16px}nav.main a,.hd-r .btn{white-space:nowrap}@media(max-width:1280
  <div class="g">
   <div class="fbrand"><img src="logo-white.svg" alt="Decora"><p>The UAE’s marketplace for interiors. Verified studios, designers, makers and suppliers, all in one place.</p>
    <a class="fwap" href="https://wa.me/971502933886" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg><span><small>Questions? We reply fast</small><b>Chat on WhatsApp</b></span></a>
-   <ul class="ftr"><li>Licence-checked professionals</li><li>Upfront starting prices</li><li>0% commission on projects</li></ul>
+   <ul class="ftr"><li>Licence-checked professionals</li><li>Upfront starting prices</li><li>Always free for homeowners</li></ul>
    <div class="so"><a href="https://instagram.com/decorastudio_co" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a><a href="https://wa.me/971502933886" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.8-1.1-4.6-4-4.8-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.6-.1 1.2z"/></svg></a></div></div>
   <details class="fgp" open><summary><h4>For homeowners</h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg></summary><div class="fl"><a href="studios.html">Explore studios</a><a href="freelancers.html">Explore designers</a><a href="categories.html">All categories</a><a href="request-quote.html">Get free quotes</a><a href="design-my-kitchen.html">Design my kitchen</a><a href="join.html">Create an account</a></div></details>
   <details class="fgp" open><summary><h4>For professionals</h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg></summary><div class="fl"><a href="join.html?pro=1">Join Decora Pro</a><a href="pricing.html">Plans and pricing</a><a href="for-studios.html">Why Decora Pro</a><a href="pricing.html#ads">Advertise on Decora</a><a href="pro.html?demo=1">Pro dashboard demo</a><a href="signin.html">Sign in</a></div></details>
@@ -422,11 +468,17 @@ nav.main{gap:16px}nav.main a,.hd-r .btn{white-space:nowrap}@media(max-width:1280
 </footer>
 <script>
 const b=document.getElementById('burger'),m=document.getElementById('mnav');if(b)b.onclick=()=>m.classList.toggle('open');
+/* fee example: round amounts per currency, so the sum is always exact */
+(()=>{const V={20:{AED:1000,INR:20000,USD:300},5:{AED:60000,INR:1500000,USD:16000}},F={AED:n=>'AED '+n.toLocaleString('en-US'),INR:n=>'₹'+n.toLocaleString('en-IN'),USD:n=>'$'+n.toLocaleString('en-US')};
+function eg(){const c=window.decoraCur?decoraCur.get():'AED';document.querySelectorAll('.eg').forEach(e=>{const r=+e.dataset.rate,v=V[r][c],x=v*r/100;[v,0,v,v,x,v-x].forEach((n,i)=>e.querySelectorAll('p span:last-child')[i].textContent=F[c](n))})}
+eg();document.addEventListener('decora:cur',eg)})();
+(()=>{const B=[...document.querySelectorAll('#who button')];function pick(w){B.forEach(x=>x.setAttribute('aria-pressed',x.dataset.w===w));document.querySelectorAll('[data-for]').forEach(e=>e.hidden=!e.dataset.for.split(' ').includes(w));document.querySelectorAll('.cta[href*="register-studio"],.closing a[href*="register-studio"]').forEach(a=>{const u=new URL(a.href);u.searchParams.set('as',w==='joinery'?'joinery':'studio');a.href=u.pathname.split('/').pop()+u.search});try{history.replaceState(null,'',location.pathname+'?for='+w+location.hash)}catch(e){}}
+B.forEach(x=>x.onclick=()=>pick(x.dataset.w));const w0=new URLSearchParams(location.search).get('for');pick(B.some(x=>x.dataset.w===w0)?w0:'designer')})();
 (()=>{const $=id=>document.getElementById(id);const TAKEN=(window.DECORA_FOUNDING||{taken:5}).taken,SPOTS={'Dubai|Homepage spotlight':1};
  $('fLeft').textContent=50-TAKEN;$('fBar').style.width=Math.max(2,TAKEN*2)+'%';
  let mode='f';document.querySelectorAll('.tg button').forEach(x=>x.onclick=()=>{mode=x.dataset.mode;document.querySelectorAll('.tg button').forEach(y=>y.classList.toggle('on',y===x));
-  document.querySelectorAll('.pl .pr').forEach(p=>{p.firstChild.textContent='AED '+(mode==='f'?p.dataset.f:p.dataset.s)});
-  document.querySelectorAll('.pl .was').forEach(w=>w.style.visibility=mode==='f'?'visible':'hidden');document.querySelectorAll('.pl .free').forEach(w=>w.style.display=mode==='f'?'':'none');roi()});
+  document.querySelectorAll('.pl .pr[data-f]').forEach(p=>{p.firstChild.textContent='AED '+(mode==='f'?p.dataset.f:p.dataset.s)});
+  document.querySelectorAll('.tg~.plans3 .was').forEach(w=>w.style.visibility=mode==='f'?'visible':'hidden');document.querySelectorAll('.pl .free').forEach(w=>w.style.display=mode==='f'?'':'none');roi()});
  function ad(){const k=$('adEm').value+'|'+$('adPl').value,t=SPOTS[k]||0;[...$('adSl').children].forEach((s,i)=>s.classList.toggle('t',i<t));$('adAv').innerHTML=`<b>${5-t} of 5</b> spots open in ${$('adEm').value}`;
   $('adGo').href='https://wa.me/971502933886?text='+encodeURIComponent(`Hi Decora, I'd like pricing for the ${$('adPl').value} ad in ${$('adEm').value}.`)}
  $('adEm').onchange=ad;$('adPl').onchange=ad;ad();
@@ -434,10 +486,10 @@ const b=document.getElementById('burger'),m=document.getElementById('mnav');if(b
  $('rPlan').querySelectorAll('button').forEach(x=>x.onclick=()=>{plan=x;$('rPlan').querySelectorAll('button').forEach(y=>y.classList.toggle('on',y===x));roi()});
  function roi(){const v=+$('rVal').value,mg=+$('rMar').value,p=+$('rPro').value;$('rV').textContent=fmt(v);$('rM').textContent=mg+'%';$('rP').textContent=p;
   const rev=v*p,prof=rev*mg/100,pa=n=>window.decoraCur?decoraCur.planAed(n):n,cost=mode==='f'?pa(+plan.dataset.p)*9:pa(+plan.dataset.s)*12;
-  $('rOut').textContent=fmt(prof);$('rRev').textContent=fmt(rev);$('rCost').textContent=fmt(cost);
+  const fee=mode==='f'?0:rev*.05;$('rFee').textContent=fmt(fee);$('rOut').textContent=fmt(prof);$('rRev').textContent=fmt(rev);$('rCost').textContent=fmt(cost);
   document.querySelector('.rows div:nth-child(2) span').textContent='Plan cost, first year ('+(mode==='f'?'founding':'standard')+')';
-  const x=prof/cost;$('rX').textContent=x>=1?`That is ${x>=10?Math.round(x):x.toFixed(1)}x the cost of your plan`:'Less than the cost of your plan';
-  $('rBe').textContent=Math.max(1,Math.ceil(cost/(v*mg/100)))}
+  const x=prof/(cost+fee);$('rX').textContent=x>=1?`That is ${x>=10?Math.round(x):x.toFixed(1)}x what you pay Decora`:'Less than what you pay Decora';
+  $('rBe').textContent=(m=>m>0?Math.max(1,Math.ceil(cost/m)):'—')(v*mg/100-(mode==='f'?0:v*.05))}
  ['rVal','rMar','rPro'].forEach(id=>$(id).oninput=roi);roi();document.addEventListener('decora:cur',roi);
 })();
 </script>
