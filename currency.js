@@ -4,11 +4,7 @@
    - RATE: update now and then. Rupee prices are rounded, so small changes do not matter. */
 (function () {
   var RATE = { INR: 25, USD: 1 / 3.6725 };
-  var PLANS = {
-    149: { INR: 1499, USD: 39 }, 299: { INR: 2999, USD: 79 },
-    349: { INR: 3499, USD: 95 }, 699: { INR: 6999, USD: 189 },
-    749: { INR: 7499, USD: 199 }, 1499: { INR: 14999, USD: 399 }
-  };
+  var PLANS = { 499: { INR: 4999, USD: 139 }, 999: { INR: 9999, USD: 279 } };
   // Designer plans, used only inside an element marked data-dplan
   var DPLANS = { 250: { INR: 2499, USD: 69 }, 500: { INR: 4999, USD: 139 } };
   // Neat steps for ranges in filters and forms, so nobody sees "$13,615 – 40,844"
@@ -63,7 +59,7 @@
     if (raw.indexOf('AED') < 0 && raw.indexOf('₹') < 0) return;
     if (skip(p)) return;
     var pin = p.closest('[data-plancur]'), c = cur;
-    if (pin && /AED\s?(149|299|349|699|749|1,?499)(?![\d,])/.test(raw)) c = pin.dataset.plancur;
+    if (pin && /AED\s?(499|999)(?![\d,])/.test(raw)) c = pin.dataset.plancur;
     var dp = p.closest('[data-dplan]');
     if (dp) {
       if (pin) c = pin.dataset.plancur;

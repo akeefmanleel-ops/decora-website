@@ -35,7 +35,7 @@ const D={esc,aed,kfmt,uid,ago,fdate,daysFrom,$,$$,
   clearTimeout(this.saving);this.saving=setTimeout(async()=>{const j=await this.api({action:'set-data',key:this.key,value:this.state});
    if(j.error){this.toast(j.error==='offline'?'Saved on this device. Will sync when online.':j.error)}},700)},
  /* ---------- plans ---------- */
- PLANS:{listed:{n:'Listed',r:0},pro:{n:'Pro',r:1},premium:{n:'Premium',r:2}},
+ PLANS:{listed:{n:'Free Listing',r:0},pro:{n:'Pro',r:1},premium:{n:'Premium',r:2}},
  can(min){return (this.PLANS[this.plan]||{r:0}).r>=(this.PLANS[min]||{r:0}).r},
  lock(el,min,title,text){if(this.can(min))return;el.classList.add('lockc');const d=document.createElement('div');d.className='lk';
   d.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><b>${esc(title)}</b><p>${esc(text)}</p><a class="btn" href="pricing.html">Upgrade to ${this.PLANS[min].n}</a>`;el.appendChild(d)},
