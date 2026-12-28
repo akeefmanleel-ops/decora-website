@@ -303,7 +303,7 @@ nav.main{gap:22px}nav.main a,.hd-r .btn{white-space:nowrap}@media(max-width:1280
      <label for="q2">Your name</label><input id="q2" name="name" required>
      <label for="q3">Mobile / WhatsApp</label><input id="q3" name="phone" type="tel" required placeholder="+971">
      <label for="q4">Details</label><textarea id="q4" name="details" rows="3" placeholder="Room, size, style, deadline"></textarea>
-     <button class="b1" type="submit">Send request</button></form><div class="ok">Request sent. Decora will connect you on WhatsApp.</div></div>
+     <button class="b1" type="submit">Send request</button></form><div class="ok">Request sent. Decora will reply to you on WhatsApp.</div></div>
     <div class="soc2" id="soc"></div>
    </div>
   </aside>
@@ -370,7 +370,7 @@ function pf(){$('pff').innerHTML=cats.map(c=>`<button type="button" class="${c==
 const pW=()=>{const c=$('pfg').children;return c.length>1?c[1].offsetLeft-c[0].offsetLeft:$('pfg').clientWidth};function pbar(){const g=$('pfg'),n=g.children.length;if(!n)return;const per=Math.max(1,Math.round(g.clientWidth/pW())),i=Math.round(g.scrollLeft/pW());$('pfb').style.width=Math.min(100,(i+per)/n*100)+'%'}
 $('pfg').addEventListener('scroll',()=>requestAnimationFrame(pbar));$('pfp').onclick=()=>{const g=$('pfg');g.scrollLeft<=4?g.scrollTo({left:g.scrollWidth}):g.scrollBy({left:-pW()})};$('pfn').onclick=()=>{const g=$('pfg');g.scrollLeft+g.clientWidth>=g.scrollWidth-4?g.scrollTo({left:0}):g.scrollBy({left:pW()})};
 
-if(F.yt){const v=$('videos');v.hidden=false;$('vdw').innerHTML=`<iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/videoseries?list=${encodeURIComponent(F.yt.list)}" title="${F.name} 3D walkthroughs on YouTube" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;$('vdlink').href=F.yt.channel;$('vdlink').textContent=F.yt.label||'Watch more on YouTube →';if(F.yt.lead)$('vdl').textContent=F.yt.lead}
+if(F.yt){const v=$('videos');v.hidden=false;$('vdw').innerHTML=`<iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/videoseries?list=${encodeURIComponent(F.yt.list)}" title="${F.name} 3D walkthroughs on YouTube" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;$('vdlink').remove();if(F.yt.lead)$('vdl').textContent=F.yt.lead}
 if(!F.portfolio.length){$('portfolio').hidden=true;$('show').style.display='none'}
 $('pfc').textContent=F.portfolio.length+' pieces';
 $('pk').innerHTML=F.packages.map((k,i)=>`<div class="pkc${i===1?' pop':''}">${i===1?'<span class="tag">Recommended</span>':''}<h3>${k[0]}</h3><div class="d">${k[1]}</div><div class="p">${k[2]}<small> fixed</small></div><ul>${k[3].map(x=>`<li>${x}</li>`).join('')}</ul><button type="button" class="${i===1?'b1':'b2'} pick" data-k="${k[0]}">Choose ${k[0]}</button></div>`).join('');

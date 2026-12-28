@@ -302,7 +302,7 @@ nav.main{gap:22px}nav.main a,.hd-r .btn{white-space:nowrap}@media(max-width:1280
    <div class="done" id="done">
     <svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="38" fill="#EAF6EE"/><path d="M24 41l11 11 22-24" fill="none" stroke="#1e7a46" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
     <h2>Your brief is on its way</h2>
-    <p id="dtx">Verified professionals will reply on WhatsApp, usually within 48 hours.</p>
+    <p id="dtx">Decora will send your quotes on WhatsApp, usually within 48 hours.</p>
     <div class="steps3"><div><i>1</i>Decora checks your brief and matches it</div><div><i>2</i>Up to 5 pros send their quotes</div><div><i>3</i>Compare, chat, and choose. No obligation.</div></div>
     <a class="bt p" href="studios.html">Browse studios meanwhile</a>
    </div>
@@ -364,7 +364,7 @@ $('nx').onclick=async()=>{if(!ok())return;if(i<2){i++;show();return}
  $('nx').disabled=true;$('nx').textContent='Sending…';
  try{await fetch('/',{method:'POST',body:new FormData(f)})}catch(e){}
  ['rf','nav2','err','prog'].forEach(x=>$(x).style.display='none');$('done').classList.add('on');
- if(to)$('dtx').textContent=to+(f.more_quotes&&f.more_quotes.checked?' and up to 4 similar verified pros':'')+' will reply on WhatsApp, usually within 48 hours.'};
+ if(to)$('dtx').textContent='Decora will share your brief with '+to+(f.more_quotes&&f.more_quotes.checked?' and up to 4 similar professionals':'')+' and send the replies to you on WhatsApp.'};
 $('bk').onclick=()=>{if(i>0){i--;show()}};
 window.AMWI_HELLO="Hi, I'm Amwi. Not sure what to put in your brief? Ask me, I can help you describe your space and budget.";
 window.AMWI_QA=['What budget should I expect for a kitchen?','What should I write in my brief?','How do quotes work?'];

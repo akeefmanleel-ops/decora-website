@@ -284,7 +284,7 @@ fieldset.fd{border:0;padding:0;margin:0 0 18px}
 .plan ul{list-style:none;padding:0;margin:14px 0 0;border-top:1px solid var(--line);padding-top:12px}
 .plan li{position:relative;padding-left:22px;font-size:13.5px;color:var(--ink);line-height:1.9}
 .plan li::before{content:"";position:absolute;left:2px;top:8px;width:10px;height:5px;border-left:2px solid var(--m);border-bottom:2px solid var(--m);transform:rotate(-45deg)}
-.plans[hidden]{display:none}#plDes{grid-template-columns:1fr 1fr}@media(max-width:760px){#plDes{grid-template-columns:1fr}}.agrees{margin-top:24px;border-top:1px solid var(--line);padding-top:18px}
+.plans[hidden]{display:none}.agrees{margin-top:24px;border-top:1px solid var(--line);padding-top:18px}
 .rv{display:none}
 @media(max-width:640px){.drops{grid-template-columns:1fr}.drop.big{min-height:220px}.sfp-f{grid-template-columns:1fr 1fr}.sfp-f div:nth-child(2){border-right:0}.sfp-f div:nth-child(-n+2){border-bottom:1px solid var(--line)}.sfp-cov{height:150px}.sfp-n{font-size:18px;white-space:normal}.sfp-plan{display:none}}
 /* grey theme + richer plans + FOMO sidebar */
@@ -564,15 +564,20 @@ fieldset.fd{border:0;padding:0;margin:0 0 18px}
      <h3 class="ph3">Choose your plan</h3>
      <p class="sub" id="plSub" style="margin-bottom:16px">Founding studios pay nothing for 3 months, then 50% off for the rest of the first year. No card needed today.</p>
      <div class="plans" id="plDes" hidden>
-      <label class="plan"><input type="radio" name="plan" value="Designer Free"><span class="pc"><span class="rd"></span>
-       <b>Designer</b><span class="pl-d">Your own page on Decora</span>
-       <span class="pr">Free</span><s>No monthly payment</s>
-       <ul><li>Page with portfolio, services and prices</li><li>Up to 10 projects</li><li>Enquiries from Decora clients</li></ul>
+      <label class="plan"><input type="radio" name="plan" value="Designer Listing"><span class="pc"><span class="rd"></span>
+       <b>Listing</b><span class="pl-d">A page on Decora</span>
+       <span class="pr">Free</span><s>40% Decora fee when you sell</s>
+       <ul><li>Page with services and prices</li><li>Up to 5 projects</li><li>No customer briefs or marketing</li></ul>
       </span></label>
       <label class="plan"><input type="radio" name="plan" value="Designer Pro"><span class="pc"><span class="rd"></span>
-       <b>Designer Pro</b><span class="pl-d">Get seen first</span>
-       <span class="pr">AED 79<small>/mo</small></span><s>Cancel anytime</s>
-       <ul><li>Higher position in designer search</li><li>Featured tag</li><li>Up to 40 projects</li></ul>
+       <b>Pro</b><span class="pl-d">Briefs and marketing</span>
+       <span class="pr" data-dplan>AED 250<small>/mo</small></span><s>20% Decora fee when you sell</s>
+       <ul><li>Up to 5 customer briefs a month</li><li>1 Instagram reel a month</li><li>Up to 25 projects, Featured tag</li></ul>
+      </span></label>
+      <label class="plan"><input type="radio" name="plan" value="Designer Premium"><span class="pc"><span class="rd"></span>
+       <b>Premium</b><span class="pl-d">Grow with our help</span>
+       <span class="pr" data-dplan>AED 500<small>/mo</small></span><s>20% Decora fee when you sell</s>
+       <ul><li>Up to 10 briefs a month, sent first</li><li>2 reels a month</li><li>Introductions to showrooms and joineries</li><li>Dedicated account manager</li></ul>
       </span></label>
      </div>
      <div class="plans" id="plStu">
@@ -580,7 +585,7 @@ fieldset.fd{border:0;padding:0;margin:0 0 18px}
        <b>Listed</b><span class="pl-d">Get found and verified</span>
        <span class="pr">AED 149<small>/mo</small></span><s>AED 299/mo after first year</s>
        <span class="grp">Storefront</span>
-       <ul><li>Storefront with cover photo, logo and contact</li><li>Up to 10 projects in your portfolio</li><li>Verified badge after licence check</li></ul>
+       <ul><li>Storefront with cover photo and logo</li><li>Up to 10 projects in your portfolio</li><li>Verified badge after licence check</li></ul>
        <span class="grp">Leads</span>
        <ul><li>Matched Amwi briefs in your emirates</li><li>Instant WhatsApp alert for every brief</li></ul>
        <span class="grp">Visibility</span>
@@ -630,7 +635,7 @@ fieldset.fd{border:0;padding:0;margin:0 0 18px}
      <div class="agrees">
       <label class="agree"><input type="checkbox" name="confirm_accurate" value="yes" id="a1"><span>I confirm the details are accurate and that I am authorised to register this studio.</span></label>
       <label class="agree"><input type="checkbox" name="agree_verification" value="yes" id="a2"><span>I agree that Decora may verify my trade licence and contact me by phone, WhatsApp or email about this registration.</span></label>
-      <label class="agree"><input type="checkbox" name="agree_fee" value="yes" id="a3"><span>I agree to the <a href="terms.html#fee" target="_blank" rel="noopener">Decora fee</a>: <span id="feeT">5% of projects I win from Decora clients</span>, after my first 3 months.</span></label>
+      <label class="agree"><input type="checkbox" name="agree_fee" value="yes" id="a3"><span>I agree to the <a href="terms.html#fee" target="_blank" rel="noopener">Decora fee</a>: <span id="feeT">5% of projects I win from Decora clients</span>, after my free months if I am a founding member. All enquiries go through Decora.</span></label>
      </div>
     </section>
 
@@ -746,9 +751,9 @@ function applyType(){const t=(f.querySelector('input[name=profile_type]:checked'
  $('teamF').classList.toggle('hide',!c.team);const ts=$('s4');if(!c.team){ts.value='Just me';ts.removeAttribute('required')}else{ts.setAttribute('required','');if(ts.value==='Just me')ts.value=''}
  $('covT').innerHTML=c.cov+star;$('covS').textContent=c.covs;$('logoT').textContent=c.logo;$('licT').innerHTML=c.lic+' (optional)';$('v1L').textContent=c.v1;
  $('regF').classList.toggle('hide',!c.reg);$('qualF').classList.toggle('hide',!c.qual);
- const D=t==='Independent interior designer',pk=f.querySelector('input[name=plan]:checked');$('plDes').hidden=!D;$('plStu').hidden=D;$('plSub').textContent=D?'Free to join. Founding designers pay no Decora fee for their first 3 months.':'Founding studios pay nothing for 3 months, then 50% off for the rest of the first year. No card needed today.';
- $('feeT').textContent=D?'20% of design and 3D packages I sell to Decora clients':'5% of projects I win from Decora clients';
- if(!pk||D!==/^Designer/.test(pk.value))f.querySelector('input[name=plan][value="'+(D?'Designer Free':'Pro')+'"]').checked=true;
+ const D=t==='Independent interior designer',pk=f.querySelector('input[name=plan]:checked');$('plDes').hidden=!D;$('plStu').hidden=D;$('plSub').textContent=D?'Founding members get Pro or Premium free for 3 months, with no Decora fee. No card needed today.':'Founding studios pay nothing for 3 months, then 50% off for the rest of the first year. No card needed today.';
+ $('feeT').textContent=D?'40% on Listing, or 20% on Pro and Premium, of design packages I sell to Decora clients':'5% of projects I win from Decora clients';
+ if(!pk||D!==/^Designer/.test(pk.value))f.querySelector('input[name=plan][value="'+(D?'Designer Listing':'Pro')+'"]').checked=true;
  document.querySelectorAll('.side .offer,.side .spot').forEach(e=>e.style.display=D?'none':'')}
 f.querySelectorAll('input[name=profile_type]').forEach(r=>r.addEventListener('change',()=>{applyType();document.querySelector('.ptypes').classList.remove('bad')}));
 try{const J=JSON.parse(sessionStorage.getItem('decoraJoin')||'null');if(J)Object.entries(J).forEach(([k,v])=>{const el=f.querySelector(`[name="${k}"]`);if(el&&v&&!el.value&&el.type!=='file'){if(el.tagName==='SELECT'){const o=[...el.options].find(o=>o.text===v||o.value===v);if(o)el.value=o.value}else el.value=v}})}catch(e){}

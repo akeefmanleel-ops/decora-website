@@ -5,11 +5,12 @@
 (function () {
   var RATE = { INR: 25, USD: 1 / 3.6725 };
   var PLANS = {
-    79: { INR: 799, USD: 19 },
     149: { INR: 1499, USD: 39 }, 299: { INR: 2999, USD: 79 },
     349: { INR: 3499, USD: 95 }, 699: { INR: 6999, USD: 189 },
     749: { INR: 7499, USD: 199 }, 1499: { INR: 14999, USD: 399 }
   };
+  // Designer plans, used only inside an element marked data-dplan
+  var DPLANS = { 250: { INR: 2499, USD: 69 }, 500: { INR: 4999, USD: 139 } };
   // Neat steps for ranges in filters and forms, so nobody sees "$13,615 – 40,844"
   var USD_STEP = { 1000: 300, 3000: 800, 6000: 1600, 10000: 3000, 25000: 7000, 30000: 8000, 50000: 14000, 60000: 16000, 75000: 20000, 120000: 33000, 150000: 40000, 200000: 55000, 500000: 135000 };
   var INR_FORM = { 10000: 2e5, 25000: 5e5, 50000: 1e6, 75000: 1.5e6, 150000: 3e6, 200000: 5e6, 500000: 1e7 };
@@ -62,7 +63,13 @@
     if (raw.indexOf('AED') < 0 && raw.indexOf('₹') < 0) return;
     if (skip(p)) return;
     var pin = p.closest('[data-plancur]'), c = cur;
-    if (pin && /AED\s?(79|149|299|349|699|749|1,?499)(?![\d,])/.test(raw)) c = pin.dataset.plancur;
+    if (pin && /AED\s?(149|299|349|699|749|1,?499)(?![\d,])/.test(raw)) c = pin.dataset.plancur;
+    var dp = p.closest('[data-dplan]');
+    if (dp) {
+      if (pin) c = pin.dataset.plancur;
+      var dout = c === 'AED' ? raw : raw.replace(/AED (250|500)(?!\d)/, function (_, n) { return money(DPLANS[n][c], c) });
+      store.set(n, { raw: raw, shown: dout }); if (n.data !== dout) n.data = dout; return;
+    }
     var opt = p.tagName === 'OPTION', form = opt && !!p.closest('form') && !p.hasAttribute('value') || opt && p.dataset.aed !== undefined;
     var out = convert(raw, c, form);
     if (opt && form) { // the lead keeps both amounts

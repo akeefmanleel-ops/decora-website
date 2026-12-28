@@ -200,7 +200,7 @@ nav.main{gap:16px}nav.main a,.hd-r .btn{white-space:nowrap}@media(max-width:1280
 </header><main class="df" id="df">
 <div class="df-hero"><small>JOIN DECORA · DESIGNERS AND ARCHITECTS</small><h1>Get your own designer page on Decora</h1>
 <p>Fill this in once. We build your profile page with your portfolio, services and prices, and send you the link on WhatsApp.</p>
-<div class="df-perks"><span>✓ Free to join</span><span>✓ Your own portfolio page</span><span>✓ Inquiries from clients</span><span>✓ No Decora fee for your first 3 months</span></div></div>
+<div class="df-perks"><span>✓ Free listing available</span><span>✓ Your own portfolio page</span><span>✓ Inquiries from clients</span><span>✓ Founding members: Pro or Premium free for 3 months</span></div></div>
 
 <form name="designer-intake" method="POST" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data" id="fm">
 <input type="hidden" name="form-name" value="designer-intake"><p hidden><label>Leave empty <input name="bot-field"></label></p>
@@ -223,14 +223,14 @@ nav.main{gap:16px}nav.main a,.hd-r .btn{white-space:nowrap}@media(max-width:1280
 <label class="q" for="f8">Languages you speak</label><input type="text" id="f8" name="languages" placeholder="e.g. English, Hindi, Arabic">
 </section>
 
-<section class="df-card"><h2><b>3</b>Pricing</h2><p class="lead">A starting price helps clients contact you.</p>
+<section class="df-card"><h2><b>3</b>Pricing</h2><p class="lead">A starting price helps clients choose you.</p>
 <div class="two"><div><label class="q" for="f9">Starting price <i>*</i></label><div style="display:grid;grid-template-columns:110px 1fr;gap:8px" data-nocur><select id="f9c" name="price_currency" aria-label="Currency"><option>AED</option><option>INR</option><option>USD</option></select><input type="number" id="f9" name="starting_price" min="0" step="50" required placeholder="Your lowest package price"></div></div>
 <div><label class="q" for="f10">Usual delivery time</label><select id="f10" name="delivery"><option value="">Choose</option><option>Within 1 week</option><option>1–2 weeks</option><option>2–4 weeks</option><option>Depends on the project</option></select></div></div>
 </section>
 
 <section class="df-card"><h2><b>4</b>About your work</h2><p class="lead">2–3 lines in your own words. We will polish it for your page.</p>
 <label class="q" for="f11">Tell clients about yourself and your best work <i>*</i></label><textarea id="f11" name="about" required placeholder="e.g. I started my own firm in 2019 and have designed over 40 homes and villas..."></textarea>
-<label class="q" for="f12">Instagram, Behance or website (optional)</label><input type="url" id="f12" name="links" placeholder="https://">
+<label class="q" for="f12">Instagram, Behance or website (optional, for our check only, not shown on your page)</label><input type="url" id="f12" name="links" placeholder="https://">
 </section>
 
 <section class="df-card"><h2><b>5</b>Photos</h2><p class="lead">We resize them automatically, so you can upload straight from your phone.</p>
@@ -246,9 +246,9 @@ nav.main{gap:16px}nav.main a,.hd-r .btn{white-space:nowrap}@media(max-width:1280
 </section>
 
 <section class="df-card"><h2><b>6</b>Your plan</h2><p class="lead">You can change this at any time.</p>
-<div class="chips"><label><input type="radio" name="plan" value="Designer Free" checked><span>Designer · Free</span></label><label><input type="radio" name="plan" value="Designer Pro" id="plPro"><span>Designer Pro · AED 79 a month</span></label></div>
-<p class="df-note" style="text-align:left">Designer Pro gives you a higher position in search, a Featured tag and up to 40 projects. <a href="pricing.html?for=designer" target="_blank" rel="noopener">Compare plans</a></p>
-<label style="display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.5;margin-top:14px"><input type="checkbox" name="agree_fee" value="yes" required style="width:20px;height:20px;flex-shrink:0;accent-color:#5C1A2E"><span>I agree to the <a href="terms.html#fee" target="_blank" rel="noopener">Decora fee</a>: 20% of design and 3D packages I sell to Decora clients, after my first 3 months.</span></label>
+<div class="chips" id="plCh"><label><input type="radio" name="plan" value="Listing" checked><span>Listing · Free</span></label><label><input type="radio" name="plan" value="Pro"><span data-dplan>Pro · AED 250 a month</span></label><label><input type="radio" name="plan" value="Premium"><span data-dplan>Premium · AED 500 a month</span></label></div>
+<p class="df-note" style="text-align:left"><span id="plTx"></span> <a href="pricing.html?for=designer" target="_blank" rel="noopener">Compare plans</a></p>
+<label style="display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.5;margin-top:14px"><input type="checkbox" name="agree_fee" value="yes" required style="width:20px;height:20px;flex-shrink:0;accent-color:#5C1A2E"><span>I agree to the <a href="terms.html#fee" target="_blank" rel="noopener">Decora fee</a>: <span id="plFee"></span>, and that all enquiries go through Decora.</span></label>
 </section>
 
 <div class="err" id="er"></div>
@@ -258,7 +258,9 @@ nav.main{gap:16px}nav.main a,.hd-r .btn{white-space:nowrap}@media(max-width:1280
 
 <section class="df-card df-done"><div class="ok">✓</div><h2>Thank you!</h2><p style="color:#7a6f73">We have your details and photos. Your Decora page will be ready soon, and we will send you the link on WhatsApp.</p>
 <p style="margin-top:18px"><a href="https://wa.me/971502933886?text=Hi%20Decora%2C%20I%20just%20filled%20the%20designer%20form" style="display:inline-block;background:#1E7A46;color:#fff;border-radius:12px;padding:13px 20px;font-weight:700;text-decoration:none">Send more photos on WhatsApp</a></p></section>
-<script>if(new URLSearchParams(location.search).get('plan')==='pro')document.getElementById('plPro').checked=true</script>
+<script>(()=>{const X={Listing:['A page with up to 5 projects. Customer briefs and marketing are not included.','40% of design and 3D packages I sell to Decora clients'],Pro:['Up to 5 customer briefs and 1 Instagram reel a month. Founding members get the first 3 months free.','20% of design and 3D packages I sell to Decora clients, after 3 free months for founding members'],Premium:['Up to 10 customer briefs, 2 Instagram reels, business introductions and an account manager. Founding members get the first 3 months free.','20% of design and 3D packages I sell to Decora clients, after 3 free months for founding members']};
+const R=[...document.querySelectorAll('#plCh input')],q=(new URLSearchParams(location.search).get('plan')||'').toLowerCase();function up(){const v=X[R.find(r=>r.checked).value];document.getElementById('plTx').textContent=v[0];document.getElementById('plFee').textContent=v[1]}
+R.forEach(r=>{if(r.value.toLowerCase()===q)r.checked=true;r.onchange=up});up()})()</script>
 </main><footer class="ft2"><div class="w">
  <form class="fnl" name="newsletter" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="fnl">
   <input type="hidden" name="form-name" value="newsletter"><p hidden><label>Leave empty <input name="bot-field"></label></p>

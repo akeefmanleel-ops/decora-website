@@ -269,7 +269,7 @@ nav.main{gap:16px}nav.main a,.hd-r .btn{white-space:nowrap}@media(max-width:1280
 
  <section class="how">
   <div><i>1</i><b>Browse real work</b><p>Every profile shows projects, software, packages with fixed prices, and reviews from verified hires.</p></div>
-  <div><i>2</i><b>Request a proposal</b><p>Describe your space once. The designer replies on WhatsApp, usually within a few hours.</p></div>
+  <div><i>2</i><b>Request a proposal</b><p>Describe your space once. Decora passes it to the designer and replies to you on WhatsApp.</p></div>
   <div><i>3</i><b>Hire with confidence</b><p>Decora checks identity, qualifications and portfolio. No fees for homeowners.</p></div>
  </section>
 </div></main>
@@ -326,7 +326,7 @@ function card(p){const a=AV[p.avail],tg=p.tier==='Premium'?'<span class="tag pm"
  <div class="sk">${p.skills.slice(0,4).map(s=>`<span>${esc(s)}</span>`).join('')}</div>
  <div class="ft"><div>${p.startFrom?`<small>Starting from</small><b>AED ${p.startFrom.toLocaleString('en')}</b></div><div style="text-align:right"><small>Pricing</small><b>Custom quote</b></div>`:`<small>Hourly rate</small><b>${p.rate?`AED ${p.rate} <span>/ hr</span>`:'Custom quote'}</b></div><div style="text-align:right"><small>Packages from</small><b>${p.from?'AED '+p.from.toLocaleString('en'):'On request'}</b></div>`}</div>
  <div class="bt"><a class="a2" href="${prof}">View profile</a><a class="a1" href="request-quote.html${p.demo?'':'?to='+encodeURIComponent(p.name)}">Request proposal</a></div></div></article>`}
-const promo=`<div class="promo"><div class="tx"><small>For designers and architects</small><h3>Are you a designer? Get hired on Decora.</h3><p>Show your work to homeowners and studios who are ready to start. Free to join.</p><ul><li>Verified profile with badge</li><li>Fixed-price packages</li><li>Proposal requests on WhatsApp</li><li>No Decora fee for your first 3 months</li></ul><a href="designer-form.html">Join as a designer</a></div><div class="im"></div></div>`;
+const promo=`<div class="promo"><div class="tx"><small>For designers and architects</small><h3>Are you a designer? Get hired on Decora.</h3><p>Show your work to homeowners and studios who are ready to start. Free to list.</p><ul><li>Verified profile with badge</li><li>Fixed-price packages</li><li>Proposal requests on WhatsApp</li><li>No Decora fee for your first 3 months</li></ul><a href="designer-form.html">Join as a designer</a></div><div class="im"></div></div>`;
 function draw(){const L=list(),sh=L.slice(0,st.n);let h=sh.map(card);if(h.length>=6)h.splice(6,0,promo);else h.push(promo);
  $('grid').innerHTML=L.length?h.join(''):'<div class="empty">No designers match these filters yet. Try clearing a filter.</div>'+promo;
  $('cnt').innerHTML=`${L.length} designer${L.length===1?'':'s'} <span>· sorted by ${$('sort').selectedOptions[0].text.toLowerCase()}</span>`;
