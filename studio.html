@@ -575,7 +575,7 @@ $('nm').textContent=S.name;$('crNm').textContent=S.name;$('typ').textContent=S.t
 $('tier').textContent=S.tier+' studio';$('fnd').style.display=S.founding?'':'none';
 $('cov').style.backgroundImage=`url(${S.cover})`;
 const dp=$('dp');if(S.logo){dp.style.backgroundImage=`url(${S.logo})`;if(S.logoStyle)dp.style.cssText+=';'+S.logoStyle}else{dp.style.background='#2B1B20';dp.innerHTML=`<svg viewBox="0 0 120 120" width="100%" height="100%"><text x="60" y="74" text-anchor="middle" font-family="Noto Serif, serif" font-size="46" fill="#EFEBE2">${S.name.split(' ').map(w=>w[0]).slice(0,2).join('')}</text><path d="M34 86h52" stroke="#A9A59F" stroke-width="2"/></svg>`}
-const yrs=new Date().getFullYear()-S.est;$('est').textContent=`${S.est} · ${yrs} years`;$('team').textContent=S.team;$('tjc').textContent=S.tjc.replace('AED ','AED ');$('tjc2').textContent=S.tjc;$('tjcN').textContent=S.tjcNote;$('pc').textContent=S.projects.length;$('frate').innerHTML=`★ ${S.rating.toFixed(1)} <span style="font-weight:500;color:var(--mute);font-size:14px">(${S.reviewCount})</span>`;
+const yrs=new Date().getFullYear()-S.est;$('est').textContent=`${S.est} · ${yrs} year${yrs===1?'':'s'}`;$('team').textContent=S.team;$('tjc').textContent=S.tjc.replace('AED ','AED ');$('tjc2').textContent=S.tjc;$('tjcN').textContent=S.tjcNote;$('pc').textContent=S.projects.length;$('frate').innerHTML=`★ ${S.rating.toFixed(1)} <span style="font-weight:500;color:var(--mute);font-size:14px">(${S.reviewCount})</span>`;
 $('aboutTxt').innerHTML=S.about.map(p=>`<p>${p}</p>`).join('');
 const tick='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l5 5 9-10"/></svg>';
 $('hlt').innerHTML=S.highlights.map(h=>`<span>${tick}${h}</span>`).join('');
@@ -611,7 +611,7 @@ if(S.real){const hide=e=>{if(e)e.style.display='none'};const tabHide=k=>{hide($(
  if(!S.creds.length){hide(document.querySelector('#about h4.ch'));hide($('creds'))}
  if(!S.resp)hide($('resp').parentNode);if(!S.lang)hide($('lang').parentNode);
  $('crEm').textContent=S.region?S.region.name:S.city.split(', ').pop();
- document.querySelector('#projects .lead').textContent='Completed homes and 3D designs shared by the studio.';
+ document.querySelector('#projects .lead').textContent=S.projectsLead||'Completed homes and 3D designs shared by the studio.';
  $('qSub').textContent='Free, no obligation. Decora passes your request to the studio and connects you, usually the same day.';const okp=document.querySelector('#qf .ok p');if(okp)okp.textContent='Decora will connect you with '+S.name+' on WhatsApp, usually the same day.';
  if(S.region){const P={Bhatkal:[13.97,74.56],Shiroor:[13.92,74.60],Byndoor:[13.86,74.63],Murdeshwar:[14.09,74.48],Kundapura:[13.63,74.69],Udupi:[13.34,74.75],Mangalore:[12.91,74.86],Bangalore:[12.97,77.59]};
   const X=lo=>Math.round(110+(lo-74.4)*220),Y=la=>Math.round(40+(14.2-la)*230);
@@ -625,7 +625,7 @@ if(S.real){const hide=e=>{if(e)e.style.display='none'};const tabHide=k=>{hide($(
   const blr=hasB?`<path d="M${mx+8} ${my} C 360 ${my+10}, 420 ${my-10}, 466 ${my-4}" fill="none" stroke="#5C1A2E" stroke-opacity=".45" stroke-width="2" stroke-dasharray="5 5"/><circle cx="472" cy="${my-4}" r="7" fill="#5C1A2E"/><text x="472" y="${my-18}" text-anchor="middle" font-family="DecoraSans,Arial" font-size="13" font-weight="600" fill="#2B1B20">Bangalore</text><text x="472" y="${my+16}" text-anchor="middle" font-family="DecoraSans,Arial" font-size="10.5" fill="#8A847C">also covered</text>`:'';
   $('map').innerHTML=`<svg viewBox="0 0 520 380" role="img" aria-label="Map of coastal Karnataka and Bangalore showing the areas this studio covers"><defs><pattern id="wv2" width="14" height="8" patternUnits="userSpaceOnUse"><path d="M0 4q3.5-3 7 0t7 0" fill="none" stroke="#E3E3DF" stroke-width="1"/></pattern></defs><rect width="520" height="380" fill="url(#wv2)" rx="14"/><path d="${land}" fill="#fff" stroke="#BDBDB8" stroke-width="2" stroke-linejoin="round"/><text x="24" y="250" font-family="DecoraSans,Arial" font-size="12" fill="#A9A59F">Arabian Sea</text><text x="380" y="60" font-family="DecoraSans,Arial" font-size="11" letter-spacing="3" fill="#C9C6C0">KARNATAKA</text>${dots}${blr}</svg>`;
   $('em').innerHTML=S.region.places.map(e=>`<div>${e}<span>Covers</span></div>`).join('');
-  document.querySelector('#areas .lead').textContent='Towns and cities this studio works in.';
+  document.querySelector('#areas .lead').textContent=S.region.lead||'Towns and cities this studio works in.';if(S.region.noMap)hide($('map'));
   hide(document.querySelector('#areas h4.ch'));hide($('comm'))}
  if(S.checks.length){document.querySelector('#verification .lead').textContent='Checked by the Decora team in December 2026.'}
  if(S.team_members.length){const av=n=>'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><rect width="96" height="96" fill="#2B1B20"/><text x="48" y="58" text-anchor="middle" font-family="Georgia,serif" font-size="32" fill="#EFEBE2">${n.split(' ').map(w=>w[0]).join('').slice(0,2)}</text></svg>`);

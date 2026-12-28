@@ -762,7 +762,7 @@ $('rail').innerHTML=R.map(r=>`<a href="${r[0]}"><img src="ic-${r[1]}.webp" alt="
 // studios
 let saved=[];try{saved=JSON.parse(localStorage.getItem('decoraSaved')||'[]')}catch(e){}
 const TO={Premium:0,Founding:1,Pro:2,Listed:3};
-function scard(d){const th=(d.thumbs||[]).concat([d.cover,d.cover]);const href=d.href||('studio.html?studio='+((window.STUDIOS||{})[d.id]?d.id:'sample'));const yrs=d.est?(2026-d.est)+' yrs':'';
+function scard(d){const th=(d.thumbs||[]).concat([d.cover,d.cover]);const href=d.href||('studio.html?studio='+((window.STUDIOS||{})[d.id]?d.id:'sample'));const yrs=d.est?(2026-d.est)+(2026-d.est===1?' yr':' yrs'):'';
  return `<article class="st"><div class="mo"><i style="background-image:url(${d.cover})"></i><i style="background-image:url(${th[0]})"></i><i style="background-image:url(${th[1]})"></i>${d.tier==='Premium'?'<span class="tg">Premium</span>':d.tier==='Founding'?'<span class="tg f">Founding studio</span>':''}<button type="button" class="hv${saved.includes(d.id)?' on':''}" data-id="${d.id}" aria-label="Save"><svg viewBox="0 0 24 24" fill="none" stroke="#5C1A2E" stroke-width="2"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg></button></div>
  <div class="bd"><span class="lg" style="${d.logo?`background-image:url(${d.logo});background-color:#fff;${d.logoStyle||''}`:`background-color:${d.color||'#2B1B20'}`}">${d.logo?'':esc(d.name[0])}</span>
  <h3>${esc(d.name)} ${d.real&&!d.verified?'':tick}</h3><div class="ty">${esc(d.type)}</div>
