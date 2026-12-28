@@ -113,6 +113,7 @@
     ui();
     var saved = get(KEY), geo = null; try { geo = JSON.parse(get(GEO) || 'null') } catch (e) { }
     if (geo && Date.now() - geo.t > 864e5) geo = null;
+    var test = window.DecoraPlace && DecoraPlace.force(); if (test) { geo = { c: test }; saved = null }
     if (geo) country = geo.c;
     new MutationObserver(function (ms) {
       ms.forEach(function (m) { if (m.type === 'characterData') node(m.target); else m.addedNodes.forEach(walk) });

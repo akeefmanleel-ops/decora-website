@@ -242,10 +242,10 @@ nav.main{gap:16px}nav.main a,.hd-r .btn{white-space:nowrap}@media(max-width:1280
   <div>
    <div class="k">Explore designers</div>
    <h1>Hire interior designers, architects and 3D visualisers</h1>
-   <p>Independent professionals in the UAE and India. See their work and starting prices, then request a proposal in two minutes.</p>
+   <p>They work online, so you can hire from any country. See their work and starting prices, then request a proposal in two minutes.</p>
    <form class="sb" id="sb" role="search">
     <label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" placeholder="Try kitchen, 3D renders, villa" aria-label="Search designers"></label>
-    <label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.9-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><select id="qe" aria-label="Emirate"><option value="">All locations</option><option>Dubai</option><option>Abu Dhabi</option><option>Sharjah</option><option>Ajman</option><option>Ras Al Khaimah</option><option value="Outside UAE">India</option></select></label>
+    <label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M7 12h10M10 18h4"/></svg><select id="qn" aria-label="What do you need"></select></label>
     <button type="submit">Search</button>
    </form>
    <div class="stat"><div><b id="sN">6</b><span>Designers live now</span></div><div><b id="sF">AED 500</b><span>Packages from</span></div><div><b>Free</b><span>To request a proposal</span></div></div>
@@ -260,7 +260,8 @@ nav.main{gap:16px}nav.main a,.hd-r .btn{white-space:nowrap}@media(max-width:1280
   <label class="tg"><input type="checkbox" id="fa"> Available now</label>
   <label class="tg"><input type="checkbox" id="ft"> Top rated</label>
   <select id="ffee" aria-label="Design fee"><option value="">Any design fee</option><option value="0-1000">Under AED 1,000</option><option value="1000-3000">AED 1,000 – 3,000</option><option value="3000-6000">AED 3,000 – 6,000</option><option value="6000-1e9">Over AED 6,000</option></select>
-  <select id="fav" aria-label="Can start"><option value="">Can start any time</option><option value="now">Available now</option><option value="2w">Within 2 weeks</option><option value="1m">Within a month</option></select>
+  <select id="fav" aria-label="Can start"><option value="">Can start any time</option><option value="now">Immediately</option><option value="2w">Within 2 weeks</option><option value="1m">Within 1 month</option></select>
+  <select id="flg" aria-label="Language"><option value="">Any language</option></select>
   <select id="fr" aria-label="Hourly rate"><option value="">Any rate</option><option value="0-150">Under AED 150 / hr</option><option value="150-220">AED 150 – 220 / hr</option><option value="220-999">Over AED 220 / hr</option></select>
   <select id="sort" aria-label="Sort"><option value="rec">Recommended</option><option value="rat">Highest rated</option><option value="jobs">Most jobs done</option><option value="low">Rate: low to high</option><option value="high">Rate: high to low</option></select>
  </div>
@@ -300,21 +301,22 @@ nav.main{gap:16px}nav.main a,.hd-r .btn{white-space:nowrap}@media(max-width:1280
 </div><img class="fmark" src="decora-mark-white.svg" alt="" aria-hidden="true">
 <script>(function(){if(matchMedia('(max-width:900px)').matches)document.querySelectorAll('.ft2 details.fgp').forEach(function(d){d.removeAttribute('open')});})();(function(){var f=document.getElementById('fnl');if(!f||f.dataset.on)return;f.dataset.on=1;f.addEventListener('submit',function(e){e.preventDefault();var b=f.querySelector('button');b.disabled=true;b.textContent='Sending…';fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()}).then(function(r){if(!r.ok)throw 0;f.querySelector('.fin').hidden=true;f.querySelector('.ftg').hidden=true;f.querySelector('.fok').hidden=false}).catch(function(){b.disabled=false;b.textContent='Try again'})})})();</script>
 </footer>
-<script src="studios-data.js"></script>
+<script src="studios-data.js"></script><script src="place.js"></script>
 <script>
 const b=document.getElementById('burger'),m=document.getElementById('mnav');if(b)b.onclick=()=>m.classList.toggle('open');
 (()=>{const $=id=>document.getElementById(id),P=window.PROS||[],esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ROLES=[['','All designers','pro-studio.webp'],['Interior designer','Interior designers','req-apartment.jpg'],['Architect','Architects','pro-architect.webp'],['3D visualiser','3D visualisers','hero-2.jpg'],['Kitchen designer','Kitchen designers','k1-2.jpg']];
 const TIER={Premium:0,Pro:1,Listed:2},AV={now:['Available now',''],'2w':['Available in 2 weeks','w'],'1m':['Available next month','w']};
-const UQ=new URLSearchParams(location.search);const st={role:UQ.get('role')||'',q:UQ.get('q')||'',em:UQ.get('em')||'',av:false,avw:UQ.get('av')||'',fee:UQ.get('fee')||'',top:!!UQ.get('top'),real:!!UQ.get('real'),rate:'',sort:'rec',n:9};
+const UQ=new URLSearchParams(location.search);const st={role:UQ.get('role')||'',q:UQ.get('q')||'',need:UQ.get('need')||'',lang:UQ.get('lang')||'',av:false,avw:UQ.get('av')||'',fee:UQ.get('fee')||'',top:!!UQ.get('top'),real:!!UQ.get('real'),rate:'',sort:'rec',n:9};
+const PL=window.DecoraPlace;$('qn').innerHTML=PL.NEEDS.map(n=>`<option value="${n[0]}">${n[1]}</option>`).join('');$('flg').innerHTML+=[...new Set(P.flatMap(p=>p.langs||[]))].sort().map(l=>`<option>${l}</option>`).join('');
 let saved=[];try{saved=JSON.parse(localStorage.getItem('decoraSavedPros')||'[]')}catch(e){}
 $('mos').innerHTML=P.slice(0,6).map(p=>`<div class="t"><i style="background-image:url(${p.cover})"></i><div>${avImg(p)}<span><b>${esc(p.name.split(' ')[0])}</b><small>${esc(p.role)}</small></span></div></div>`).join('');
 {const R=P.filter(p=>p.real);$('sN').textContent=R.length;$('sF').textContent='AED '+Math.min(...R.map(p=>p.startFrom)).toLocaleString('en')}
 function drawRoles(){$('roles').innerHTML=ROLES.map(r=>`<button type="button" class="rl${st.role===r[0]?' on':''}" data-r="${r[0]}"><i style="background-image:url(${r[2]})"></i><span><b>${r[1]}</b><small>${r[0]?P.filter(p=>p.role===r[0]).length:P.length} profiles</small></span></button>`).join('');
  $('roles').querySelectorAll('.rl').forEach(x=>x.onclick=()=>{st.role=x.dataset.r;st.n=9;drawRoles();draw()})}
-function list(){let L=P.filter(p=>(!st.role||p.role===st.role)&&(!st.em||p.em===st.em)&&(!st.av||p.avail==='now')&&(!st.top||p.top)&&(!st.real||p.real));
+function list(){let L=P.filter(p=>(!st.role||p.role===st.role)&&PL.doesNeed(p,st.need)&&(!st.lang||(p.langs||[]).includes(st.lang))&&(!st.av||p.avail==='now')&&(!st.top||p.top)&&(!st.real||p.real));
  if(st.avw){const ok={now:['now'],'2w':['now','2w'],'1m':['now','2w','1m']}[st.avw]||[];L=L.filter(p=>ok.includes(p.avail))}
- if(st.fee){const[a,z]=st.fee.split('-').map(Number);L=L.filter(p=>{const f=p.startFrom||p.from||0;return f>=a&&f<z})}
+ if(st.fee){const[a,z]=st.fee.split('-').map(Number);L=L.filter(p=>{const f=p.startFrom||p.from||0;return f<z})}
  if(st.rate){const[a,z]=st.rate.split('-').map(Number);L=L.filter(p=>p.rate>=a&&p.rate<z)}
  if(st.q){const q=st.q.toLowerCase();L=L.filter(p=>[p.name,p.title,p.role,p.city,...p.skills,...p.work].join(' ').toLowerCase().includes(q))}
  const S={rec:(a,b)=>(TIER[a.tier]??-1)-(TIER[b.tier]??-1)||b.rating-a.rating,rat:(a,b)=>b.rating-a.rating||b.rev-a.rev,jobs:(a,b)=>b.jobs-a.jobs,low:(a,b)=>a.rate-b.rate,high:(a,b)=>b.rate-a.rate};return L.sort(S[st.sort])}
@@ -329,16 +331,16 @@ function card(p){const a=AV[p.avail],tg=p.tier==='Premium'?'<span class="tag pm"
  <div class="bt"><a class="a2" href="${prof}">View profile</a><a class="a1" href="request-quote.html${p.demo?'':'?to='+encodeURIComponent(p.name)}">Request proposal</a></div></div></article>`}
 const promo=`<div class="promo"><div class="tx"><small>For designers and architects</small><h3>Are you a designer? Get hired on Decora.</h3><p>Show your work to homeowners and studios who are ready to start. Free to list.</p><ul><li>Verified profile with badge</li><li>Fixed-price packages</li><li>Proposal requests on WhatsApp</li><li>Founding members: first month free</li></ul><a href="designer-form.html">Join as a designer</a></div><div class="im"></div></div>`;
 function draw(){const L=list(),sh=L.slice(0,st.n);let h=sh.map(card);if(h.length>=6)h.splice(6,0,promo);else h.push(promo);
- $('grid').innerHTML=L.length?h.join(''):'<div class="empty">No designers match these filters yet. Try clearing a filter.</div>'+promo;
+ $('grid').innerHTML=L.length?h.join(''):'<div class="empty">No designer matches all your filters. <a href="freelancers.html" style="color:#5C1A2E;font-weight:700">Remove all filters</a></div>'+promo;
  $('cnt').innerHTML=`${L.length} designer${L.length===1?'':'s'} <span>· sorted by ${$('sort').selectedOptions[0].text.toLowerCase()}</span>`;
  $('more').style.display=L.length>st.n?'':'none';$('mt').textContent=`Showing ${sh.length} of ${L.length}`;
  $('grid').querySelectorAll('.sv').forEach(x=>x.onclick=()=>{const i=x.dataset.id;saved=saved.includes(i)?saved.filter(y=>y!==i):saved.concat(i);x.classList.toggle('on');try{localStorage.setItem('decoraSavedPros',JSON.stringify(saved))}catch(e){}})}
-$('sb').onsubmit=e=>{e.preventDefault();st.q=$('q').value.trim();st.em=$('qe').value;st.n=9;draw()};
-$('qe').onchange=()=>{st.em=$('qe').value;draw()};
+$('sb').onsubmit=e=>{e.preventDefault();st.q=$('q').value.trim();st.need=$('qn').value;st.n=9;draw()};
+$('qn').onchange=()=>{st.need=$('qn').value;st.n=9;draw()};$('flg').value=st.lang;$('flg').onchange=()=>{st.lang=$('flg').value;draw()};
 $('fa').onchange=e=>{st.av=e.target.checked;draw()};$('ft').onchange=e=>{st.top=e.target.checked;draw()};
 $('fr').onchange=e=>{st.rate=e.target.value;draw()};$('ffee').value=st.fee;$('fav').value=st.avw;$('ffee').onchange=e=>{st.fee=e.target.value;draw()};$('fav').onchange=e=>{st.avw=e.target.value;draw()};if(st.top&&$('ft'))$('ft').checked=true;$('sort').onchange=e=>{st.sort=e.target.value;draw()};
 $('mb').onclick=()=>{st.n+=9;draw()};
-if(st.q)$('q').value=st.q;if(st.em)$('qe').value=st.em;drawRoles();draw();
+if(st.q)$('q').value=st.q;$('qn').value=st.need;drawRoles();draw();
 window.AMWI_HELLO="Hi, I'm Amwi. Tell me what you're designing and I'll point you to the right designer.";
 window.AMWI_QA=['Who is good for a kitchen?','I need 3D renders','Architect for a villa in Abu Dhabi?'];
 window.AMWI_CTX='Page: Decora freelancer directory (Explore designers). Profiles marked REAL are real designers you can recommend. Profiles marked DEMO are examples, not real people: never recommend them.\n'+P.map(p=>`${p.demo?'DEMO':'REAL'}: ${p.name} — ${p.role}, ${p.city}; ${p.startFrom?'starting from AED '+p.startFrom:'AED '+p.rate+'/hr, packages from AED '+p.from}; rating ${p.rating} (${p.rev}); work: ${p.work.join(', ')}; software: ${p.skills.join(', ')}; profile: freelancer.html?p=${p.id}`).join('\n');

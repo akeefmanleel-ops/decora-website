@@ -253,6 +253,7 @@ nav.main{gap:16px}nav.main a,.hd-r .btn{white-space:nowrap}@media(max-width:1280
 .more button{font:inherit;font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;border:1.5px solid var(--ink);background:#fff;border-radius:10px;padding:14px 26px;cursor:pointer}
 .more button:hover{background:var(--ink);color:#fff}
 .empty{grid-column:1/-1;text-align:center;padding:50px 20px;background:#fff;border:1px dashed #D9D9D5;border-radius:16px}
+.em3 b{font-size:20px;display:block}.em3 p{color:var(--mute);max-width:520px;margin:8px auto 18px;line-height:1.55;font-size:15px}.em3 div{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}.em3 a,.em3 button{font:inherit;font-size:14.5px;font-weight:600;min-height:46px;padding:11px 18px;border-radius:10px;border:1.5px solid #5C1A2E;background:#fff;color:#5C1A2E;cursor:pointer;text-decoration:none}.em3 a.p,.em3 div>:first-child{background:#5C1A2E;color:#fff}
 .ov{display:none}
 @media(max-width:1180px){.res.grid{grid-template-columns:1fr 1fr}.res.list .sc2{grid-template-columns:240px 1fr}.res.list .bt2{grid-column:1/-1;flex-direction:row;align-items:center;border-left:0;border-top:1px solid #F0F0EE;flex-wrap:wrap}.bt2 b{margin:0 auto 0 0}}
 @media(max-width:900px){.lay2{grid-template-columns:1fr}.flt{position:fixed;left:0;top:0;bottom:0;width:min(330px,88vw);max-height:none;border-radius:0 16px 16px 0;z-index:200;transform:translateX(-105%);transition:transform .25s}.flt.on{transform:none}.ov.on{display:block;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:150}.mf{display:inline-block}.sbar{grid-template-columns:1fr}.sbar label{border-right:0;border-bottom:1px solid #ECECEA}.sbar button{padding:14px}}
@@ -266,7 +267,7 @@ nav.main{gap:16px}nav.main a,.hd-r .btn{white-space:nowrap}@media(max-width:1280
    <p>Studios, kitchen makers, interior designers, architects and 3D visualisers in the UAE and India.</p>
    <form class="sbar" id="sbar" role="search">
     <label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" placeholder="Search studios, services or styles" aria-label="Search"></label>
-    <label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.9-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><select id="qe" aria-label="Emirate"><option value="">All locations</option></select></label>
+    <label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.9-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><select id="qe" aria-label="Project location"></select></label>
     <button type="submit">Search</button>
    </form>
    <div class="cats" id="cats"></div>
@@ -276,11 +277,9 @@ nav.main{gap:16px}nav.main a,.hd-r .btn{white-space:nowrap}@media(max-width:1280
    <aside class="flt" id="flt" aria-label="Filters">
     <div class="flt-h"><b>Filters</b><button type="button" id="clr">Clear all</button></div>
     <div class="fg"><label class="tgl">Verified studios only<input type="checkbox" id="fv"></label></div>
-    <div class="fg"><h4>Emirate</h4><div id="fem"></div></div>
     <div class="fg"><h4>Profession</h4><div id="fty"></div></div>
     <div class="fg"><h4>Services</h4><div id="fsv"></div></div>
-    <div class="fg"><h4>Starting price</h4><div id="fpr"></div></div>
-    <div class="fg"><h4>Ready in</h4><div id="fwk"></div></div>
+    <div class="fg"><h4>Your budget</h4><div id="fpr"></div></div>
     <div class="fg"><h4>Rating</h4><div id="frt"></div></div>
     <div class="fg"><h4>Highlights</h4><div id="fft"></div></div>
     <div class="fg"><h4>Languages</h4><div id="fln"></div></div>
@@ -330,33 +329,36 @@ nav.main{gap:16px}nav.main a,.hd-r .btn{white-space:nowrap}@media(max-width:1280
 </div><img class="fmark" src="decora-mark-white.svg" alt="" aria-hidden="true">
 <script>(function(){if(matchMedia('(max-width:900px)').matches)document.querySelectorAll('.ft2 details.fgp').forEach(function(d){d.removeAttribute('open')});})();(function(){var f=document.getElementById('fnl');if(!f||f.dataset.on)return;f.dataset.on=1;f.addEventListener('submit',function(e){e.preventDefault();var b=f.querySelector('button');b.disabled=true;b.textContent='Sending…';fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()}).then(function(r){if(!r.ok)throw 0;f.querySelector('.fin').hidden=true;f.querySelector('.ftg').hidden=true;f.querySelector('.fok').hidden=false}).catch(function(){b.disabled=false;b.textContent='Try again'})})})();</script>
 </footer>
-<script src="studios-data.js"></script>
+<script src="studios-data.js"></script><script src="place.js"></script>
 <script>
 const b=document.getElementById('burger'),m=document.getElementById('mnav');if(b)b.onclick=()=>m.classList.toggle('open');
 (()=>{const $=id=>document.getElementById(id);const D=window.DIRECTORY;const PAGE=9;let shown=PAGE,view='grid';
-const EMS=['Dubai','Abu Dhabi','Sharjah','Ajman','Ras Al Khaimah','Fujairah','Umm Al Quwain','India','Outside UAE'];
+const PL=window.DecoraPlace;
 const TYPES=[['Interior design studio','Design studios','pro-studio.webp'],['Kitchen and joinery maker','Kitchen and joinery','pro-joinery.webp'],['Independent interior designer','Interior designers','req-apartment.jpg'],['Architect or architecture firm','Architects','pro-architect.webp'],['3D visualiser','3D visualisers','hero-2.jpg']];
 const SVCS=['Kitchens','Wardrobes','Full home','Joinery','Design only','Architecture','3D renders'];
-const PRICES=[['any','Any budget'],['u30','Under AED 30,000',0,30000],['30','AED 30,000 – 60,000',30000,60000],['60','AED 60,000 – 120,000',60000,120000],['120','Over AED 120,000',120000,1e9]];
-const WKS=[['any','Any time'],['3','Within 3 weeks',3],['6','Within 6 weeks',6],['12','Within 3 months',12]];
+let PRICES=[];
 const RATS=[['any','Any rating',0],['45','4.5 and above',4.5],['4','4.0 and above',4]];
 const FEATS=['Own workshop','3D design','Arabic speaking','Replies within 1 hour'];
 const LANGS=['English','Arabic','Hindi','Urdu','Malayalam'];
 const TIER={Premium:0,Founding:1,Pro:2,Listed:3};
-const st={q:'',em:new Set(),ty:new Set(),sv:new Set(),pr:'any',wk:'any',rt:'any',ft:new Set(),ln:new Set(),v:false};
+const U=new URLSearchParams(location.search);const st={q:'',em:'',start:U.get('start')||'',ty:new Set(),sv:new Set(),pr:'any',rt:'any',ft:new Set(),ln:new Set(),v:false};
 const cnt=(fn)=>D.filter(fn).length;
 const cb=(id,arr,set,lab=x=>x,val=x=>x,count)=>{$(id).innerHTML=arr.map(x=>`<label><input type="checkbox" value="${val(x)}">${lab(x)}${count?`<span>${count(x)}</span>`:''}</label>`).join('');$(id).querySelectorAll('input').forEach(i=>i.onchange=()=>{i.checked?set.add(i.value):set.delete(i.value);shown=PAGE;draw()})};
 const rd=(id,arr,key)=>{$(id).innerHTML=arr.map((x,i)=>`<label><input type="radio" name="${id}" value="${x[0]}" ${i===0?'checked':''}>${x[1]}</label>`).join('');$(id).querySelectorAll('input').forEach(i=>i.onchange=()=>{st[key]=i.value;shown=PAGE;draw()})};
-cb('fem',EMS,st.em,x=>x,x=>x,x=>cnt(d=>d.em===x));cb('fty',TYPES,st.ty,x=>x[1],x=>x[0],x=>cnt(d=>d.type===x[0]));cb('fsv',SVCS,st.sv,x=>x,x=>x,x=>cnt(d=>d.svc.includes(x)));
-rd('fpr',PRICES,'pr');rd('fwk',WKS,'wk');rd('frt',RATS,'rt');cb('fft',FEATS,st.ft);cb('fln',LANGS,st.ln);
-$('qe').innerHTML='<option value="">All locations</option>'+EMS.map(e=>`<option>${e}</option>`).join('');
+cb('fty',TYPES,st.ty,x=>x[1],x=>x[0],x=>cnt(d=>d.type===x[0]));cb('fsv',SVCS,st.sv,x=>x,x=>x,x=>cnt(d=>d.svc.includes(x)));
+rd('frt',RATS,'rt');cb('fft',FEATS,st.ft);cb('fln',LANGS,st.ln);
+const mode=()=>$('qe').dataset.mode;const allOf=()=>({AE:'All of the UAE',IN:'All of India',GL:'All countries'})[PL.region()];
+function prices(){const m=mode()==='IN'?'IN':'AE';if($('fpr').dataset.m===m)return;$('fpr').dataset.m=m;$('fpr').toggleAttribute('data-nocur',m==='IN');$('act').toggleAttribute('data-nocur',m==='IN');PRICES=PL.budgets(m).map(b=>b[0]==='any'?['any','Any budget']:b);if(!PRICES.some(p=>p[0]===st.pr))st.pr='any';rd('fpr',PRICES,'pr');$('fpr').querySelectorAll('input').forEach(i=>i.checked=i.value===st.pr)}
+function place(v){v=v||'';PL.fill($('qe'),PL.modeOf(v)||PL.region(),allOf(),v);st.em=$('qe').value;prices()}
+$('qe').onchange=()=>{const h=PL.hop($('qe'),allOf());st.em=$('qe').value;prices();shown=PAGE;draw()};
+PL.onRegion(()=>{if(!st.em){place('');draw()}});
 $('cats').innerHTML=`<button type="button" class="on" data-t=""><i style="background:#2B1B20"></i>All</button>`+TYPES.map(t=>`<button type="button" data-t="${t[0]}"><i style="background-image:url(${t[2]})"></i>${t[1]}</button>`).join('');
 $('cats').querySelectorAll('button').forEach(x=>x.onclick=()=>{$('cats').querySelectorAll('button').forEach(y=>y.classList.toggle('on',y===x));st.ty.clear();if(x.dataset.t)st.ty.add(x.dataset.t);$('fty').querySelectorAll('input').forEach(i=>i.checked=st.ty.has(i.value));shown=PAGE;draw()});
-$('sbar').onsubmit=e=>{e.preventDefault();st.q=$('q').value.trim().toLowerCase();st.em.clear();if($('qe').value)st.em.add($('qe').value);$('fem').querySelectorAll('input').forEach(i=>i.checked=st.em.has(i.value));shown=PAGE;draw()};
+$('sbar').onsubmit=e=>{e.preventDefault();st.q=$('q').value.trim().toLowerCase();shown=PAGE;draw()};
 $('q').oninput=()=>{st.q=$('q').value.trim().toLowerCase();shown=PAGE;draw()};
 $('fv').onchange=()=>{st.v=$('fv').checked;draw()};$('sort').onchange=()=>draw();
 document.querySelectorAll('.vt button').forEach(x=>x.onclick=()=>{view=x.dataset.v;document.querySelectorAll('.vt button').forEach(y=>y.classList.toggle('on',y===x));$('res').className='res '+view});
-$('clr').onclick=()=>{st.q='';$('q').value='';$('qe').value='';['em','ty','sv','ft','ln'].forEach(k=>st[k].clear());st.pr='any';st.wk='any';st.rt='any';document.querySelectorAll('#flt input[type=checkbox]').forEach(i=>{if(i.id!=='fv')i.checked=false});document.querySelectorAll('#flt input[type=radio]').forEach(i=>i.checked=i.value==='any');$('cats').querySelectorAll('button').forEach((y,i)=>y.classList.toggle('on',i===0));shown=PAGE;draw()};
+$('clr').onclick=()=>{st.q='';$('q').value='';place('');['ty','sv','ft','ln'].forEach(k=>st[k].clear());st.pr='any';st.rt='any';document.querySelectorAll('#flt input[type=checkbox]').forEach(i=>{if(i.id!=='fv')i.checked=false});document.querySelectorAll('#flt input[type=radio]').forEach(i=>i.checked=i.value==='any');$('cats').querySelectorAll('button').forEach((y,i)=>y.classList.toggle('on',i===0));shown=PAGE;draw()};
 $('mf').onclick=()=>{$('flt').classList.add('on');$('ov').classList.add('on')};$('ov').onclick=()=>{$('flt').classList.remove('on');$('ov').classList.remove('on')};
 $('moreBtn').onclick=()=>{shown+=PAGE;draw()};
 const star=f=>`<svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.5 1.1 6.3L12 17.3l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" fill="${f?'#D4A72C':'#E1E1DE'}"/></svg>`;
@@ -364,48 +366,54 @@ const vb='<svg viewBox="0 0 24 24" aria-label="Verified"><path fill="#5C1A2E" d=
 const pin='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.9-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>';
 const fmt=n=>n?'AED '+n.toLocaleString('en-US'):'On request';
 const ini=n=>n.split(' ').filter(w=>w[0]&&w[0]===w[0].toUpperCase()&&w!=='&').map(w=>w[0]).slice(0,2).join('');
-function pass(d){if(st.q&&!(d.name+' '+d.type+' '+d.svc.join(' ')+' '+d.area+' '+d.em+' '+d.head).toLowerCase().includes(st.q))return false;
- if(st.em.size&&!st.em.has(d.em))return false;if(st.ty.size&&!st.ty.has(d.type))return false;if(st.sv.size&&![...st.sv].every(s=>d.svc.includes(s)))return false;
- const p=PRICES.find(x=>x[0]===st.pr);if(p&&p[2]!==undefined&&!(d.from>=p[2]&&d.from<p[3]))return false;
- const w=WKS.find(x=>x[0]===st.wk);if(w&&w[2]&&!(d.weeks&&d.weeks<=w[2]))return false;
+function pass(d){if(st.q&&!(d.name+' '+d.type+' '+d.svc.join(' ')+' '+d.area+' '+d.em+' '+(d.state||'')+' '+d.head).toLowerCase().includes(st.q))return false;
+ if(!PL.inPlace(d,st.em,mode()))return false;if(st.ty.size&&!st.ty.has(d.type))return false;if(st.sv.size&&![...st.sv].every(s=>d.svc.includes(s)))return false;
+ if(!PL.fits(d.from,PRICES.find(x=>x[0]===st.pr)))return false;
  const r=RATS.find(x=>x[0]===st.rt);if(r&&r[2]&&d.rating<r[2])return false;
  for(const f of st.ft){if(f==='Replies within 1 hour'){if(d.reply!=='1 hour')return false}else if(!d.feat.includes(f))return false}
  if(st.ln.size&&![...st.ln].every(l=>d.langs.includes(l)))return false;return true}
 function sorter(a,b){const s=$('sort').value;
  if(s==='rat')return b.rating-a.rating||b.rev-a.rev;if(s==='rev')return b.rev-a.rev;if(s==='low')return (a.from||1e9)-(b.from||1e9);if(s==='high')return b.from-a.from;if(s==='new')return (b.est||9999)-(a.est||9999);
  return (b.real?1:0)-(a.real?1:0)||TIER[a.tier]-TIER[b.tier]||b.rating*Math.log(b.rev+2)-a.rating*Math.log(a.rev+2)}
+const NEED={Kitchens:'Kitchen',Wardrobes:'Wardrobes','Full home':'Full interior',Joinery:'Joinery','Design only':'Design and 3D only',Architecture:'Architecture'};
+function qs(d){const Q=new URLSearchParams();if(d&&!d.demo)Q.set('to',d.name);if(st.em)Q.set('location',st.em);if(st.start)Q.set('start',st.start);if(st.sv.size===1&&NEED[[...st.sv][0]])Q.set('need',NEED[[...st.sv][0]]);return Q.toString()?'?'+Q:''}
 function card(d){const href=d.href||d.ig||('studio.html?studio='+d.id),ext=d.ig?' target="_blank" rel="noopener"':'';
  const ribs=(d.tier==='Premium'?'<span class="f">★ Featured</span>':'')+(d.tier==='Founding'?'<span class="f">Founding studio</span>':'')+(d.tier==='Pro'?'<span>Pro</span>':'');
  const logo=d.photo?`style="background-image:url(${d.photo});background-color:#F4F4F2;border-radius:50%"`:d.logo?`style="background-image:url(${d.logo});background-color:#fff;${d.logoStyle||''}"`:`style="background:${d.color}"`;
  const rate=d.rev?`<div class="rt"><span class="st">${[1,2,3,4,5].map(i=>star(i<=Math.round(d.rating))).join('')}</span><b>${d.rating.toFixed(1)}</b><small>(${d.rev} ${d.revSrc?d.revSrc+' ':''}reviews)</small></div>`:`<div class="rt"><small>${d.demo?'Client ratings show here':'New on Decora'}</small></div>`;
  return `<article class="sc2${d.tier==='Premium'?' prem':''}"><a class="cv" href="${href}"${ext} style="background-image:url(${d.cover})" aria-label="${d.name}"><span class="rib">${ribs}</span></a><button type="button" class="sv" aria-label="Save ${d.name}" style="position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.94);border:0;display:grid;place-items:center;cursor:pointer"><svg viewBox="0 0 24 24" width="17" height="17"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="none" stroke="#5C1A2E" stroke-width="2"/></svg></button>
  <div class="bd"><div class="top"><div class="lg" ${logo}>${d.logo||d.photo?'':ini(d.name)}</div><div><div class="nm"><b>${d.name}</b>${d.demo?DEMO_TAG:d.verified?vb:''}</div><div class="ty">${d.type}${d.est?' · Since '+d.est:''}</div></div></div>
- ${rate}<div class="lc">${pin}${d.area}, ${d.em}</div><div class="hd2">${d.head}</div>
+ ${rate}<div class="lc">${pin}${d.area}, ${d.state||d.em}</div><div class="hd2">${d.head}</div>
  <div class="tg2">${d.svc.slice(0,3).map(s=>`<span>${s}</span>`).join('')}</div>
  <div class="th3">${d.thumbs.map(t=>`<i style="background-image:url(${t})"></i>`).join('')}</div>
  <div class="ft"><div><small>${d.photo?'Services from':'Projects from'}</small><b>${fmt(d.from)}</b></div><a href="${href}"${ext}>View profile</a></div></div>
- <div class="bt2"><small>Projects from</small><b>${fmt(d.from)}</b>${d.reply?`<span class="rp">Replies within ${d.reply}</span>`:''}<a class="p" href="${href}"${ext}>View profile</a><a class="g" href="request-quote.html${d.demo?'':'?to='+encodeURIComponent(d.name)}">Request a quote</a></div></article>`}
+ <div class="bt2"><small>Projects from</small><b>${fmt(d.from)}</b>${d.reply?`<span class="rp">Replies within ${d.reply}</span>`:''}<a class="p" href="${href}"${ext}>View profile</a><a class="g" href="request-quote.html${qs(d)}">Request a quote</a></div></article>`}
+function empty(){const s=PL.note(st.em),btn=(a,b)=>`<button type="button" data-do="${a}">${b}</button>`;
+ if(s)return `<div class="empty em3"><b>${s.t}</b><p>${s.p}</p><div><a class="p" href="freelancers.html">See designers who work online</a><a href="${s.wa}" target="_blank" rel="noopener">Tell me when you open</a></div></div>`;
+ const here=D.some(d=>PL.inPlace(d,st.em,mode()));
+ if(st.em&&!here)return `<div class="empty em3"><b>No studio in ${st.em} yet</b><p>We are adding studios one by one. You can see studios in other places, or tell us about your project and we will look for one near you.</p><div><a class="p" href="request-quote.html${qs()}">Ask Decora to find one</a>${btn('loc',mode()==='IN'?'Show all of India':'Show all of the UAE')}${btn('all','Remove all filters')}</div></div>`;
+ return `<div class="empty em3"><b>No studio matches all your filters</b><p>Remove a filter to see more studios.</p><div>${btn('all','Remove all filters')}<a href="request-quote.html${qs()}">Ask Decora to find one</a></div></div>`}
 function draw(){const L=D.filter(pass).filter(d=>!st.v||d.verified).sort(sorter);const vis=L.slice(0,shown);
  $('cnt').innerHTML=`<b>${L.length}</b> ${L.length===1?'studio':'studios'} found`;
- const chips=[...st.em,...[...st.ty].map(t=>(TYPES.find(x=>x[0]===t)||[0,t])[1]),...st.sv,...st.ft,...st.ln].concat(st.pr!=='any'?[PRICES.find(x=>x[0]===st.pr)[1]]:[]).concat(st.wk!=='any'?[WKS.find(x=>x[0]===st.wk)[1]]:[]).concat(st.rt!=='any'?[RATS.find(x=>x[0]===st.rt)[1]]:[]).concat(st.q?['“'+st.q+'”']:[]);
+ const chips=[...(st.em&&st.em!=='all'?[st.em]:[]),...[...st.ty].map(t=>(TYPES.find(x=>x[0]===t)||[0,t])[1]),...st.sv,...st.ft,...st.ln].concat(st.pr!=='any'?[PRICES.find(x=>x[0]===st.pr)[1]]:[]).concat(st.rt!=='any'?[RATS.find(x=>x[0]===st.rt)[1]]:[]).concat(st.q?['“'+st.q+'”']:[]);
  $('act').innerHTML=chips.map(c=>`<button type="button" data-c="${c}">${c} ✕</button>`).join('');
- $('act').querySelectorAll('button').forEach(x=>x.onclick=()=>{const c=x.dataset.c;['em','sv','ft','ln'].forEach(k=>st[k].delete(c));const t=TYPES.find(y=>y[1]===c);if(t)st.ty.delete(t[0]);if(PRICES.some(p=>p[1]===c))st.pr='any';if(RATS.some(r=>r[1]===c))st.rt='any';if(WKS.some(r=>r[1]===c))st.wk='any';if(c==='“'+st.q+'”'){st.q='';$('q').value=''}
-  document.querySelectorAll('#flt input[type=checkbox]').forEach(i=>{if(i.id!=='fv')i.checked=st.em.has(i.value)||st.ty.has(i.value)||st.sv.has(i.value)||st.ft.has(i.value)||st.ln.has(i.value)});document.querySelectorAll('#flt input[type=radio]').forEach(i=>i.checked=i.value===(i.name==='fpr'?st.pr:i.name==='fwk'?st.wk:st.rt));draw()});
+ $('act').querySelectorAll('button').forEach(x=>x.onclick=()=>{const c=x.dataset.c;if(c===st.em)place('');['sv','ft','ln'].forEach(k=>st[k].delete(c));const t=TYPES.find(y=>y[1]===c);if(t)st.ty.delete(t[0]);if(PRICES.some(p=>p[1]===c))st.pr='any';if(RATS.some(r=>r[1]===c))st.rt='any';if(c==='“'+st.q+'”'){st.q='';$('q').value=''}
+  document.querySelectorAll('#flt input[type=checkbox]').forEach(i=>{if(i.id!=='fv')i.checked=st.ty.has(i.value)||st.sv.has(i.value)||st.ft.has(i.value)||st.ln.has(i.value)});document.querySelectorAll('#flt input[type=radio]').forEach(i=>i.checked=i.value===(i.name==='fpr'?st.pr:st.rt));draw()});
  let html='',lastT=null;const rec=$('sort').value==='rec';
  vis.forEach((d,i)=>{const grp=d.tier==='Premium'?'Featured studios':d.tier==='Founding'?'Founding studios':d.tier==='Pro'?'Pro studios':'More verified studios';
   
   html+=card(d);if(i===5)html+=`<a class="promo2" href="register-studio.html"><span><b>Are you a studio, designer or architect?</b><span>List your business on Decora Pro. 1 month free for founding members.</span></span><em>List your business →</em></a>`});
- $('res').innerHTML=html||`<div class="empty"><b style="font-size:17px">No studios match these filters</b><p style="color:var(--mute)">Try removing a filter, or ask Amwi to suggest a studio.</p></div>`;
+ $('res').innerHTML=html||empty();$('res').querySelectorAll('[data-do]').forEach(x=>x.onclick=()=>x.dataset.do==='loc'?(place(''),draw()):$('clr').click());
  $('res').querySelectorAll('.sv').forEach(x=>x.onclick=e=>{e.preventDefault();const p=x.querySelector('path');const on=p.getAttribute('fill')!=='#5C1A2E';p.setAttribute('fill',on?'#5C1A2E':'none')});
  $('more').style.display=L.length?'flex':'none';$('moreTxt').textContent=`Showing ${vis.length} of ${L.length} studios`;$('moreBar').style.width=(vis.length/Math.max(1,L.length)*100)+'%';$('moreBtn').style.display=vis.length<L.length?'':'none'}
-{const U=new URLSearchParams(location.search),uq=U.get('q'),ue=U.get('em'),ut=U.get('type');
- if(uq){$('q').value=uq;st.q=uq.toLowerCase()}if(ue&&EMS.includes(ue)){st.em.add(ue);$('qe').value=ue}
+{const uq=U.get('q'),ue=U.get('em'),ut=U.get('type');place(ue&&PL.modeOf(ue)?ue:'');
+ if(uq){$('q').value=uq;st.q=uq.toLowerCase()}
  const usv=U.get('svc');if(usv&&SVCS.includes(usv))st.sv.add(usv);
- const upr=U.get('pr');if(upr&&PRICES.some(p=>p[0]===upr))st.pr=upr;const uwk=U.get('wk');if(uwk&&WKS.some(p=>p[0]===uwk))st.wk=uwk;
+ const upr=U.get('pr');if(upr&&PRICES.some(p=>p[0]===upr))st.pr=upr;
  if(U.get('v')==='1'){st.v=true;$('fv').checked=true}if(U.get('ws'))st.ft.add('Own workshop');if(U.get('ar'))st.ft.add('Arabic speaking');if(U.get('r45'))st.rt='45';
- document.querySelectorAll('#flt input[type=radio]').forEach(i=>i.checked=i.value===(i.name==='fpr'?st.pr:i.name==='fwk'?st.wk:st.rt));
+ document.querySelectorAll('#flt input[type=radio]').forEach(i=>i.checked=i.value===(i.name==='fpr'?st.pr:st.rt));
  if(ut&&TYPES.some(t=>t[0]===ut)){st.ty.add(ut);$('cats').querySelectorAll('button').forEach(y=>y.classList.toggle('on',y.dataset.t===ut))}
- document.querySelectorAll('#flt input[type=checkbox]').forEach(i=>{if(i.id!=='fv')i.checked=st.em.has(i.value)||st.ty.has(i.value)||st.sv.has(i.value)||st.ft.has(i.value)})}
+ document.querySelectorAll('#flt input[type=checkbox]').forEach(i=>{if(i.id!=='fv')i.checked=st.ty.has(i.value)||st.sv.has(i.value)||st.ft.has(i.value)})}
 draw();
 window.AMWI_HELLO="Hi, I'm Amwi. Tell me what you're planning, your emirate and budget, and I'll suggest studios to look at.";
 window.AMWI_QA=['Find a kitchen maker in Dubai','Who designs full villas?','Studios under AED 40,000'];
