@@ -85,7 +85,7 @@
     document.dispatchEvent(new CustomEvent('decora:cur', { detail: { currency: c, country: country } }));
   }
   function picker(cls) {
-    var l = document.createElement('label'); l.className = 'dcur ' + cls; l.innerHTML = '<span>Currency</span>';
+    var l = document.createElement('label'); l.className = 'dcur ' + cls; l.setAttribute('data-nocur', ''); l.innerHTML = '<span>Currency</span>';
     var s = document.createElement('select'); s.setAttribute('aria-label', 'Currency');
     ['AED', 'INR', 'USD'].forEach(function (c) { s.add(new Option(LABEL[c], c)) });
     s.value = cur; s.onchange = function () { choose(s.value, true) }; l.appendChild(s); selects.push(s); return l;
