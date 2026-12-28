@@ -349,6 +349,7 @@ cb('fty',TYPES,st.ty,x=>x[1],x=>x[0],x=>cnt(d=>d.type===x[0]));cb('fsv',SVCS,st.
 rd('frt',RATS,'rt');cb('fft',FEATS,st.ft);cb('fln',LANGS,st.ln);
 const mode=()=>$('qe').dataset.mode;const allOf=()=>({AE:'All of the UAE',IN:'All of India',GL:'All countries'})[PL.region()];
 function prices(){const m=mode()==='IN'?'IN':'AE';if($('fpr').dataset.m===m)return;$('fpr').dataset.m=m;$('fpr').toggleAttribute('data-nocur',m==='IN');$('act').toggleAttribute('data-nocur',m==='IN');PRICES=PL.budgets(m).map(b=>b[0]==='any'?['any','Any budget']:b);if(!PRICES.some(p=>p[0]===st.pr))st.pr='any';rd('fpr',PRICES,'pr');$('fpr').querySelectorAll('input').forEach(i=>i.checked=i.value===st.pr)}
+function counts(){const L=D.filter(d=>PL.inPlace(d,st.em,mode()));$('fty').querySelectorAll('input').forEach(i=>i.parentElement.querySelector('span').textContent=L.filter(d=>d.type===i.value).length);$('fsv').querySelectorAll('input').forEach(i=>i.parentElement.querySelector('span').textContent=L.filter(d=>d.svc.includes(i.value)).length)}
 function place(v){v=v||'';PL.fill($('qe'),PL.modeOf(v)||PL.region(),allOf(),v);st.em=$('qe').value;prices()}
 $('qe').onchange=()=>{const h=PL.hop($('qe'),allOf());st.em=$('qe').value;prices();shown=PAGE;draw()};
 PL.onRegion(()=>{if(!st.em){place('');draw()}});
@@ -393,7 +394,7 @@ function empty(){const s=PL.note(st.em),btn=(a,b)=>`<button type="button" data-d
  const here=D.some(d=>PL.inPlace(d,st.em,mode()));
  if(st.em&&!here)return `<div class="empty em3"><b>No studio in ${st.em} yet</b><p>We are adding studios one by one. You can see studios in other places, or tell us about your project and we will look for one near you.</p><div><a class="p" href="request-quote.html${qs()}">Ask Decora to find one</a>${btn('loc',mode()==='IN'?'Show all of India':'Show all of the UAE')}${btn('all','Remove all filters')}</div></div>`;
  return `<div class="empty em3"><b>No studio matches all your filters</b><p>Remove a filter to see more studios.</p><div>${btn('all','Remove all filters')}<a href="request-quote.html${qs()}">Ask Decora to find one</a></div></div>`}
-function draw(){const L=D.filter(pass).filter(d=>!st.v||d.verified).sort(sorter);const vis=L.slice(0,shown);
+function draw(){counts();const L=D.filter(pass).filter(d=>!st.v||d.verified).sort(sorter);const vis=L.slice(0,shown);
  $('cnt').innerHTML=`<b>${L.length}</b> ${L.length===1?'studio':'studios'} found`;
  const chips=[...(st.em&&st.em!=='all'?[st.em]:[]),...[...st.ty].map(t=>(TYPES.find(x=>x[0]===t)||[0,t])[1]),...st.sv,...st.ft,...st.ln].concat(st.pr!=='any'?[PRICES.find(x=>x[0]===st.pr)[1]]:[]).concat(st.rt!=='any'?[RATS.find(x=>x[0]===st.rt)[1]]:[]).concat(st.q?['“'+st.q+'”']:[]);
  $('act').innerHTML=chips.map(c=>`<button type="button" data-c="${c}">${c} ✕</button>`).join('');

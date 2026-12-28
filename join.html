@@ -223,8 +223,8 @@ body{background:#F4F4F2;margin:0}
      <p class="sub">Free for homeowners and professionals. Takes about two minutes.</p>
      <div class="fl"><label for="fn">Full name</label><input id="fn" name="full_name" autocomplete="name" required placeholder="As it appears on your ID"></div>
      <div class="fl"><label for="em">Email</label><input id="em" name="email" type="email" autocomplete="email" required placeholder="you@example.com"></div>
-     <div class="fl"><label for="ph">Mobile / WhatsApp</label><div class="ph"><select name="dial" aria-label="Country code"><option>+971</option><option>+966</option><option>+974</option><option>+965</option><option>+973</option><option>+968</option><option>+91</option><option>+44</option><option>+1</option></select><input id="ph" name="phone" type="tel" autocomplete="tel-national" required placeholder="50 123 4567"></div></div>
-     <div class="fl"><label for="co">Country of residence</label><select id="co" name="country" required><option>United Arab Emirates</option><option>Saudi Arabia</option><option>Qatar</option><option>Kuwait</option><option>Bahrain</option><option>Oman</option><option>India</option><option>United Kingdom</option><option>Other</option></select></div>
+     <div class="fl"><label for="ph">Mobile / WhatsApp</label><div class="ph"><select name="dial" id="dl" aria-label="Country code"><option>+971</option></select><input id="ph" name="phone" type="tel" autocomplete="tel-national" required placeholder="50 123 4567"></div></div>
+     <div class="fl"><label for="co">Country</label><select id="co" name="country" required><option>United Arab Emirates</option></select></div>
      <div class="fl"><label for="pw">Create a password</label><div class="pw"><input id="pw" type="password" autocomplete="new-password" required placeholder="At least 8 characters"><button type="button" data-eye="pw">Show</button></div>
       <div class="meter" id="mtr"><i></i><i></i><i></i></div><div class="rules" id="rul"><span data-r="len">8+ characters</span><span data-r="num">A number</span><span data-r="case">Upper and lower case</span></div></div>
      <label class="ck"><input type="checkbox" id="tc" name="agreed_terms" value="yes" required><span>I agree to Decora's <a href="terms.html">Terms of use</a> and <a href="privacy.html">Privacy policy</a>.</span></label>
@@ -241,6 +241,7 @@ body{background:#F4F4F2;margin:0}
       <label class="rc"><input type="radio" name="role" value="business"><span><i style="background-image:url(after.jpg)"></i><span><b>Business or property owner</b><small>Office, shop, café or rental units</small></span></span></label>
      </div>
      <div class="grp">I'm a design professional</div>
+     <p class="sub" id="glN" hidden style="margin:-4px 0 12px">Studios and kitchen makers can join in the UAE and India for now. Designers, architects and 3D visualisers can join from any country.</p>
      <div class="roles" data-req="role">
       <label class="rc"><input type="radio" name="role" value="studio"><span><i style="background-image:url(pro-studio.webp)"></i><span><b>Interior design studio</b><small>Design and fit-out company</small></span></span></label>
       <label class="rc"><input type="radio" name="role" value="joinery"><span><i style="background-image:url(pro-joinery.webp)"></i><span><b>Kitchen and joinery maker</b><small>Kitchens, wardrobes, furniture</small></span></span></label>
@@ -259,10 +260,10 @@ body{background:#F4F4F2;margin:0}
       <label><input type="checkbox" name="plans" value="Kitchen"><span>Kitchen</span></label><label><input type="checkbox" name="plans" value="Wardrobes"><span>Wardrobes</span></label><label><input type="checkbox" name="plans" value="Full home"><span>Full home</span></label><label><input type="checkbox" name="plans" value="One room"><span>One room</span></label><label><input type="checkbox" name="plans" value="Office or commercial"><span>Office or commercial</span></label><label><input type="checkbox" name="plans" value="Just ideas"><span>Just looking for ideas</span></label>
      </div>
      <div class="two" style="margin-top:16px">
-      <div class="fl"><label for="ce">Emirate</label><select id="ce" name="emirate"><option>Dubai</option><option>Abu Dhabi</option><option>Sharjah</option><option>Ajman</option><option>Ras Al Khaimah</option><option>Fujairah</option><option>Umm Al Quwain</option><option>Outside the UAE</option></select></div>
+      <div class="fl"><label for="ce" id="ceL">Emirate</label><select id="ce" name="emirate"><option>Dubai</option></select></div>
       <div class="fl"><label for="cp">Property</label><select id="cp" name="property"><option>Apartment</option><option>Villa or townhouse</option><option>Office</option><option>Shop or restaurant</option><option>Other</option></select></div>
       <div class="fl"><label for="cw">When</label><select id="cw" name="timing"><option>Within 1 month</option><option>In 1 – 3 months</option><option>In 3 – 6 months</option><option>Just exploring</option></select></div>
-      <div class="fl"><label for="cb">Budget</label><select id="cb" name="budget"><option>Not sure yet</option><option>Under AED 25,000</option><option>AED 25,000 – 75,000</option><option>AED 75,000 – 200,000</option><option>Over AED 200,000</option></select></div>
+      <div class="fl"><label for="cb">Budget</label><select id="cb" name="budget"><option>Not sure yet</option></select></div>
      </div>
      <span class="lb">Styles you love <span style="font-weight:500;color:var(--mute)">(optional)</span></span>
      <div class="sty">
@@ -279,7 +280,7 @@ body{background:#F4F4F2;margin:0}
      <p class="sub">The basics of your storefront. Verification and photos come next.</p>
      <div class="fl"><label for="bn" id="bnl">Business name</label><input id="bn" name="business_name" required placeholder="e.g. Atelier Noor Interiors"></div>
      <div class="two">
-      <div class="fl"><label for="be">Based in</label><select id="be" name="based_in"><option>Dubai</option><option>Abu Dhabi</option><option>Sharjah</option><option>Ajman</option><option>Ras Al Khaimah</option><option>Fujairah</option><option>Umm Al Quwain</option><option>Outside the UAE</option></select></div>
+      <div class="fl"><label for="be">Based in</label><select id="be" name="based_in"><option>Dubai</option></select></div>
       <div class="fl"><label for="by">Experience</label><select id="by" name="experience"><option>Less than 2 years</option><option>2 – 5 years</option><option selected>5 – 10 years</option><option>More than 10 years</option></select></div>
       <div class="fl" id="tsW"><label for="bt">Team size</label><select id="bt" name="team_size"><option>Just me</option><option>2 – 5 people</option><option selected>6 – 20 people</option><option>21 – 50 people</option><option>More than 50</option></select></div>
       <div class="fl"><label for="bw">Website or Instagram</label><input id="bw" name="website" placeholder="Optional"></div>
@@ -321,15 +322,23 @@ body{background:#F4F4F2;margin:0}
   </div></div>
  </section>
 </div>
-<script src="decora-auth.js"></script>
+<script src="decora-auth.js"></script><script src="place.js"></script>
 <script>
 (()=>{const $=id=>document.getElementById(id),f=$('jf');
-const VIS={def:['hero-1.jpg',"The UAE's marketplace for interiors",'One account for everything Decora: find verified studios and designers, get free quotes, and design your kitchen with Amwi.',['Verified studios, designers and kitchen makers','Up to 5 free quotes from one brief','Design your kitchen online with Amwi','Free for homeowners'],[['Free','For homeowners'],['7','Emirates'],['48 hrs','To first quotes']]],
- client:['req-villa.jpg','Design your home with people you can trust','Every studio and designer on Decora is checked: licence, owner and real projects.',['Get up to 5 quotes in 48 hours','Compare portfolios, prices and reviews','Save favourites and come back any time','Free for homeowners, no obligation'],[['Free','For homeowners'],['Up to 5','Quotes per brief'],['7','Emirates']]],
- pro:['pro-studio.webp','Win more projects across the UAE','Join the marketplace homeowners use to find verified studios, joinery makers and designers.',['Your own storefront with projects and reviews','Verified badge that builds trust','Client enquiries from Decora on WhatsApp','Designers can list for free','Founding members: first month free'],[['1 month','Free for founders'],['Up to 10','Enquiries a month'],['50','Founding places']]]};
+const VIS={def:['hero-1.jpg',"One place for interiors",'One account for everything Decora: find verified studios and designers, get free quotes, and design your kitchen with Amwi.',['Verified studios, designers and kitchen makers','Up to 5 free quotes from one brief','Design your kitchen online with Amwi','Free for homeowners'],[['Free','For homeowners'],['2','Countries: UAE and India'],['48 hrs','To first quotes']]],
+ client:['req-villa.jpg','Design your home with people you can trust','Every studio and designer on Decora is checked: licence, owner and real projects.',['Get up to 5 quotes in 48 hours','Compare portfolios, prices and reviews','Save favourites and come back any time','Free for homeowners, no obligation'],[['Free','For homeowners'],['Up to 5','Quotes per brief'],['48 hrs','To first quotes']]],
+ pro:['pro-studio.webp','Win more projects','Join the marketplace homeowners use to find verified studios, joinery makers and designers.',['Your own storefront with projects and reviews','Verified badge that builds trust','Client enquiries from Decora on WhatsApp','Designers can list for free','Founding members: first month free'],[['1 month','Free for founders'],['Up to 10','Enquiries a month'],['50','Founding places']]]};
 function vis(k){const v=VIS[k];$('vbg').style.backgroundImage=`url(${v[0]})`;$('vh').textContent=v[1];$('vl').textContent=v[2];$('vul').innerHTML=v[3].map(x=>`<li><i>✓</i>${x}</li>`).join('');$('vn').innerHTML=v[4].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}
 const PRO=['studio','joinery','designer','architect','visualiser'],SV={studio:['Full interior design','Kitchens','Wardrobes','Fit-out','Villa renovation','Commercial interiors','3D design'],joinery:['Kitchens','Wardrobes','Vanities','Doors','TV units','Custom furniture','Installation'],designer:['Space planning','Concept design','Mood boards','3D renders','Joinery drawings','Styling'],architect:['Villa design','Extensions','Authority drawings','Commercial buildings','Interior architecture','Site supervision'],visualiser:['Interior renders','Exterior renders','Animations','VR walkthroughs','Floor plan renders']};
 const REG={studio:'studio',joinery:'joinery',designer:'designer',architect:'architect',visualiser:'designer'};
+/* the form follows the country: UAE, India, or global in US dollars */
+const PL=DecoraPlace,CT={AE:{l:'Emirate',s:PL.EMI,b:['Under AED 25,000','AED 25,000 – 75,000','AED 75,000 – 200,000','Over AED 200,000'],p:'50 123 4567',d:'PDF or photo, valid UAE licence',t:'Trade licence'},IN:{l:'State',s:PL.STATES,b:['Under ₹5 lakh','₹5 – 15 lakh','₹15 – 40 lakh','Over ₹40 lakh'],p:'98765 43210',d:'PDF or photo. Any one of these is fine',t:'GST, Udyam or Shop Act certificate'},GL:{l:'Country',b:['Under $5,000','$5,000 – 20,000','$20,000 – 50,000','Over $50,000'],p:'Your number'}};
+let ownC=false,dT=false;const reg=()=>PL.regOf($('co').value);
+$('dl').innerHTML=[...new Set(PL.CO.map(x=>+x[2]))].sort((a,b)=>a-b).map(x=>`<option>+${x}</option>`).join('');$('dl').onchange=()=>dT=true;
+function setC(n){$('co').value=n;const r=reg(),x=CT[r];if(!dT)$('dl').value=PL.dialOf(n);$('ph').placeholder=x.p;$('ceL').textContent=x.l;
+ ['ce','be'].forEach(k=>$(k).innerHTML=(x.s||[n]).map(o=>`<option>${o}</option>`).join(''));$('cb').innerHTML=['Not sure yet'].concat(x.b).map(o=>`<option>${o}</option>`).join('');
+ ['studio','joinery'].forEach(k=>{const e=f.querySelector(`input[name=role][value=${k}]`);e.closest('.rc').hidden=r==='GL';e.closest('.rc').style.display=r==='GL'?'none':'';if(r==='GL')e.checked=false});$('glN').hidden=r!=='GL'}
+PL.countries($('co'));$('co').onchange=()=>{ownC=true;setC($('co').value)};PL.onCountry(n=>{if(!ownC)setC(n)});
 const qp=new URLSearchParams(location.search);let order=['1','2'],i=0;
 const role=()=>(f.querySelector('input[name=role]:checked')||{}).value,isPro=()=>PRO.includes(role());
 function path(){return ['1','2',isPro()?'3p':'3c',isPro()?'4p':'4c']}
@@ -371,9 +380,9 @@ $('nx').onclick=async()=>{if(!valid())return;
 $('bk').onclick=()=>{if(i>0){i--;show()}};
 function done(){const u=DecoraAuth.user()||{},first=(u.name||'').split(' ')[0];
  if(isPro()){$('pem').textContent=(u.business||'')+' · '+(u.email||'');
-  const r=role();if(r==='designer'||r==='visualiser'){$('docT').textContent='Proof of qualification or trade licence';$('docS').textContent='Degree, freelance permit or licence'}
+  const r=role(),g=reg(),solo=r==='designer'||r==='visualiser'||g==='GL';if(solo){$('docT').textContent='At least 3 photos of your work';$('docS').textContent='Finished projects or 3D renders'}else{$('docT').textContent=CT[g].t;$('docS').textContent=CT[g].d}
   try{sessionStorage.setItem('decoraJoin',JSON.stringify({full_name:u.name,email:u.email,phone:u.phone,company_name:u.business,display_name:u.business,country:u.country}))}catch(e){}
-  $('toReg').href='register-studio.html?as='+REG[r]+'&from=join';$('pwh').textContent='Thanks '+first+'. Next, verify your business'}
+  $('toReg').href=solo?'designer-form.html?from=join'+(r==='visualiser'?'&title=3D+visualiser':r==='architect'?'&title=Architect':''):'register-studio.html?as='+REG[r]+'&from=join';$('pwh').textContent='Thanks '+first+'. Next, verify your business'}
  else{$('wh').textContent='Welcome to Decora, '+first;$('wem').textContent=u.email||'';const pl=u.plans||'',em=u.emirate||'Dubai',G=[];
   if(/Kitchen/.test(pl))G.push(['design-my-kitchen.html','k1-1.jpg','Design your kitchen with Amwi','Layout, finishes and an estimate']);
   G.push(['request-quote.html?need='+encodeURIComponent(/Kitchen/.test(pl)?'Kitchen':/Wardrobe/.test(pl)?'Wardrobes':'Full interior'),'req-apartment.jpg','Get up to 5 quotes','One brief, verified pros, 48 hours']);
@@ -385,5 +394,6 @@ const u=DecoraAuth.user();if(qp.get('welcome')&&u)DecoraAuth.refresh();if(qp.get
 show();
 })();
 </script>
+<script src="currency.js" defer></script>
 </body>
 </html>

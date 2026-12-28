@@ -526,6 +526,20 @@ nav.main{gap:16px}nav.main a,.hd-r .btn{white-space:nowrap}@media(max-width:1280
 @media(max-width:1180px){.xtree{display:none}}
 @media(max-width:980px){.wy{grid-template-columns:1fr}.fd{grid-template-columns:1fr;padding:26px}.fd .ph{width:100%;height:300px}}
 @media(max-width:640px){.trk .st{width:84vw}.trk .dc{width:72vw}.gs,.gs:nth-child(3n+2){width:78vw;height:360px}.arw{display:none}.trk{gap:14px}.wc{padding:24px}.wc .hd2 b{font-size:20px}}
+.sx .hf[hidden]{display:none}.dd{display:none}
+@media(max-width:980px){.sx.three .fx .hf.w2{grid-column:1/-1}}
+@media(min-width:981px){.sx .fx .hf{padding:0;cursor:default}.sx .fx .hf>select{display:none}.sx .fx .hf:hover{background:none}
+.dd{display:block;width:100%;height:100%;min-height:66px;text-align:left;font:inherit;border:0;border-radius:12px;padding:11px 30px 11px 14px;cursor:pointer;color:var(--ink);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235C1A2E' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") right 11px center/14px no-repeat}
+.hx .sx{width:770px;max-width:calc(100vw - 80px)}.sx .fx .hf.w2{flex:1.08}
+.dd small{display:block;font-size:14.5px;font-weight:600;line-height:1.35}.dd b{display:block;font-size:14px;font-weight:400;color:#75696d;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dd.set b{color:var(--m);font-weight:600}
+.dd:hover{background-color:#F5F5F6}.dd[aria-expanded=true]{background-color:#F5F5F6;box-shadow:inset 0 0 0 2px var(--m)}.dd:focus-visible{outline:2px solid var(--m);outline-offset:2px}
+.sx .fx .hf+.hf{border-left:0;position:relative}.sx .fx .hf+.hf::before{content:"";position:absolute;left:0;top:16px;bottom:16px;width:1px;background:#E4E4E6}.sx .fx .hf:has([aria-expanded=true])::before{display:none}}
+.ddp{position:absolute;z-index:120;width:290px;background:#fff;color:var(--ink);border-radius:18px;padding:8px;box-shadow:0 0 0 1px rgba(20,10,14,.06),0 24px 60px rgba(20,10,14,.28);font-size:15px}
+.ddp.long{width:500px}.ddp input{width:100%;font:inherit;font-size:15px;border:1.5px solid #DADADD;border-radius:12px;padding:11px 14px;margin-bottom:6px;outline:none}.ddp input:focus{border-color:var(--m)}
+.ddl{max-height:372px;overflow:auto;display:grid;gap:2px}.ddp.long .ddl{grid-template-columns:1fr 1fr;max-height:330px}
+.ddl button{font:inherit;text-align:left;border:0;background:none;border-radius:11px;min-height:42px;padding:9px 40px 9px 14px;cursor:pointer;color:inherit;line-height:1.35}.ddl button[hidden]{display:none}.ddl button:hover,.ddl button:focus-visible{background:#F2F2F4;outline:none}
+.ddl button[aria-selected=true]{font-weight:600;color:var(--m);background:#F5F5F6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235C1A2E' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") right 13px center/17px no-repeat}
+.ddl .oth{grid-column:1/-1;border-top:1px solid #ECECEE;border-radius:0 0 11px 11px;font-weight:600;color:var(--m)}.ddl .none{grid-column:1/-1;padding:14px;color:#75696d}
 </style>
 
 <main class="hp">
@@ -537,7 +551,7 @@ nav.main{gap:16px}nav.main a,.hd-r .btn{white-space:nowrap}@media(max-width:1280
   <p class="s">Verified studios, kitchen makers and designers <span id="hwhere">across the UAE</span>, with real projects, upfront prices and reviews from confirmed hires. One brief gets you up to 5 quotes in 48 hours.</p>
   <div class="tb" role="tablist"><button type="button" class="on" data-t="studios">Studios</button><button type="button" data-t="designers">Designers</button><button type="button" data-t="quote">Get quotes</button></div>
   <form class="sx" id="sx" autocomplete="off">
-   <div class="fx">
+   <div class="fx" id="fx">
     <label class="hf w2"><span>Looking for</span><select id="fq" aria-label="Looking for"></select></label>
     <label class="hf" id="hloc"><span id="ll">Location</span><select id="e" aria-label="Location"></select></label>
     <label class="hf"><span id="lb">Budget</span><select id="fb" aria-label="Budget"></select></label>
@@ -726,7 +740,6 @@ const OPT={
  studios:{q:[['','Looking for'],['Kitchens','Kitchen'],['Wardrobes','Wardrobes and closets'],['Full home','Full apartment or villa'],['Joinery','Joinery and doors'],['Design only','Design only'],['Architecture','Architecture']],
   lb:'Budget',lw:'Start',w:PL.START,ck:[['v','Verified only'],['ws','Own workshop'],['r45','Rated 4.5+']]},
  designers:{q:PL.NEEDS,lb:'Design fee',b:[['','Design fee'],['0-1000','Under AED 1,000'],['1000-3000','AED 1,000 – 3,000'],['3000-6000','AED 3,000 – 6,000'],['6000-1e9','Over AED 6,000']],
-  l:[['','Language'],['English','English'],['Hindi','Hindi'],['Arabic','Arabic'],['Kannada','Kannada'],['Urdu','Urdu'],['Malayalam','Malayalam']],
   lw:'Can start',w:[['','Can start'],['now','Immediately'],['2w','Within 2 weeks'],['1m','Within 1 month']],
   ck:[['top','Top rated'],['real','New real profiles']]},
  quote:{q:[['','What do you need'],['Kitchen','Kitchen'],['Wardrobes','Wardrobes'],['Full interior','Full interior'],['Design and 3D only','Design and 3D only'],['Joinery','Joinery'],['Architecture','Architecture']],
@@ -734,8 +747,8 @@ const OPT={
   lw:'Start',w:PL.START,ck:[]}};
 const fill=(id,a)=>{$(id).innerHTML=a.map(o=>`<option value="${o[0]}">${o[1]}</option>`).join('')};
 function budget(){const m=$('e').dataset.mode,had=$('fb').dataset.m;if(tab!=='studios'||had===m)return;$('fb').dataset.m=m;$('fb').toggleAttribute('data-nocur',m==='IN');fill('fb',PL.budgets(m))}
-function setTab(t,keep){tab=t;const o=OPT[t];if(!keep)fill('fq',o.q);$('ll').textContent=t==='designers'?'Language':'Location';$('e').setAttribute('aria-label',$('ll').textContent);
- if(t==='designers'){delete $('e').dataset.mode;fill('e',o.l)}else PL.fill($('e'),PL.region(),'Location');
+function setTab(t,keep){tab=t;const o=OPT[t];if(!keep)fill('fq',o.q);$('hloc').hidden=t==='designers';$('sx').classList.toggle('three',t==='designers');
+ if(t==='designers'){delete $('e').dataset.mode;fill('e',[['','']])}else PL.fill($('e'),PL.region(),'Location');
  $('fb').removeAttribute('data-nocur');$('fb').dataset.m='';if(t==='studios')budget();else fill('fb',o.b);if(!keep)fill('fw',o.w);$('lb').textContent=o.lb;$('lw').textContent=o.lw;
  $('ck').innerHTML=o.ck.map(c=>`<label><input type="checkbox" value="${c[0]}"${c[2]?' checked':''}>${c[1]}</label>`).join('');
  $('sb').querySelector('span').textContent=t==='quote'?'Get quotes':'Search';$('fp').closest('.hf').style.display=t==='quote'?'':'none';sync()}
@@ -746,9 +759,9 @@ function sync(){['fq','e','fb','fw','fp'].forEach(id=>{const el=$(id);el.classLi
   n=c+(c===1?' studio matches':' studios match');
   if(s)msg=`<b>${s.t}.</b> ${s.p}<span><button type="button" data-go="designers">See designers</button><a href="${s.wa}" target="_blank" rel="noopener">Tell me when you open</a></span>`;
   else if(v&&!L.length)msg=`<b>No studio in ${v} yet.</b> We are adding studios one by one.<span><button type="button" data-go="clear">${mode==='IN'?'Show all of India':'Show all of the UAE'}</button><button type="button" data-go="quote">Ask Decora to find one</button></span>`;if(msg)n=''}
- else if(tab==='designers'){const o=$('fb').value.split('-').map(Number),av={now:['now'],'2w':['now','2w'],'1m':['now','2w','1m']}[$('fw').value];const c=P.filter(p=>PL.doesNeed(p,$('fq').value)&&(!v||(p.langs||[]).includes(v))&&(!$('fb').value||(p.startFrom||p.from||0)<o[1])&&(!av||av.includes(p.avail))).length;n=c+(c===1?' designer matches':' designers match')}
+ else if(tab==='designers'){const o=$('fb').value.split('-').map(Number),av={now:['now'],'2w':['now','2w'],'1m':['now','2w','1m']}[$('fw').value];const c=P.filter(p=>PL.doesNeed(p,$('fq').value)&&(!$('fb').value||(p.startFrom||p.from||0)<o[1])&&(!av||av.includes(p.avail))).length;n=c+(c===1?' designer matches':' designers match')}
  else {n='Free · up to 5 quotes in 48 hours';const s=PL.note(v);if(s){msg=`<b>${s.t}.</b> ${s.p}<span><button type="button" data-go="designers">See designers</button><a href="${s.wa}" target="_blank" rel="noopener">Tell me when you open</a></span>`}}
- $('pmsg').hidden=!msg;$('pmsg').innerHTML=msg;$('fc').textContent=tab==='quote'?n:sel?n:''}
+ $('fx').querySelectorAll('.dd').forEach(ddText);$('pmsg').hidden=!msg;$('pmsg').innerHTML=msg;$('fc').textContent=tab==='quote'?n:sel?n:''}
 $('pmsg').onclick=e=>{const g=e.target.dataset.go;if(!g)return;if(g==='clear'){$('e').selectedIndex=0;sync();return}document.querySelector(`.tb button[data-t="${g}"]`).click()};
 $('e').addEventListener('change',()=>{if(tab!=='designers'&&PL.hop($('e'),'Location')){}budget()});
 PL.onRegion(()=>{if(tab!=='designers')setTab(tab,true);hero()});
@@ -756,11 +769,28 @@ function hero(){const r=PL.region(),h=$('hwhere');document.querySelectorAll('.hm
 ['fq','e','fb','fw','fp'].forEach(id=>$(id).addEventListener('change',sync));$('q').addEventListener('input',sync);$('ck').addEventListener('change',sync);
 $('mfb').onclick=()=>{const m=$('more');m.hidden=!m.hidden;$('mfb').setAttribute('aria-expanded',String(!m.hidden))};
 document.querySelectorAll('.tb button').forEach(x=>x.onclick=()=>{document.querySelectorAll('.tb button').forEach(y=>y.classList.toggle('on',y===x));setTab(x.dataset.t)});
+/* desktop dropdowns: same choices as the phone selects, in a panel that is easier to read. Phones keep their own picker. */
+let pop=null;
+function ddText(b){const s=$(b.dataset.for),o=s.selectedOptions[0],any=!s.value||s.value==='any',l=s.id==='fq'?(tab==='studios'?'Looking for':'What do you need'):s.id==='fb'?(tab==='designers'?'Design fee':'Budget'):s.id==='fw'?'Start date':'Location';b.firstChild.textContent=l;b.lastChild.textContent=any?({fq:'Choose',e:'Choose',fb:'Any',fw:'Any time'})[s.id]:s.id==='fb'?o.text.replace(/(\d),000\b/g,'$1k'):o.text;b.classList.toggle('set',!any)}
+function ddClose(back){if(!pop)return;const b=pop.b;pop.el.remove();pop=null;b.setAttribute('aria-expanded','false');if(back)b.focus()}
+function ddOpen(b){const again=pop&&pop.b===b;ddClose();if(again)return;const s=$(b.dataset.for),O=[...s.options],long=O.length>12,el=document.createElement('div');el.className='ddp'+(long?' long':'');el.setAttribute('data-nocur','');
+ const any={fq:'Anything',fb:'Any budget',fw:'Any time'}[s.id];
+ el.innerHTML=(long?'<input type="text" placeholder="Search" aria-label="Search places">':'')+'<div class="ddl" role="listbox" aria-label="'+esc(b.firstChild.textContent)+'">'+O.map((o,i)=>`<button type="button" role="option" data-i="${i}" aria-selected="${i===s.selectedIndex}"${o.value[0]==='>'&&o.value==='>GL'?' class="oth"':''}><span>${esc(i===0?(any&&tab==='designers'&&s.id==='fb'?'Any fee':any)||(o.text==='Location'?(PL.region()==='IN'?'All of India':PL.region()==='AE'?'All of the UAE':'Any country'):o.text):o.text)}</span></button>`).join('')+'<p class="none" hidden>No match</p></div>';
+ document.body.appendChild(el);pop={el,b};b.setAttribute('aria-expanded','true');
+ const r=b.getBoundingClientRect(),w=el.offsetWidth,h=el.offsetHeight,lack=Math.min(r.bottom+h+36-innerHeight,r.top-130);if(lack>0)scrollBy({top:lack,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});el.style.left=Math.max(12,Math.min(r.left-6,innerWidth-w-24))+scrollX+'px';el.style.top=r.bottom+18+scrollY+'px';
+ const it=()=>[...el.querySelectorAll('[role=option]')].filter(x=>!x.hidden),q=el.querySelector('input');
+ el.onclick=e=>{const x=e.target.closest('[role=option]');if(!x)return;const m=s.dataset.mode;s.selectedIndex=+x.dataset.i;s.dispatchEvent(new Event('change',{bubbles:true}));ddClose(true);if(s.id==='e'&&s.dataset.mode!==m)ddOpen(b)};
+ if(q)q.oninput=()=>{const v=q.value.trim().toLowerCase();let n=0;el.querySelectorAll('[role=option]').forEach(x=>{x.hidden=v&&!x.textContent.toLowerCase().includes(v);if(!x.hidden)n++});el.querySelector('.none').hidden=!!n};
+ el.onkeydown=e=>{const L=it(),k=L.indexOf(document.activeElement);if(e.key==='Escape'){e.preventDefault();ddClose(true)}else if(e.key==='ArrowDown'){e.preventDefault();(L[k+1]||L[0]).focus()}else if(e.key==='ArrowUp'){e.preventDefault();(L[k-1]||L[L.length-1]).focus()}else if(e.key==='Enter'&&e.target===q){e.preventDefault();if(L[0])L[0].click()}else if(e.key==='Tab')ddClose(true)};
+ (q||el.querySelector('[aria-selected=true]')).focus({preventScroll:true})}
+['fq','e','fb','fw'].forEach(id=>{const b=document.createElement('button');b.type='button';b.className='dd';b.dataset.for=id;b.setAttribute('aria-haspopup','listbox');b.setAttribute('aria-expanded','false');b.setAttribute('data-nocur','');b.innerHTML='<small></small><b></b>';b.onclick=e=>{e.preventDefault();ddOpen(b)};b.onkeydown=e=>{if(e.key==='ArrowDown'&&!pop){e.preventDefault();ddOpen(b)}};$(id).after(b)});
+document.addEventListener('pointerdown',e=>{if(pop&&!pop.el.contains(e.target)&&!e.target.closest('.dd'))ddClose()});addEventListener('resize',()=>ddClose());
+document.addEventListener('decora:cur',()=>setTimeout(sync));
 setTab('studios');
 $('sx').onsubmit=e=>{e.preventDefault();const U=new URLSearchParams(),v=id=>$(id).value,ck=[...$('ck').querySelectorAll('input:checked')].map(i=>i.value);
  if(tab==='quote'){[['need','fq'],['location','e'],['budget','fb'],['start','fw'],['space','fp']].forEach(([k,id])=>{if(v(id))U.set(k,v(id))});location.href='request-quote.html'+(U.toString()?'?'+U:'');return}
  if(v('q').trim())U.set('q',v('q').trim());
- if(tab==='designers'){if(v('fq'))U.set('need',v('fq'));if(v('e'))U.set('lang',v('e'));if(v('fb'))U.set('fee',v('fb'));if(v('fw'))U.set('av',v('fw'));ck.forEach(c=>U.set(c,'1'));location.href='freelancers.html?'+U;return}
+ if(tab==='designers'){if(v('fq'))U.set('need',v('fq'));if(v('fb'))U.set('fee',v('fb'));if(v('fw'))U.set('av',v('fw'));ck.forEach(c=>U.set(c,'1'));location.href='freelancers.html?'+U;return}
  if(v('e'))U.set('em',v('e'));if(v('fq'))U.set('svc',v('fq'));if(v('fb')&&v('fb')!=='any')U.set('pr',v('fb'));if(v('fw'))U.set('start',v('fw'));if(ck.includes('v'))U.set('v','1');['ws','ar','r45'].forEach(c=>{if(ck.includes(c))U.set(c,'1')});
  location.href='studios.html?'+U};
 // rail

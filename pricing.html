@@ -180,6 +180,7 @@ nav.main{gap:16px}nav.main a,.hd-r .btn{white-space:nowrap}@media(max-width:1280
 .who button:hover{background:rgba(255,255,255,.1)}.who button[aria-pressed=true]{background:#fff;color:var(--m)}
 .inc{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 28px;margin-top:30px;font-size:14px;color:#F3E6E9}
 .inc span{display:inline-flex;align-items:center;gap:8px}.inc .i{width:19px;height:19px;opacity:.9}
+.glp{margin-top:26px;font-size:15px;color:#F3E6E9}.glp button{font:inherit;font-weight:600;color:#fff;background:none;border:0;text-decoration:underline;text-underline-offset:4px;cursor:pointer;padding:6px 0}.who[hidden]{display:none}
 /* cards */
 .cards{position:relative;z-index:2;margin-top:-196px}
 .g2,.g3{display:grid;gap:20px;align-items:stretch}.g2{grid-template-columns:1fr 1fr;max-width:1000px;margin:0 auto}.g3{grid-template-columns:repeat(3,1fr)}
@@ -269,6 +270,7 @@ nav.main{gap:16px}nav.main a,.hd-r .btn{white-space:nowrap}@media(max-width:1280
   <h1><span data-for="designer">Get clients,<br>not just a page</span><span data-for="studio joinery" hidden>Win your next project<br>on Decora</span></h1>
   <p class="s"><span data-for="designer">Decora promotes your work and brings you client enquiries. Your first month is free.</span><span data-for="studio joinery" hidden>A verified storefront, ready briefs and promotion. Your first month is free.</span></p>
   <div class="who" role="group" aria-label="What do you do?" id="who"><button type="button" data-w="designer" aria-pressed="true">Designer</button><button type="button" data-w="studio" aria-pressed="false">Studio</button><button type="button" data-w="joinery" aria-pressed="false">Kitchen and joinery</button></div>
+  <p class="glp" id="glp" hidden>Designers can join from any country. <button type="button" id="glb">Studio or kitchen maker in the UAE or India?</button></p>
   <div class="inc"><span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Verified badge after our checks</span><span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h4"/></svg>Client enquiries with a budget</span><span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M4 4l16 16"/></svg>No card needed to join</span><span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.5"/></svg>Cancel anytime</span></div>
  </div></section>
 
@@ -367,15 +369,15 @@ nav.main{gap:16px}nav.main a,.hd-r .btn{white-space:nowrap}@media(max-width:1280
  </div></section>
 
  <section class="sx" id="ads"><div class="wrap">
-  <div class="sx-h"><h2>Add advertising to any paid plan</h2><p>Put your work in front of homeowners who are planning right now, in the emirates you choose.</p></div>
+  <div class="sx-h"><h2>Add advertising to any paid plan</h2><p>Put your work in front of homeowners who are planning right now, in the places you choose.</p></div>
   <div class="ads"><div class="adt">
-     <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></svg><b>Homepage spotlight</b><small>One of 5 cards on Decora's first page in your emirate</small></div>
+     <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></svg><b>Homepage spotlight</b><small>One of 5 cards on Decora's first page in your area</small></div>
      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg><b>Top of search</b><small>Sponsored position when homeowners search your service and area</small></div>
      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v11H8l-4 4z"/></svg><b>Recommended by Amwi</b><small>Amwi suggests your studio when a brief matches your style and budget</small></div>
      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.5"/></svg><b>Instagram feature</b><small>Your project in a Decora reel and story</small></div>
     </div><div class="picker">
      <h4>Check availability</h4>
-     <label for="adEm">Emirate</label><select id="adEm"><option>Dubai</option><option>Abu Dhabi</option><option>Sharjah</option><option>Ajman</option><option>Ras Al Khaimah</option><option>Fujairah</option><option>Umm Al Quwain</option></select>
+     <label for="adEm" id="adL">Emirate</label><select id="adEm"><option>Dubai</option><option>Abu Dhabi</option><option>Sharjah</option><option>Ajman</option><option>Ras Al Khaimah</option><option>Fujairah</option><option>Umm Al Quwain</option></select>
      <label for="adPl">Placement</label><select id="adPl"><option>Homepage spotlight</option><option>Top of search</option><option>Recommended by Amwi</option><option>Instagram feature</option></select>
      <div class="slots5" id="adSl"><span></span><span></span><span></span><span></span><span></span></div>
      <div class="av" id="adAv"><b>5 of 5</b> spots open</div>
@@ -394,8 +396,8 @@ nav.main{gap:16px}nav.main a,.hd-r .btn{white-space:nowrap}@media(max-width:1280
    <details><summary>What if a client does not pay, or a designer does not deliver?</summary><p>Work happens in paid stages, so neither side risks the full amount. If a stage is not paid, the professional stops until it is. If the work does not match the agreed scope, tell Decora: we check the written scope, speak to both sides and help agree a fix. Decora does not hold the money, so we cannot promise a refund.</p></details>
    <details><summary>How do clients reach me?</summary><p>Every enquiry comes to Decora first, on every plan. We check what the client needs, then share the brief with you and pass your reply to the client. Your phone number, email and social pages are not shown on your Decora page.</p></details>
    <details><summary>What is an Amwi brief?</summary><p>Homeowners design their kitchen with Amwi, Decora's AI designer, before they contact anyone. The brief you receive includes the layout, wall sizes, appliances, finishes and an estimated budget.</p></details>
-   <details><summary>How does verification work?</summary><p>We check your trade licence or freelance permit, review real projects and have a short call with the owner. Once approved, your Verified badge appears on your storefront and in search results.</p></details>
-   <details><summary>How do advertising packages work?</summary><p>Ads are added on top of any plan and run in the emirates you choose. Spots are limited per emirate, so they open to founding professionals first. Message us for current availability and prices.</p></details>
+   <details><summary>How does verification work?</summary><p>We check your trade licence or freelance permit in the UAE, or your GST, Udyam or Shop Act registration in India, review real projects and have a short call with the owner. Once approved, your Verified badge appears on your storefront and in search results.</p></details>
+   <details><summary>How do advertising packages work?</summary><p>Ads are added on top of any plan and run in the emirates or states you choose. Spots are limited in each one, so they open to founding professionals first. Message us for current availability and prices.</p></details>
    <details><summary>Can I change or cancel my plan?</summary><p>Yes. Move up or down a plan, or cancel, at any time. Changes apply from your next billing month.</p></details>
   </div>
  </div></section>
@@ -431,16 +433,18 @@ nav.main{gap:16px}nav.main a,.hd-r .btn{white-space:nowrap}@media(max-width:1280
 </div><img class="fmark" src="decora-mark-white.svg" alt="" aria-hidden="true">
 <script>(function(){if(matchMedia('(max-width:900px)').matches)document.querySelectorAll('.ft2 details.fgp').forEach(function(d){d.removeAttribute('open')});})();(function(){var f=document.getElementById('fnl');if(!f||f.dataset.on)return;f.dataset.on=1;f.addEventListener('submit',function(e){e.preventDefault();var b=f.querySelector('button');b.disabled=true;b.textContent='Sending…';fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()}).then(function(r){if(!r.ok)throw 0;f.querySelector('.fin').hidden=true;f.querySelector('.ftg').hidden=true;f.querySelector('.fok').hidden=false}).catch(function(){b.disabled=false;b.textContent='Try again'})})})();</script>
 </footer>
+<script src="place.js"></script>
 <script>
 const b=document.getElementById('burger'),m=document.getElementById('mnav');if(b)b.onclick=()=>m.classList.toggle('open');
 (()=>{const c=()=>{const k=window.decoraCur?decoraCur.get():'AED',n={INR:1,USD:2}[k]||0;document.querySelectorAll('[data-v]').forEach(e=>e.textContent=e.dataset.v.split('|')[n])};c();document.addEventListener('decora:cur',c)})();
 (()=>{const B=[...document.querySelectorAll('#who button')];function pick(w){B.forEach(x=>x.setAttribute('aria-pressed',x.dataset.w===w));document.querySelectorAll('[data-for]').forEach(e=>e.hidden=!e.dataset.for.split(' ').includes(w));document.querySelectorAll('.cta[href*="register-studio"],.cls a[href*="register-studio"]').forEach(a=>{const u=new URL(a.href);u.searchParams.set('as',w==='joinery'?'joinery':'studio');a.href=u.pathname.split('/').pop()+u.search});try{history.replaceState(null,'',location.pathname+'?for='+w+location.hash)}catch(e){}}
-B.forEach(x=>x.onclick=()=>pick(x.dataset.w));const w0=new URLSearchParams(location.search).get('for');pick(B.some(x=>x.dataset.w===w0)?w0:'designer')})();
+B.forEach(x=>x.onclick=()=>pick(x.dataset.w));const w0=new URLSearchParams(location.search).get('for');/* studios can join only in the UAE and India */let all=false;const R=()=>{const gl=DecoraPlace.region()==='GL'&&!all;document.getElementById('who').hidden=gl;document.getElementById('glp').hidden=!gl;if(gl)pick('designer')};document.getElementById('glb').onclick=()=>{all=true;R();pick('studio')};setTimeout(R);DecoraPlace.onRegion(R);pick(B.some(x=>x.dataset.w===w0)?w0:'designer')})();
 (()=>{const $=id=>document.getElementById(id);const TAKEN=(window.DECORA_FOUNDING||{taken:5}).taken,SPOTS={'Dubai|Homepage spotlight':1};
  $('fLeft').textContent=50-TAKEN;$('fBar').style.width=Math.max(2,TAKEN*2)+'%';
  function ad(){const k=$('adEm').value+'|'+$('adPl').value,t=SPOTS[k]||0;[...$('adSl').children].forEach((s,i)=>s.classList.toggle('t',i<t));$('adAv').innerHTML=`<b>${5-t} of 5</b> spots open in ${$('adEm').value}`;
   $('adGo').href='https://wa.me/971502933886?text='+encodeURIComponent(`Hi Decora, I'd like pricing for the ${$('adPl').value} ad in ${$('adEm').value}.`)}
- $('adEm').onchange=ad;$('adPl').onchange=ad;ad();
+ function adR(){const P=DecoraPlace,r=P.region();$('adL').textContent=r==='AE'?'Emirate':r==='IN'?'State':'Where';$('adEm').innerHTML=(r==='AE'?P.EMI:r==='IN'?P.STATES:['The UAE','India']).map(x=>`<option>${x}</option>`).join('');if(r==='IN')$('adEm').value='Karnataka';ad()}
+ $('adEm').onchange=ad;$('adPl').onchange=ad;adR();DecoraPlace.onRegion(adR);
 })();
 </script>
 <script src="decora-float.js" defer></script><script src="currency.js" defer></script>
