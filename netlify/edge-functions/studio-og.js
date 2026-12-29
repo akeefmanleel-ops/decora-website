@@ -2,7 +2,7 @@
 // Sample studios stay out of search results. Add a line here when a new studio goes live.
 const C = 'https://d33wubrfki0l68.cloudfront.net/';
 const S = {
-  redesign: { n: 'Re Design Interiors', city: 'Dubai', region: 'Dubai', country: 'AE', d: 'Interior design, fit-out and joinery by one team in Dubai, for homes, offices, shops and restaurants across the UAE.', i: 'https://decorastudio.space/redesign/living-oak.webp' },
+  redesign: { n: 'Re Design Interiors', city: 'Dubai', region: 'Dubai', country: 'AE', d: 'Interior design, fit-out and joinery by one team in Dubai, for homes, offices, shops and restaurants across the UAE.', i: 'https://decorastudio.space/redesign/restaurant.webp' },
   coreal: { n: 'Coreal Spaces', city: 'Byndoor', region: 'Karnataka', d: 'Interiors, renovation and fit-outs across coastal Karnataka and Bangalore, from concept and 3D design to execution and final décor.', i: C + '3dd72ef4-7a17-427b-b9b6-c7330a8f9b74/14.jpg' },
   mauve: { n: 'Mauve Interiors', city: 'Bengaluru', region: 'Karnataka', d: 'Homes and commercial interiors in Bengaluru by Ruchitha G, from space planning and 3D design to site supervision.', i: C + '0a1577ef-5dbd-4e53-b171-ac46818e5b64/filej.jpg' }
 };

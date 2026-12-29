@@ -566,8 +566,9 @@ const SVC={kitchens:['Kitchens','Design, supply and installation of complete kit
  joinery:['Joinery workshop','Cabinets and doors made in their own workshop','<rect x="6" y="26" width="36" height="6" fill="#5C1A2E"/><path d="M10 32v10M38 32v10" stroke="#5C1A2E" stroke-width="2"/><circle cx="24" cy="18" r="8" fill="#F4F4F2" stroke="#5C1A2E" stroke-width="2"/><path d="M24 10v16M16 18h16" stroke="#5C1A2E" stroke-width="1.5"/>'],
  design3d:['3D design','Plans, elevations and 3D views before work starts','<path d="M24 6l16 9v18l-16 9-16-9V15z" fill="#F4F4F2" stroke="#5C1A2E" stroke-width="2"/><path d="M8 15l16 9 16-9M24 24v18" stroke="#5C1A2E" stroke-width="2"/>'],
  supervision:['Site supervision','One project manager from start to handover','<circle cx="24" cy="16" r="7" fill="#F4F4F2" stroke="#5C1A2E" stroke-width="2"/><path d="M10 42c2-9 8-13 14-13s12 4 14 13" fill="#F4F4F2" stroke="#5C1A2E" stroke-width="2"/><path d="M17 12h14" stroke="#5C1A2E" stroke-width="3"/>'],
+ events:['Events and exhibitions','Stages, stands and kiosks, designed and built','<path d="M5 42V14l19-8 19 8v28" fill="#F4F4F2" stroke="#5C1A2E" stroke-width="2"/><path d="M5 18h38M12 42V28h24v14" stroke="#5C1A2E" stroke-width="2" fill="none"/><path d="M10 33h28" stroke="#5C1A2E" stroke-width="3"/>'],
  architecture:['Architecture','Building design and permit drawings','<path d="M8 42V20l16-12 16 12v22" fill="#F4F4F2" stroke="#5C1A2E" stroke-width="2"/><path d="M8 42h32M16 42V28h16v14" stroke="#5C1A2E" stroke-width="2"/>']};
-const ALLSVC=['kitchens','wardrobes','full','joinery','design3d','supervision','architecture'];
+const ALLSVC=['kitchens','wardrobes','full','joinery','design3d','supervision','events','architecture'];
 const $=id=>document.getElementById(id);
 const id=new URLSearchParams(location.search).get('studio')||'sample';const S=STUDIOS[id]||STUDIOS.sample;
 if(S.real){S.wa='971502933886';S.phone='+971 50 293 3886';S.email='project@decorastudio.space'}
@@ -685,7 +686,7 @@ $('pg').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)
 const links=[...document.querySelectorAll('#tabs a')];const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
 addEventListener('scroll',()=>{let cur=0;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<140)cur=i});links.forEach((a,i)=>a.classList.toggle('on',i===cur))},{passive:true});
 </script>
-<script src="slider.js?v=2" defer></script><script src="decora-float.js" defer></script><script src="place.js" defer></script><script src="currency.js" defer></script>
+<script src="slider.js?v=3" defer></script><script src="decora-float.js" defer></script><script src="place.js" defer></script><script src="currency.js" defer></script>
 <script src="founding.js" defer></script>
 </body>
 </html>
