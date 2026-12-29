@@ -798,7 +798,7 @@ function set(n){c.value=n;const u=P.GULF[n],inn=n==='India'||!!u,x=words(n);
  g('v4L').textContent=x.act;g('v4').placeholder=x.actp;g('v5').placeholder=x.reg;
  g('v2').innerHTML='<option value="">Choose</option>'+x.by.map(o=>`<option>${o}</option>`).join('');
  const k=g('s5').selectedIndex;g('s5').innerHTML='<option value="">Choose</option>'+x.pv.map(o=>`<option>${o}</option>`).join('');if(k>0)g('s5').selectedIndex=k;
- all('.jsPlace',x.place);all('.jsArea',x.area);all('.jsDoc',x.doc);all('.jsBud',x.bud);all('.jsKit',x.kit);all('.jsKitT',x.kitT);regLabels();P.pin(P.regOf(n));g('rf').dispatchEvent(new Event('input'))}
+ all('.jsPlace',x.place);all('.jsArea',x.area);all('.jsDoc',x.doc);all('.jsBud',x.bud);all('.jsKit',x.kit);all('.jsKitT',x.kitT);regLabels();P.pin(P.regOf(n));if(!set.sp)set.sp=g('spLeft').textContent;g('spLeft').textContent=u?'5 of 5':set.sp;/* no studio in the Gulf countries has a spot yet */g('rf').dispatchEvent(new Event('input'))}
 function gate(on,n){g('gate').hidden=!on;document.querySelector('.rg').classList.toggle('gated',on);if(on){const w=n||'your country';g('gateT').textContent='Studio registration is not open in '+w+' yet';g('gateW').href='https://wa.me/971502933886?text='+encodeURIComponent('Hi Decora, please tell me when studios can join from '+w+'.')}}
 document.querySelectorAll('[data-gc]').forEach(b=>b.onclick=()=>{own=true;gate(false);set(b.dataset.gc)});
 c.addEventListener('change',()=>{own=true;set(c.value)});
