@@ -240,15 +240,14 @@ body{background:#F4F4F2;margin:0}
       <label class="rc"><input type="radio" name="role" value="homeowner"><span><i style="background-image:url(req-apartment.jpg)"></i><span><b>Homeowner</b><small>Apartment, villa or a single room</small></span></span></label>
       <label class="rc"><input type="radio" name="role" value="business"><span><i style="background-image:url(after.jpg)"></i><span><b>Business or property owner</b><small>Office, shop, café or rental units</small></span></span></label>
      </div>
-     <div class="grp">I'm a design professional</div>
-     <p class="sub" id="glN" hidden style="margin:-4px 0 12px">Studios and kitchen makers can join in the UAE, India and the other Gulf countries for now. Designers, architects and 3D visualisers can join from any country.</p>
+     <div class="grp">I'm a professional</div>
+     <p class="sub" id="glN" hidden style="margin:-4px 0 12px">Studios and companies can join in the UAE, India and the other Gulf countries for now. Designers, architects and 3D visualisers can join from any country.</p>
      <div class="roles" data-req="role">
-      <label class="rc"><input type="radio" name="role" value="studio"><span><i style="background-image:url(pro-studio.webp)"></i><span><b>Interior design studio</b><small>Design and fit-out company</small></span></span></label>
-      <label class="rc"><input type="radio" name="role" value="joinery"><span><i style="background-image:url(pro-joinery.webp)"></i><span><b>Kitchen and joinery maker</b><small>Kitchens, wardrobes, furniture</small></span></span></label>
-      <label class="rc"><input type="radio" name="role" value="designer"><span><i style="background-image:url(k1-1.jpg)"></i><span><b>Interior designer</b><small>Independent or freelance</small></span></span></label>
-      <label class="rc"><input type="radio" name="role" value="architect"><span><i style="background-image:url(pro-architect.webp)"></i><span><b>Architect</b><small>Individual or architecture firm</small></span></span></label>
-      <label class="rc wide"><input type="radio" name="role" value="visualiser"><span><i style="background-image:url(hero-2.jpg)"></i><span><b>3D visualiser</b><small>Renders, animations and walkthroughs for homeowners and studios</small></span></span></label>
+      <label class="rc"><input type="radio" name="role" value="studio"><span><i style="background-image:url(pro-studio.webp)"></i><span><b>Studio or company</b><small>You design, build, make or supply</small></span></span></label>
+      <label class="rc"><input type="radio" name="role" value="designer"><span><i style="background-image:url(k1-1.jpg)"></i><span><b>Designer</b><small>Interior designer, architect or 3D artist working alone</small></span></span></label>
      </div>
+     <div class="fl" id="wkC" hidden style="margin-top:14px"><label for="wk">What does your company do?</label><select id="wk" name="company_category"></select></div>
+     <div class="fl" id="wkD" hidden style="margin-top:14px"><label for="wd">What do you do?</label><select id="wd" name="designer_type"><option value="designer">Interior designer</option><option value="architect">Architect</option><option value="visualiser">3D visualiser</option></select></div>
     </div>
 
     <!-- 3a client -->
@@ -322,7 +321,7 @@ body{background:#F4F4F2;margin:0}
   </div></div>
  </section>
 </div>
-<script src="decora-auth.js"></script><script src="place.js"></script>
+<script src="decora-auth.js"></script><script src="place.js"></script><script src="cats.js"></script>
 <script>
 (()=>{const $=id=>document.getElementById(id),f=$('jf');
 const VIS={def:['hero-1.jpg',"One place for interiors",'One account for everything Decora: find verified studios and designers, get free quotes, and design your kitchen with Amwi.',['Verified studios, designers and kitchen makers','Up to 5 free quotes from one brief','Design your kitchen online with Amwi','Free for homeowners'],[['Free','For homeowners'],['2','Countries: UAE and India'],['48 hrs','To first quotes']]],
@@ -337,10 +336,13 @@ let ownC=false,dT=false;const reg=()=>PL.regOf($('co').value);
 $('dl').innerHTML=[...new Set(PL.CO.map(x=>+x[2]))].sort((a,b)=>a-b).map(x=>`<option>+${x}</option>`).join('');$('dl').onchange=()=>dT=true;
 function setC(n){$('co').value=n;const r=reg(),u=PL.GULF[n],x=u?Object.assign({},CT.GL,{l:u.l,s:u.r}):CT[r],no=!PL.studioOpen(n);if(!dT)$('dl').value=PL.dialOf(n);$('ph').placeholder=x.p;$('ceL').textContent=x.l;
  ['ce','be'].forEach(k=>$(k).innerHTML=(x.s||[n]).map(o=>`<option>${o}</option>`).join(''));$('cb').innerHTML=['Not sure yet'].concat(x.b).map(o=>`<option>${o}</option>`).join('');
- ['studio','joinery'].forEach(k=>{const e=f.querySelector(`input[name=role][value=${k}]`);e.closest('.rc').hidden=no;e.closest('.rc').style.display=no?'none':'';if(no)e.checked=false});$('glN').hidden=!no}
+ const e=f.querySelector('input[name=role][value=studio]');e.closest('.rc').hidden=no;e.closest('.rc').style.display=no?'none':'';if(no&&e.checked){e.checked=false;pickUI()}$('glN').hidden=!no}
 PL.countries($('co'));$('co').onchange=()=>{ownC=true;setC($('co').value)};PL.onCountry(n=>{if(!ownC)setC(n)});
 const qp=new URLSearchParams(location.search);let order=['1','2'],i=0;
-const role=()=>(f.querySelector('input[name=role]:checked')||{}).value,isPro=()=>PRO.includes(role());
+$('wk').innerHTML=workOptions('Choose your category');
+const card=()=>(f.querySelector('input[name=role]:checked')||{}).value,work=()=>WORK.find(w=>w.v===$('wk').value);
+// the account type: a company's comes from its category, a designer's from the second list
+const role=()=>{const c=card();return c==='studio'?(work()||{role:'studio'}).role:c==='designer'?$('wd').value:c},isPro=()=>PRO.includes(role());
 function path(){return ['1','2',isPro()?'3p':'3c',isPro()?'4p':'4c']}
 function show(){const p=path(),k=p[i];f.querySelectorAll('.st').forEach(s=>s.classList.toggle('on',s.dataset.s===k));
  [...$('dots').children].forEach((d,j)=>{d.className=j<i?'dn':j===i?'on':''});
@@ -350,8 +352,9 @@ function show(){const p=path(),k=p[i];f.querySelectorAll('.st').forEach(s=>s.cla
 function pwScore(v){const r={len:v.length>=8,num:/\d/.test(v),case:/[a-z]/.test(v)&&/[A-Z]/.test(v)};$('rul').querySelectorAll('span').forEach(s=>s.classList.toggle('ok',r[s.dataset.r]));const n=Object.values(r).filter(Boolean).length;$('mtr').className='meter'+(v?' s'+n:'');return n}
 $('pw').oninput=e=>pwScore(e.target.value);
 document.querySelectorAll('[data-eye]').forEach(b=>b.onclick=()=>{const x=$(b.dataset.eye);x.type=x.type==='password'?'text':'password';b.textContent=x.type==='password'?'Show':'Hide'});
-f.addEventListener('change',e=>{if(e.target.name==='role'){const r=role();$('svc').innerHTML=SV[r]?SV[r].map(s=>`<label><input type="checkbox" name="services" value="${s}"><span>${s}</span></label>`).join(''):'';
- const solo=['designer','visualiser'].includes(r);$('bnl').textContent=solo?'Name shown on your profile':r==='architect'?'Practice or firm name':'Business name';$('bn').placeholder=solo?'e.g. Sara Haddad Design':'e.g. Atelier Noor Interiors';$('tsW').style.display=solo?'none':'';
+function pickUI(){const c=card();$('wkC').hidden=c!=='studio';$('wkD').hidden=c!=='designer';$('wk').toggleAttribute('required',c==='studio')}
+f.addEventListener('change',e=>{if(e.target.name==='role'||e.target===$('wk')||e.target===$('wd')){pickUI();const r=role(),wo=card()==='studio'&&work(),sv=wo&&wo.svc||SV[r];$('svc').innerHTML=sv?sv.map(s=>`<label><input type="checkbox" name="services" value="${s}"><span>${s}</span></label>`).join(''):'';
+ const solo=card()==='designer';$('bnl').textContent=solo?'Name shown on your profile':r==='architect'?'Practice or firm name':'Business name';$('bn').placeholder=solo?'e.g. Sara Haddad Design':'e.g. Atelier Noor Interiors';$('tsW').style.display=solo?'none':'';
  $('ph1').textContent=solo?'Your profile at a glance':'Your business at a glance';vis(isPro()?'pro':'client')}
  e.target.classList&&e.target.classList.remove('bad');$('err').textContent=''});
 f.addEventListener('input',e=>e.target.classList.remove('bad'));
@@ -360,7 +363,7 @@ function valid(){const k=path()[i],s=f.querySelector(`.st[data-s="${k}"]`);let o
   if(el.type==='email'&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(el.value))bad=true;if(el.type==='tel'&&el.value.replace(/\D/g,'').length<7)bad=true;
   if(el.id==='pw'&&pwScore(el.value)<3)bad=true;el.classList.toggle('bad',bad);if(bad){ok=false;first=first||el}});
  s.querySelectorAll('[data-req]').forEach(g=>{if(!s.querySelector(`input[name="${g.dataset.req}"]:checked`)){ok=false;g.querySelectorAll('span').forEach(x=>x.classList.add('bad'))}});
- if(!ok){$('err').textContent=k==='1'&&$('pw').classList.contains('bad')?'Please fix the highlighted fields. Your password needs 8+ characters, a number, and upper and lower case.':k==='2'?'Choose how you will use Decora.':'Please complete the highlighted fields.';if(first)first.focus()}
+ if(!ok){$('err').textContent=k==='1'&&$('pw').classList.contains('bad')?'Please fix the highlighted fields. Your password needs 8+ characters, a number, and upper and lower case.':k==='2'?(card()==='studio'?'Choose what your company does.':'Choose how you will use Decora.'):'Please complete the highlighted fields.';if(first)first.focus()}
  if(ok)s.querySelectorAll('.bad').forEach(x=>x.classList.remove('bad'));return ok}
 f.querySelectorAll('[data-req]').forEach(g=>g.addEventListener('change',()=>g.closest('.st').querySelectorAll(`[data-req="${g.dataset.req}"] span.bad`).forEach(x=>x.classList.remove('bad'))));
 const val=n=>[...f.querySelectorAll(`[name="${n}"]`)].filter(x=>!['checkbox','radio'].includes(x.type)||x.checked).map(x=>x.value).join(', ');
@@ -371,7 +374,7 @@ $('nx').onclick=async()=>{if(!valid())return;
   if(j.error){$('err').innerHTML=j.error==='exists'?'An account with this email already exists. <a href="signin.html" style="color:var(--m)">Sign in instead</a>':j.error;return}}
  if(i===1){$('nx').disabled=true;const j=await DecoraAuth.update({role:role()});$('nx').disabled=false;if(j.error){$('err').textContent=j.error==='signed_out'?'Your session ended. Please sign in again.':j.error;return}}
  if(i===2){$('nx').disabled=true;$('nx').textContent='Saving…';
-  const prof=isPro()?{business:$('bn').value.trim(),based:$('be').value,experience:$('by').value,team:$('bt').value,services:val('services'),website:$('bw').value.trim()}:{plans:val('plans'),emirate:$('ce').value,property:$('cp').value,timing:$('cw').value,budget:$('cb').value,styles:val('styles')};
+  const prof=isPro()?{kind:card()==='studio'?(work()||{}).id||'':'designer',business:$('bn').value.trim(),based:$('be').value,experience:$('by').value,team:$('bt').value,services:val('services'),website:$('bw').value.trim()}:{plans:val('plans'),emirate:$('ce').value,property:$('cp').value,timing:$('cw').value,budget:$('cb').value,styles:val('styles')};
   prof.whatsapp_updates=f.whatsapp_updates.checked?'yes':'no';
   const j=await DecoraAuth.update(prof);
   try{await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()})}catch(e){}
@@ -380,17 +383,18 @@ $('nx').onclick=async()=>{if(!valid())return;
 $('bk').onclick=()=>{if(i>0){i--;show()}};
 function done(){const u=DecoraAuth.user()||{},first=(u.name||'').split(' ')[0];
  if(isPro()){$('pem').textContent=(u.business||'')+' · '+(u.email||'');
-  const r=role(),g=reg(),solo=r==='designer'||r==='visualiser'||g==='GL';if(solo){$('docT').textContent='At least 3 photos of your work';$('docS').textContent='Finished projects or 3D renders'}else{$('docT').textContent=CT[g].t;$('docS').textContent=CT[g].d}
+  const r=role(),g=reg(),gu=PL.GULF[$('co').value],k=u.kind||(card()==='studio'?(work()||{}).id:''),solo=k?k==='designer'||!PL.studioOpen(u.country||$('co').value):card()==='designer';if(solo){$('docT').textContent='At least 3 photos of your work';$('docS').textContent='Finished projects or 3D renders'}else{$('docT').textContent=gu?gu.cr:CT[g==='GL'?'AE':g].t;$('docS').textContent=gu?'PDF or photo, optional':CT[g==='GL'?'AE':g].d}
   try{sessionStorage.setItem('decoraJoin',JSON.stringify({full_name:u.name,email:u.email,phone:u.phone,company_name:u.business,display_name:u.business,country:u.country}))}catch(e){}
-  $('toReg').href=solo?'designer-form.html?from=join'+(r==='visualiser'?'&title=3D+visualiser':r==='architect'?'&title=Architect':''):'register-studio.html?as='+REG[r]+'&from=join';$('pwh').textContent='Thanks '+first+'. Next, verify your business'}
+  $('toReg').href=solo?'designer-form.html?from=join'+(r==='visualiser'?'&title=3D+visualiser':r==='architect'?'&title=Architect':''):'register-studio.html?as='+(k||REG[r])+'&from=join';$('pwh').textContent='Thanks '+first+'. Next, verify your business'}
  else{$('wh').textContent='Welcome to Decora, '+first;$('wem').textContent=u.email||'';const pl=u.plans||'',em=u.emirate||'Dubai',G=[];
   if(/Kitchen/.test(pl))G.push(['design-my-kitchen.html','k1-1.jpg','Design your kitchen with Amwi','Layout, finishes and an estimate']);
   G.push(['request-quote.html?need='+encodeURIComponent(/Kitchen/.test(pl)?'Kitchen':/Wardrobe/.test(pl)?'Wardrobes':'Full interior'),'req-apartment.jpg','Get up to 5 quotes','One brief, verified pros, 48 hours']);
   G.push(['studios.html','pro-studio.webp','Studios in '+em,'Verified studios near you']);G.push(['freelancers.html','hero-2.jpg','Designers and 3D visualisers','Fixed-price packages']);
   $('go').innerHTML=G.slice(0,4).map(g=>`<a href="${g[0]}"><i style="background-image:url(${g[1]})"></i><b>${g[2]}</b><small>${g[3]}</small></a>`).join('')}}
-const pre=qp.get('as');if(pre){const r=f.querySelector(`input[name=role][value="${pre}"]`);if(r){r.checked=true;r.dispatchEvent(new Event('change',{bubbles:true}))}}
+function choose(role,kind){const w=WORK.find(x=>x.id===(kind||role)),des=kind==='designer'||!kind&&['designer','architect','visualiser'].includes(role),r=f.querySelector(`input[name=role][value="${des?'designer':w?'studio':role}"]`);if(!r)return;r.checked=true;if(des)$('wd').value=['architect','visualiser'].includes(role)?role:'designer';else if(w)$('wk').value=w.v;r.dispatchEvent(new Event('change',{bubbles:true}))}
+const pre=qp.get('as');if(pre)choose(pre);
 if(qp.get('pro'))VIS.def=VIS.pro;
-const u=DecoraAuth.user();if(qp.get('welcome')&&u)DecoraAuth.refresh();if(qp.get('welcome')&&u&&u.role){const r=f.querySelector(`input[name=role][value="${u.role}"]`);if(r){r.checked=true;r.dispatchEvent(new Event('change',{bubbles:true}))}i=3;done()}
+const u=DecoraAuth.user();if(qp.get('welcome')&&u)DecoraAuth.refresh();if(qp.get('welcome')&&u&&u.role){choose(u.role,u.kind);i=3;done()}
 show();
 })();
 </script>

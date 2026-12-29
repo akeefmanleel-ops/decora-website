@@ -238,7 +238,7 @@ const id=new URLSearchParams(location.search).get('c');const C=CATS.find(c=>c.id
 if(!C||!CAT_INFO[id]){location.replace(C?C.href:'categories.html')}else{
 const I=CAT_INFO[id];document.title=C.n+' in the UAE · Decora';
 cic.src='ic-'+C.ic+'.webp';bcn.textContent=C.n;cey.textContent=C.g;ch.textContent=I.h;cp.textContent=I.p;cq.href='request-quote.html?need='+encodeURIComponent(C.n);
-spx.dataset.spx='cat:'+id;if(I.join)jl.href=I.join;const none=!SUPPLIERS.some(s=>s.cat===id);if(none){tl.style.display='none';chips.style.display='none';cq.textContent='Get quotes'}
+spx.dataset.spx='cat:'+id;jl.href='register-studio.html?as='+id;const none=!SUPPLIERS.some(s=>s.cat===id);if(none){tl.style.display='none';chips.style.display='none';cq.textContent='Get quotes'}
 let tag='';chips.innerHTML='<button class="on" data-t="">All</button>'+I.t.map(t=>`<button data-t="${esc(t)}">${esc(t)}</button>`).join('');
 const TINT=['#F3ECE6','#EEF1EC','#F1EDF2','#F4EFE3'];
 function draw(){const e=em.value;const L=SUPPLIERS.filter(s=>s.cat===id&&(!e||s.em===e)&&(!tag||s.svc.includes(tag))).sort((a,b)=>b.sp-a.sp||b.rating-a.rating);

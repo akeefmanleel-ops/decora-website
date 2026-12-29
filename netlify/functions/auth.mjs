@@ -7,7 +7,7 @@ import { over, anon } from '../lib/limit.mjs';
 
 const ALLOWED_HOSTS = ['decorastudio.space', 'www.decorastudio.space', 'lucky-selkie-4a3023.netlify.app'];
 const ROLES = ['homeowner', 'business', 'studio', 'joinery', 'designer', 'architect', 'visualiser'];
-const PROFILE_KEYS = ['role', 'plans', 'emirate', 'property', 'timing', 'budget', 'styles', 'business', 'based', 'experience', 'team', 'services', 'website', 'whatsapp_updates'];
+const PROFILE_KEYS = ['role', 'kind', 'plans', 'emirate', 'property', 'timing', 'budget', 'styles', 'business', 'based', 'experience', 'team', 'services', 'website', 'whatsapp_updates'];
 const DAYS30 = 30 * 86400000;
 
 const json = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });

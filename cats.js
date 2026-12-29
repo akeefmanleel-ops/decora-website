@@ -33,9 +33,15 @@ window.CAT_INFO={
  gypsum:{h:'Gypsum and false ceiling contractors',p:'False ceilings, cove lighting, partitions and acoustic panels.',t:['False ceilings','Cove lighting','Partitions','Acoustic panels','Cornices']},
  smart:{h:'Smart home installers',p:'Smart lighting, AC control, curtains, cameras and door locks in one app.',t:['Smart lighting','AC control','Cameras','Door locks','Home cinema']},
  appliances:{h:'Appliance suppliers',p:'Built-in ovens, hobs, hoods, fridges and coffee machines, with installation.',t:['Built-in ovens','Hobs and hoods','Fridges','Dishwashers','Coffee machines']},
- steel:{h:'Stainless steel fabricators',p:'Handrails, balustrades, gates, kitchen counters and custom metalwork, made and fitted.',t:['Handrails and balustrades','Gates and doors','Kitchen counters','Wall cladding','Custom metalwork'],join:'register-studio.html?as=steel'},
+ steel:{h:'Stainless steel fabricators',p:'Handrails, balustrades, gates, kitchen counters and custom metalwork, made and fitted.',t:['Handrails and balustrades','Gates and doors','Kitchen counters','Wall cladding','Custom metalwork']},
  glass:{h:'Glass and aluminium contractors',p:'Shower glass, partitions, sliding doors, mirrors and balcony systems.',t:['Shower glass','Glass partitions','Sliding doors','Mirrors','Balcony glazing']}
 };
+/* What a studio or company can register as. Every category above that has its own page is added by itself.
+   v = the name saved with the registration, role = the account type */
+window.WORK=[{id:'studio',n:'Interior design studio',g:'Design',role:'studio'},{id:'architect',n:'Architecture firm',v:'Architect or architecture firm',g:'Design',role:'architect'},{id:'joinery',n:'Kitchens, joinery and wardrobes',v:'Kitchen and joinery maker',g:'Build and make',role:'joinery'}]
+ .concat(window.CATS.filter(c=>window.CAT_INFO[c.id]).map(c=>({id:c.id,n:c.n,g:c.g,role:'studio',trade:true})),[{id:'other',n:'Something else',g:'Other',role:'studio',trade:true}]);
+window.WORK.forEach(w=>{w.v=w.v||w.n;w.svc=w.id==='other'?['Design','Fabrication','Supply','Installation','Repair']:w.trade?[...new Set(window.CAT_INFO[w.id].t.concat('Supply only','Installation'))]:null});
+window.workOptions=first=>'<option value="">'+first+'</option>'+[...new Set(window.WORK.map(w=>w.g))].map(g=>'<optgroup label="'+g+'">'+window.WORK.filter(w=>w.g===g).map(w=>'<option value="'+w.v+'">'+w.n+'</option>').join('')+'</optgroup>').join('');
 /* sample companies: 4 per category. sp = sponsored (Premium advertiser) */
 (function(){
  const N={

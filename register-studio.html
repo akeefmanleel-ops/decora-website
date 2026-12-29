@@ -347,7 +347,7 @@ fieldset.fd{border:0;padding:0;margin:0 0 18px}
 @media(max-width:980px){.side{position:static}}
 @media(max-width:640px){.cmp th,.cmp td{padding:8px 8px;font-size:12px}}
 .ptypes{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.pt{position:relative;cursor:pointer}
+.pt{position:relative;cursor:pointer;text-decoration:none;color:inherit}a.pt:hover>span{border-color:var(--m)}
 .pt input{position:absolute;opacity:0}
 .pt>span{display:grid;grid-template-columns:42px 1fr;column-gap:12px;align-items:center;border:1.5px solid #DADAD7;border-radius:14px;padding:16px;background:#fff;transition:.15s;height:100%}
 .pt svg{grid-row:1/3;width:42px;height:42px;padding:9px;border-radius:10px;background:#F4F4F2;color:var(--m)}
@@ -356,7 +356,7 @@ fieldset.fd{border:0;padding:0;margin:0 0 18px}
 .pt input:checked+span{border-color:var(--m);box-shadow:0 0 0 3px rgba(92,26,46,.12)}
 .pt input:checked+span svg{background:var(--m);color:#fff}
 .pt input:focus-visible+span{outline:2px solid var(--m);outline-offset:2px}
-.fd.hide{display:none}.ptypes.bad .pt>span,fieldset.bad .chips span{border-color:#b3261e}
+.fd.hide{display:none}fieldset.bad .chips span{border-color:#b3261e}
 @media(max-width:640px){.ptypes{grid-template-columns:1fr}}
 .wh{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:30px}
 .wh-c{border:1px solid #E6E6E3;border-radius:14px;padding:14px;background:#FAFAF9;display:flex;flex-direction:column}
@@ -407,12 +407,12 @@ fieldset.fd{border:0;padding:0;margin:0 0 18px}
   <div class="rg-h">
    <div class="k">Decora Pro · Registration</div>
    <h1>Register on Decora Pro</h1>
-   <p>For interior design studios, kitchen and joinery makers, metal fabricators and architecture firms in <b id="rgW">the UAE</b>. Four short steps, about five minutes. Once our team checks your details, your storefront goes live. Independent designer? <a href="designer-form.html" style="font-weight:600">Use the designer form</a>.</p>
+   <p>For studios, makers, fabricators and suppliers in <b id="rgW">the UAE</b>. Four short steps, about five minutes. Once our team checks your details, your storefront goes live. Independent designer? <a href="designer-form.html" style="font-weight:600">Use the designer form</a>.</p>
   </div>
 
   <div class="card gate" id="gate" hidden>
    <h2 id="gateT">Studio registration is not open in your country yet</h2>
-   <p>Studios, kitchen makers and joinery companies can join today in the UAE, India, Saudi Arabia, Qatar, Kuwait, Bahrain and Oman. We are planning to open in more countries.</p>
+   <p>Studios and companies can join today in the UAE, India, Saudi Arabia, Qatar, Kuwait, Bahrain and Oman. We are planning to open in more countries.</p>
    <p><b>Are you a designer, architect or 3D artist?</b> You can join from any country, because you work online.</p>
    <div class="gate-b"><a class="p" href="designer-form.html">Join as a designer</a><a id="gateW" href="https://wa.me/971502933886" target="_blank" rel="noopener">Tell me when you open</a></div>
    <p class="gate-s">Is your business registered in one of these countries? <button type="button" data-gc="United Arab Emirates">UAE</button> <button type="button" data-gc="India">India</button> <button type="button" data-gc="Saudi Arabia">Saudi Arabia</button> <button type="button" data-gc="Qatar">Qatar</button> <button type="button" data-gc="Kuwait">Kuwait</button> <button type="button" data-gc="Bahrain">Bahrain</button> <button type="button" data-gc="Oman">Oman</button></p>
@@ -430,12 +430,13 @@ fieldset.fd{border:0;padding:0;margin:0 0 18px}
 
     <section class="pane on" data-step="1">
      <h2>Register as</h2>
-     <p class="sub">Choose what best describes you. Each profile type gets its own storefront on Decora.</p>
-     <div class="ptypes" data-req="ptype">
-      <label class="pt"><input type="radio" name="profile_type" value="Interior design studio"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 21V9l9-6 9 6v12"/><path d="M9 21v-7h6v7"/></svg><b>Interior design studio</b><small>A registered company with a team</small></span></label>
-      <label class="pt"><input type="radio" name="profile_type" value="Kitchen and joinery maker"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M3 11h18M12 4v16M8 8h1M15 8h1"/></svg><b>Kitchen and joinery maker</b><small>Factory or workshop that builds and installs</small></span></label>
-      <label class="pt"><input type="radio" name="profile_type" value="Stainless steel and metal fabricator"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 21h18M4 11L18 3h3M7 21V9.5M12 21V6.5M17 21V3.5M4 16l16-9"/></svg><b>Stainless steel and metal fabricator</b><small>Workshop for railings, gates and metalwork</small></span></label>
-      <label class="pt"><input type="radio" name="profile_type" value="Architect or architecture firm"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l-8 18M12 3l8 18M7 14h10"/><circle cx="12" cy="3" r="1"/></svg><b>Architect or architecture firm</b><small>Licensed architect or consultancy</small></span></label>
+     <div class="ptypes" style="margin-top:14px">
+      <label class="pt"><input type="radio" name="register_as" value="Studio or company" checked><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 21V9l9-6 9 6v12"/><path d="M9 21v-7h6v7"/></svg><b>Studio or company</b><small>You design, build, make or supply</small></span></label>
+      <a class="pt" href="designer-form.html" id="toDes"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/></svg><b>Designer</b><small>Interior designer, architect or 3D artist working alone</small></span></a>
+     </div>
+     <div class="g2" style="margin-top:18px">
+      <div class="fd"><label for="pt">What does your company do? <i>*</i></label><select id="pt" name="profile_type" required><option value="">Choose your category</option></select></div>
+      <div class="fd hide" id="ptOF"><label for="ptO">Tell us what you do <i>*</i></label><input id="ptO" name="other_work" maxlength="80" placeholder="e.g. Swimming pools"></div>
      </div>
      <h2 style="margin-top:30px">Contact person</h2>
      <p class="sub" id="cpSub">The person we will call to verify the studio.</p>
@@ -461,8 +462,8 @@ fieldset.fd{border:0;padding:0;margin:0 0 18px}
       <div class="fd"><label for="s3">Year established <i>*</i></label><input id="s3" name="year_established" required inputmode="numeric" maxlength="4" placeholder="2018"></div>
       <div class="fd" id="teamF"><label for="s4">Team size <i>*</i></label><select id="s4" name="team_size" required><option value="">Choose</option><option>Just me</option><option>1 – 5</option><option>6 – 20</option><option>21 – 50</option><option>51 – 200</option><option>200+</option></select></div>
      </div>
-     <fieldset class="fd" style="margin-top:18px" data-req="services"><legend>Services <i>*</i></legend><div class="chips">
-      <label><input type="checkbox" name="services" value="Kitchens"><span>Kitchens</span></label><label><input type="checkbox" name="services" value="Wardrobes"><span>Wardrobes</span></label><label><input type="checkbox" name="services" value="Full home interiors"><span>Full home interiors</span></label><label><input type="checkbox" name="services" value="Joinery manufacturing"><span>Joinery manufacturing</span></label><label><input type="checkbox" name="services" value="Stainless steel fabrication"><span>Stainless steel fabrication</span></label><label><input type="checkbox" name="services" value="Railings, gates and metalwork"><span>Railings, gates and metalwork</span></label><label><input type="checkbox" name="services" value="Fit-out"><span>Fit-out</span></label><label><input type="checkbox" name="services" value="Commercial"><span>Commercial</span></label><label><input type="checkbox" name="services" value="Design only"><span>Design only</span></label><label><input type="checkbox" name="services" value="Architecture"><span>Architecture</span></label><label><input type="checkbox" name="services" value="Space planning"><span>Space planning</span></label><label><input type="checkbox" name="services" value="3D visualisation"><span>3D visualisation</span></label><label><input type="checkbox" name="services" value="Site supervision"><span>Site supervision</span></label><label><input type="checkbox" name="services" value="Landscape"><span>Landscape</span></label>
+     <fieldset class="fd" style="margin-top:18px" data-req="services"><legend>Services <i>*</i></legend><div class="chips" id="svcs">
+      <label><input type="checkbox" name="services" value="Kitchens"><span>Kitchens</span></label><label><input type="checkbox" name="services" value="Wardrobes"><span>Wardrobes</span></label><label><input type="checkbox" name="services" value="Full home interiors"><span>Full home interiors</span></label><label><input type="checkbox" name="services" value="Joinery manufacturing"><span>Joinery manufacturing</span></label><label><input type="checkbox" name="services" value="Fit-out"><span>Fit-out</span></label><label><input type="checkbox" name="services" value="Commercial"><span>Commercial</span></label><label><input type="checkbox" name="services" value="Design only"><span>Design only</span></label><label><input type="checkbox" name="services" value="Architecture"><span>Architecture</span></label><label><input type="checkbox" name="services" value="Space planning"><span>Space planning</span></label><label><input type="checkbox" name="services" value="3D visualisation"><span>3D visualisation</span></label><label><input type="checkbox" name="services" value="Site supervision"><span>Site supervision</span></label><label><input type="checkbox" name="services" value="Landscape"><span>Landscape</span></label>
      </div></fieldset>
      <fieldset class="fd" data-req="areas" id="arUAE"><legend>Areas you serve <i>*</i></legend><div class="chips">
       <label><input type="checkbox" name="areas" value="Dubai"><span>Dubai</span></label><label><input type="checkbox" name="areas" value="Abu Dhabi"><span>Abu Dhabi</span></label><label><input type="checkbox" name="areas" value="Sharjah"><span>Sharjah</span></label><label><input type="checkbox" name="areas" value="Ajman"><span>Ajman</span></label><label><input type="checkbox" name="areas" value="Ras Al Khaimah"><span>Ras Al Khaimah</span></label><label><input type="checkbox" name="areas" value="Fujairah"><span>Fujairah</span></label><label><input type="checkbox" name="areas" value="Umm Al Quwain"><span>Umm Al Quwain</span></label>
@@ -474,7 +475,7 @@ fieldset.fd{border:0;padding:0;margin:0 0 18px}
       <div class="fd"><label for="s5">Typical project value <i>*</i></label><select id="s5" data-nocur name="project_value" required><option value="">Choose</option><option>Under AED 50,000</option><option>AED 50,000 – 150,000</option><option>AED 150,000 – 500,000</option><option>Over AED 500,000</option></select></div>
       <div class="fd"><label for="s6">Website or Instagram</label><input id="s6" name="link" placeholder="@yourstudio"></div>
      </div>
-     <div class="fd" style="margin-top:18px"><label for="s7">About your studio</label><textarea id="s7" name="about" maxlength="600" placeholder="What you are known for, materials you work with, notable projects"></textarea></div>
+     <div class="fd" style="margin-top:18px"><label for="s7">About your company</label><textarea id="s7" name="about" maxlength="600" placeholder="What you are known for, materials you work with, notable projects"></textarea></div>
     </section>
 
     <section class="pane" data-step="3">
@@ -553,7 +554,7 @@ fieldset.fd{border:0;padding:0;margin:0 0 18px}
       <div class="wh-c">
        <div class="wh-l"><span>2</span>Search results</div>
        <div class="mk-search">
-        <div class="mk-q">Kitchen designers in <b class="jsCity">Dubai</b></div>
+        <div class="mk-q"><span class="jsFind">Kitchen designers</span> in <b class="jsCity">Dubai</b></div>
         <div class="mk-row me"><span class="mk-lg jsLogo"></span><div><b class="jsName">Your studio</b><small><span class="jsSvc">Kitchens</span></small></div><em class="mk-feat">Featured</em></div>
         <div class="mk-row ghost"><span class="mk-lg"></span><div><b></b><small></small></div></div>
         <div class="mk-row ghost"><span class="mk-lg"></span><div><b></b><small></small></div></div>
@@ -696,10 +697,12 @@ fieldset.fd{border:0;padding:0;margin:0 0 18px}
 </div><img class="fmark" src="decora-mark-white.svg" alt="" aria-hidden="true">
 <script>(function(){if(matchMedia('(max-width:900px)').matches)document.querySelectorAll('.ft2 details.fgp').forEach(function(d){d.removeAttribute('open')});})();(function(){var f=document.getElementById('fnl');if(!f||f.dataset.on)return;f.dataset.on=1;f.addEventListener('submit',function(e){e.preventDefault();var b=f.querySelector('button');b.disabled=true;b.textContent='Sending…';fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()}).then(function(r){if(!r.ok)throw 0;f.querySelector('.fin').hidden=true;f.querySelector('.ftg').hidden=true;f.querySelector('.fok').hidden=false}).catch(function(){b.disabled=false;b.textContent='Try again'})})})();</script>
 </footer>
-<script src="place.js"></script>
+<script src="place.js"></script><script src="cats.js"></script>
 <script>
 const b=document.getElementById('burger'),m=document.getElementById('mnav');if(b)b.onclick=()=>m.classList.toggle('open');
 (()=>{const f=document.getElementById('rf'),panes=[...f.querySelectorAll('.pane')],st=[...document.querySelectorAll('#steps li')],nx=document.getElementById('next'),bk=document.getElementById('back'),er=document.getElementById('err');let i=0;
+document.getElementById('pt').innerHTML=workOptions('Choose your category');
+const kind=()=>{const v=document.getElementById('pt').value;return v==='Something else'?document.getElementById('ptO').value.trim()||v:v};
 const q=new URLSearchParams(location.search).get('plan');if(q){const r=f.querySelector(`input[name=plan][value="${q==='Listed'?'Listing':q}"]`);if(r)r.checked=true}
 function show(){panes.forEach((p,k)=>p.classList.toggle('on',k===i));st.forEach((s,k)=>{s.classList.toggle('on',k===i);s.classList.toggle('done',k<i)});bk.hidden=i===0;nx.textContent=i===panes.length-1?'Submit for verification':'Continue';er.textContent='';if(i===3)preview();window.scrollTo({top:f.closest('.card').offsetTop-90,behavior:'smooth'})}
 function ok(){const p=panes[i];let good=true,first=null;p.querySelectorAll('[required]').forEach(el=>{let v=el.value.trim();let bad=!v||(el.type==='email'&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v))||(el.name==='year_established'&&!/^(19|20)\d\d$/.test(v));el.classList.toggle('bad',bad);if(bad){good=false;first=first||el}});p.querySelectorAll('[data-req]').forEach(fs=>{if(!fs.querySelector('input:checked')){fs.classList.add('bad');good=false;first=first||fs.querySelector('input')}});if(i===3&&!(f.a1.checked&&f.a2.checked&&f.a3.checked)){good=false;er.textContent='Please tick all three boxes to submit.';return false}if(i===2){let miss=false;['cover'].forEach(id=>{const x=document.getElementById(id),d=x.closest('.drop');if(!x.files[0]){d.classList.add('bad');miss=true}});if(miss){er.textContent=busy?'Still preparing your photos, one moment.':'Please add your cover photo.';if(!good)er.textContent='Please complete the highlighted fields and uploads.';return false}let t=0;f.querySelectorAll('input[type=file]').forEach(x=>{if(x.files[0])t+=x.files[0].size});if(t>8e6){er.textContent='Your files are over 8 MB in total. Please upload a smaller licence file.';return false}}if(!good){er.textContent='Please complete the highlighted fields.';if(first&&first.focus)first.focus()}return good}
@@ -714,7 +717,7 @@ document.querySelectorAll('.drop input[type=file]').forEach(inp=>inp.addEventLis
  pv.innerHTML=(isImg?'':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>')+`<span class="fn"><b></b><span>Replace</span></span>`;pv.querySelector('.fn b').textContent=fl.name;d.classList.add('has');er.textContent=''}));
 function preview(){const v=n=>(f.querySelector(`[name="${n}"]`)||{}).value||'';const all=n=>[...f.querySelectorAll(`[name="${n}"]:checked`)].map(x=>x.value);
  const name=v('display_name').trim()||v('company_name').trim()||'Your studio';document.getElementById('pName').textContent=name;
- document.getElementById('pMeta').textContent=((f.querySelector('input[name=profile_type]:checked')||{}).value||'')+' · '+[...new Set([v('city').trim(),v('emirate')||v('state'),v('country')])].filter(Boolean).join(', ')+(all('areas').length?' · Serves '+all('areas').join(', '):'');
+ document.getElementById('pMeta').textContent=(kind()||'')+' · '+[...new Set([v('city').trim(),v('emirate')||v('state'),v('country')])].filter(Boolean).join(', ')+(all('areas').length?' · Serves '+all('areas').join(', '):'');
  const cov=document.getElementById('pCov');cov.style.backgroundImage=urls.cover?`url(${urls.cover})`:'';
  const lg=document.getElementById('pLogo');if(urls.logo){lg.style.backgroundImage=`url(${urls.logo})`;lg.style.backgroundColor='#fff';lg.textContent=''}else{lg.style.backgroundImage='';lg.textContent=name.trim().charAt(0).toUpperCase()}
  document.getElementById('pChips').innerHTML='';all('services').forEach(t=>{const e=document.createElement('span');e.textContent=t;document.getElementById('pChips').appendChild(e)});
@@ -727,14 +730,18 @@ const FOUNDING_TAKEN=1; /* update as studios are confirmed */
 document.getElementById('fLeft').textContent=50-FOUNDING_TAKEN;document.getElementById('fBar').style.width=Math.max(2,FOUNDING_TAKEN*2)+'%';
 document.getElementById('claim').onclick=()=>{const r=f.querySelector('input[name=plan][value=Premium]');r.checked=true;upPlan&&upPlan();if(i===3){r.closest('.plan').scrollIntoView({behavior:'smooth',block:'center'})}else{er.textContent='';const n=document.createElement('div');}const t=document.getElementById('claimNote');if(t)t.remove();const n=document.createElement('p');n.id='claimNote';n.className='sp-n';n.style.color='var(--m)';n.style.fontWeight='700';n.textContent='Premium selected. Finish your registration to hold a spot.';document.getElementById('claim').after(n)};
 
+// every other category on Decora shares these words
+const TRADE={cp:'The person we will call to verify the company.',sd:'Company details',s1:'Registered company name',s1s:'As shown on your trade licence',s2:'Brand or showroom name',team:1,cov:'Workshop, showroom or project photo',covs:'Your workshop or showroom, or a finished project. Landscape works best.',logo:'Company logo',lic:'Trade licence copy',v1:'Trade licence number',reg:0,qual:0};
 const PT={
  'Interior design studio':{cp:'The person we will call to verify the studio.',sd:'Studio details',s1:'Registered company name',s1s:'As shown on your trade licence',s2:'Studio display name',team:1,cov:'Studio or workshop cover photo',covs:'Your showroom, design studio or joinery workshop. Landscape works best.',logo:'Studio logo',lic:'Trade licence copy',v1:'Trade licence number',reg:0,qual:0,svc:['Kitchens','Wardrobes','Full home interiors']},
  'Kitchen and joinery maker':{cp:'The person we will call to verify the company.',sd:'Company details',s1:'Registered company name',s1s:'As shown on your trade licence',s2:'Brand or showroom name',team:1,cov:'Factory, workshop or showroom photo',covs:'Your joinery factory, workshop or showroom. Landscape works best.',logo:'Company logo',lic:'Trade licence copy',v1:'Trade licence number',reg:0,qual:0,svc:['Kitchens','Wardrobes','Joinery manufacturing']},
- 'Stainless steel and metal fabricator':{cp:'The person we will call to verify the company.',sd:'Company details',s1:'Registered company name',s1s:'As shown on your trade licence',s2:'Brand name',team:1,cov:'Workshop or finished project photo',covs:'Your workshop, or a railing, gate or metalwork you made. Landscape works best.',logo:'Company logo',lic:'Trade licence copy',v1:'Trade licence number',reg:0,qual:0,svc:['Stainless steel fabrication','Railings, gates and metalwork']},
  'Independent interior designer':{cp:'We will call you to verify your profile.',sd:'Your practice',s1:'Your professional name',s1s:'The name homeowners will see',s2:'Practice or brand name',team:0,cov:'Your best project photo',covs:'A finished interior you designed. This becomes the header of your profile.',logo:'Profile photo or logo',lic:'Licence or freelance permit',v1:'Licence or permit number',reg:0,qual:1,svc:['Design only','Space planning','3D visualisation']},
  'Architect or architecture firm':{cp:'The person we will call to verify the practice.',sd:'Practice details',s1:'Registered practice name',s1s:'As shown on your licence',s2:'Display name',team:1,cov:'Office or signature project photo',covs:'Your office or a completed building or interior. Landscape works best.',logo:'Practice logo',lic:'Licence copy',v1:'Licence number',reg:1,qual:0,svc:['Architecture','Full home interiors','Site supervision']}};
 const $=id=>document.getElementById(id);const star=' <i>*</i>';
-function applyType(){const t=(f.querySelector('input[name=profile_type]:checked')||{}).value;const c=PT[t];if(!c)return;
+const SV0=$('svcs').innerHTML;let svk='';
+function applyType(){const w=WORK.find(x=>x.v===$('pt').value),t=$('pt').value,c=PT[t]||(w?TRADE:null),oth=!!w&&w.id==='other';$('ptOF').classList.toggle('hide',!oth);$('ptO').toggleAttribute('required',oth);if(!oth)$('ptO').value='';if(!c)return;
+ const k=w&&w.svc?w.id:'';if(k!==svk){svk=k;$('svcs').innerHTML=k?w.svc.map(s=>`<label><input type="checkbox" name="services" value="${s}"><span>${s}</span></label>`).join(''):SV0}
+ const fi=document.querySelector('.jsFind');if(fi)fi.textContent=w&&w.trade&&w.id!=='other'?CAT_INFO[w.id].h:t==='Interior design studio'?'Interior design studios':t==='Architect or architecture firm'?'Architects':'Kitchen designers';
  $('cpSub').textContent=c.cp;$('sdH').textContent=c.sd;$('s1L').innerHTML=c.s1+star;$('s1S').textContent=c.s1s;$('s2L').textContent=c.s2;
  $('teamF').classList.toggle('hide',!c.team);const ts=$('s4');if(!c.team){ts.value='Just me';ts.removeAttribute('required')}else{ts.setAttribute('required','');if(ts.value==='Just me')ts.value=''}
  $('covT').innerHTML=c.cov+star;$('covS').textContent=c.covs;$('logoT').textContent=c.logo;$('licT').innerHTML=c.lic+' (optional)';$('v1L').textContent=c.v1;
@@ -743,14 +750,14 @@ function applyType(){const t=(f.querySelector('input[name=profile_type]:checked'
  $('feeT').textContent=D?'40% on Listing, or 20% on Pro and Premium, of design packages I sell to Decora clients':'10% on Listing, or 5% on Pro and Premium, of projects I win from Decora clients';
  if(!pk||D!==/^Designer/.test(pk.value))f.querySelector('input[name=plan][value="'+(D?'Designer Pro':'Pro')+'"]').checked=true;
  document.querySelectorAll('.side .offer,.side .spot').forEach(e=>e.style.display=D?'none':'')}
-f.querySelectorAll('input[name=profile_type]').forEach(r=>r.addEventListener('change',()=>{applyType();document.querySelector('.ptypes').classList.remove('bad')}));
+$('pt').addEventListener('change',applyType);
 try{const J=JSON.parse(sessionStorage.getItem('decoraJoin')||'null');if(J)Object.entries(J).forEach(([k,v])=>{const el=f.querySelector(`[name="${k}"]`);if(el&&v&&!el.value&&el.type!=='file'){if(el.tagName==='SELECT'){const o=[...el.options].find(o=>o.text===v||o.value===v);if(o)el.value=o.value}else el.value=v}})}catch(e){}
-const qt=new URLSearchParams(location.search).get('as');if(qt==='designer'){location.replace('designer-form.html'+(q?'?plan='+q.toLowerCase():''));return}if(qt){const m={designer:'Independent interior designer',architect:'Architect or architecture firm',joinery:'Kitchen and joinery maker',steel:'Stainless steel and metal fabricator',studio:'Interior design studio'}[qt];const r=m&&f.querySelector(`input[name=profile_type][value="${m}"]`);if(r)r.checked=true}
+const qt=new URLSearchParams(location.search).get('as');if(qt==='designer'){location.replace('designer-form.html'+(q?'?plan='+q.toLowerCase():''));return}if(qt){const w=WORK.find(x=>x.id===qt);if(w)$('pt').value=w.v}
 applyType();
 
 const SPOT_TAKEN=1, LAST24_VISITS='20+', QUOTE=''; /* update by hand */
 $('spLeft').textContent=(5-SPOT_TAKEN)+' of 5';$('pfVisits').textContent=LAST24_VISITS;if(QUOTE){$('pfText').textContent='“'+QUOTE+'”'}else{$('pfQuote').style.display='none';document.querySelector('.proof').classList.add('solo')}
-function live(){const v=n=>(f.querySelector(`[name="${n}"]`)||{}).value||'';const nm=v('display_name').trim()||v('company_name').trim()||'Your studio';const t=(f.querySelector('input[name=profile_type]:checked')||{}).value||'Studio';const svc=[...f.querySelectorAll('input[name=services]:checked')].map(x=>x.value).join(' · ')||'Kitchens · Wardrobes';
+function live(){const v=n=>(f.querySelector(`[name="${n}"]`)||{}).value||'';const nm=v('display_name').trim()||v('company_name').trim()||'Your studio';const t=kind()||'Studio';const svc=[...f.querySelectorAll('input[name=services]:checked')].map(x=>x.value).join(' · ')||[...f.querySelectorAll('input[name=services]')].slice(0,2).map(x=>x.value).join(' · ');
  document.querySelectorAll('.jsName').forEach(e=>e.textContent=nm);document.querySelectorAll('.jsType').forEach(e=>{if(!e.closest('.spot'))e.textContent=t});document.querySelectorAll('.jsSvc').forEach(e=>e.textContent=svc);document.querySelectorAll('.jsCity').forEach(e=>e.textContent=v('emirate')||v('state')||(v('country')==='India'?'your state':v('country')==='United Arab Emirates'?'Dubai':v('country')));
  document.querySelectorAll('.jsLogo').forEach(e=>{if(urls.logo){e.style.backgroundImage=`url(${urls.logo})`;e.style.backgroundColor='#fff';e.textContent=''}else{e.style.backgroundImage='';e.style.backgroundColor='';e.textContent=nm.charAt(0).toUpperCase()}});
  document.querySelectorAll('.jsCov').forEach(e=>{if(urls.cover)e.style.backgroundImage=`url(${urls.cover})`})}
@@ -758,7 +765,7 @@ f.addEventListener('input',live);f.addEventListener('change',()=>setTimeout(live
 
 const DEMO=!!new URLSearchParams(location.search).get('demo');
 if(DEMO){const set=(id,v)=>{const e=$(id);if(e)e.value=v};
- f.querySelector('input[name=profile_type][value="Interior design studio"]').checked=true;applyType();
+ $('pt').value='Interior design studio';applyType();
  set('r1','Your name');set('r2','Owner or founder');set('r3','+971 50 000 0000');set('r4','hello@yourstudio.ae');set('r6','Dubai');
  set('s1','Your Studio LLC');set('s2','Your Studio');set('s3','2018');set('s4','6 – 20');set('s5','AED 50,000 – 150,000');
  ['Kitchens','Wardrobes','Full home interiors'].forEach(v=>{const x=f.querySelector(`input[name=services][value="${v}"]`);if(x)x.checked=true});
