@@ -199,7 +199,7 @@ nav.main{gap:16px}nav.main a,.hd-r .btn{white-space:nowrap}@media(max-width:1280
   </div>
 </header><main class="df" id="df">
 <div class="df-hero"><small>JOIN DECORA · DESIGNERS AND ARCHITECTS</small><h1>Get your own designer page on Decora</h1>
-<p>Fill this in once. We build your profile page with your portfolio, services and prices, and send you the link on WhatsApp.</p>
+<p>Fill this in once, and keep a photo of yourself and at least 7 photos of your work ready. We build your profile page with your portfolio, services and prices, and send you the link on WhatsApp.</p>
 <div class="df-perks"><span>✓ Free listing available</span><span>✓ Your own portfolio page</span><span>✓ Client enquiries</span><span>✓ Founding members: First month of Pro or Premium free</span></div></div>
 
 <form name="designer-intake" method="POST" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data" id="fm">
@@ -219,15 +219,15 @@ nav.main{gap:16px}nav.main a,.hd-r .btn{white-space:nowrap}@media(max-width:1280
 
 <section class="df-card"><h2><b>2</b>Your work</h2><p class="lead">Tap everything that applies.</p>
 <label class="q">What do you do? <i>*</i></label><div class="chips"><label><input type="checkbox" name="services" value="Interior design"><span>Interior design</span></label><label><input type="checkbox" name="services" value="3D renders"><span>3D renders</span></label><label><input type="checkbox" name="services" value="Architectural planning"><span>Architectural planning</span></label><label><input type="checkbox" name="services" value="Turnkey execution"><span>Turnkey execution</span></label><label><input type="checkbox" name="services" value="Joinery and kitchen drawings"><span>Joinery and kitchen drawings</span></label><label><input type="checkbox" name="services" value="Site supervision"><span>Site supervision</span></label></div>
-<label class="q">Main type of work</label><div class="chips"><label><input type="checkbox" name="work" value="Kitchens"><span>Kitchens</span></label><label><input type="checkbox" name="work" value="Villas"><span id="wV">Villas</span></label><label><input type="checkbox" name="work" value="Apartments"><span id="wA">Apartments</span></label><label><input type="checkbox" name="work" value="Wardrobes"><span>Wardrobes</span></label><label><input type="checkbox" name="work" value="Commercial and offices"><span>Commercial and offices</span></label><label><input type="checkbox" name="work" value="Restaurants and cafés"><span>Restaurants and cafés</span></label><label><input type="checkbox" name="work" value="Exteriors"><span>Exteriors</span></label></div>
+<label class="q">Main type of work <i>*</i></label><div class="chips"><label><input type="checkbox" name="work" value="Kitchens"><span>Kitchens</span></label><label><input type="checkbox" name="work" value="Villas"><span id="wV">Villas</span></label><label><input type="checkbox" name="work" value="Apartments"><span id="wA">Apartments</span></label><label><input type="checkbox" name="work" value="Wardrobes"><span>Wardrobes</span></label><label><input type="checkbox" name="work" value="Commercial and offices"><span>Commercial and offices</span></label><label><input type="checkbox" name="work" value="Restaurants and cafés"><span>Restaurants and cafés</span></label><label><input type="checkbox" name="work" value="Exteriors"><span>Exteriors</span></label></div>
 <label class="q">Where can you take projects? <i>*</i></label><div class="chips" id="rgC"><label><input type="checkbox" name="regions" value="Worldwide (remote)"><span>Worldwide (remote)</span></label></div>
 <label class="q">Software you use</label><div class="chips"><label><input type="checkbox" name="software" value="AutoCAD"><span>AutoCAD</span></label><label><input type="checkbox" name="software" value="SketchUp"><span>SketchUp</span></label><label><input type="checkbox" name="software" value="3ds Max"><span>3ds Max</span></label><label><input type="checkbox" name="software" value="V-Ray"><span>V-Ray</span></label><label><input type="checkbox" name="software" value="Enscape"><span>Enscape</span></label><label><input type="checkbox" name="software" value="Lumion"><span>Lumion</span></label><label><input type="checkbox" name="software" value="Revit"><span>Revit</span></label><label><input type="checkbox" name="software" value="Corona"><span>Corona</span></label><label><input type="checkbox" name="software" value="Photoshop"><span>Photoshop</span></label><label><input type="checkbox" name="software" value="D5 Render"><span>D5 Render</span></label></div>
-<label class="q" for="f8">Languages you speak</label><input type="text" id="f8" name="languages" placeholder="e.g. English, Hindi, Arabic">
+<label class="q" for="f8">Languages you speak <i>*</i></label><input type="text" id="f8" name="languages" required placeholder="e.g. English, Hindi, Arabic">
 </section>
 
 <section class="df-card"><h2><b>3</b>Pricing</h2><p class="lead">A starting price helps clients choose you.</p>
 <div class="two"><div><label class="q" for="f9">Starting price <i>*</i></label><div style="display:grid;grid-template-columns:110px 1fr;gap:8px" data-nocur><select id="f9c" name="price_currency" aria-label="Currency"><option>AED</option></select><input type="number" id="f9" name="starting_price" min="0" step="50" required placeholder="Your lowest package price"></div></div>
-<div><label class="q" for="f10">Usual delivery time</label><select id="f10" name="delivery"><option value="">Choose</option><option>Within 1 week</option><option>1–2 weeks</option><option>2–4 weeks</option><option>Depends on the project</option></select></div></div>
+<div><label class="q" for="f10">Usual delivery time <i>*</i></label><select id="f10" name="delivery" required><option value="">Choose</option><option>Within 1 week</option><option>1–2 weeks</option><option>2–4 weeks</option><option>Depends on the project</option></select></div></div>
 </section>
 
 <section class="df-card"><h2><b>4</b>About your work</h2><p class="lead">2–3 lines in your own words. We will polish it for your page.</p>
@@ -241,11 +241,11 @@ nav.main{gap:16px}nav.main a,.hd-r .btn{white-space:nowrap}@media(max-width:1280
 <label class="up" for="pp"><b>Upload a clear photo of yourself</b><small>Face clearly visible, looking at the camera</small></label>
 <input type="file" id="pp" accept="image/*" hidden><input type="file" name="profile_photo" accept="image/*" hidden>
 <div class="thumbs" id="ppt"></div>
-<label class="q">Portfolio photos (minimum 3, up to 25) <i>*</i></label>
-<label class="up" for="pj"><b>Upload completed projects and 3D renders</b><small>Add at least 3 of your best photos to start · you can send more later</small></label>
+<label class="q">Portfolio photos (minimum 7, up to 25) <i>*</i></label>
+<label class="up" for="pj"><b>Upload completed projects and 3D renders</b><small>You need at least 7 different photos to send this form. Choose them all together from your phone.</small></label>
 <input type="file" id="pj" accept="image/*" multiple hidden><input type="file" name="project1" accept="image/*" hidden><input type="file" name="project2" accept="image/*" hidden><input type="file" name="project3" accept="image/*" hidden><input type="file" name="project4" accept="image/*" hidden><input type="file" name="project5" accept="image/*" hidden><input type="file" name="project6" accept="image/*" hidden><input type="file" name="project7" accept="image/*" hidden><input type="file" name="project8" accept="image/*" hidden><input type="file" name="project9" accept="image/*" hidden><input type="file" name="project10" accept="image/*" hidden><input type="file" name="project11" accept="image/*" hidden><input type="file" name="project12" accept="image/*" hidden><input type="file" name="project13" accept="image/*" hidden><input type="file" name="project14" accept="image/*" hidden><input type="file" name="project15" accept="image/*" hidden><input type="file" name="project16" accept="image/*" hidden><input type="file" name="project17" accept="image/*" hidden><input type="file" name="project18" accept="image/*" hidden><input type="file" name="project19" accept="image/*" hidden><input type="file" name="project20" accept="image/*" hidden><input type="file" name="project21" accept="image/*" hidden><input type="file" name="project22" accept="image/*" hidden><input type="file" name="project23" accept="image/*" hidden><input type="file" name="project24" accept="image/*" hidden><input type="file" name="project25" accept="image/*" hidden>
 <div class="thumbs" id="pjt"></div>
-<p class="df-note" id="pjc" style="text-align:left;font-weight:700;color:#5C1A2E">0 of 25 added · at least 3 needed</p>
+<p class="df-note" id="pjc" style="text-align:left;font-weight:700;color:#5C1A2E">0 added · at least 7 needed</p>
 </section>
 
 <section class="df-card"><h2><b>6</b>Your plan</h2><p class="lead">You can change this at any time.</p>
@@ -260,7 +260,7 @@ nav.main{gap:16px}nav.main a,.hd-r .btn{white-space:nowrap}@media(max-width:1280
 </form>
 
 <section class="df-card df-done"><div class="ok">✓</div><h2>Thank you!</h2><p style="color:#7a6f73">We have your details and photos. Your Decora page will be ready soon, and we will send you the link on WhatsApp.</p>
-<p style="margin-top:18px"><a href="https://wa.me/971502933886?text=Hi%20Decora%2C%20I%20just%20filled%20the%20designer%20form" style="display:inline-block;background:#1E7A46;color:#fff;border-radius:12px;padding:13px 20px;font-weight:700;text-decoration:none">Send more photos on WhatsApp</a></p></section>
+<p style="margin-top:18px"><a href="https://wa.me/971502933886?text=Hi%20Decora%2C%20I%20just%20filled%20the%20designer%20form" style="display:inline-block;background:#1E7A46;color:#fff;border-radius:12px;padding:13px 20px;font-weight:700;text-decoration:none">Message us on WhatsApp</a></p></section>
 <script>(()=>{const X={Listing:['Listing has no client enquiries or marketing, and the fee is double. As a founding member your first month on Pro is free, with no card.','40% of design and 3D packages I sell to Decora clients'],Pro:['Up to 5 client enquiries and 1 Instagram reel a month. Founding members get the first month free, and we ask you before any payment starts.','20% of design and 3D packages I sell to Decora clients'],Premium:['Up to 10 client enquiries, 2 Instagram reels, business introductions and an account manager. Founding members get the first month free, and we ask you before any payment starts.','20% of design and 3D packages I sell to Decora clients']};
 const R=[...document.querySelectorAll('#plCh input')],q=(new URLSearchParams(location.search).get('plan')||'').toLowerCase();function up(){const v=X[R.find(r=>r.checked).value];document.getElementById('plTx').textContent=v[0];document.getElementById('plFee').textContent=v[1]}
 R.forEach(r=>{if(r.value.toLowerCase()===q)r.checked=true;r.onchange=up});up()})()</script>
@@ -292,21 +292,24 @@ R.forEach(r=>{if(r.value.toLowerCase()===q)r.checked=true;r.onchange=up});up()})
 <script>(function(){if(matchMedia('(max-width:900px)').matches)document.querySelectorAll('.ft2 details.fgp').forEach(function(d){d.removeAttribute('open')});})();(function(){var f=document.getElementById('fnl');if(!f||f.dataset.on)return;f.dataset.on=1;f.addEventListener('submit',function(e){e.preventDefault();var b=f.querySelector('button');b.disabled=true;b.textContent='Sending…';fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()}).then(function(r){if(!r.ok)throw 0;f.querySelector('.fin').hidden=true;f.querySelector('.ftg').hidden=true;f.querySelector('.fok').hidden=false}).catch(function(){b.disabled=false;b.textContent='Try again'})})})();</script>
 </footer><script>const b=document.getElementById("burger"),m=document.getElementById("mnav");if(b)b.onclick=()=>m.classList.toggle("open");</script><script>
 (()=>{const $=id=>document.getElementById(id),fm=$('fm');let me=null,pics=[];
-const shrink=f=>new Promise(r=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const k=Math.min(1,1400/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);c.toBlob(b=>{URL.revokeObjectURL(u);r(new File([b],f.name.replace(/\.[^.]+$/,'')+'.jpg',{type:'image/jpeg'}))},'image/jpeg',.74)};im.onerror=()=>r(f);im.src=u});
+const MIN=7;// fewest portfolio photos a designer can send
+const shrink=(f,mx=1400,q=.74)=>new Promise(r=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const k=Math.min(1,mx/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);c.toBlob(b=>{URL.revokeObjectURL(u);r(new File([b],f.name.replace(/\.[^.]+$/,'')+'.jpg',{type:'image/jpeg'}))},'image/jpeg',q)};im.onerror=()=>r(f);im.src=u});
 const th=(el,list,cls)=>{el.innerHTML=list.map(f=>`<i class="${cls||''}" style="background-image:url(${URL.createObjectURL(f)})"></i>`).join('')};
 $('pp').onchange=async e=>{const f=e.target.files[0];if(!f)return;me=await shrink(f);th($('ppt'),[me],'me')};
-const cnt=()=>{const n=pics.length,c=$('pjc');c.textContent=n+' of 25 added'+(n<3?' · at least '+(3-n)+' more needed':' ✓');c.style.color=n<3?'#C0392B':'#1E7A46'};
+const cnt=()=>{const n=pics.length,c=$('pjc');c.textContent=n+' added'+(n<MIN?' · '+(MIN-n)+' more needed':n<25?' ✓ You can add up to 25':' ✓');c.style.color=n<MIN?'#C0392B':'#1E7A46'};
 const drawP=()=>{$('pjt').innerHTML=pics.map((f,i)=>`<i style="background-image:url(${URL.createObjectURL(f)})"><b data-i="${i}" title="Remove">×</b></i>`).join('');cnt()};
 $('pjt').onclick=e=>{const x=e.target.closest('b');if(x){pics.splice(+x.dataset.i,1);drawP()}};
-$('pj').onchange=async e=>{const fs=[...e.target.files];for(const f of fs){if(pics.length>=25)break;pics.push(await shrink(f))}drawP();e.target.value=''};
+$('pj').onchange=async e=>{const fs=[...e.target.files];let same=0;for(const f of fs){if(pics.length>=25)break;const k=f.name+f.size+f.lastModified;if(pics.some(p=>p.k===k)){same++;continue}const s=await shrink(f);s.k=k;pics.push(s)}drawP();if(same)$('pjc').textContent+=' · '+same+(same===1?' photo was':' photos were')+' already added';e.target.value=''};
 fm.onsubmit=async e=>{e.preventDefault();const er=$('er');er.style.display='none';
  const need=(n,m)=>{if(!fm.querySelector(`[name="${n}"]:checked`)){er.textContent=m;er.style.display='block';return false}return true};
- if(!need('services','Please choose what you do in section 2.')||!need('regions','Please choose where you can take projects in section 2.'))return;
+ if(!need('services','Please choose what you do in section 2.')||!need('work','Please choose your main type of work in section 2.')||!need('regions','Please choose where you can take projects in section 2.'))return;
  if(!me){er.textContent='Please add your profile photo in section 5.';er.style.display='block';return}
- if(pics.length<3){er.textContent='Please add at least 3 portfolio photos in section 5 (you have '+pics.length+').';er.style.display='block';return}
+ if(pics.length<MIN){er.textContent='Please add at least '+MIN+' portfolio photos in section 5. You have '+pics.length+', so '+(MIN-pics.length)+' more.';er.style.display='block';$('pjc').scrollIntoView({behavior:'smooth',block:'center'});return}
  const fd=new FormData(fm);fd.delete('profile_photo');for(let i=1;i<=25;i++)fd.delete('project'+i);
- fd.append('profile_photo',me);pics.forEach((p,i)=>fd.append('project'+(i+1),p));
  const b=$('go');b.disabled=true;b.textContent='Sending…';
+ // the form can carry 8 MB in total, so many large photos are made a little smaller
+ let out=pics;for(const [mx,q] of [[1200,.66],[1000,.58]]){if(out.reduce((n,p)=>n+p.size,me.size)<7e6)break;out=await Promise.all(pics.map(p=>shrink(p,mx,q)))}
+ fd.append('profile_photo',me);out.forEach((p,i)=>fd.append('project'+(i+1),p));
  try{const r=await fetch('/',{method:'POST',body:fd});if(!r.ok)throw 0;$('df').classList.add('sent');scrollTo({top:0,behavior:'smooth'})}
  catch(x){b.disabled=false;b.textContent='Send my details';er.textContent='Could not send. Please check your connection and try again, or message us on WhatsApp.';er.style.display='block'}};
 })();

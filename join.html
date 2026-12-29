@@ -383,7 +383,7 @@ $('nx').onclick=async()=>{if(!valid())return;
 $('bk').onclick=()=>{if(i>0){i--;show()}};
 function done(){const u=DecoraAuth.user()||{},first=(u.name||'').split(' ')[0];
  if(isPro()){$('pem').textContent=(u.business||'')+' · '+(u.email||'');
-  const r=role(),g=reg(),gu=PL.GULF[$('co').value],k=u.kind||(card()==='studio'?(work()||{}).id:''),solo=k?k==='designer'||!PL.studioOpen(u.country||$('co').value):card()==='designer';if(solo){$('docT').textContent='At least 3 photos of your work';$('docS').textContent='Finished projects or 3D renders'}else{$('docT').textContent=gu?gu.cr:CT[g==='GL'?'AE':g].t;$('docS').textContent=gu?'PDF or photo, optional':CT[g==='GL'?'AE':g].d}
+  const r=role(),g=reg(),gu=PL.GULF[$('co').value],k=u.kind||(card()==='studio'?(work()||{}).id:''),solo=k?k==='designer'||!PL.studioOpen(u.country||$('co').value):card()==='designer';if(solo){$('docT').textContent='At least 7 photos of your work';$('docS').textContent='Finished projects or 3D renders'}else{$('docT').textContent=gu?gu.cr:CT[g==='GL'?'AE':g].t;$('docS').textContent=gu?'PDF or photo, optional':CT[g==='GL'?'AE':g].d}
   try{sessionStorage.setItem('decoraJoin',JSON.stringify({full_name:u.name,email:u.email,phone:u.phone,company_name:u.business,display_name:u.business,country:u.country}))}catch(e){}
   $('toReg').href=solo?'designer-form.html?from=join'+(r==='visualiser'?'&title=3D+visualiser':r==='architect'?'&title=Architect':''):'register-studio.html?as='+(k||REG[r])+'&from=join';$('pwh').textContent='Thanks '+first+'. Next, verify your business'}
  else{$('wh').textContent='Welcome to Decora, '+first;$('wem').textContent=u.email||'';const pl=u.plans||'',em=u.emirate||'Dubai',G=[];
