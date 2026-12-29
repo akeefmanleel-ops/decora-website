@@ -376,7 +376,7 @@ function pass(d){if(st.q&&!(d.name+' '+d.type+' '+d.svc.join(' ')+' '+d.area+' '
  if(st.ln.size&&![...st.ln].every(l=>d.langs.includes(l)))return false;return true}
 function sorter(a,b){const s=$('sort').value;
  if(s==='rat')return b.rating-a.rating||b.rev-a.rev;if(s==='rev')return b.rev-a.rev;if(s==='low')return (a.from||1e9)-(b.from||1e9);if(s==='high')return b.from-a.from;if(s==='new')return (b.est||9999)-(a.est||9999);
- return (b.real?1:0)-(a.real?1:0)||TIER[a.tier]-TIER[b.tier]||b.rating*Math.log(b.rev+2)-a.rating*Math.log(a.rev+2)}
+ const nr=d=>(d.em==='India')===(PL.region()==='IN')?1:0;return (b.real?1:0)-(a.real?1:0)||nr(b)-nr(a)||TIER[a.tier]-TIER[b.tier]||b.rating*Math.log(b.rev+2)-a.rating*Math.log(a.rev+2)}
 const NEED={Kitchens:'Kitchen',Wardrobes:'Wardrobes','Full home':'Full interior',Joinery:'Joinery','Design only':'Design and 3D only',Architecture:'Architecture'};
 function qs(d){const Q=new URLSearchParams();if(d&&!d.demo)Q.set('to',d.name);if(st.em)Q.set('location',st.em);if(st.start)Q.set('start',st.start);if(st.sv.size===1&&NEED[[...st.sv][0]])Q.set('need',NEED[[...st.sv][0]]);return Q.toString()?'?'+Q:''}
 function card(d){const href=d.href||d.ig||('studio.html?studio='+d.id),ext=d.ig?' target="_blank" rel="noopener"':'';

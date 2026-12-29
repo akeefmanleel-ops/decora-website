@@ -34,7 +34,7 @@ window.DecoraPlace=(function(){
  // returns true when the choice only opened another list
  function hop(sel,first){var v=sel.value;if(v.charAt(0)!=='>')return false;fill(sel,v.slice(1),first);return true}
  function inPlace(d,v,mode){
-  if(EMI.indexOf(v)>-1)return d.em===v;if(STATES.indexOf(v)>-1)return d.state===v;
+  if(EMI.indexOf(v)>-1)return d.em===v||(d.covers||[]).indexOf(v)>-1;if(STATES.indexOf(v)>-1)return d.state===v;
   if(SOON.indexOf(v)>-1)return d.em===v;if(OTHER.indexOf(v)>-1)return false;
   var m=v==='UAE'?'AE':v==='India'?'IN':v==='all'?'GL':mode;
   return m==='AE'?EMI.indexOf(d.em)>-1:m==='IN'?d.em==='India':true}
