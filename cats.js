@@ -8,6 +8,7 @@ window.CATS=[
  {id:'joinery',n:'Joinery and wardrobes',s:'Made to measure',g:'Build and make',ic:'joinery',href:'studios.html?type=Kitchen%20and%20joinery%20maker'},
  {id:'gypsum',n:'Gypsum and ceilings',s:'False ceilings, partitions',g:'Build and make',ic:'ceiling'},
  {id:'glass',n:'Glass and aluminium',s:'Doors, partitions, showers',g:'Build and make',ic:'glass'},
+ {id:'steel',n:'Stainless steel fabrication',s:'Railings, gates, metalwork',g:'Build and make',ic:'steel'},
  {id:'paint',n:'Paint and wallpaper',s:'Painters and finishes',g:'Build and make',ic:'paint'},
  {id:'smart',n:'Smart home',s:'Lighting, AC, security',g:'Build and make',ic:'smart'},
  {id:'lighting',n:'Lighting',s:'Design and fittings',g:'Materials and products',ic:'lighting'},
@@ -32,6 +33,7 @@ window.CAT_INFO={
  gypsum:{h:'Gypsum and false ceiling contractors',p:'False ceilings, cove lighting, partitions and acoustic panels.',t:['False ceilings','Cove lighting','Partitions','Acoustic panels','Cornices']},
  smart:{h:'Smart home installers',p:'Smart lighting, AC control, curtains, cameras and door locks in one app.',t:['Smart lighting','AC control','Cameras','Door locks','Home cinema']},
  appliances:{h:'Appliance suppliers',p:'Built-in ovens, hobs, hoods, fridges and coffee machines, with installation.',t:['Built-in ovens','Hobs and hoods','Fridges','Dishwashers','Coffee machines']},
+ steel:{h:'Stainless steel fabricators',p:'Handrails, balustrades, gates, kitchen counters and custom metalwork, made and fitted.',t:['Handrails and balustrades','Gates and doors','Kitchen counters','Wall cladding','Custom metalwork'],join:'register-studio.html?as=steel'},
  glass:{h:'Glass and aluminium contractors',p:'Shower glass, partitions, sliding doors, mirrors and balcony systems.',t:['Shower glass','Glass partitions','Sliding doors','Mirrors','Balcony glazing']}
 };
 /* sample companies: 4 per category. sp = sponsored (Premium advertiser) */
