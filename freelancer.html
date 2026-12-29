@@ -392,7 +392,7 @@ $('wa').onclick=()=>window.open('https://wa.me/971502933886?text='+encodeURIComp
 $('sv').onclick=()=>{$('sv').textContent=$('sv').textContent==='Save'?'Saved':'Save'};
 const lb=$('lb');function lbBind(){document.querySelectorAll('[data-s]').forEach(x=>x.onclick=()=>{lb.querySelector('img').src=x.dataset.s;lb.querySelector('p').textContent=x.dataset.t;lb.classList.add('on')})}
 lb.onclick=e=>{if(e.target===lb||e.target.tagName==='BUTTON')lb.classList.remove('on')};pf();
-document.querySelectorAll('.hs[data-auto]').forEach(h=>{const t=h.querySelector('.hs-t');t.innerHTML+=t.innerHTML;if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;let pause=0,x=0;const stop=()=>{pause=Date.now()+3500};['pointerdown','touchstart','wheel','mouseenter','mousemove'].forEach(e=>h.addEventListener(e,stop,{passive:true}));h.addEventListener('scroll',()=>{if(Date.now()<pause)x=h.scrollLeft},{passive:true});(function st(){if(Date.now()>pause){x+=0.45;const half=t.scrollWidth/2;if(x>=half)x-=half;h.scrollLeft=x}requestAnimationFrame(st)})()});
+
 if(F.demo){document.querySelector('h1 svg').outerHTML=DEMO_TAG;$('kR').textContent='★';$('kJ').textContent='–';$('kP').textContent='–';$('wk').closest('section').remove();
  $('reviews').innerHTML='<h2>Reviews</h2><p class="lead">Your client reviews appear here. Only clients who hired you through Decora can leave one.</p>';
  const go=()=>{location.href='request-quote.html'};$('hire').onclick=go;document.querySelectorAll('.pick').forEach(x=>x.onclick=go)}
@@ -414,7 +414,7 @@ window.AMWI_QA=['What does a kitchen design package include?','Are they availabl
 window.AMWI_CTX=[(F.real?`Freelancer: ${F.name}, a real designer on Decora with ${F.yrs||''} years of experience, ${F.title}. New on Decora, no reviews yet, not yet verified. Prices are starting prices; exact quote depends on scope.`:`Freelancer: ${F.name} (example profile, not a real person), ${F.title}.`),`Location: ${F.city}. ${F.remote}. ${F.avail}. Replies within ${F.reply}. Languages: ${F.langs.join(', ')}.`,`Rate ${F.rate} ${F.rateUnit}. Rating ${F.rating} from ${F.rev} reviews, ${F.jobs} jobs, ${F.repeat} repeat clients.`,`About: ${F.head} ${F.about.join(' ')}`,`Packages: ${F.packages.map(k=>k[0]+' '+k[2]+' ('+k[3].join(', ')+')').join('; ')}.`,`Software: ${F.skills.map(s=>s[0]).join(', ')}. Expertise: ${F.expertise.join(', ')}.`,`Experience: ${F.exp.map(e=>e[0]+' '+e[1]).join('; ')}.`,`FAQ: ${F.faq.map(q=>q[0]+' '+q[1]).join(' ')}`].join('\n');
 })();
 </script>
-<script src="decora-float.js" defer></script><script src="place.js" defer></script><script src="currency.js" defer></script>
+<script src="slider.js" defer></script><script src="decora-float.js" defer></script><script src="place.js" defer></script><script src="currency.js" defer></script>
 <script src="founding.js" defer></script>
 </body>
 </html>
