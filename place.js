@@ -4,7 +4,16 @@
 window.DecoraPlace=(function(){
  var EMI=['Dubai','Abu Dhabi','Sharjah','Ajman','Ras Al Khaimah','Fujairah','Umm Al Quwain'];
  var STATES=['Andhra Pradesh','Arunachal Pradesh','Assam','Bihar','Chhattisgarh','Goa','Gujarat','Haryana','Himachal Pradesh','Jharkhand','Karnataka','Kerala','Madhya Pradesh','Maharashtra','Manipur','Meghalaya','Mizoram','Nagaland','Odisha','Punjab','Rajasthan','Sikkim','Tamil Nadu','Telangana','Tripura','Uttar Pradesh','Uttarakhand','West Bengal','Andaman and Nicobar Islands','Chandigarh','Dadra and Nagar Haveli and Daman and Diu','Delhi','Jammu and Kashmir','Ladakh','Lakshadweep','Puducherry'];
- var SOON=['Saudi Arabia','Qatar','Kuwait','Bahrain','Oman'];
+ // Gulf countries: studios can register here. l = what a region is called, r = the regions, by = who issues the licence, vat = the country has VAT
+ var GULF={
+  'Saudi Arabia':{w:'Saudi Arabia',l:'Region',r:['Riyadh','Makkah','Madinah','Eastern Province','Qassim','Asir','Tabuk','Hail','Northern Borders','Jazan','Najran','Al Bahah','Al Jouf'],cp:'e.g. Riyadh, Jeddah, Dammam',ph:'+966 5x xxx xxxx',cr:'Commercial registration (CR)',by:['Ministry of Commerce','Other authority'],vat:true},
+  'Qatar':{w:'Qatar',l:'Municipality',r:['Doha','Al Rayyan','Al Wakrah','Al Khor and Al Thakhira','Al Daayen','Umm Salal','Al Shamal','Al Shahaniya'],cp:'e.g. Doha, Lusail',ph:'+974 xxxx xxxx',cr:'Commercial registration (CR)',by:['Ministry of Commerce and Industry','A free zone authority','Other authority']},
+  'Kuwait':{w:'Kuwait',l:'Governorate',r:['Al Asimah (Capital)','Hawalli','Farwaniya','Ahmadi','Jahra','Mubarak Al-Kabeer'],cp:'e.g. Shuwaikh, Salmiya',ph:'+965 xxxx xxxx',cr:'Commercial licence',by:['Ministry of Commerce and Industry','Other authority']},
+  'Bahrain':{w:'Bahrain',l:'Governorate',r:['Capital','Muharraq','Northern','Southern'],cp:'e.g. Manama, Riffa',ph:'+973 xxxx xxxx',cr:'Commercial registration (CR)',by:['Ministry of Industry and Commerce','Other authority'],vat:true},
+  'Oman':{w:'Oman',l:'Governorate',r:['Muscat','Dhofar','Musandam','Al Buraimi','Ad Dakhiliyah','Al Batinah North','Al Batinah South','Ash Sharqiyah North','Ash Sharqiyah South','Adh Dhahirah','Al Wusta'],cp:'e.g. Muscat, Salalah',ph:'+968 xxxx xxxx',cr:'Commercial registration (CR)',by:['Ministry of Commerce, Industry and Investment Promotion','A free zone authority','Other authority'],vat:true}};
+ var SOON=Object.keys(GULF);
+ // countries where a studio, kitchen maker or joinery company can register
+ function studioOpen(n){return n==='United Arab Emirates'||n==='India'||!!GULF[n]}
  var OTHER=['United Kingdom','United States','Canada','Australia','Singapore','Another country'];
  var WA='https://wa.me/971502933886?text=';
  // ?country=XX works only on test links, never on the real website
@@ -26,11 +35,11 @@ window.DecoraPlace=(function(){
  function hop(sel,first){var v=sel.value;if(v.charAt(0)!=='>')return false;fill(sel,v.slice(1),first);return true}
  function inPlace(d,v,mode){
   if(EMI.indexOf(v)>-1)return d.em===v;if(STATES.indexOf(v)>-1)return d.state===v;
-  if(SOON.indexOf(v)>-1||OTHER.indexOf(v)>-1)return false;
+  if(SOON.indexOf(v)>-1)return d.em===v;if(OTHER.indexOf(v)>-1)return false;
   var m=v==='UAE'?'AE':v==='India'?'IN':v==='all'?'GL':mode;
   return m==='AE'?EMI.indexOf(d.em)>-1:m==='IN'?d.em==='India':true}
  function note(v){
-  if(SOON.indexOf(v)>-1)return {t:'Decora is not in '+v+' yet',p:'We are planning to come there soon. Until then, you can hire a designer who works online.',wa:WA+encodeURIComponent('Hi Decora, please tell me when you open in '+v+'.')};
+  if(SOON.indexOf(v)>-1)return (window.DIRECTORY||[]).some(function(d){return d.em===v})?null:{t:'No studio in '+v+' yet',p:'Studios there can now join Decora. Until the first one is ready, you can hire a designer who works online.',wa:WA+encodeURIComponent('Hi Decora, please tell me when you have a studio in '+v+'.')};
   if(OTHER.indexOf(v)>-1){var n=v==='Another country'?'your country':v==='United Kingdom'||v==='United States'?'the '+v:v;return {t:'We do not have studios in '+n+' yet',p:'You can still hire a designer who works online, wherever you are.',wa:WA+encodeURIComponent('Hi Decora, please tell me when you open in '+n+'.')}}
   return null}
  var AEB=[['any','Budget'],['u30','Under AED 30,000',0,30000],['30','AED 30,000 – 60,000',30000,60000],['60','AED 60,000 – 120,000',60000,120000],['120','Over AED 120,000',120000,1e12]];
@@ -56,5 +65,5 @@ window.DecoraPlace=(function(){
  // test links: show clearly which country is being tested
  function bar(){var f=force();if(!f)return;var d=document.createElement('div');d.className='pl-test';d.style.cssText='position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:300;background:#1d1d20;color:#fff;border-radius:30px;padding:8px 8px 8px 18px;font:600 14px/1.3 DecoraSans,Arial,sans-serif;display:flex;align-items:center;gap:12px;white-space:nowrap;box-shadow:0 8px 24px rgba(0,0,0,.3)';d.innerHTML='<span></span><button type="button" style="font:inherit;border:0;border-radius:20px;min-height:36px;padding:0 16px;background:#fff;color:#1d1d20;cursor:pointer">Exit</button>';d.firstChild.textContent='Viewing as: '+nameOf(f);d.lastChild.onclick=function(){try{sessionStorage.removeItem('decoraTestCountry')}catch(e){}var u=new URL(location.href);u.searchParams.delete('country');location.href=u.href};document.body.appendChild(d)}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bar);else bar();
- return {countries:countries,nameOf:nameOf,dialOf:dialOf,regOf:regOf,onCountry:onCountry,pin:pin,CUR:CUR,CO:CO,EMI:EMI,STATES:STATES,country:country,region:region,modeOf:modeOf,fill:fill,hop:hop,inPlace:inPlace,note:note,budgets:budgets,fits:fits,START:START,NEEDS:NEEDS,doesNeed:doesNeed,onRegion:onRegion,force:force,settle:settle};
+ return {GULF:GULF,studioOpen:studioOpen,countries:countries,nameOf:nameOf,dialOf:dialOf,regOf:regOf,onCountry:onCountry,pin:pin,CUR:CUR,CO:CO,EMI:EMI,STATES:STATES,country:country,region:region,modeOf:modeOf,fill:fill,hop:hop,inPlace:inPlace,note:note,budgets:budgets,fits:fits,START:START,NEEDS:NEEDS,doesNeed:doesNeed,onRegion:onRegion,force:force,settle:settle};
 })();

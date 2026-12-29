@@ -241,7 +241,7 @@ body{background:#F4F4F2;margin:0}
       <label class="rc"><input type="radio" name="role" value="business"><span><i style="background-image:url(after.jpg)"></i><span><b>Business or property owner</b><small>Office, shop, café or rental units</small></span></span></label>
      </div>
      <div class="grp">I'm a design professional</div>
-     <p class="sub" id="glN" hidden style="margin:-4px 0 12px">Studios and kitchen makers can join in the UAE and India for now. Designers, architects and 3D visualisers can join from any country.</p>
+     <p class="sub" id="glN" hidden style="margin:-4px 0 12px">Studios and kitchen makers can join in the UAE, India and the other Gulf countries for now. Designers, architects and 3D visualisers can join from any country.</p>
      <div class="roles" data-req="role">
       <label class="rc"><input type="radio" name="role" value="studio"><span><i style="background-image:url(pro-studio.webp)"></i><span><b>Interior design studio</b><small>Design and fit-out company</small></span></span></label>
       <label class="rc"><input type="radio" name="role" value="joinery"><span><i style="background-image:url(pro-joinery.webp)"></i><span><b>Kitchen and joinery maker</b><small>Kitchens, wardrobes, furniture</small></span></span></label>
@@ -335,9 +335,9 @@ const REG={studio:'studio',joinery:'joinery',designer:'designer',architect:'arch
 const PL=DecoraPlace,CT={AE:{l:'Emirate',s:PL.EMI,b:['Under AED 25,000','AED 25,000 – 75,000','AED 75,000 – 200,000','Over AED 200,000'],p:'50 123 4567',d:'PDF or photo, valid UAE licence',t:'Trade licence'},IN:{l:'State',s:PL.STATES,b:['Under ₹5 lakh','₹5 – 15 lakh','₹15 – 40 lakh','Over ₹40 lakh'],p:'98765 43210',d:'PDF or photo. Any one of these is fine',t:'GST, Udyam or Shop Act certificate'},GL:{l:'Country',b:['Under $5,000','$5,000 – 20,000','$20,000 – 50,000','Over $50,000'],p:'Your number'}};
 let ownC=false,dT=false;const reg=()=>PL.regOf($('co').value);
 $('dl').innerHTML=[...new Set(PL.CO.map(x=>+x[2]))].sort((a,b)=>a-b).map(x=>`<option>+${x}</option>`).join('');$('dl').onchange=()=>dT=true;
-function setC(n){$('co').value=n;const r=reg(),x=CT[r];if(!dT)$('dl').value=PL.dialOf(n);$('ph').placeholder=x.p;$('ceL').textContent=x.l;
+function setC(n){$('co').value=n;const r=reg(),u=PL.GULF[n],x=u?Object.assign({},CT.GL,{l:u.l,s:u.r}):CT[r],no=!PL.studioOpen(n);if(!dT)$('dl').value=PL.dialOf(n);$('ph').placeholder=x.p;$('ceL').textContent=x.l;
  ['ce','be'].forEach(k=>$(k).innerHTML=(x.s||[n]).map(o=>`<option>${o}</option>`).join(''));$('cb').innerHTML=['Not sure yet'].concat(x.b).map(o=>`<option>${o}</option>`).join('');
- ['studio','joinery'].forEach(k=>{const e=f.querySelector(`input[name=role][value=${k}]`);e.closest('.rc').hidden=r==='GL';e.closest('.rc').style.display=r==='GL'?'none':'';if(r==='GL')e.checked=false});$('glN').hidden=r!=='GL'}
+ ['studio','joinery'].forEach(k=>{const e=f.querySelector(`input[name=role][value=${k}]`);e.closest('.rc').hidden=no;e.closest('.rc').style.display=no?'none':'';if(no)e.checked=false});$('glN').hidden=!no}
 PL.countries($('co'));$('co').onchange=()=>{ownC=true;setC($('co').value)};PL.onCountry(n=>{if(!ownC)setC(n)});
 const qp=new URLSearchParams(location.search);let order=['1','2'],i=0;
 const role=()=>(f.querySelector('input[name=role]:checked')||{}).value,isPro=()=>PRO.includes(role());

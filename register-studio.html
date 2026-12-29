@@ -412,10 +412,10 @@ fieldset.fd{border:0;padding:0;margin:0 0 18px}
 
   <div class="card gate" id="gate" hidden>
    <h2 id="gateT">Studio registration is not open in your country yet</h2>
-   <p>Studios, kitchen makers and joinery companies can join in the UAE and India today. We are planning to open in more countries.</p>
+   <p>Studios, kitchen makers and joinery companies can join today in the UAE, India, Saudi Arabia, Qatar, Kuwait, Bahrain and Oman. We are planning to open in more countries.</p>
    <p><b>Are you a designer, architect or 3D artist?</b> You can join from any country, because you work online.</p>
    <div class="gate-b"><a class="p" href="designer-form.html">Join as a designer</a><a id="gateW" href="https://wa.me/971502933886" target="_blank" rel="noopener">Tell me when you open</a></div>
-   <p class="gate-s">Is your business registered in the UAE or India? <button type="button" data-gc="United Arab Emirates">Yes, in the UAE</button> <button type="button" data-gc="India">Yes, in India</button></p>
+   <p class="gate-s">Is your business registered in one of these countries? <button type="button" data-gc="United Arab Emirates">UAE</button> <button type="button" data-gc="India">India</button> <button type="button" data-gc="Saudi Arabia">Saudi Arabia</button> <button type="button" data-gc="Qatar">Qatar</button> <button type="button" data-gc="Kuwait">Kuwait</button> <button type="button" data-gc="Bahrain">Bahrain</button> <button type="button" data-gc="Oman">Oman</button></p>
   </div>
   <div class="card">
    <ol class="steps" id="steps">
@@ -443,10 +443,10 @@ fieldset.fd{border:0;padding:0;margin:0 0 18px}
       <div class="fd"><label for="r2">Role <i>*</i></label><select id="r2" name="role" required><option value="">Choose</option><option>Owner or founder</option><option>Partner or director</option><option>Design lead</option><option>Sales or business development</option><option>Other</option></select></div>
       <div class="fd"><label for="r3">Mobile / WhatsApp <i>*</i></label><input id="r3" name="phone" type="tel" required autocomplete="tel" placeholder="+971 5x xxx xxxx"></div>
       <div class="fd"><label for="r4">Business email <i>*</i></label><input id="r4" name="email" type="email" required autocomplete="email" placeholder="name@yourstudio.com"></div>
-      <div class="fd"><label for="r5">Country <i>*</i></label><select id="r5" name="country" required><option>United Arab Emirates</option><option>India</option></select></div>
+      <div class="fd"><label for="r5">Country <i>*</i></label><select id="r5" name="country" required><option>United Arab Emirates</option><option>Saudi Arabia</option><option>Qatar</option><option>Kuwait</option><option>Bahrain</option><option>Oman</option><option>India</option></select></div>
       <div class="fd" id="emF"><label for="r9">Emirate <i>*</i></label><select id="r9" name="emirate" required><option value="">Choose your emirate</option><option>Dubai</option><option>Abu Dhabi</option><option>Sharjah</option><option>Ajman</option><option>Ras Al Khaimah</option><option>Fujairah</option><option>Umm Al Quwain</option></select></div>
       <div class="fd"><label for="r6" id="r6L">City <i>*</i></label><input id="r6" name="city" required placeholder="Dubai"></div>
-      <div class="fd hide" id="stF"><label for="r7">State <i>*</i></label><select id="r7" name="state"><option value="">Choose your state</option><option>Andhra Pradesh</option><option>Arunachal Pradesh</option><option>Assam</option><option>Bihar</option><option>Chhattisgarh</option><option>Goa</option><option>Gujarat</option><option>Haryana</option><option>Himachal Pradesh</option><option>Jharkhand</option><option>Karnataka</option><option>Kerala</option><option>Madhya Pradesh</option><option>Maharashtra</option><option>Manipur</option><option>Meghalaya</option><option>Mizoram</option><option>Nagaland</option><option>Odisha</option><option>Punjab</option><option>Rajasthan</option><option>Sikkim</option><option>Tamil Nadu</option><option>Telangana</option><option>Tripura</option><option>Uttar Pradesh</option><option>Uttarakhand</option><option>West Bengal</option><option>Andaman and Nicobar Islands</option><option>Chandigarh</option><option>Dadra and Nagar Haveli and Daman and Diu</option><option>Delhi</option><option>Jammu and Kashmir</option><option>Ladakh</option><option>Lakshadweep</option><option>Puducherry</option></select></div>
+      <div class="fd hide" id="stF"><label for="r7" id="r7L">State <i>*</i></label><select id="r7" name="state"><option value="">Choose your state</option><option>Andhra Pradesh</option><option>Arunachal Pradesh</option><option>Assam</option><option>Bihar</option><option>Chhattisgarh</option><option>Goa</option><option>Gujarat</option><option>Haryana</option><option>Himachal Pradesh</option><option>Jharkhand</option><option>Karnataka</option><option>Kerala</option><option>Madhya Pradesh</option><option>Maharashtra</option><option>Manipur</option><option>Meghalaya</option><option>Mizoram</option><option>Nagaland</option><option>Odisha</option><option>Punjab</option><option>Rajasthan</option><option>Sikkim</option><option>Tamil Nadu</option><option>Telangana</option><option>Tripura</option><option>Uttar Pradesh</option><option>Uttarakhand</option><option>West Bengal</option><option>Andaman and Nicobar Islands</option><option>Chandigarh</option><option>Dadra and Nagar Haveli and Daman and Diu</option><option>Delhi</option><option>Jammu and Kashmir</option><option>Ladakh</option><option>Lakshadweep</option><option>Puducherry</option></select></div>
       <div class="fd hide" id="pinF"><label for="r8">PIN code</label><input id="r8" name="pin_code" inputmode="numeric" maxlength="6" placeholder="e.g. 576101"></div>
      </div>
     </section>
@@ -713,7 +713,7 @@ document.querySelectorAll('.drop input[type=file]').forEach(inp=>inp.addEventLis
  pv.innerHTML=(isImg?'':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>')+`<span class="fn"><b></b><span>Replace</span></span>`;pv.querySelector('.fn b').textContent=fl.name;d.classList.add('has');er.textContent=''}));
 function preview(){const v=n=>(f.querySelector(`[name="${n}"]`)||{}).value||'';const all=n=>[...f.querySelectorAll(`[name="${n}"]:checked`)].map(x=>x.value);
  const name=v('display_name').trim()||v('company_name').trim()||'Your studio';document.getElementById('pName').textContent=name;
- document.getElementById('pMeta').textContent=((f.querySelector('input[name=profile_type]:checked')||{}).value||'')+' · '+[v('city'),v('emirate')||v('state'),v('country')].filter(Boolean).join(', ')+(all('areas').length?' · Serves '+all('areas').join(', '):'');
+ document.getElementById('pMeta').textContent=((f.querySelector('input[name=profile_type]:checked')||{}).value||'')+' · '+[...new Set([v('city').trim(),v('emirate')||v('state'),v('country')])].filter(Boolean).join(', ')+(all('areas').length?' · Serves '+all('areas').join(', '):'');
  const cov=document.getElementById('pCov');cov.style.backgroundImage=urls.cover?`url(${urls.cover})`:'';
  const lg=document.getElementById('pLogo');if(urls.logo){lg.style.backgroundImage=`url(${urls.logo})`;lg.style.backgroundColor='#fff';lg.textContent=''}else{lg.style.backgroundImage='';lg.textContent=name.trim().charAt(0).toUpperCase()}
  document.getElementById('pChips').innerHTML='';all('services').forEach(t=>{const e=document.createElement('span');e.textContent=t;document.getElementById('pChips').appendChild(e)});
@@ -749,7 +749,7 @@ applyType();
 const SPOT_TAKEN=1, LAST24_VISITS='20+', QUOTE=''; /* update by hand */
 $('spLeft').textContent=(5-SPOT_TAKEN)+' of 5';$('pfVisits').textContent=LAST24_VISITS;if(QUOTE){$('pfText').textContent='“'+QUOTE+'”'}else{$('pfQuote').style.display='none';document.querySelector('.proof').classList.add('solo')}
 function live(){const v=n=>(f.querySelector(`[name="${n}"]`)||{}).value||'';const nm=v('display_name').trim()||v('company_name').trim()||'Your studio';const t=(f.querySelector('input[name=profile_type]:checked')||{}).value||'Studio';const svc=[...f.querySelectorAll('input[name=services]:checked')].map(x=>x.value).join(' · ')||'Kitchens · Wardrobes';
- document.querySelectorAll('.jsName').forEach(e=>e.textContent=nm);document.querySelectorAll('.jsType').forEach(e=>{if(!e.closest('.spot'))e.textContent=t});document.querySelectorAll('.jsSvc').forEach(e=>e.textContent=svc);document.querySelectorAll('.jsCity').forEach(e=>e.textContent=v('emirate')||v('state')||(v('country')==='India'?'your state':'Dubai'));
+ document.querySelectorAll('.jsName').forEach(e=>e.textContent=nm);document.querySelectorAll('.jsType').forEach(e=>{if(!e.closest('.spot'))e.textContent=t});document.querySelectorAll('.jsSvc').forEach(e=>e.textContent=svc);document.querySelectorAll('.jsCity').forEach(e=>e.textContent=v('emirate')||v('state')||(v('country')==='India'?'your state':v('country')==='United Arab Emirates'?'Dubai':v('country')));
  document.querySelectorAll('.jsLogo').forEach(e=>{if(urls.logo){e.style.backgroundImage=`url(${urls.logo})`;e.style.backgroundColor='#fff';e.textContent=''}else{e.style.backgroundImage='';e.style.backgroundColor='';e.textContent=nm.charAt(0).toUpperCase()}});
  document.querySelectorAll('.jsCov').forEach(e=>{if(urls.cover)e.style.backgroundImage=`url(${urls.cover})`})}
 f.addEventListener('input',live);f.addEventListener('change',()=>setTimeout(live,50));
@@ -775,31 +775,36 @@ f.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName!=='TEXTARE
 </script>
 
 <script>
-/* Studios, makers and firms can register only in the UAE and India. The form follows the country of the business. */
+/* Studios, makers and firms can register in the UAE, India and the Gulf countries in place.js. The form follows the country of the business. */
 (()=>{const g=id=>document.getElementById(id),P=DecoraPlace,c=g('r5');let own=false;
 const X={
  AE:{w:'the UAE',city:'Area or city',cp:'e.g. Al Quoz',ph:'+971 5x xxx xxxx',tax:'VAT / TRN number',co:'As shown on your trade licence',lic:'Trade licence copy',no:'Trade licence number',act:'Licensed activity',actp:'e.g. Interior design implementation works',reg:'e.g. Society of Engineers UAE, RIBA',by:['Dubai Economy and Tourism (DET)','Abu Dhabi Department of Economic Development','Sharjah Economic Development Department',"Other emirate's economic department",'A free zone authority'],pv:['Under AED 50,000','AED 50,000 – 150,000','AED 150,000 – 500,000','Over AED 500,000'],place:'Dubai',area:'emirate',doc:'trade licence',bud:'AED 45,000 – 54,000',kit:'AED 50–85k',kitT:'Typical mid-range kitchen remodel in Dubai'},
  IN:{w:'India',city:'City',cp:'e.g. Udupi, Bengaluru, Mumbai',ph:'+91 9xxxx xxxxx',co:'As shown on your GST or Udyam certificate',lic:'GST, Udyam or Shop Act certificate',no:'GST or registration number',act:'Nature of business',actp:'e.g. Modular kitchens and interior fit-out',reg:'e.g. Council of Architecture (COA) number',by:['GST','Udyam (MSME)','Shop and Establishment Act','Registrar of Companies (MCA)','Other'],pv:['Under ₹10 lakh','₹10 – 30 lakh','₹30 lakh – ₹1 crore','Over ₹1 crore'],place:'your state',area:'state',doc:'business registration',bud:'₹5.5 – 7 lakh',kit:'₹10 – 30 lakh',kitT:'A typical project value on Decora in India'}};
+// Gulf: one set of words, with the country's own regions and licence. Prices in US dollars.
+const gulf=n=>{const u=P.GULF[n];return {w:u.w,city:'City',cp:u.cp,ph:u.ph,tax:'VAT number',co:'As shown on your '+(/licence/i.test(u.cr)?'commercial licence':'commercial registration'),lic:u.cr,no:u.cr+' number',act:'Licensed activity',actp:'e.g. Interior design and fit-out',reg:'e.g. your engineering council number, RIBA',by:u.by,pv:['Under $14,000','$14,000 – 40,000','$40,000 – 135,000','Over $135,000'],place:n,area:u.l.toLowerCase(),doc:/licence/i.test(u.cr)?'commercial licence':'commercial registration',bud:'$12,000 – 15,000',kit:'$14,000 – 23,000',kitT:'Typical mid-range kitchen remodel in Dubai'}};
+const words=n=>P.GULF[n]?gulf(n):X[P.regOf(n)==='IN'?'IN':'AE'];
 const all=(s,v)=>document.querySelectorAll(s).forEach(e=>e.textContent=v),star=' <i>*</i>';
-window.regLabels=()=>{const x=X[P.regOf(c.value)];g('s1S').textContent=x.co;g('licT').textContent=x.lic+' (optional)';g('v1L').textContent=x.no};
-function set(n){c.value=n;const inn=n==='India',x=X[inn?'IN':'AE'];
- g('rgW').textContent=x.w;['stF','pinF'].forEach(i=>g(i).classList.toggle('hide',!inn));g('emF').classList.toggle('hide',inn);
+window.regLabels=()=>{const x=words(c.value);g('s1S').textContent=x.co;g('licT').textContent=x.lic+' (optional)';g('v1L').textContent=x.no};
+function set(n){c.value=n;const u=P.GULF[n],inn=n==='India'||!!u,x=words(n);
+ g('rgW').textContent=x.w;g('stF').classList.toggle('hide',!inn);g('pinF').classList.toggle('hide',n!=='India');if(n!=='India')g('r8').value='';
+ if(inn&&g('r7').dataset.c!==n){const l=u?u.l:'State';g('r7L').innerHTML=l+star;g('r7').innerHTML=`<option value="">Choose your ${l.toLowerCase()}</option>`+(u?u.r:P.STATES).map(o=>`<option>${o}</option>`).join('');g('r7').dataset.c=n;
+  const ar=['Within my city','Across my '+l.toLowerCase(),'Anywhere in '+n];g('arIN').querySelectorAll('label').forEach((e,k)=>{const i=e.querySelector('input');i.value=ar[k];i.checked=false;e.querySelector('span').textContent=ar[k]})}g('emF').classList.toggle('hide',inn);
  g('r7').toggleAttribute('required',inn);g('r9').toggleAttribute('required',!inn);if(inn)g('r9').value='';else g('r7').value='';
  const A=g('arUAE'),B=g('arIN');A.classList.toggle('hide',inn);B.classList.toggle('hide',!inn);
  if(inn){A.removeAttribute('data-req');B.setAttribute('data-req','areas')}else{B.removeAttribute('data-req');A.setAttribute('data-req','areas')}
  A.querySelectorAll('input').forEach(i=>i.disabled=inn);B.querySelectorAll('input').forEach(i=>i.disabled=!inn);
  g('r6L').innerHTML=x.city+star;g('r6').placeholder=x.cp;g('r3').placeholder=x.ph;
- g('v7').closest('.fd').classList.toggle('hide',inn);g('v7L').textContent='VAT / TRN number';g('expF').classList.toggle('hide',inn);
+ const tax=u?u.vat:!inn;g('v7').closest('.fd').classList.toggle('hide',!tax);if(!tax)g('v7').value='';g('v7L').textContent=x.tax||'';g('expF').classList.toggle('hide',n==='India');
  g('v4L').textContent=x.act;g('v4').placeholder=x.actp;g('v5').placeholder=x.reg;
  g('v2').innerHTML='<option value="">Choose</option>'+x.by.map(o=>`<option>${o}</option>`).join('');
  const k=g('s5').selectedIndex;g('s5').innerHTML='<option value="">Choose</option>'+x.pv.map(o=>`<option>${o}</option>`).join('');if(k>0)g('s5').selectedIndex=k;
- all('.jsPlace',x.place);all('.jsArea',x.area);all('.jsDoc',x.doc);all('.jsBud',x.bud);all('.jsKit',x.kit);all('.jsKitT',x.kitT);regLabels();P.pin(inn?'IN':'AE');g('rf').dispatchEvent(new Event('input'))}
+ all('.jsPlace',x.place);all('.jsArea',x.area);all('.jsDoc',x.doc);all('.jsBud',x.bud);all('.jsKit',x.kit);all('.jsKitT',x.kitT);regLabels();P.pin(P.regOf(n));g('rf').dispatchEvent(new Event('input'))}
 function gate(on,n){g('gate').hidden=!on;document.querySelector('.rg').classList.toggle('gated',on);if(on){const w=n||'your country';g('gateT').textContent='Studio registration is not open in '+w+' yet';g('gateW').href='https://wa.me/971502933886?text='+encodeURIComponent('Hi Decora, please tell me when studios can join from '+w+'.')}}
 document.querySelectorAll('[data-gc]').forEach(b=>b.onclick=()=>{own=true;gate(false);set(b.dataset.gc)});
 c.addEventListener('change',()=>{own=true;set(c.value)});
 let J=null;try{J=JSON.parse(sessionStorage.getItem('decoraJoin')||'null')}catch(e){}
-if(J&&J.country&&P.regOf(J.country)!=='GL'){own=true;set(J.country)}
-P.onCountry(n=>{if(own){P.pin(P.regOf(c.value));return}const r=P.regOf(n);if(r==='GL'&&!new URLSearchParams(location.search).get('demo')){gate(true,n);set('United Arab Emirates')}else{gate(false);set(r==='IN'?'India':'United Arab Emirates')}});
+if(J&&J.country&&P.studioOpen(J.country)){own=true;set(J.country)}
+P.onCountry(n=>{if(own){P.pin(P.regOf(c.value));return}if(!P.studioOpen(n)&&!new URLSearchParams(location.search).get('demo')){gate(true,n);set('United Arab Emirates')}else{gate(false);set(P.studioOpen(n)?n:'United Arab Emirates')}});
 })();
 </script>
 <script src="decora-float.js" defer></script><script src="currency.js" defer></script>
