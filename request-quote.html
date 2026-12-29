@@ -364,7 +364,11 @@ f.addEventListener('change',e=>{$('err').textContent='';const g=e.target.closest
 f.addEventListener('input',e=>e.target.classList.remove('bad'));
 $('nx').onclick=async()=>{if(!ok())return;if(i<2){i++;show();return}
  $('nx').disabled=true;$('nx').textContent='Sending…';
- try{await fetch('/',{method:'POST',body:new FormData(f)})}catch(e){}
+ const back=m=>{$('nx').disabled=false;$('nx').textContent='Send my brief';$('err').innerHTML=m};
+ const pl=f.querySelector('input[name=plan]').files[0];
+ if(pl&&pl.size>7.5e6){back('Your floor plan file is too big. Please go back and choose one under 7 MB, or a screenshot of it.');return}
+ try{const r=await fetch('/',{method:'POST',body:new FormData(f)});if(!r.ok)throw 0}
+ catch(e){back('We could not send your request. Please check your internet and try again, or send it to us on <a href="https://wa.me/971502933886" target="_blank" rel="noopener" style="color:inherit;font-weight:700">WhatsApp</a>.');return}
  ['rf','nav2','err','prog'].forEach(x=>$(x).style.display='none');$('done').classList.add('on');
  if(to)$('dtx').textContent='Decora will share your brief with '+to+(f.more_quotes&&f.more_quotes.checked?' and up to 4 similar professionals':'')+' and send the replies to you on WhatsApp.'};
 $('bk').onclick=()=>{if(i>0){i--;show()}};

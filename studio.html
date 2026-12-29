@@ -652,7 +652,7 @@ if(S.real){const hide=e=>{if(e)e.style.display='none'};const tabHide=k=>{hide($(
    <button class="b1" type="submit" style="border:0;cursor:pointer;justify-self:start;padding:13px 22px">Send review</button></form>
   <p id="wrOk" hidden style="margin-top:14px;font-weight:600;color:var(--ok,#2f7a4f)">Thank you. Your review was sent and will appear after a quick check.</p>`;
   const F=$('wrF');const open=()=>{F.style.display='grid';F.scrollIntoView({behavior:'smooth',block:'center'})};$('wrBtn').onclick=open;if(location.hash==='#write-review')setTimeout(open,400);
-  F.addEventListener('submit',e=>{e.preventDefault();fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(F)).toString()}).then(()=>{F.style.display='none';$('wrOk').hidden=false}).catch(()=>{F.style.display='none';$('wrOk').hidden=false})})}
+  F.addEventListener('submit',e=>{e.preventDefault();sendForm(F,()=>{F.style.display='none';$('wrOk').hidden=false})})}
 }
 
 window.AMWI_HELLO=`Hi, I'm Amwi. Ask me anything about ${S.name}: their work, prices, areas or how to get a quote.`;
@@ -671,12 +671,13 @@ $('vAddr').textContent=S.visit.addr;$('vHrs').textContent=S.visit.hours;$('vPark
 $('gmap').src='https://maps.google.com/maps?q='+encodeURIComponent(S.visit.q)+'&z=14&output=embed';$('vDir').href='https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(S.visit.q);
 $('qStudio').value=S.name;document.querySelectorAll('.rqL').forEach(a=>a.href='request-quote.html?to='+encodeURIComponent(S.name));
 const SIM=(window.DIRECTORY||[]).filter(d=>d.id!==id&&/studio|joinery/i.test(d.type)&&!d.href).slice(0,5);const simHtml=SIM.map(d=>`<a class="si" href="studio.html?studio=${d.real?d.id:'sample'}"><i style="background-image:url(${d.cover})"></i><span><b>${d.name}${d.demo?DEMO_TAG:''}</b><small>${d.svc.slice(0,2).join(' · ')}</small>${d.verified?'<em>✓ Verified</em>':''}</span></a>`).join('');$('sim').innerHTML=simHtml+simHtml;
+function sendForm(f,done){const b=f.querySelector('button[type=submit],button:not([type=button])'),t=b.textContent;let m=f.querySelector('.snderr');if(!m){m=document.createElement('p');m.className='snderr';m.setAttribute('role','alert');m.style.cssText='margin:10px 0 0;color:#a3162f;font-size:14.5px;line-height:1.45';b.after(m)}m.textContent='';b.disabled=true;b.textContent='Sending…';fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()}).then(r=>{if(!r.ok)throw 0;b.disabled=false;b.textContent=t;done()}).catch(()=>{b.disabled=false;b.textContent=t;m.innerHTML='We could not send your request. Please check your internet and try again, or send it to us on <a href="https://wa.me/971502933886" target="_blank" rel="noopener" style="color:inherit;font-weight:700">WhatsApp</a>.'})}
 function track(a){try{fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({'form-name':'studio-contact',studio:S.name,action:a,page:location.pathname+location.search}).toString()})}catch(e){}}
 document.querySelectorAll('[data-c]').forEach(btn=>btn.addEventListener('click',()=>{const c=btn.dataset.c;track(c);
  if(c==='whatsapp')window.open('https://wa.me/'+S.wa+'?text='+encodeURIComponent(S.real?`Hi Decora, I'd like to discuss a project with ${S.name}. ${location.origin}/studio.html?studio=${id}`:`Hi ${S.name}, I found you on Decora and would like to discuss a project.`),'_blank','noopener');
  if(c==='call'){const sp=btn.querySelector('span');if(sp.textContent==='Call'){sp.textContent=S.phone}else{location.href='tel:'+S.phone.replace(/\s/g,'')}}
  if(c==='email'){const sp=btn.querySelector('span');if(sp.textContent==='Show email'){sp.textContent=S.email}else{location.href='mailto:'+S.email}}}));
-const qf=$('qf');qf.querySelector('form').addEventListener('submit',e=>{e.preventDefault();const f=e.target;fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()}).catch(()=>{});qf.classList.add('sent');track('quote')});
+const qf=$('qf');qf.querySelector('form').addEventListener('submit',e=>{e.preventDefault();sendForm(e.target,()=>{qf.classList.add('sent');track('quote')})});
 const lb=$('lb');
 lb.onclick=e=>{if(e.target===lb||e.target.tagName==='BUTTON')lb.classList.remove('on')};document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
 $('shr').onclick=async()=>{try{if(navigator.share)await navigator.share({title:S.name,url:location.href});else{await navigator.clipboard.writeText(location.href);$('shr').lastChild.textContent='Link copied'}}catch(e){}};
