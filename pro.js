@@ -77,7 +77,7 @@ document.addEventListener('click',e=>{const r=e.target.closest('[data-r]');if(r)
  if(e.target.closest('[data-out]'))D.signout();
  const a=e.target.closest('[data-act]');if(a)ACT[a.dataset.act]&&ACT[a.dataset.act](a.dataset.id,a)});
 function go(r){route=r;history.replaceState(null,'','#'+r);render();window.scrollTo({top:0})}
-function more(){D.sheet('More',`<div class="list">${NAV.filter(n=>!['home','leads','pipeline','quotes'].includes(n[0])).map(n=>`<div data-r="${n[0]}" style="cursor:pointer" onclick="DD.close()"><span class="av2" style="background:#F5EAED;color:var(--m)">${D.ic(n[2])}</span><b>${n[1]}</b><span class="end">›</span></div>`).join('')}<div style="cursor:pointer" onclick="location.href='studio.html?studio=sample'"><span class="av2" style="background:#F5EAED;color:var(--m)">${D.ic('eye')}</span><b>View my storefront</b><span class="end">›</span></div><div data-out style="cursor:pointer"><span class="av2" style="background:#F1EFEC;color:#555">${D.ic('out')}</span><b>Sign out</b></div></div>`)}
+function more(){D.sheet('More',`<div class="list">${NAV.filter(n=>!['home','leads','pipeline','quotes'].includes(n[0])).map(n=>`<div data-r="${n[0]}" style="cursor:pointer" onclick="DD.close()"><span class="av2" style="background:#ECEDEE;color:var(--m)">${D.ic(n[2])}</span><b>${n[1]}</b><span class="end">›</span></div>`).join('')}<div style="cursor:pointer" onclick="location.href='studio.html?studio=sample'"><span class="av2" style="background:#ECEDEE;color:var(--m)">${D.ic('eye')}</span><b>View my storefront</b><span class="end">›</span></div><div data-out style="cursor:pointer"><span class="av2" style="background:#F1EFEC;color:#555">${D.ic('out')}</span><b>Sign out</b></div></div>`)}
 const TITLES={home:['Home','Your business at a glance'],leads:['Leads','Homeowners asking for your quote'],pipeline:['Pipeline','Track every project from first call to handover'],quotes:['Quotations','Branded quotes with your logo'],storefront:['Storefront','What homeowners see on Decora'],portfolio:['Portfolio','Your projects and photos'],reviews:['Reviews','What clients say about you'],insights:['Insights','How your storefront performs'],plan:['Plan and billing','Your Decora Pro plan'],settings:['Settings','Account and notifications']};
 function render(){if(!TITLES[route])route='home';shell();const t=TITLES[route];$('#ttl').textContent=t[0];$('#sttl').textContent=t[1];document.title=t[0]+' · Decora Pro';V[route]();}
 /* ---------------- helpers ---------------- */
@@ -93,9 +93,9 @@ const V={};const ACT={};
 V.home=()=>{const s=S(),r=range(30),cp=completeness(),won=s.deals.filter(d=>d.stage==='won'),open=s.deals.filter(d=>!['won','lost'].includes(d.stage));
  const wonM=sum(won.filter(d=>Date.now()-new Date(d.at)<30*864e5).map(d=>+d.value)),pipe=sum(open.map(d=>+d.value));
  const closed=s.deals.filter(d=>['won','lost'].includes(d.stage)).length,winRate=closed?Math.round(won.length/closed*100):0,rr=respRate();
- const tasks=[];s.leads.filter(l=>l.status==='new').slice(0,3).forEach(l=>tasks.push(['inbox','#FCE9EE','#a1213f',`Reply to ${l.name}`,`${l.need} · ${l.area||l.emirate} · ${ago(l.at)}`,'leads']));
+ const tasks=[];s.leads.filter(l=>l.status==='new').slice(0,3).forEach(l=>tasks.push(['inbox','#ECEDEE','#a1213f',`Reply to ${l.name}`,`${l.need} · ${l.area||l.emirate} · ${ago(l.at)}`,'leads']));
  s.deals.filter(d=>d.nextDate&&!['won','lost'].includes(d.stage)&&new Date(d.nextDate)<=new Date(Date.now()+864e5)).slice(0,3).forEach(d=>tasks.push(['pipe','#FDF3E1','#8a5a00',d.next||'Follow up',`${d.client} · ${aed(d.value)}`,'pipeline']));
- if(cp.p<100)tasks.push(['store','#F5EAED','#5C1A2E','Complete your storefront',`Missing: ${cp.miss.slice(0,3).join(', ')}`,'storefront']);
+ if(cp.p<100)tasks.push(['store','#ECEDEE','#5C1A2E','Complete your storefront',`Missing: ${cp.miss.slice(0,3).join(', ')}`,'storefront']);
  s.reviews.filter(x=>!x.reply).slice(0,1).forEach(x=>tasks.push(['star','#E7F0FC','#1858a8',`Reply to ${x.name}'s review`,'Replies build trust with new clients','reviews']));
  const hr=new Date().getHours(),hi=hr<12?'Good morning':hr<17?'Good afternoon':'Good evening';
  $('#view').innerHTML=`

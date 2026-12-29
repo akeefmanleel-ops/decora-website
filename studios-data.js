@@ -118,7 +118,7 @@ window.PROS=[
    never show a Verified tick, rating, review or job count. Real listings have real:true. */
 (function(){
  window.DEMO_TAG='<span class="demo-tag">Demo</span>';
- var st=document.createElement('style');st.textContent='.demo-tag{display:inline-block;vertical-align:middle;margin-left:6px;font-family:DecoraSans,Arial,sans-serif;font-size:11px;font-weight:700;line-height:1;letter-spacing:.04em;color:#5C1A2E;background:#F4E6E9;border-radius:6px;padding:5px 7px}h1 .demo-tag{font-family:DecoraSans,Arial,sans-serif;font-size:13px;padding:7px 10px;margin-left:12px}';document.head.appendChild(st);
+ var st=document.createElement('style');st.textContent='.demo-tag{display:inline-block;vertical-align:middle;margin-left:6px;font-family:DecoraSans,Arial,sans-serif;font-size:11px;font-weight:700;line-height:1;letter-spacing:.04em;color:#5C1A2E;background:#E8E9EA;border-radius:6px;padding:5px 7px}h1 .demo-tag{font-family:DecoraSans,Arial,sans-serif;font-size:13px;padding:7px 10px;margin-left:12px}';document.head.appendChild(st);
  [window.DIRECTORY,window.PROS].forEach(function(L){L.forEach(function(d){if(!d.real){d.demo=true;d.verified=false;d.rating=0;d.rev=0;d.jobs=0;d.repeat='';d.top=false}})});
  var S=window.STUDIOS.sample;S.demo=true;S.rating=0;S.reviewCount=0;S.wa='971502933886';S.phone='+971 50 293 3886';S.email='project@decorastudio.space';
  S.checks=[['Trade licence','Shown once Decora has checked your licence','lic'],['Owner call','Shown once we have spoken to the owner','call'],['Projects','Shown once your project photos are reviewed','proj'],['Team','Shown once your team is confirmed','team']];

@@ -56,7 +56,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .g21{grid-template-columns:2fr 1fr}.g12{grid-template-columns:1fr 2fr}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1.5px solid var(--m);background:var(--m);color:#fff;font-weight:700;font-size:13.5px;border-radius:11px;padding:11px 16px;cursor:pointer;text-decoration:none;white-space:nowrap;transition:.15s}
 .btn:hover{background:var(--m2)}
-.btn.o{background:#fff;color:var(--m)}.btn.o:hover{background:#FBF6F7}
+.btn.o{background:#fff;color:var(--m)}.btn.o:hover{background:#F6F7F8}
 .btn.g{background:#F1EFEC;border-color:#F1EFEC;color:var(--ink)}
 .btn.wa{background:#1fa855;border-color:#1fa855}.btn.wa:hover{background:#178a45}
 .btn.sm{padding:7px 11px;font-size:12.5px;border-radius:9px}
@@ -69,7 +69,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .kpi .d{font-size:12.5px;font-weight:700}.up{color:var(--ok)}.dn{color:var(--bad)}
 .kpi svg.sp{position:absolute;right:12px;bottom:12px;width:90px;height:34px}
 .pill{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:800;border-radius:20px;padding:4px 9px;white-space:nowrap}
-.p-new{background:#FCE9EE;color:#a1213f}.p-ok{background:var(--okb);color:#167a43}.p-warn{background:var(--warnb);color:#8a5a00}.p-grey{background:#EFEDEA;color:#5f5559}.p-blue{background:#E7F0FC;color:#1858a8}.p-m{background:#F5EAED;color:var(--m)}
+.p-new{background:#ECEDEE;color:#a1213f}.p-ok{background:var(--okb);color:#167a43}.p-warn{background:var(--warnb);color:#8a5a00}.p-grey{background:#EFEDEA;color:#5f5559}.p-blue{background:#E7F0FC;color:#1858a8}.p-m{background:#ECEDEE;color:var(--m)}
 .av2{width:40px;height:40px;border-radius:12px;background:#ddd center/cover;flex-shrink:0;display:grid;place-items:center;font-weight:800;color:#fff;font-size:15px}
 .row{display:flex;align-items:center;gap:12px}
 .list>div{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #F0EEEB}.list>div:last-child{border:0}
@@ -89,7 +89,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .fl label{display:block;font-size:12.5px;font-weight:700;margin-bottom:6px;color:#4a3f43}
 .fl input,.fl select,.fl textarea{width:100%;border:1.5px solid #DCD9D5;border-radius:11px;padding:11px 13px;background:#fff;font-size:14.5px}
 .fl textarea{min-height:90px;resize:vertical}
-.fl input:focus,.fl select:focus,.fl textarea:focus{outline:none;border-color:var(--m);box-shadow:0 0 0 3px rgba(92,26,46,.1)}
+.fl input:focus,.fl select:focus,.fl textarea:focus{outline:none;border-color:var(--m);box-shadow:0 0 0 3px rgba(38,40,46,.1)}
 .fl .hint{font-size:12px;color:var(--mute);margin-top:5px}
 .chips{display:flex;flex-wrap:wrap;gap:7px}
 .chips label{position:relative}.chips input{position:absolute;opacity:0}

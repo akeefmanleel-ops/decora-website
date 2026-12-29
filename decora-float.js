@@ -6,7 +6,7 @@
   var WA='https://wa.me/971502933886?text='+encodeURIComponent("Hi Decora, I'd like to know more.");
   var css=''+
   '.dfl-stack{position:fixed;left:20px;bottom:22px;z-index:46;display:flex;flex-direction:column;gap:10px;transition:opacity .2s}'+
-  '.dfl-stack a{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#5C1A2E;box-shadow:0 6px 16px rgba(92,26,46,.25);transition:transform .15s,background .15s}'+
+  '.dfl-stack a{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#5C1A2E;box-shadow:0 6px 16px rgba(38,40,46,.25);transition:transform .15s,background .15s}'+
   '.dfl-stack a:hover{transform:translateY(-2px);background:#2B1B20}.dfl-stack svg{width:20px;height:20px;fill:#EFEBE2}'+
   
   '.dfl-fab{position:fixed;right:20px;bottom:22px;z-index:45;display:flex;align-items:center;gap:10px;background:none;border:0;padding:0;cursor:pointer;font-family:inherit}'+
@@ -95,7 +95,7 @@
 (function(){
   var u=null;try{u=JSON.parse(localStorage.getItem('decoraUser')||'null')}catch(e){}
   var st=document.createElement('style');
-  st.textContent='.topbar{position:relative}.acx{position:absolute;right:28px;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:6px;letter-spacing:.04em;font-size:12.5px}.acx a,.acx button{color:#fff!important;font-weight:600!important;margin:0!important;text-decoration:none;background:none;border:0;font:inherit;cursor:pointer;padding:2px 4px}.acx a:hover,.acx button:hover{text-decoration:underline}.acx svg{width:15px;height:15px;vertical-align:-3px;margin-right:4px}.acx .sp{opacity:.5}@media(max-width:1180px){.acx{display:none}}.mnav .acm{display:flex;gap:10px;border-top:1px solid rgba(92,26,46,.14);margin-top:8px;padding-top:14px}.mnav .acm a{flex:1;text-align:center;border:1.5px solid #5C1A2E;border-radius:10px;padding:12px!important;font-weight:700}.mnav .acm a+a{background:#5C1A2E;color:#fff!important}';
+  st.textContent='.topbar{position:relative}.acx{position:absolute;right:28px;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:6px;letter-spacing:.04em;font-size:12.5px}.acx a,.acx button{color:#fff!important;font-weight:600!important;margin:0!important;text-decoration:none;background:none;border:0;font:inherit;cursor:pointer;padding:2px 4px}.acx a:hover,.acx button:hover{text-decoration:underline}.acx svg{width:15px;height:15px;vertical-align:-3px;margin-right:4px}.acx .sp{opacity:.5}@media(max-width:1180px){.acx{display:none}}.mnav .acm{display:flex;gap:10px;border-top:1px solid rgba(38,40,46,.14);margin-top:8px;padding-top:14px}.mnav .acm a{flex:1;text-align:center;border:1.5px solid #5C1A2E;border-radius:10px;padding:12px!important;font-weight:700}.mnav .acm a+a{background:#5C1A2E;color:#fff!important}';
   document.head.appendChild(st);
   var ic='<svg width="15" height="15" style="width:15px;height:15px;vertical-align:-3px;margin-right:4px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>';
   var dash=u&&['studio','joinery','designer','architect','visualiser'].indexOf(u.role)>-1?'pro.html':'my.html';
