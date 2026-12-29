@@ -685,7 +685,7 @@ $('pg').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)
 const links=[...document.querySelectorAll('#tabs a')];const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
 addEventListener('scroll',()=>{let cur=0;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<140)cur=i});links.forEach((a,i)=>a.classList.toggle('on',i===cur))},{passive:true});
 </script>
-<script src="slider.js" defer></script><script src="decora-float.js" defer></script><script src="place.js" defer></script><script src="currency.js" defer></script>
+<script src="slider.js?v=2" defer></script><script src="decora-float.js" defer></script><script src="place.js" defer></script><script src="currency.js" defer></script>
 <script src="founding.js" defer></script>
 </body>
 </html>

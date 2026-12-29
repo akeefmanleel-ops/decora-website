@@ -12,11 +12,14 @@ window.decoraSlide=function(h){
   function put(v){x=v;h.scrollLeft=v;last=h.scrollLeft}
   function busy(){still=Date.now()+3000}
   h.addEventListener('touchstart',function(){touch=true;busy()},{passive:true});
-  ['touchend','touchcancel'].forEach(function(e){h.addEventListener(e,function(){touch=false;busy()},{passive:true})});
+  ['touchend','touchcancel'].forEach(function(e){h.addEventListener(e,function(){touch=false;busy();clearTimeout(idle);idle=setTimeout(centre,180)},{passive:true})});
   h.addEventListener('wheel',busy,{passive:true});h.addEventListener('focusin',busy);
   h.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')hover=true});
   h.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse'){hover=false;busy()}});
-  h.addEventListener('scroll',function(){if(Math.abs(h.scrollLeft-last)>1.5)busy()},{passive:true}); // moved by the visitor, or still gliding
+  var idle;
+  function centre(){ // once the row has fully stopped, go back to the same photo in the middle set, so it never runs out on either side
+    if(touch)return;var s=size(),v=h.scrollLeft;if(s>0&&(v<s*.75||v>=s*1.75))put(v<s*.75?v+s:v-s)}
+  h.addEventListener('scroll',function(){if(Math.abs(h.scrollLeft-last)<=1.5)return;busy();clearTimeout(idle);idle=setTimeout(centre,180)},{passive:true}); // moved by the visitor, or still gliding
   if('IntersectionObserver' in window)new IntersectionObserver(function(e){seen=e[e.length-1].isIntersecting}).observe(h);else seen=true;
   put(size()); // start in the middle set, so there are photos on both sides
   (function step(){
