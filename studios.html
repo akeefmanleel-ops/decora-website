@@ -329,17 +329,17 @@ nav.main{gap:16px}nav.main a,.hd-r .btn{white-space:nowrap}@media(max-width:1280
 </div><img class="fmark" src="decora-mark-white.svg" alt="" aria-hidden="true">
 <script>(function(){if(matchMedia('(max-width:900px)').matches)document.querySelectorAll('.ft2 details.fgp').forEach(function(d){d.removeAttribute('open')});})();(function(){var f=document.getElementById('fnl');if(!f||f.dataset.on)return;f.dataset.on=1;f.addEventListener('submit',function(e){e.preventDefault();var b=f.querySelector('button');b.disabled=true;b.textContent='Sending…';fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()}).then(function(r){if(!r.ok)throw 0;f.querySelector('.fin').hidden=true;f.querySelector('.ftg').hidden=true;f.querySelector('.fok').hidden=false}).catch(function(){b.disabled=false;b.textContent='Try again'})})})();</script>
 </footer>
-<script src="studios-data.js"></script><script src="place.js"></script>
+<script src="studios-data.js"></script><script src="place.js"></script><script src="cats.js"></script>
 <script>
 const b=document.getElementById('burger'),m=document.getElementById('mnav');if(b)b.onclick=()=>m.classList.toggle('open');
 (()=>{const $=id=>document.getElementById(id);const D=window.DIRECTORY;const PAGE=9;let shown=PAGE,view='grid';
 const PL=window.DecoraPlace;
-const TYPES=[['Interior design studio','Design studios','pro-studio.webp'],['Kitchen and joinery maker','Kitchen and joinery','pro-joinery.webp'],['Independent interior designer','Interior designers','req-apartment.jpg'],['Architect or architecture firm','Architects','pro-architect.webp'],['3D visualiser','3D visualisers','hero-2.jpg']];
+const TYPES=[['Interior design studio','Design studios','pro-studio.webp'],['Kitchen and joinery maker','Kitchen and joinery','pro-joinery.webp'],['Independent interior designer','Interior designers','req-apartment.jpg'],['Architect or architecture firm','Architects','pro-architect.webp'],['3D visualiser','3D visualisers','hero-2.jpg']].concat((window.WORK||[]).filter(w=>w.trade&&D.some(d=>d.type===w.v)).map(w=>[w.v,w.n,(D.find(d=>d.type===w.v)||{}).cover]));
 const SVCS=['Kitchens','Wardrobes','Full home','Joinery','Design only','Architecture','3D renders'];
 let PRICES=[];
 const RATS=[['any','Any rating',0],['45','4.5 and above',4.5],['4','4.0 and above',4]];
 const FEATS=['Own workshop','3D design','Arabic speaking','Replies within 1 hour'];
-const LANGS=['English','Arabic','Hindi','Urdu','Malayalam'];
+const LANGS=['English','Arabic','Hindi','Urdu','Malayalam','Kannada','Tamil','Telugu','Marathi','Bengali','Gujarati','Punjabi','Filipino','French','Russian','Persian','Turkish'].filter(l=>D.some(d=>(d.langs||[]).includes(l)));
 const TIER={Premium:0,Founding:1,Pro:2,Listed:3};
 const U=new URLSearchParams(location.search);const st={q:'',em:'',start:U.get('start')||'',ty:new Set(),sv:new Set(),pr:'any',rt:'any',ft:new Set(),ln:new Set(),v:false};
 const cnt=(fn)=>D.filter(fn).length;
