@@ -18,7 +18,7 @@ export default async (request, context) => {
   } else {
     const link = 'https://decorastudio.space/studio.html?studio=' + id;
     const title = `${x.n} · Interior design studio · ${x.city} | Decora`;
-    const tags = `<meta property="og:type" content="profile"><meta property="og:site_name" content="Decora"><meta property="og:title" content="${esc(x.n)} on Decora"><meta property="og:description" content="${esc(x.d)}"><meta property="og:url" content="${link}"><meta property="og:image" content="${x.i}"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="${link}">`;
+    const tags = `<meta property="og:type" content="profile"><meta property="og:site_name" content="Decora"><meta property="og:title" content="${esc(x.n)} · Interior design studio"><meta property="og:description" content="${esc(x.d)}"><meta property="og:url" content="${link}"><meta property="og:image" content="https://decorastudio.space/share/${id}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:image" content="https://decorastudio.space/share/${id}.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="${link}">`;
     const ld = { '@context': 'https://schema.org', '@type': 'ProfessionalService', name: x.n, url: link, image: x.i, description: x.d, address: { '@type': 'PostalAddress', addressLocality: x.city, addressRegion: x.region, addressCountry: 'IN' } };
     const seo = `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>`;
     const ssr = `<noscript><h1>${esc(x.n)}</h1><p>Interior design studio · ${esc(x.city)}</p><p>${esc(x.d)}</p></noscript>`;

@@ -1,11 +1,12 @@
 // Gives each designer profile link (freelancer.html?p=ID) its own WhatsApp / social share card.
 // Link previews are made by bots that don't run page scripts, so the tags are set here, on the server.
 const P = {
-  ashham: { n: 'Ashham Motiya', job: 'Interior designer, architectural planning and 3D visualisation', city: 'Bhatkal', country: 'IN', img: 'ashham/headshot.webp', t: 'Ashham Motiya has joined Decora as a founding designer', d: 'Interior design, architectural planning and 3D visualisation. See his portfolio on Decora.', i: 'og-ashham.jpg' },
-  amwal: { n: 'Amwal Patel', job: 'Interior designer and interior architect', city: 'Bangalore', country: 'IN', img: 'amwal/headshot.webp', t: 'Amwal Patel has joined Decora', d: 'Interior designer and interior architect · 6 years · design, 3D and turnkey. See his portfolio on Decora.', i: 'og-amwal.jpg' },
-  rizwan: { n: 'Rizwan Akrami', job: 'Interior designer and 3D visualiser', city: 'Bangalore', country: 'IN', img: 'rizwan/headshot.webp', t: 'Rizwan Akrami has joined Decora', d: 'Interior designer and 3D visualiser · Bangalore and Bhatkal · watch his 3D walkthroughs on Decora.', i: 'og-rizwan.jpg' },
-  khizer: { n: 'Khizer Khalifa', job: 'Interior designer', city: 'Bangalore', country: 'IN', t: 'Khizer Khalifa has joined Decora', d: 'Interior designer · Bangalore · 8 years of residential interiors and turnkey execution. See his portfolio on Decora.', i: 'og-khizer.jpg' },
-  nagaraj: { n: 'Nagaraj Magadum', job: 'Interior designer', city: 'Bangalore', country: 'IN', t: 'Nagaraj Magadum has joined Decora', d: 'Interior designer · Bangalore · 6 years of theme-based interiors and exteriors.', i: 'og-nagaraj.jpg' }
+  ashham: { n: 'Ashham Motiya', job: 'Interior designer, architectural planning and 3D visualisation', city: 'Bhatkal', country: 'IN', img: 'ashham/headshot.webp', t: 'Ashham Motiya · Interior designer', d: 'Interior design, architectural planning and 3D visualisation. See his work on Decora.', i: 'share/ashham.jpg' },
+  amwal: { n: 'Amwal Patel', job: 'Interior designer and interior architect', city: 'Bangalore', country: 'IN', img: 'amwal/headshot.webp', t: 'Amwal Patel · Interior designer', d: 'Interior designer and interior architect. Design, 3D and turnkey work. See his work on Decora.', i: 'share/amwal.jpg' },
+  rizwan: { n: 'Rizwan Akrami', job: 'Interior designer and 3D visualiser', city: 'Bangalore', country: 'IN', img: 'rizwan/headshot.webp', t: 'Rizwan Akrami · 3D visuals and interiors', d: '3D visuals and modular interiors. Watch his 3D walkthroughs on Decora.', i: 'share/rizwan.jpg' },
+  khizer: { n: 'Khizer Khalifa', job: 'Interior designer', city: 'Bangalore', country: 'IN', t: 'Khizer Khalifa · Interior designer', d: 'Residential interiors and turnkey execution. 8 years of experience. See his work on Decora.', i: 'share/khizer.jpg' },
+  nagaraj: { n: 'Nagaraj Magadum', job: 'Interior designer', city: 'Bangalore', country: 'IN', t: 'Nagaraj Magadum · Interior designer', d: 'Theme-based interiors and exteriors. 6 years of experience. See his work on Decora.', i: 'share/nagaraj.jpg' },
+  ruchitha: { n: 'Ruchitha G', job: 'Interior designer', city: 'Bengaluru', country: 'IN', t: 'Ruchitha G · Interior designer', d: 'Homes, kitchens and commercial interiors. See her work on Decora.', i: 'share/ruchitha.jpg' }
 };
 const esc = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 

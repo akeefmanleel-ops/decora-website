@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Explore designers · Decora</title>
-<meta name="description" content="Verified interior design studio on Decora: projects, services, areas covered and contact.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Decora"><meta property="og:title" content="Find a designer on Decora"><meta property="og:description" content="See real projects and starting prices from interior designers, architects and 3D artists, then ask for a quote."><meta property="og:url" content="https://decorastudio.space/freelancers"><meta property="og:image" content="https://decorastudio.space/share/designers.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://decorastudio.space/share/designers.jpg">
+<meta name="description" content="See real projects and starting prices from interior designers, architects and 3D artists, then ask for a quote.">
 
 <link rel="icon" href="favicon.png">
 <style>@font-face{font-family:DecoraSans;src:url(Bricolage-400.woff2) format("woff2");font-weight:400;font-display:swap}@font-face{font-family:DecoraSans;src:url(Bricolage-500.woff2) format("woff2");font-weight:500;font-display:swap}@font-face{font-family:DecoraSans;src:url(Bricolage-600.woff2) format("woff2");font-weight:600;font-display:swap}@font-face{font-family:DecoraSans;src:url(Bricolage-700.woff2) format("woff2");font-weight:700;font-display:swap}
@@ -198,9 +199,6 @@ nav.main{gap:16px}nav.main a,.hd-r .btn{white-space:nowrap}@media(max-width:1280
 .mz .n{position:absolute;right:8px;bottom:8px;background:rgba(24,25,28,.78);color:#fff;font-size:12.5px;font-weight:600;border-radius:5px;padding:4px 8px}
 .mz.solo{grid-template-columns:1fr 1fr;grid-template-rows:1fr}.mz.solo>span{grid-row:auto}
 .mz .vid{background:#26282E;color:#fff;display:grid;place-content:center;justify-items:center;gap:10px;font-size:14.5px;font-weight:600;text-align:center;padding:14px}.mz .vid svg{width:42px;height:42px}
-.bg{position:absolute;left:12px;top:12px;z-index:1;display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:700;line-height:1;border-radius:6px;padding:8px 11px 8px 9px;color:#fff;box-shadow:0 1px 5px rgba(0,0,0,.28)}
-.bg svg{width:15px;height:15px;flex-shrink:0}
-.bg.gold{background:linear-gradient(180deg,#E9C869,#CFA23A);color:#2A1E05}.bg.maroon{background:#5C1A2E}.bg.navy{background:#1F3A5F}.bg.green{background:#1F6B4A}.bg.ink{background:#26282E}
 .sv{position:absolute;top:9px;right:9px;width:38px;height:38px;border:0;border-radius:50%;background:#fff;cursor:pointer;display:grid;place-items:center;z-index:1;box-shadow:0 1px 5px rgba(0,0,0,.2)}
 .sv svg{width:19px;height:19px;fill:none;stroke:#26282E;stroke-width:2}.sv.on svg{fill:var(--m);stroke:var(--m)}
 .in{padding:16px 18px 0;flex:1}
@@ -208,7 +206,6 @@ nav.main{gap:16px}nav.main a,.hd-r .btn{white-space:nowrap}@media(max-width:1280
 .who b{display:flex;align-items:center;gap:6px;font-size:17px;line-height:1.25}.who svg{width:17px;height:17px}.who small{display:block;font-size:14px;color:#5F646B;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hl{font-size:15.5px;line-height:1.45;margin:12px 0 14px;color:#303339;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .ft3{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid #E8EAEC;padding:13px 18px;font-size:14px;color:#5F646B}.ft3 b{font-size:17px;color:var(--ink)}
-.fd3{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:#6B5310}.fd3 svg{width:15px;height:15px}
 .ex{border-top:1px solid #DADDE0;margin-top:48px;padding-top:32px}
 .fx [hidden]{display:none!important}
 .ex h2{font-family:var(--serif);font-weight:500;font-size:25px;margin:0}.ex>p{color:var(--mute);font-size:15px;line-height:1.5;margin:6px 0 20px}
@@ -281,14 +278,6 @@ const price=p=>p.startFrom||p.from||0;
 const PICK={ashham:['ashham/living-marble.webp','ashham/dining.webp','ashham/bedroom-maroon.webp'],khizer:['khizer/kitchen-island-bar.webp','khizer/bedroom-window-seat.webp','khizer/foyer-sculpted-mirror.webp'],amwal:['amwal/kitchen-u-wood.webp','amwal/kitchen-lilac-display.webp','amwal/crockery-unit.webp']};
 const pf=p=>((F[p.id]||{}).portfolio||[]).map(x=>x[0]);
 const shots=p=>PICK[p.id]||pf(p).slice(0,3);
-/* Badges. Every badge is worked out from a fact on the designer's profile, so none of them is ever made up.
-   Top seller and Top rated switch on by themselves once real jobs and client reviews are recorded. */
-const IC={cup:'<path d="M7 4h10v5a5 5 0 0 1-10 0zM7 5H4a3 3 0 0 0 3 5M17 5h3a3 3 0 0 1-3 5M12 14v4M8 20h8"/>',star:'<path d="M12 3l2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 16.9l-5.4 2.9 1.1-6.1L3.2 9.4l6.1-.8z" fill="currentColor"/>',medal:'<circle cx="12" cy="15" r="5.5"/><path d="M9 10L6 3h4l2 5 2-5h4l-3 7"/>',tag:'<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.2" fill="currentColor"/>',bolt:'<path d="M13 2L5 14h6l-1 8 8-12h-6z" fill="currentColor"/>',talk:'<path d="M4 5h16v11H11l-5 4v-4H4z"/>',pics:'<rect x="3" y="6" width="14" height="14" rx="1.5"/><path d="M8 3h13v13M5 17l4-4 3 3 2-2 3 3"/>',play:'<path d="M7 4l13 8-13 8z" fill="currentColor"/>'};
-const svg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${IC[k]}</svg>`;
-const BADGE={};
-{const R=P.filter(p=>p.real),top=(f,min)=>{const m=Math.max(...R.map(f)),L=R.filter(p=>f(p)===m);return m>=min&&L.length===1?L[0].id:''};
- const seller=top(p=>p.jobs||0,5),yrs=top(p=>p.yrs||0,3),low=top(p=>-price(p),-1e9),talk=top(p=>(p.langs||[]).length,5),big=Math.max(...R.map(p=>pf(p).length));
- R.forEach(p=>{BADGE[p.id]=p.id===seller?['gold','cup','Top seller']:p.rev>=5&&p.rating>=4.8?['gold','star','Top rated']:p.id===yrs?['gold','medal',p.yrs+' years of experience']:p.id===low?['maroon','tag','Best starting price']:/hour/.test(p.reply||'')?['green','bolt','Fast reply']:p.id===talk?['navy','talk','Speaks '+p.langs.length+' languages']:!pf(p).length&&(F[p.id]||{}).yt?['ink','play','3D video tours']:p.yrs>=5?['navy','medal',p.yrs+' years of experience']:pf(p).length===big?['ink','pics','Largest portfolio']:null})}
 $('qn').innerHTML=PL.NEEDS.map(n=>`<option value="${n[0]}">${n[0]?n[1]:'What you need'}</option>`).join('');
 $('flg').innerHTML+=[...new Set(P.flatMap(p=>p.langs||[]))].sort().map(l=>`<option>${l}</option>`).join('');
 let saved=[];try{saved=JSON.parse(localStorage.getItem('decoraSavedPros')||'[]')}catch(e){}
@@ -298,9 +287,9 @@ function hit(p){if(st.role&&p.role!==st.role||!PL.doesNeed(p,st.need)||st.lang&&
  if(st.fee&&price(p)>=+st.fee.split('-')[1])return false; // a designer who starts lower can also do bigger work
  return !st.q||[p.name,p.title,p.role,p.city,...(p.skills||[]),...(p.work||[])].join(' ').toLowerCase().includes(st.q.toLowerCase())}
 const order={rec:(a,b)=>(shots(b).length>2)-(shots(a).length>2),low:(a,b)=>price(a)-price(b),high:(a,b)=>price(b)-price(a)};
-function card(p){const S=p.real?shots(p):[p.cover],n=pf(p).length,B=BADGE[p.id],im=x=>`<span><img src="${esc(x)}" alt="" loading="lazy"></span>`;
+function card(p){const S=p.real?shots(p):[p.cover],n=pf(p).length,im=x=>`<span><img src="${esc(x)}" alt="" loading="lazy"></span>`;
  const mz=S.length>2?`<div class="mz">${im(S[0])}${im(S[1])}<span><img src="${esc(S[2])}" alt="" loading="lazy">${n>3?`<span class="n">${n} photos</span>`:''}</span></div>`:p.real?`<div class="mz solo">${im(p.photo)}<span class="vid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10.5"/><path d="M10 8.2l6 3.8-6 3.8z" fill="currentColor"/></svg>Watch 3D walkthroughs</span></div>`:`<div class="mz" style="grid-template:1fr/1fr">${im(S[0])}</div>`;
- return `<article class="dc"><a href="${p.href||'freelancer.html?p='+p.id}">${mz}<div class="in"><div class="who">${avImg(p)}<div><b>${esc(p.name)}${p.verified?tick:''}</b><small>${p.rev?'★ '+p.rating.toFixed(1)+' ('+p.rev+') · ':''}${esc(p.city)}</small></div></div><p class="hl">${esc(p.title.replace(/ · .*/,''))}</p></div><div class="ft3">${p.real?`<span class="fd3">${svg('medal')}Founding member</span>`:DEMO_TAG}<span>From <b>AED ${price(p).toLocaleString('en')}</b></span></div></a>${B?`<span class="bg ${B[0]}">${svg(B[1])}${B[2]}</span>`:''}<button type="button" class="sv${saved.includes(p.id)?' on':''}" data-id="${p.id}" aria-label="Save ${esc(p.name)}"><svg viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg></button></article>`}
+ return `<article class="dc"><a href="${p.href||'freelancer.html?p='+p.id}">${mz}<div class="in"><div class="who">${avImg(p)}<div><b>${esc(p.name)}${p.verified?tick:''}</b><small>${p.rev?'★ '+p.rating.toFixed(1)+' ('+p.rev+') · ':''}${esc(p.city)}</small></div></div><p class="hl">${esc(p.title.replace(/ · .*/,''))}</p></div><div class="ft3">${p.real?'':DEMO_TAG}<span>From <b>AED ${price(p).toLocaleString('en')}</b></span></div></a><button type="button" class="sv${saved.includes(p.id)?' on':''}" data-id="${p.id}" aria-label="Save ${esc(p.name)}"><svg viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg></button></article>`}
 function draw(){const L=P.filter(hit).sort(order[st.sort]),R=L.filter(p=>p.real),X=L.filter(p=>!p.real),f=['qn','ffee','fav','flg'];
  $('qn').value=st.need;$('ffee').value=st.fee;$('fav').value=st.av;$('flg').value=st.lang;f.forEach(i=>$(i).classList.toggle('on',!!$(i).value));$('clr').hidden=!(st.need||st.fee||st.av||st.lang||st.q||st.role);
  $('roles').innerHTML=ROLES.map(r=>`<button type="button" class="${st.role===r[0]?'on':''}" data-r="${r[0]}">${r[1]}</button>`).join('');
