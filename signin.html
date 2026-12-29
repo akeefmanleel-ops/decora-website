@@ -236,9 +236,8 @@ $('sf').onsubmit=async e=>{e.preventDefault();const em=$('em').value.trim(),pw=$
  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){$('em').classList.add('bad');$('err').textContent='Enter the email you joined with.';return}
  if(!pw){$('pw').classList.add('bad');$('err').textContent='Enter your password.';return}
  $('go').disabled=true;$('go').textContent='Signing in…';const r=await DecoraAuth.check(em,pw);$('go').disabled=false;$('go').textContent='Sign in';
- if(r==='none'){$('err').innerHTML='We couldn\'t find an account with this email. <a href="join.html" style="color:var(--m)">Create one</a>';return}
  if(r&&r.error){$('err').textContent=r.error;return}
- if(r==='bad'){$('pw').classList.add('bad');$('err').textContent='That password doesn\'t match. Try again or use Forgot password.';return}
+ if(r==='bad'){$('pw').classList.add('bad');$('err').innerHTML='The email or password is not correct. Try again, use Forgot password, or <a href="join.html" style="color:var(--m)">create an account</a>.';return}
  location.href=next&&/^[a-z0-9-]+\.html/i.test(next)?next:(['studio','joinery','designer','architect','visualiser'].includes(r.role)?'pro.html':'my.html')};
 })();
 </script>

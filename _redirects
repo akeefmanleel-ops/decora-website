@@ -1,2 +1,7 @@
 /profile   /Decora_Company_Profile.pdf   200
 /brochure  /Decora_Company_Profile.pdf   200
+/netlify/*  /404.html  404!
+/netlify.toml  /404.html  404!
+/package.json  /404.html  404!
+/package-lock.json  /404.html  404!
+/.gitignore  /404.html  404!

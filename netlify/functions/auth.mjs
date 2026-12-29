@@ -3,6 +3,7 @@
 // with a secret generated on first use and kept in the private "decora-auth" store.
 import { getStore } from '@netlify/blobs';
 import { scryptSync, randomBytes, timingSafeEqual, createHmac } from 'node:crypto';
+import { over, anon } from '../lib/limit.mjs';
 
 const ALLOWED_HOSTS = ['decorastudio.space', 'www.decorastudio.space', 'lucky-selkie-4a3023.netlify.app'];
 const ROLES = ['homeowner', 'business', 'studio', 'joinery', 'designer', 'architect', 'visualiser'];
@@ -38,12 +39,10 @@ const hashPw = (pw, salt) => scryptSync(pw, salt, 64).toString('hex');
 const pub = u => { const { hash, salt, ...rest } = u; return rest; };
 const strong = pw => typeof pw === 'string' && pw.length >= 8 && pw.length <= 200 && /\d/.test(pw) && /[a-z]/.test(pw) && /[A-Z]/.test(pw);
 
-async function tooMany(store, key, max) {
-  const k = 'attempts/' + key, now = Date.now();
-  const list = ((await store.get(k, { type: 'json' })) || []).filter(t => now - t < 900000);
-  if (list.length >= max) return true;
-  list.push(now); await store.setJSON(k, list); return false;
-}
+// 15-minute windows. Emails and IP addresses are stored only as short hashes.
+const tooMany = (kind, who, max) => over('decora-limits', 'auth/' + kind + '/' + anon(who), max, 900000);
+// checked when an email has no account, so both answers take the same time
+const DUMMY = { salt: '00', hash: scryptSync('no-such-user', '00', 64).toString('hex') };
 
 export default async (req, context) => {
   if (req.method !== 'POST') return json({ error: 'Method not allowed' }, 405);
@@ -55,7 +54,7 @@ export default async (req, context) => {
   const action = b.action;
 
   if (action === 'signup') {
-    if (await tooMany(store, 'signup-' + ip, 8)) return json({ error: 'Too many sign-ups from this connection. Try again in 15 minutes.' }, 429);
+    if (await tooMany('signup', ip, 8)) return json({ error: 'Too many sign-ups from this connection. Try again in 15 minutes.' }, 429);
     const email = clean(b.email, 254).toLowerCase(), name = clean(b.name, 80), phone = clean(b.phone, 30);
     if (!validEmail(email)) return json({ error: 'Please enter a valid email.' }, 400);
     if (name.length < 2) return json({ error: 'Please enter your full name.' }, 400);
@@ -64,17 +63,19 @@ export default async (req, context) => {
     if (await store.get('users/' + email)) return json({ error: 'exists' }, 409);
     const salt = randomBytes(16).toString('hex');
     const user = { email, name, phone, country: clean(b.country, 60), created: new Date().toISOString(), hash: hashPw(b.password, salt), salt };
-    await store.setJSON('users/' + email, user, { onlyIfNew: true });
+    const made = await store.setJSON('users/' + email, user, { onlyIfNew: true });
+    if (made && made.modified === false) return json({ error: 'exists' }, 409);
     return json({ token: sign({ e: email, exp: Date.now() + DAYS30 }, key), user: pub(user) });
   }
 
   if (action === 'login') {
     const email = clean(b.email, 254).toLowerCase();
-    if (await tooMany(store, 'login-' + email, 10) || await tooMany(store, 'loginip-' + ip, 30)) return json({ error: 'Too many attempts. Try again in 15 minutes.' }, 429);
+    if (await tooMany('loginip', ip, 30) || await tooMany('login', email, 10)) return json({ error: 'Too many attempts. Try again in 15 minutes.' }, 429);
     const user = await store.get('users/' + email, { type: 'json' });
     const pw = String(b.password || '').slice(0, 200);
-    const ok = user && timingSafeEqual(Buffer.from(hashPw(pw, user.salt), 'hex'), Buffer.from(user.hash, 'hex'));
-    if (!user) return json({ error: 'none' }, 404);
+    const u = user || DUMMY;
+    const ok = timingSafeEqual(Buffer.from(hashPw(pw, u.salt), 'hex'), Buffer.from(u.hash, 'hex')) && !!user;
+    // same answer for a wrong email and a wrong password, so nobody can check who has an account
     if (!ok) return json({ error: 'bad' }, 401);
     return json({ token: sign({ e: email, exp: Date.now() + DAYS30 }, key), user: pub(user) });
   }
@@ -106,7 +107,7 @@ export default async (req, context) => {
     if (!['pro', 'home'].includes(k)) return json({ error: 'Bad key' }, 400);
     const raw = JSON.stringify(b.value ?? null);
     if (raw.length > 400000) return json({ error: 'Too much data. Remove some items and try again.' }, 413);
-    if (await tooMany(store, 'save-' + user.email, 240)) return json({ error: 'Saving too often. Wait a minute.' }, 429);
+    if (await tooMany('save', user.email, 240)) return json({ error: 'Saving too often. Wait a minute.' }, 429);
     const d = (await store.get('data/' + user.email, { type: 'json' })) || {};
     d[k] = JSON.parse(raw); d.updated = new Date().toISOString();
     await store.setJSON('data/' + user.email, d);
@@ -120,7 +121,7 @@ export default async (req, context) => {
     if (buf.length > 1200000) return json({ error: 'Photo is too large.' }, 413);
     const count = Number(user.uploads || 0);
     if (count >= 150) return json({ error: 'Photo limit reached for this account.' }, 429);
-    if (await tooMany(store, 'up-' + user.email, 60)) return json({ error: 'Too many uploads. Wait a few minutes.' }, 429);
+    if (await tooMany('up', user.email, 60)) return json({ error: 'Too many uploads. Wait a few minutes.' }, 429);
     const id = randomBytes(12).toString('hex') + '.' + (m[1] === 'jpeg' ? 'jpg' : m[1]);
     await getStore('decora-media').set(id, buf, { metadata: { type: 'image/' + m[1], owner: user.email } });
     user.uploads = count + 1; await store.setJSON('users/' + user.email, user);

@@ -16,7 +16,7 @@
     user:()=>get(KS),
     async create(p,password){return save(await call(Object.assign({action:'signup',password},p)))},
     async update(profile){return save(await call({action:'update',profile}))},
-    async check(email,password){const j=save(await call({action:'login',email,password}));return j.error==='none'?'none':j.error==='bad'?'bad':j.error?j:j.user},
+    async check(email,password){const j=save(await call({action:'login',email,password}));return j.error==='bad'?'bad':j.error?j:j.user},
     async refresh(){if(!get(KT))return null;const j=save(await call({action:'me'}));return j.user||null},
     logout(){try{localStorage.removeItem(KS);localStorage.removeItem(KT)}catch(e){}}
   };

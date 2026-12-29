@@ -3,6 +3,7 @@
 // which the owner sets himself. With no ADMIN_KEY set, the API refuses everything.
 import { getStore } from '@netlify/blobs';
 import { timingSafeEqual } from 'node:crypto';
+import { over, anon } from '../lib/limit.mjs';
 
 const json = (b, s = 200) => new Response(JSON.stringify(b), { status: s, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
 const STATUSES = ['new', 'approved', 'live', 'rejected'];
@@ -14,9 +15,15 @@ function allowed(req) {
   return timingSafeEqual(Buffer.from(got), Buffer.from(want));
 }
 
-export default async (req) => {
+export default async (req, context) => {
   if (!process.env.ADMIN_KEY) return json({ error: 'ADMIN_KEY is not set in Netlify yet.' }, 503);
-  if (!allowed(req)) { await new Promise(r => setTimeout(r, 600)); return json({ error: 'Wrong admin key.' }, 401); }
+  if (!allowed(req)) {
+    // slow down key guessing
+    const ip = (context && context.ip) || 'x';
+    if (await over('decora-limits', 'admin/' + anon(ip), 10, 900000)) return json({ error: 'Too many wrong keys. Try again in 15 minutes.' }, 429);
+    await new Promise(r => setTimeout(r, 600));
+    return json({ error: 'Wrong admin key.' }, 401);
+  }
   const store = getStore('decora-intake');
 
   if (req.method === 'GET') {
