@@ -106,7 +106,7 @@ export default async (req, context) => {
     const k = String(b.key || '');
     if (!['pro', 'home'].includes(k)) return json({ error: 'Bad key' }, 400);
     const raw = JSON.stringify(b.value ?? null);
-    if (raw.length > 400000) return json({ error: 'Too much data. Remove some items and try again.' }, 413);
+    if (raw.length > 1500000) return json({ error: 'Too much data. Remove some items and try again.' }, 413);
     if (await tooMany('save', user.email, 240)) return json({ error: 'Saving too often. Wait a minute.' }, 429);
     const d = (await store.get('data/' + user.email, { type: 'json' })) || {};
     d[k] = JSON.parse(raw); d.updated = new Date().toISOString();

@@ -1,7 +1,7 @@
 /* Decora Pro: private project folders for designers (site photos, mood boards, 3D views, drawings, quotes).
    Loaded before pro.js, which calls PROJECTS.mount() with its own helpers. */
 window.PROJECTS={mount(X){
-const {D,S,V,ACT,NAV,TITLES,openQuote,qTotal,rerender}=X,{esc,uid,ago,aed,$,daysFrom}=D;
+const {D,S,V,ACT,NAV,TITLES,go,openQuote,desk,rerender}=X,{esc,uid,ago,aed,$,daysFrom}=D;
 Object.assign(D.ICON,{
  folder:'<path d="M3 6.5A1.5 1.5 0 0 1 4.5 5H9l2 2.5h8.5A1.5 1.5 0 0 1 21 9v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18z"/>',
  folderp:'<path d="M3 6.5A1.5 1.5 0 0 1 4.5 5H9l2 2.5h8.5A1.5 1.5 0 0 1 21 9v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18zM12 10.5v5M9.5 13h5"/>',
@@ -11,8 +11,8 @@ Object.assign(D.ICON,{
  img:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="M4 18l5.5-5.5 3.5 3.5 3-3 4 4"/>',
  up:'<path d="M12 16V5M7.5 9.5L12 5l4.5 4.5M4 19h16"/>'});
 NAV.splice(1,0,['projects','Projects','folder']);
-TITLES.projects=['Projects','Every client project and its files, in one place'];
-const STAT=[['new','New','p-grey'],['design','In design','p-blue'],['quoted','Quote sent','p-warn'],['approved','Approved','p-ok'],['done','Completed','p-m']],SN=Object.fromEntries(STAT.map(s=>[s[0],s]));
+TITLES.projects=['Projects',''];
+const STAT=[['new','New',''],['design','In design',''],['quoted','Quote sent','w'],['approved','Approved','g'],['done','Completed','']],SN=Object.fromEntries(STAT.map(s=>[s[0],s]));
 const TYPES=['Kitchen','Wardrobes','Living room','Bedroom','Bathroom','Full villa','Full apartment','Office','Retail','Restaurant','Exhibition','Other'];
 const CATS=[['site','Site photos'],['mood','Mood boards'],['3d','3D views'],['draw','Drawings'],['final','Finished photos']];
 const ui={f:null,open:null,cat:'site',q:'',st:'',ty:'',list:false};
@@ -27,7 +27,7 @@ function seed(){const a=uid(),b=uid();return{folders:[{id:a,name:'Dubai villas'}
  {id:uid(),name:'Tall appliance wall',client:'Sample client',loc:'JVC',type:'Kitchen',status:'done',folder:b,at:daysFrom(-60),notes:'',files:[fl('fridgewall.jpg','Appliance wall','final',60)]}]}}
 const P=()=>{const s=S();if(!s.work)s.work=D.demo?seed():{folders:[],items:[]};return s.work};
 const it=id=>P().items.find(x=>x.id===id),cover=p=>p.cover||(p.files.find(f=>f.cat==='3d')||p.files.find(f=>f.cat==='final')||p.files[0]||{}).u||'';
-const pill=s=>`<span class="pill ${(SN[s]||SN.new)[2]}">${(SN[s]||SN.new)[1]}</span>`,nf=n=>`${n} file${n===1?'':'s'}`,np=n=>`${n} project${n===1?'':'s'}`;
+const pill=s=>`<span class="stt ${(SN[s]||SN.new)[2]}">${(SN[s]||SN.new)[1]}</span>`,nf=n=>`${n} file${n===1?'':'s'}`,np=n=>`${n} project${n===1?'':'s'}`;
 const bg=u=>u?`style="background-image:url(${esc(u)})"`:'';
 const opt=(L,v)=>L.map(x=>{const [k,n]=Array.isArray(x)?x:[x,x];return `<option value="${esc(k)}" ${k===v?'selected':''}>${esc(n)}</option>`}).join('');
 function found(){const q=ui.q.trim().toLowerCase(),filt=q||ui.st||ui.ty;return P().items.filter(p=>(filt&&!ui.f||(p.folder||null)===ui.f)&&(!ui.st||p.status===ui.st)&&(!ui.ty||p.type===ui.ty)&&(!q||[p.name,p.client,p.loc,p.type].join(' ').toLowerCase().includes(q))).sort((a,b)=>new Date(b.at)-new Date(a.at))}
@@ -44,27 +44,27 @@ V.projects=()=>{const w=P();if(ui.open&&it(ui.open))return detail(it(ui.open));u
  <div class="wkp"><div class="wkt"><select id="wst" aria-label="Status">${opt([['','All projects'],...STAT],ui.st)}</select><select id="wty" aria-label="Type">${opt([['','All types'],...TYPES],ui.ty)}</select><span id="wkc" class="wkc" aria-live="polite"></span><label class="wks">${D.ic('search')}<input id="wq" type="search" placeholder="Search name, client or area" aria-label="Search projects" value="${esc(ui.q)}"></label><div class="wkv" role="group" aria-label="View"><button type="button" data-act="wkview" data-id="list" aria-pressed="${ui.list}" aria-label="List view">${D.ic('rows')}</button><button type="button" data-act="wkview" data-id="grid" aria-pressed="${!ui.list}" aria-label="Grid view">${D.ic('grid')}</button></div></div><div id="wkb"></div></div>`;
  $('#wq').oninput=e=>{ui.q=e.target.value;body()};$('#wst').onchange=e=>{ui.st=e.target.value;body()};$('#wty').onchange=e=>{ui.ty=e.target.value;body()};body()};
 /* one project */
-function detail(p){const C=CATS.find(c=>c[0]===ui.cat)||CATS[0],F=p.files.filter(f=>f.cat===C[0]),Q=S().quotes.filter(q=>q.workId===p.id),fo=P().folders.find(f=>f.id===p.folder);
+function detail(p){const C=CATS.find(c=>c[0]===ui.cat)||CATS[0],F=p.files.filter(f=>f.cat===C[0]),Q=S().quotes.filter(q=>q.workId===p.id),I=(S().invoices||[]).filter(i=>i.workId===p.id),fo=P().folders.find(f=>f.id===p.folder);
  $('#view').innerHTML=`<div class="wkh"><div class="crumb"><button type="button" data-act="pjback">${D.ic('back')}${esc(fo?fo.name:'All projects')}</button><h2>${esc(p.name)}</h2><div class="crm">${pill(p.status)}<span>${esc([p.client,p.loc,p.type].filter(Boolean).join(', '))}</span></div></div><div class="wkh-a"><button type="button" class="btn o" data-act="pjedit" data-id="${p.id}">Edit details</button><button type="button" class="btn" data-act="pjquote" data-id="${p.id}">${D.ic('doc')}Create quote</button></div></div>
  <div class="wkd"><div class="wkp"><div class="tabs" role="tablist">${CATS.map(c=>`<button type="button" role="tab" aria-selected="${c===C}" class="${c===C?'on':''}" data-act="pjcat" data-id="${c[0]}">${c[1]}<span class="c">${p.files.filter(f=>f.cat===c[0]).length}</span></button>`).join('')}</div>
  <div class="wfl">${F.map(f=>`<figure><button type="button" class="wfl-i" ${bg(f.u)} data-act="flopen" data-id="${f.id}" aria-label="Open ${esc(f.n)}"></button><figcaption><span title="${esc(f.n)}">${esc(f.n)}</span><button type="button" class="wk-m" data-act="flmenu" data-id="${f.id}" aria-label="Options for ${esc(f.n)}">${D.ic('more')}</button></figcaption></figure>`).join('')}<label class="wfl-a">${D.ic('up')}<b>Add ${C[1].toLowerCase()}</b><small>JPG, PNG or WebP</small><input type="file" id="wup" accept="image/jpeg,image/png,image/webp" multiple></label></div></div>
- <aside><div class="card"><h3>Quotations</h3>${Q.length?`<div class="list">${Q.map(q=>`<div data-act="openq" data-id="${q.id}" style="cursor:pointer"><div><b>${esc(q.no)}</b><small>${aed(qTotal(q).total)}</small></div><span class="end">${q.status==='accepted'?'<span class="pill p-ok">Accepted</span>':q.status==='sent'?'<span class="pill p-warn">Sent</span>':`<span class="pill p-grey">${q.status==='declined'?'Declined':'Draft'}</span>`}</span></div>`).join('')}</div>`:'<p class="hs" style="margin:6px 0 0">No quotation yet. Create one and it stays with this project.</p>'}</div>
+ <aside><div class="card"><h3>Quotes and invoices</h3>${Q.length||I.length?`<div class="list">${Q.map(q=>`<div data-act="openq" data-id="${q.id}" style="cursor:pointer"><div><b>${esc(q.no)}</b><small>${desk.qMoney(q)}</small></div><span class="end">${desk.pill(q)}</span></div>`).join('')}${I.map(i=>`<div data-r="invoice/${i.id}" style="cursor:pointer"><div><b>${esc(i.no||'Draft invoice')}</b><small>${desk.qMoney(i)}</small></div><span class="end">${desk.ipill(i)}</span></div>`).join('')}</div>`:'<p class="hs" style="margin:6px 0 0">No quotation yet. Create one and it stays with this project.</p>'}</div>
  <div class="card"><h3>Notes</h3><textarea id="wno" class="wno" placeholder="Client wishes, sizes, things to remember" aria-label="Notes">${esc(p.notes)}</textarea></div></aside></div>`;
  $('#wno').onchange=e=>{p.notes=e.target.value;D.save('Notes saved')};
  $('#wup').onchange=async e=>{const fs=[...e.target.files],cat=C[0];let n=0;for(const f of fs){D.toast(`Uploading ${++n} of ${fs.length}…`);const u=await D.upload(f);if(!u)break;p.files.push({id:uid(),u,n:f.name.replace(/\.[^.]+$/,'').slice(0,60)||'Photo',cat,at:new Date().toISOString()});p.at=new Date().toISOString();D.save()}
   if(ui.open===p.id)detail(p)}}
 /* sheets */
 const list=(t,L)=>D.sheet(t,`<div class="mnu">${L.map(([n,a,id,bad])=>`<button type="button" data-act="${a}" data-id="${id}"${bad?' class="bad"':''}>${n}</button>`).join('')}</div>`);
-function psheet(p,isNew){const sh=D.sheet(isNew?'New project':'Project details',`<div class="f"><div class="fl"><label for="wn">Project name</label><input id="wn" value="${esc(p.name)}" placeholder="e.g. Dubai Hills villa kitchen" maxlength="80"></div>
+function psheet(p,isNew,then){const sh=D.sheet(isNew?'New project':'Project details',`<div class="f"><div class="fl"><label for="wn">Project name</label><input id="wn" value="${esc(p.name)}" placeholder="e.g. Dubai Hills villa kitchen" maxlength="80"></div>
  <div class="f f2"><div class="fl"><label for="wc">Client name</label><input id="wc" value="${esc(p.client)}" maxlength="60"></div><div class="fl"><label for="wl">Area or city</label><input id="wl" value="${esc(p.loc)}" placeholder="e.g. Dubai Hills" maxlength="60"></div></div>
  <div class="f f3"><div class="fl"><label for="wt">Type</label><select id="wt">${opt(TYPES,p.type)}</select></div><div class="fl"><label for="ws">Status</label><select id="ws">${opt(STAT,p.status)}</select></div><div class="fl"><label for="wf">Folder</label><select id="wf">${opt([['','No folder'],...P().folders.map(f=>[f.id,f.name])],p.folder||'')}</select></div></div></div>`,`<button type="button" class="btn" id="wsv">${isNew?'Create project':'Save'}</button>`);
  const g=k=>sh.querySelector(k).value.trim();sh.querySelector('#wn').focus();
- sh.querySelector('#wsv').onclick=()=>{if(!g('#wn'))return D.toast('Add a project name');Object.assign(p,{name:g('#wn'),client:g('#wc'),loc:g('#wl'),type:g('#wt'),status:g('#ws'),folder:g('#wf')||null,at:new Date().toISOString()});if(isNew){P().items.unshift(p);ui.open=p.id;ui.cat='site'}D.save(isNew?'Project created':'Saved');D.close();rerender()}}
+ sh.querySelector('#wsv').onclick=()=>{if(!g('#wn'))return D.toast('Add a project name');Object.assign(p,{name:g('#wn'),client:g('#wc'),loc:g('#wl'),type:g('#wt'),status:g('#ws'),folder:g('#wf')||null,at:new Date().toISOString()});if(isNew){P().items.unshift(p);ui.open=p.id;ui.cat='site'}D.save(isNew?'Project created':'Saved');D.close();if(then)then(p);isNew?go('projects/'+p.id):rerender()}}
 function name(t,v,b,cb){const sh=D.sheet(t,`<div class="fl"><label for="nm">Name</label><input id="nm" value="${esc(v)}" maxlength="60"></div>`,`<button type="button" class="btn" id="nms">${b}</button>`),i=sh.querySelector('#nm');i.focus();i.select();const go=()=>{const x=i.value.trim();if(!x)return D.toast('Type a name');cb(x);D.save('Saved');D.close();rerender()};sh.querySelector('#nms').onclick=go;i.onkeydown=e=>{if(e.key==='Enter')go()}}
 const cur=()=>it(ui.open),file=id=>cur().files.find(f=>f.id===id);
 Object.assign(ACT,{
- pjopen(id){ui.open=id;const p=it(id);ui.cat=(CATS.find(c=>p.files.some(f=>f.cat===c[0]))||CATS[0])[0];rerender();scrollTo(0,0)},
- pjback(){ui.open=null;rerender()},pjroot(){ui.f=null;rerender()},pjfolder(id){ui.f=id;rerender()},pjcat(id){ui.cat=id;rerender()},
+ pjopen(id){const p=it(id);ui.open=id;ui.cat=(CATS.find(c=>p.files.some(f=>f.cat===c[0]))||CATS[0])[0];go('projects/'+id)},
+ pjback(){ui.open=null;go('projects')},pjroot(){ui.f=null;rerender()},pjfolder(id){ui.f=id;rerender()},pjcat(id){ui.cat=id;rerender()},
  wkview(id){ui.list=id==='list';try{localStorage.setItem('decoraProjList',ui.list?'1':'0')}catch(e){}rerender()},
  pjnew(){psheet({id:uid(),name:'',client:'',loc:'',type:'Kitchen',status:'new',folder:ui.f,notes:'',files:[],at:''},true)},
  pjedit(id){psheet(it(id),false)},
@@ -84,5 +84,5 @@ Object.assign(ACT,{
  flcov(id){cur().cover=file(id).u;D.save('Cover changed');D.close();rerender()},
  flmv(k){const [id,c]=k.split('|');file(id).cat=c;D.save('Moved');D.close();rerender()},
  fldel(id){const p=cur(),f=file(id);if(!confirm(`Delete "${f.n}"?`))return;p.files=p.files.filter(x=>x!==f);if(p.cover===f.u)delete p.cover;D.save('File deleted');D.close();rerender()}});
-return{reset(){ui.open=null;ui.f=null;ui.q='';ui.st='';ui.ty=''}}
+P();return{create(o,then){psheet({id:uid(),name:'',client:'',loc:'',type:'Kitchen',status:'new',folder:null,notes:'',files:[],at:'',...o},true,then)},open(id){ui.open=id||null;if(id&&it(id)){const p=it(id);ui.cat=(CATS.find(c=>p.files.some(f=>f.cat===c[0]))||CATS[0])[0]}else this.reset()},reset(){ui.open=null;ui.f=null;ui.q='';ui.st='';ui.ty=''}}
 }};

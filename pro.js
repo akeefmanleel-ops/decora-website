@@ -54,180 +54,25 @@ function seed(demo){
 /* ---------------- init ---------------- */
 const st=await D.init('pro',seed);if(!st)return;
 const S=()=>D.state;
-const STAGES=[['new','New lead','#c7344b'],['contacted','Contacted','#1D72D8'],['visit','Site visit','#7B5EA7'],['quoted','Quote sent','#B7791F'],['negotiating','Negotiating','#E07B39'],['won','Won','#1e9b55'],['lost','Lost','#9a8f94']];
-const SM=Object.fromEntries(STAGES.map(s=>[s[0],s]));
 const LEAD_CAP={listed:5,pro:Infinity,premium:Infinity},PROJ_CAP={listed:5,pro:40,premium:Infinity},QUOTE_CAP={listed:3,pro:Infinity,premium:Infinity};
-const NAV=[['home','Home','home'],['leads','Leads','inbox'],['pipeline','Pipeline','pipe'],['quotes','Quotations','doc'],['storefront','Storefront','store'],['portfolio','Portfolio','grid'],['reviews','Reviews','star'],['insights','Insights','chart'],['plan','Plan and billing','card'],['settings','Settings','gear']];
+const NAV=[['home','Home','home'],['leads','Leads','inbox'],['pipeline','pipe'],['quotes','Quotations','doc'],['storefront','Storefront','store'],['portfolio','Portfolio','grid'],['reviews','Reviews','star'],['insights','Insights','chart'],['plan','Plan and billing','card'],['settings','Settings','gear']];
 const MIN={pipeline:'pro',insights:'listed'};
-let PJ=null;
-let route=(location.hash.slice(1)||'home').split('?')[0];
-function newLeads(){return S().leads.filter(l=>l.status==='new').length}
-function shell(){
- const s=S().store,pn=D.PLANS[D.plan].n;
- $('#sb').innerHTML=`<a class="lg" href="index.html"><img src="logo-white.svg" alt="Decora"></a>
- <div class="who"><span class="av" style="${s.logo?`background-image:url(${esc(s.logo)});background-color:#fff`:''}">${s.logo?'':esc(D.initials(s.name))}</span><span><b>${esc(s.name)}</b><small>${esc(s.type)}</small><br><span class="plan">${pn}${D.demo?' · demo':''}</span></span></div>
- <nav>${NAV.map(n=>`<a data-r="${n[0]}" class="${route===n[0]?'on':''}">${D.ic(n[2])}${n[1]}${n[0]==='leads'&&newLeads()?`<span class="ct">${newLeads()}</span>`:''}${MIN[n[0]]&&!D.can(MIN[n[0]])?'<span class="lock">🔒</span>':''}</a>`).join('')}</nav>
- ${D.plan!=='premium'?`<div class="upg"><b>${D.plan==='listed'?'Get client enquiries':'Go Premium'}</b>${D.plan==='listed'?'Pro sends you up to 5 client enquiries a month, with a pipeline and quotes with your logo.':'Premium puts you in featured spots and shows how you compare with similar studios.'}<br><a href="pricing.html">See plans</a></div>`:''}
- <div class="bot"><nav><a href="studio.html?studio=sample" target="_blank">${D.ic('eye')}View my storefront</a><a data-out>${D.ic('out')}Sign out</a></nav></div>`;
- $('#bn').innerHTML=[['home','Home','home'],['projects','Projects','folder'],['leads','Leads','inbox'],['quotes','Quotes','doc'],['more','More','more']].map(n=>`<a data-r="${n[0]}" class="${route===n[0]||(n[0]==='more'&&!['home','projects','leads','quotes'].includes(route))?'on':''}">${D.ic(n[2])}${n[1]}${n[0]==='leads'&&newLeads()?`<span class="ct">${newLeads()}</span>`:''}</a>`).join('');
- $('#tbr').innerHTML=`<a class="icb" data-r="leads" title="New leads">${D.ic('bell')}${newLeads()?'<span class="dt"></span>':''}</a><a class="btn sm hm2" data-act="newq">${D.ic('plus')}New quote</a>`;
- if(D.demo){$('#demoBar').innerHTML=`<div class="demo"><span><b>Demo dashboard</b> with sample data. Switch plans to see what each one unlocks.</span><div class="sw">${Object.entries(D.PLANS).map(([k,v])=>`<button data-plan="${k}" class="${D.plan===k?'on':''}">${v.n}</button>`).join('')}</div><a href="join.html?pro=1" style="color:#fff;font-weight:700">Create my real account →</a></div>`}
-}
-document.addEventListener('click',e=>{const r=e.target.closest('[data-r]');if(r){e.preventDefault();const k=r.dataset.r;if(k==='more')return more();if(k==='projects'&&PJ)PJ.reset();go(k)}
+let PJ=null,DK=null;
+let [route,rid='']=(location.hash.slice(1)||'home').split('?')[0].split('/');
+function shell(){DK.shell(route)}
+document.addEventListener('click',e=>{const r=e.target.closest('[data-r]');if(r){e.preventDefault();const k=r.dataset.r;if(k==='more')return DK.more();if(k.split('/')[0]==='projects'&&PJ)PJ.open(k.split('/')[1]);go(k);return}
  const pl=e.target.closest('[data-plan]');if(pl){D.plan=pl.dataset.plan;try{localStorage.setItem('decoraDemoPlan',JSON.stringify(D.plan))}catch(x){}render()}
  if(e.target.closest('[data-out]'))D.signout();
- const a=e.target.closest('[data-act]');if(a)ACT[a.dataset.act]&&ACT[a.dataset.act](a.dataset.id,a)});
-function go(r){route=r;history.replaceState(null,'','#'+r);render();window.scrollTo({top:0})}
-function more(){D.sheet('More',`<div class="list">${NAV.filter(n=>!['home','projects','leads','quotes'].includes(n[0])).map(n=>`<div data-r="${n[0]}" style="cursor:pointer" onclick="DD.close()"><span class="av2" style="background:#ECEDEE;color:var(--m)">${D.ic(n[2])}</span><b>${n[1]}</b><span class="end">›</span></div>`).join('')}<div style="cursor:pointer" onclick="location.href='studio.html?studio=sample'"><span class="av2" style="background:#ECEDEE;color:var(--m)">${D.ic('eye')}</span><b>View my storefront</b><span class="end">›</span></div><div data-out style="cursor:pointer"><span class="av2" style="background:#F1EFEC;color:#555">${D.ic('out')}</span><b>Sign out</b></div></div>`)}
+ const a=e.target.closest('[data-act]');if(a&&ACT[a.dataset.act])ACT[a.dataset.act](a.dataset.id,a)});
+function go(r){if(DD.close)D.close();const same=location.hash==='#'+r;[route,rid='']=r.split('/');if(DK)DK.leave(route,rid);history[same?'replaceState':'pushState'](null,'','#'+r);render();window.scrollTo({top:0})}
+window.addEventListener('popstate',()=>{D.close();[route,rid='']=(location.hash.slice(1)||'home').split('/');if(DK)DK.leave(route,rid);if(route==='projects'&&PJ)PJ.open(rid);render()});
 const TITLES={home:['Home','Your business at a glance'],leads:['Leads','Homeowners asking for your quote'],pipeline:['Pipeline','Track every project from first call to handover'],quotes:['Quotations','Branded quotes with your logo'],storefront:['Storefront','What homeowners see on Decora'],portfolio:['Portfolio','Your projects and photos'],reviews:['Reviews','What clients say about you'],insights:['Insights','How your storefront performs'],plan:['Plan and billing','Your Decora Pro plan'],settings:['Settings','Account and notifications']};
-function render(){if(!TITLES[route])route='home';shell();const t=TITLES[route];$('#ttl').textContent=t[0];$('#sttl').textContent=t[1];document.title=t[0]+' · Decora Pro';V[route]();}
+function render(){if(!TITLES[route])route='home';shell();const t=TITLES[route];$('#ttl').textContent=t[0];$('#sttl').textContent=t[1];document.title=t[0]+' · Decora Pro';const vw=$('#view');vw.oninput=vw.onchange=vw.onclick=null;$('#sttl').hidden=!t[1];V[route](rid);}
 /* ---------------- helpers ---------------- */
 const sum=a=>a.reduce((x,y)=>x+y,0);
-function range(n){const v=S().stats.views.slice(-n),r=S().stats.req.slice(-n),pv=S().stats.views.slice(-2*n,-n),pr=S().stats.req.slice(-2*n,-n);return{v,r,V:sum(v),R:sum(r),dV:sum(pv)?Math.round((sum(v)-sum(pv))/sum(pv)*100):0,dR:sum(pr)?Math.round((sum(r)-sum(pr))/sum(pr)*100):0}}
-function qTotal(q){const sub=q.items.reduce((s,i)=>s+(+i.q||0)*(+i.r||0),0),disc=+q.disc||0,net=Math.max(0,sub-disc),vat=q.vat?net*.05:0;return{sub,disc,net,vat,total:net+vat}}
 function completeness(){const s=S().store,c=[['Logo',!!s.logo],['Cover photo',!!s.cover],['Headline',!!s.headline],['About',s.about&&s.about.length>60],['Services',s.services.length>0],['Areas you serve',s.areas.length>0],['Starting price',!!s.from],['3+ projects',S().projects.length>=3],['WhatsApp number',!!s.whatsapp],['A review',S().reviews.length>0]];return{p:Math.round(c.filter(x=>x[1]).length/c.length*100),miss:c.filter(x=>!x[1]).map(x=>x[0])}}
 function ring(p){const r=36,c=2*Math.PI*r;return `<svg class="ring" viewBox="0 0 84 84"><circle cx="42" cy="42" r="${r}" fill="none" stroke="#EFEDEA" stroke-width="8"/><circle cx="42" cy="42" r="${r}" fill="none" stroke="${p>=80?'#1e9b55':'#5C1A2E'}" stroke-width="8" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-p/100)}" transform="rotate(-90 42 42)"/><text x="42" y="48" text-anchor="middle" font-size="18" font-weight="800" fill="#2B1B20" font-family="DecoraSans">${p}%</text></svg>`}
-function respRate(){const L=S().leads;if(!L.length)return null;return Math.round(L.filter(l=>l.status!=='new'||(Date.now()-new Date(l.at))<864e5).length/L.length*100)}
-function labels(n){return [...Array(n)].map((_,i)=>{const d=new Date(Date.now()-(n-1-i)*864e5);return d.toLocaleDateString('en-GB',{day:'numeric',month:'short'})})}
 const V={};const ACT={};
-/* ---------------- HOME ---------------- */
-V.home=()=>{const s=S(),r=range(30),cp=completeness(),won=s.deals.filter(d=>d.stage==='won'),open=s.deals.filter(d=>!['won','lost'].includes(d.stage));
- const wonM=sum(won.filter(d=>Date.now()-new Date(d.at)<30*864e5).map(d=>+d.value)),pipe=sum(open.map(d=>+d.value));
- const closed=s.deals.filter(d=>['won','lost'].includes(d.stage)).length,winRate=closed?Math.round(won.length/closed*100):0,rr=respRate();
- const tasks=[];s.leads.filter(l=>l.status==='new').slice(0,3).forEach(l=>tasks.push(['inbox','#ECEDEE','#a1213f',`Reply to ${l.name}`,`${l.need} · ${l.area||l.emirate} · ${ago(l.at)}`,'leads']));
- s.deals.filter(d=>d.nextDate&&!['won','lost'].includes(d.stage)&&new Date(d.nextDate)<=new Date(Date.now()+864e5)).slice(0,3).forEach(d=>tasks.push(['pipe','#FDF3E1','#8a5a00',d.next||'Follow up',`${d.client} · ${aed(d.value)}`,'pipeline']));
- if(cp.p<100)tasks.push(['store','#ECEDEE','#5C1A2E','Complete your storefront',`Missing: ${cp.miss.slice(0,3).join(', ')}`,'storefront']);
- s.reviews.filter(x=>!x.reply).slice(0,1).forEach(x=>tasks.push(['star','#E7F0FC','#1858a8',`Reply to ${x.name}'s review`,'Replies build trust with new clients','reviews']));
- const hr=new Date().getHours(),hi=hr<12?'Good morning':hr<17?'Good afternoon':'Good evening';
- $('#view').innerHTML=`
- <div class="row" style="margin-bottom:16px;flex-wrap:wrap"><div><div style="font-size:22px;font-weight:800">${hi}, ${esc(D.demo?'Noor':((D.user&&D.user.name)||s.store.name).split(' ')[0])}</div><div style="color:var(--mute)">${newLeads()?`You have <b style="color:var(--m)">${newLeads()} new lead${newLeads()>1?'s':''}</b> waiting. Studios that reply within an hour win more projects.`:'No new leads right now. A complete storefront brings more.'}</div></div></div>
- <div class="g g4">
-  <div class="kpi"><small>${D.ic('eye')}Profile views</small><b>${kfmt(r.V)}</b><span class="d ${r.dV>=0?'up':'dn'}">${r.dV>=0?'▲':'▼'} ${Math.abs(r.dV)}% vs last 30 days</span>${D.spark(r.v)}</div>
-  <div class="kpi"><small>${D.ic('inbox')}Quote requests</small><b>${r.R}</b><span class="d ${r.dR>=0?'up':'dn'}">${r.dR>=0?'▲':'▼'} ${Math.abs(r.dR)}% vs last 30 days</span>${D.spark(r.r,'#1e9b55')}</div>
-  <div class="kpi"><small>${D.ic('pipe')}Open pipeline</small><b>${kfmt(pipe)}</b><span class="d" style="color:var(--mute)">AED · ${open.length} active deals</span></div>
-  <div class="kpi"><small>${D.ic('card')}Won this month</small><b>${kfmt(wonM)}</b><span class="d" style="color:var(--mute)">AED · win rate ${winRate}%</span></div>
- </div>
- <div class="g g21" style="margin-top:16px">
-  <div class="card"><div class="ch"><div><h3>Views and quote requests</h3><div class="leg" style="margin-top:6px"><span><i style="background:#5C1A2E"></i>Profile views</span><span><i style="background:#1e9b55"></i>Quote requests ×10</span></div></div><a class="lnk" data-r="insights">Full insights →</a></div>${D.line([{v:r.v,c:'#5C1A2E',fill:1},{v:r.r.map(x=>x*10),c:'#1e9b55'}],labels(30))}</div>
-  <div class="card"><h3>Today's tasks</h3><p class="hs">What to do next to win more work</p><div class="tasks">${tasks.length?tasks.map(t=>`<div data-r="${t[5]}"><span class="ti" style="background:${t[1]};color:${t[2]}">${D.ic(t[0])}</span><span><b>${esc(t[3])}</b><small>${esc(t[4])}</small></span><span style="margin-left:auto;color:var(--mute)">›</span></div>`).join(''):'<div class="empty" style="padding:20px">All caught up.</div>'}</div></div>
- </div>
- <div class="g g3" style="margin-top:16px">
-  <div class="card"><div class="ch"><h3>New leads</h3><a class="lnk" data-r="leads">All leads →</a></div><div class="list">${s.leads.filter(l=>l.status==='new').slice(0,4).map(l=>`<div data-r="leads" style="cursor:pointer"><span class="av2" style="background:#5C1A2E">${esc(D.initials(l.name))}</span><span><b>${esc(l.name)} · ${esc(l.need)}</b><small>${esc(l.area||l.emirate)} · ${esc(l.budget)}</small></span><span class="end"><span class="pill p-new">New</span><br><small>${ago(l.at)}</small></span></div>`).join('')||'<div class="empty" style="padding:16px">No new leads.</div>'}</div></div>
-  <div class="card"><div class="ch"><h3>Storefront strength</h3><a class="lnk" data-r="storefront">Edit →</a></div><div class="comp">${ring(cp.p)}<div><b style="font-size:15px">${cp.p>=90?'Excellent':cp.p>=60?'Good, almost there':'Needs work'}</b><p class="hs" style="margin:4px 0 0">${cp.miss.length?'Add: '+esc(cp.miss.join(', ')):'Your storefront is complete.'}</p></div></div>
-   <div style="margin-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:13px"><div><small style="color:var(--mute)">Response rate</small><b style="display:block;font-size:20px">${rr==null?'–':rr+'%'}</b></div><div><small style="color:var(--mute)">Average reply</small><b style="display:block;font-size:20px">${s.leads.length?'1 h 40 m':'–'}</b></div></div></div>
-  <div class="card"><div class="ch"><h3>Pipeline</h3><a class="lnk" data-r="pipeline">Open →</a></div>${STAGES.filter(x=>x[0]!=='lost').map(x=>{const ds=s.deals.filter(d=>d.stage===x[0]),v=sum(ds.map(d=>+d.value)),mx=Math.max(1,...STAGES.map(y=>sum(s.deals.filter(d=>d.stage===y[0]).map(d=>+d.value))));return `<div class="bar"><span><i style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${x[2]};margin-right:6px"></i>${x[1]} (${ds.length})</span><span class="t"><i style="width:${v/mx*100}%;background:${x[2]}"></i></span><b>${kfmt(v)}</b></div>`}).join('')}</div>
- </div>`;
- if(!D.can('pro'))D.lock($('#view .g3 .card:last-child'),'pro','Pipeline is on Pro','Track every project from first call to handover, with values and follow-up dates.');
-};
-/* ---------------- LEADS ---------------- */
-let leadTab='new';
-V.leads=()=>{const L=S().leads,cap=LEAD_CAP[D.plan],cnt=k=>L.filter(l=>l.status===k).length;
- const list=L.filter(l=>l.status===leadTab).sort((a,b)=>new Date(b.at)-new Date(a.at));
- const monthCount=L.filter(l=>Date.now()-new Date(l.at)<30*864e5).length;
- $('#view').innerHTML=`
- ${cap!==Infinity?`<div class="card" style="margin-bottom:14px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:#FFFBF2;border-color:#F1E3C2"><b>Free Listing: ${Math.min(monthCount,cap)} of ${cap} leads this month.</b><span style="color:var(--mute);font-size:13.5px">Upgrade to Pro and we send you client enquiries.</span><a class="btn sm" href="pricing.html" style="margin-left:auto">Upgrade</a></div>`:''}
- <div class="tabs">${[['new','New'],['replied','Replied'],['archived','Archived']].map(t=>`<button data-tab="${t[0]}" class="${leadTab===t[0]?'on':''}">${t[1]}<span class="c">${cnt(t[0])}</span></button>`).join('')}</div>
- <div id="leadList">${list.length?list.map((l,i)=>leadCard(l,cap!==Infinity&&leadTab==='new'&&i>=Math.max(0,cap-(monthCount-cnt('new'))))).join(''):`<div class="card empty">${D.ic('inbox')}<b>${leadTab==='new'?'No new leads':'Nothing here yet'}</b>${leadTab==='new'?'When homeowners send a brief that matches your services and areas, it appears here and on your WhatsApp.':''}</div>`}</div>`;
- $$('[data-tab]').forEach(b=>b.onclick=()=>{leadTab=b.dataset.tab;V.leads()});
-};
-function leadCard(l,locked){const wa=D.wa(l.phone,`Hi ${l.name.split(' ')[0]}, this is ${S().store.name} from Decora. Thank you for your brief for your ${l.need.toLowerCase()} in ${l.area||l.emirate}. Could we book a quick call or site visit?`);
- return `<div class="lead${locked?' locked':''}"><div><div class="tp"><span class="av2" style="background:#5C1A2E">${esc(D.initials(l.name))}</span><h4>${esc(l.name)}</h4>${l.status==='new'?'<span class="pill p-new">New</span>':l.status==='replied'?'<span class="pill p-ok">Replied</span>':'<span class="pill p-grey">Archived</span>'}<span class="pill p-m">${esc(l.source||'Decora')}</span><small style="color:var(--mute);margin-left:auto">${ago(l.at)}</small></div>
- <div class="meta"><span><b>Need</b>${esc(l.need)}</span><span><b>Space</b>${esc(l.space)}</span><span><b>Where</b>${esc((l.area?l.area+', ':'')+l.emirate)}</span><span><b>Size</b>${esc(l.size)}</span><span><b>Budget</b>${esc(l.budget)}</span><span><b>Start</b>${esc(l.start)}</span>${l.style?`<span><b>Style</b>${esc(l.style)}</span>`:''}${l.plan?'<span class="pill p-blue">Floor plan attached</span>':''}</div>
- <p>${esc(l.details||'')}</p></div>
- <div class="acts"><a class="btn wa" href="${wa}" target="_blank" rel="noopener" data-act="replied" data-id="${l.id}">Reply on WhatsApp</a><a class="btn o" data-act="lead2q" data-id="${l.id}">Create quote</a><a class="btn g" data-act="lead2deal" data-id="${l.id}">Add to pipeline</a>${l.status!=='archived'?`<a class="lnk" style="text-align:center" data-act="archive" data-id="${l.id}">Not a fit · archive</a>`:''}</div></div>`}
-ACT.replied=id=>{const l=S().leads.find(x=>x.id===id);if(l&&l.status==='new'){l.status='replied';l.repliedAt=new Date().toISOString();D.save();setTimeout(()=>route==='leads'&&V.leads(),400)}};
-ACT.archive=id=>{const l=S().leads.find(x=>x.id===id);if(l){l.status='archived';D.save('Lead archived');render()}};
-ACT.lead2deal=id=>{if(!D.can('pro'))return D.toast('Pipeline is on the Pro plan');const l=S().leads.find(x=>x.id===id);if(!l)return;if(S().deals.some(d=>d.leadId===id))return go('pipeline');
- S().deals.unshift({id:uid(),leadId:id,client:l.name,phone:l.phone,title:`${l.need} · ${l.area||l.emirate}`,value:guessValue(l.budget),stage:'contacted',source:'Decora',next:'Book a site visit',nextDate:daysFrom(1),at:new Date().toISOString()});
- if(l.status==='new')l.status='replied';D.save('Added to your pipeline');go('pipeline')};
-ACT.lead2q=id=>{const l=S().leads.find(x=>x.id===id);if(!l)return;openQuote(null,{client:l.name,phone:l.phone,project:`${l.need} · ${l.area||l.emirate}`})};
-function guessValue(b){const m=String(b).match(/([\d,]+)/g);if(!m)return 0;const n=m.map(x=>+x.replace(/,/g,''));return n.length>1?Math.round((n[0]+n[1])/2):n[0]}
-/* ---------------- PIPELINE ---------------- */
-V.pipeline=()=>{const s=S(),open=s.deals.filter(d=>!['won','lost'].includes(d.stage));
- $('#view').innerHTML=`<div class="g g4" style="margin-bottom:16px">
-  <div class="kpi"><small>Open deals</small><b>${open.length}</b><span class="d" style="color:var(--mute)">${aed(sum(open.map(d=>+d.value)))}</span></div>
-  <div class="kpi"><small>Weighted forecast</small><b>${kfmt(sum(open.map(d=>(+d.value)*({new:.1,contacted:.2,visit:.35,quoted:.5,negotiating:.7}[d.stage]||0))))}</b><span class="d" style="color:var(--mute)">AED, by stage probability</span></div>
-  <div class="kpi"><small>Won</small><b>${kfmt(sum(s.deals.filter(d=>d.stage==='won').map(d=>+d.value)))}</b><span class="d up">${s.deals.filter(d=>d.stage==='won').length} projects</span></div>
-  <div class="kpi"><small>Follow-ups due</small><b>${open.filter(d=>d.nextDate&&new Date(d.nextDate)<=new Date(Date.now()+864e5)).length}</b><span class="d" style="color:var(--mute)">today or overdue</span></div></div>
- <div class="row" style="margin-bottom:12px;flex-wrap:wrap"><span style="color:var(--mute);font-size:13.5px">Drag cards between stages, or tap a card to update it. Add projects from any source: Decora, Instagram, referrals or walk-ins.</span><a class="btn sm" style="margin-left:auto" data-act="newdeal">${D.ic('plus')}Add deal</a></div>
- <div class="kb" id="kb">${STAGES.map(x=>{const ds=s.deals.filter(d=>d.stage===x[0]);return `<div class="col" data-stage="${x[0]}"><div class="hd"><i style="background:${x[2]}"></i>${x[1]}<span>${ds.length} · ${kfmt(sum(ds.map(d=>+d.value)))}</span></div>${ds.map(d=>`<div class="deal" draggable="true" data-act="deal" data-id="${d.id}"><b>${esc(d.client)}</b><small>${esc(d.title)}</small><div class="v">${aed(d.value)}<span class="pill p-grey">${esc(d.source)}</span></div>${d.next&&!['won','lost'].includes(d.stage)?`<span class="nx" style="${new Date(d.nextDate)<Date.now()-864e5?'background:#FBECEC;color:#b3261e':''}">⏱ ${esc(d.next)}${d.nextDate?' · '+fdate(d.nextDate):''}</span>`:''}</div>`).join('')}</div>`}).join('')}</div>`;
- if(!D.can('pro')){D.lock($('#view'),'pro','Pipeline is on Pro','See every project from first call to handover, with values, follow-ups and your win rate.');return}
- let drag=null;$$('.deal').forEach(c=>{c.addEventListener('dragstart',()=>{drag=c.dataset.id;c.style.opacity=.5});c.addEventListener('dragend',()=>{c.style.opacity=1})});
- $$('.col').forEach(c=>{c.addEventListener('dragover',e=>{e.preventDefault();c.classList.add('dragover')});c.addEventListener('dragleave',()=>c.classList.remove('dragover'));
-  c.addEventListener('drop',e=>{e.preventDefault();c.classList.remove('dragover');const d=S().deals.find(x=>x.id===drag);if(d&&d.stage!==c.dataset.stage){d.stage=c.dataset.stage;if(d.stage==='won')D.toast('🎉 Project won!');D.save();V.pipeline()}})});
-};
-ACT.newdeal=()=>dealSheet({id:uid(),client:'',phone:'',title:'',value:'',stage:'new',source:'Decora',next:'',nextDate:'',at:new Date().toISOString()},true);
-ACT.deal=id=>{const d=S().deals.find(x=>x.id===id);if(d)dealSheet(d,false)};
-function dealSheet(d,isNew){const sh=D.sheet(isNew?'Add a deal':d.client,`<div class="f">
- <div class="f f2"><div class="fl"><label>Client name</label><input id="dc" value="${esc(d.client)}"></div><div class="fl"><label>Mobile / WhatsApp</label><input id="dp" value="${esc(d.phone)}" placeholder="+971"></div></div>
- <div class="fl"><label>Project</label><input id="dt" value="${esc(d.title)}" placeholder="e.g. Villa kitchen with island"></div>
- <div class="f f3"><div class="fl"><label>Value (AED)</label><input id="dv" type="number" inputmode="numeric" value="${esc(d.value)}"></div><div class="fl"><label>Stage</label><select id="ds">${STAGES.map(x=>`<option value="${x[0]}" ${d.stage===x[0]?'selected':''}>${x[1]}</option>`).join('')}</select></div><div class="fl"><label>Source</label><select id="dsr">${['Decora','Instagram','Referral','Walk-in','Website','Other'].map(x=>`<option ${d.source===x?'selected':''}>${x}</option>`).join('')}</select></div></div>
- <div class="f f2"><div class="fl"><label>Next step</label><input id="dn" value="${esc(d.next)}" placeholder="e.g. Site visit"></div><div class="fl"><label>Due date</label><input id="dd" type="date" value="${d.nextDate?d.nextDate.slice(0,10):''}"></div></div>
- <div class="fl"><label>Notes</label><textarea id="dno" placeholder="Anything to remember">${esc(d.notes||'')}</textarea></div></div>`,
- `${!isNew?`<a class="btn g" data-act="deldeal" data-id="${d.id}" style="margin-right:auto">Delete</a><a class="btn wa" href="${D.wa(d.phone,`Hi ${(d.client||'').split(' ')[0]}, `)}" target="_blank" rel="noopener">WhatsApp</a><a class="btn o" data-act="deal2q" data-id="${d.id}">Create quote</a>`:''}<button class="btn" id="dsave">Save</button>`);
- sh.querySelector('#dsave').onclick=()=>{const v=k=>sh.querySelector(k).value.trim();if(!v('#dc'))return D.toast('Add the client name');
-  Object.assign(d,{client:v('#dc'),phone:v('#dp'),title:v('#dt'),value:+v('#dv')||0,stage:v('#ds'),source:v('#dsr'),next:v('#dn'),nextDate:v('#dd')?new Date(v('#dd')).toISOString():'',notes:v('#dno')});
-  if(isNew)S().deals.unshift(d);D.save(d.stage==='won'?'🎉 Project won!':'Saved');D.close();render()}}
-ACT.deldeal=id=>{if(!confirm('Delete this deal?'))return;S().deals=S().deals.filter(x=>x.id!==id);D.save('Deleted');D.close();render()};
-ACT.deal2q=id=>{const d=S().deals.find(x=>x.id===id);D.close();openQuote(null,{client:d.client,phone:d.phone,project:d.title,dealId:d.id})};
-/* ---------------- QUOTES ---------------- */
-V.quotes=()=>{const Q=S().quotes.slice().sort((a,b)=>new Date(b.at)-new Date(a.at)),tot=k=>sum(Q.filter(q=>q.status===k).map(q=>qTotal(q).total));
- const month=Q.filter(q=>Date.now()-new Date(q.at)<30*864e5).length,cap=QUOTE_CAP[D.plan];
- $('#view').innerHTML=`<div class="g g4" style="margin-bottom:16px">
-  <div class="kpi"><small>Quotes sent</small><b>${Q.filter(q=>q.status!=='draft').length}</b><span class="d" style="color:var(--mute)">${aed(tot('sent')+tot('accepted')+tot('declined'))}</span></div>
-  <div class="kpi"><small>Awaiting reply</small><b>${Q.filter(q=>q.status==='sent').length}</b><span class="d" style="color:var(--mute)">${aed(tot('sent'))}</span></div>
-  <div class="kpi"><small>Accepted</small><b>${Q.filter(q=>q.status==='accepted').length}</b><span class="d up">${aed(tot('accepted'))}</span></div>
-  <div class="kpi"><small>Acceptance rate</small><b>${(()=>{const c=Q.filter(q=>['accepted','declined'].includes(q.status)).length;return c?Math.round(Q.filter(q=>q.status==='accepted').length/c*100)+'%':'–'})()}</b><span class="d" style="color:var(--mute)">of decided quotes</span></div></div>
- <div class="card"><div class="ch"><div><h3>Your quotations</h3><p class="hs" style="margin:4px 0 0">${cap===Infinity?'Unlimited branded quotes with your logo, VAT and payment terms.':`Free Listing: ${Math.min(month,cap)} of ${cap} quotes this month. Pro adds your own logo and unlimited quotes.`}</p></div><a class="btn" data-act="newq">${D.ic('plus')}New quote</a></div>
- ${Q.length?Q.map(q=>`<div class="qrow" data-act="openq" data-id="${q.id}"><div><b>${esc(q.client)}</b><div style="color:var(--mute);font-size:12.5px">${esc(q.no)} · ${esc(q.project)}</div></div><div class="hm">${fdate(q.date)}</div><div class="hm">${q.status==='accepted'?'<span class="pill p-ok">Accepted</span>':q.status==='sent'?'<span class="pill p-warn">Sent</span>':q.status==='declined'?'<span class="pill p-grey">Declined</span>':'<span class="pill p-grey">Draft</span>'}</div><b class="hm">${aed(qTotal(q).total)}</b><span style="color:var(--mute)">›</span></div>`).join(''):`<div class="empty">${D.ic('doc')}<b>No quotations yet</b>Create a branded quote in two minutes and send it on WhatsApp or as a PDF.</div>`}</div>`;
-};
-ACT.newq=()=>openQuote(null,{});
-ACT.openq=id=>openQuote(S().quotes.find(q=>q.id===id));
-const TPL={kitchen:[['Base cabinets',3.4,'m',2000],['Wall cabinets',3.4,'m',1300],['Quartz worktop, 20 mm',3.4,'m',1650],['Tall pantry unit',1,'nos',8400],['Backsplash',3.4,'m',700],['Installation',1,'lot',3500]],wardrobe:[['Sliding wardrobe, 2.4 m',1,'nos',9500],['Hinged wardrobe, 1.8 m',1,'nos',7200],['Internal LED lighting',2,'nos',450],['Installation',1,'lot',1500]],design:[['Concept design and mood board',1,'lot',3500],['3D photo-real views',3,'nos',450],['Working drawings',1,'lot',2500]],appl:[['Built-in oven',1,'nos',2900],['Gas hob, 4 burner',1,'nos',1650],['Hood, built-under',1,'nos',1900]]};
-function openQuote(q,pre){const isNew=!q;if(isNew){const month=S().quotes.filter(x=>Date.now()-new Date(x.at)<30*864e5).length;if(month>=QUOTE_CAP[D.plan])return D.toast(`The free Listing includes ${QUOTE_CAP[D.plan]} quotes a month. Upgrade for unlimited.`);
-  q={id:uid(),no:'Q-'+new Date().getFullYear()+'-'+String(S().qn||1).padStart(3,'0'),client:pre.client||'',phone:pre.phone||'',email:'',project:pre.project||'',date:new Date().toISOString(),valid:30,items:[{d:'',q:1,u:'nos',r:0}],disc:0,vat:true,status:'draft',at:new Date().toISOString(),dealId:pre.dealId,workId:pre.workId}}
- const w=JSON.parse(JSON.stringify(q));
- const sh=D.sheet(isNew?'New quotation':w.no,`<div class="tabs" id="qtab" style="display:none"><button class="on" data-q="e">Edit</button><button data-q="p">Preview</button></div><div class="qb"><div id="qe">
- <div class="f f2"><div class="fl"><label>Client</label><input data-k="client" value="${esc(w.client)}"></div><div class="fl"><label>Mobile / WhatsApp</label><input data-k="phone" value="${esc(w.phone)}" placeholder="+971"></div></div>
- <div class="f f2" style="margin-top:12px"><div class="fl"><label>Project</label><input data-k="project" value="${esc(w.project)}" placeholder="e.g. Villa kitchen · Dubai Hills"></div><div class="fl"><label>Valid for (days)</label><input data-k="valid" type="number" value="${w.valid}"></div></div>
- <div class="fl" style="margin-top:14px"><label>Items</label><div class="tpl"><span style="font-size:12px;color:var(--mute);align-self:center">Quick add:</span><button data-tpl="kitchen">Kitchen</button><button data-tpl="wardrobe">Wardrobes</button><button data-tpl="appl">Appliances</button><button data-tpl="design">Design fees</button></div>
- <div class="it" style="font-size:11px;font-weight:700;color:var(--mute)"><span>Description</span><span>Qty</span><span>Unit</span><span>Rate (AED)</span><span></span></div><div id="items"></div><button class="btn sm g" id="addit" type="button">${D.ic('plus')}Add line</button></div>
- <div class="f f2" style="margin-top:14px"><div class="fl"><label>Discount (AED)</label><input data-k="disc" type="number" value="${w.disc}"></div><div class="fl"><label>VAT</label><select data-k="vat"><option value="1" ${w.vat?'selected':''}>Add 5% VAT</option><option value="" ${!w.vat?'selected':''}>No VAT</option></select></div></div>
- <div class="fl" style="margin-top:12px"><label>Payment terms</label><textarea id="qpay">${esc(w.payTerms??S().store.payTerms)}</textarea></div>
- <div class="fl" style="margin-top:12px"><label>Notes and terms</label><textarea id="qterms">${esc(w.terms??S().store.quoteTerms)}</textarea></div>
- </div><div id="qp"></div></div>`,
- `${!isNew?`<a class="btn g" data-act="delq" data-id="${w.id}" style="margin-right:auto">Delete</a>`:''}<button class="btn o" id="qpdf">Download PDF</button><button class="btn wa" id="qwa">Send on WhatsApp</button><button class="btn" id="qsave">Save</button>`,true);
- const items=sh.querySelector('#items');
- const drawItems=()=>{items.innerHTML=w.items.map((it,i)=>`<div class="it"><input data-i="${i}" data-f="d" value="${esc(it.d)}" placeholder="e.g. Base cabinets, walnut"><input data-i="${i}" data-f="q" type="number" step="any" value="${it.q}"><input data-i="${i}" data-f="u" value="${esc(it.u)}"><input data-i="${i}" data-f="r" type="number" step="any" value="${it.r}"><button type="button" data-del="${i}" aria-label="Remove">✕</button></div>`).join('')};
- const prev=()=>{sh.querySelector('#qp').innerHTML=paper(w)};
- drawItems();prev();
- sh.addEventListener('input',e=>{const t=e.target;if(t.dataset.i!=null){const it=w.items[+t.dataset.i];it[t.dataset.f]=['q','r'].includes(t.dataset.f)?+t.value:t.value}else if(t.dataset.k){w[t.dataset.k]=t.dataset.k==='vat'?!!t.value:['disc','valid'].includes(t.dataset.k)?+t.value:t.value}else if(t.id==='qpay')w.payTerms=t.value;else if(t.id==='qterms')w.terms=t.value;prev()});
- sh.addEventListener('change',e=>{if(e.target.dataset.k==='vat'){w.vat=!!e.target.value;prev()}});
- sh.addEventListener('click',e=>{const d=e.target.closest('[data-del]');if(d){w.items.splice(+d.dataset.del,1);if(!w.items.length)w.items.push({d:'',q:1,u:'nos',r:0});drawItems();prev()}
-  const tp=e.target.closest('[data-tpl]');if(tp){w.items=w.items.filter(i=>i.d);TPL[tp.dataset.tpl].forEach(x=>w.items.push({d:x[0],q:x[1],u:x[2],r:x[3]}));drawItems();prev()}
-  const qt=e.target.closest('[data-q]');if(qt){sh.querySelectorAll('[data-q]').forEach(b=>b.classList.toggle('on',b===qt));sh.querySelector('#qe').style.display=qt.dataset.q==='e'?'':'none';sh.querySelector('#qp').style.display=qt.dataset.q==='p'?'':'none'}});
- sh.querySelector('#addit').onclick=()=>{w.items.push({d:'',q:1,u:'nos',r:0});drawItems()};
- if(matchMedia('(max-width:900px)').matches){sh.querySelector('#qtab').style.display='flex';sh.querySelector('#qp').style.display='none'}
- const commit=(status)=>{if(!w.client)return D.toast('Add the client name')||false;if(!w.items.some(i=>i.d&&i.r))return D.toast('Add at least one priced item')||false;
-  if(status)w.status=status;const ex=S().quotes.findIndex(x=>x.id===w.id);if(ex>=0)S().quotes[ex]=w;else{S().quotes.unshift(w);S().qn=(S().qn||1)+1}
-  if(w.status==='sent'&&w.dealId){const d=S().deals.find(x=>x.id===w.dealId);if(d&&!['won','lost'].includes(d.stage)){d.stage='quoted';d.value=Math.round(qTotal(w).total);d.next='Follow up on quote';d.nextDate=daysFrom(3)}}
-  D.save('Quote saved');return true};
- sh.querySelector('#qsave').onclick=()=>{if(commit())D.close(),render()};
- sh.querySelector('#qpdf').onclick=()=>{if(!commit(w.status==='draft'?'sent':null))return;$('#printArea').innerHTML=paper(w,true);setTimeout(()=>window.print(),150)};
- sh.querySelector('#qwa').onclick=()=>{if(!commit(w.status==='draft'?'sent':null))return;const t=qTotal(w),s=S().store;
-  const msg=`Hello ${w.client.split(' ')[0]},\n\nThank you for choosing ${s.name}. Here is your quotation ${w.no} for ${w.project||'your project'}:\n\n${w.items.filter(i=>i.d).map(i=>`• ${i.d}: ${aed(i.q*i.r)}`).join('\n')}\n\nSubtotal: ${aed(t.sub)}${t.disc?`\nDiscount: −${aed(t.disc)}`:''}${w.vat?`\nVAT 5%: ${aed(t.vat)}`:''}\nTotal: ${aed(t.total)}\n\nValid for ${w.valid} days. The PDF copy follows.\n\n${s.name}${s.phone?'\n'+s.phone:''}`;
-  window.open(D.wa(w.phone,msg),'_blank');render()};
-}
-ACT.delq=id=>{if(!confirm('Delete this quote?'))return;S().quotes=S().quotes.filter(x=>x.id!==id);D.save('Deleted');D.close();render()};
-function paper(w,print){const s=S().store,t=qTotal(w),own=D.can('pro'),col=D.can('premium')?(s.quoteColor||'#5C1A2E'):'#5C1A2E';
- const logo=own&&s.logo?`<img class="lg" src="${esc(s.logo)}" alt="">`:`<div class="lgt">${esc(s.name)}</div>`;
- return `<div class="paper" style="--qc:${col}${print?';border:0;box-shadow:none':''}"><div class="ph"><div>${logo}<div style="margin-top:8px;color:#6b6064">${esc(s.address||'')}${s.phone?'<br>'+esc(s.phone):''}${s.email?' · '+esc(s.email):''}${s.trn?'<br>TRN '+esc(s.trn):''}</div></div><div><h2>Quotation</h2><div style="text-align:right;margin-top:6px"><b>${esc(w.no)}</b><br>${fdate(w.date)}<br>Valid for ${esc(w.valid)} days</div></div></div>
- <div class="two"><div><small>Prepared for</small><b style="font-size:14px">${esc(w.client||'Client name')}</b><br>${esc(w.phone||'')}</div><div><small>Project</small><b style="font-size:14px">${esc(w.project||'Project')}</b></div></div>
- <table><thead><tr><th>#</th><th>Description</th><th class="n">Qty</th><th>Unit</th><th class="n">Rate</th><th class="n">Amount</th></tr></thead><tbody>${w.items.filter(i=>i.d||i.r).map((i,k)=>`<tr><td>${k+1}</td><td>${esc(i.d)}</td><td class="n">${+i.q||0}</td><td>${esc(i.u)}</td><td class="n">${(+i.r||0).toLocaleString('en-US')}</td><td class="n">${Math.round((+i.q||0)*(+i.r||0)).toLocaleString('en-US')}</td></tr>`).join('')}</tbody></table>
- <div class="tot"><div><span>Subtotal</span><b>${aed(t.sub)}</b></div>${t.disc?`<div><span>Discount</span><b>−${aed(t.disc)}</b></div>`:''}${w.vat?`<div><span>VAT 5%</span><b>${aed(t.vat)}</b></div>`:''}<div class="gt"><span>Total</span><span>${aed(t.total)}</span></div></div>
- <div class="terms"><small>Payment terms</small>${esc(w.payTerms??s.payTerms)}</div><div class="terms"><small>Notes and terms</small>${esc(w.terms??s.quoteTerms)}</div>
- <div class="sig"><div>For ${esc(s.name)}</div><div>Client acceptance</div></div>
- ${!own?'<div class="wm">Created with Decora · decorastudio.space · Upgrade to Pro to add your own logo</div>':'<div class="wm">Verified on Decora · decorastudio.space</div>'}</div>`}
 /* ---------------- STOREFRONT ---------------- */
 const SVC=['Kitchens','Wardrobes','Full home','Fit-out','Villa renovation','Commercial interiors','3D design','Joinery','Space planning','Concept design','3D renders','Authority drawings','Landscape','Lighting design'];
 const EMS=['Dubai','Abu Dhabi','Sharjah','Ajman','Ras Al Khaimah','Fujairah','Umm Al Quwain','Al Ain'];
@@ -249,7 +94,7 @@ V.storefront=()=>{const s=S().store,cp=completeness();const chk=(arr,sel,name)=>
   <div class="f f2"><div class="fl"><label>Studio or showroom address</label><input data-s="address" value="${esc(s.address)}"></div><div class="fl"><label>Opening hours</label><input data-s="hours" value="${esc(s.hours)}"></div></div>
   <div class="f f2"><div class="fl"><label>Instagram</label><input data-s="instagram" value="${esc(s.instagram)}" placeholder="@yourstudio"></div><div class="fl"><label>VAT TRN (for quotes)</label><input data-s="trn" value="${esc(s.trn)}"></div></div>
  </div><div style="margin-top:18px;display:flex;gap:10px;justify-content:flex-end"><a class="btn o" href="studio.html?studio=sample" target="_blank">Preview storefront</a><button class="btn" id="ssave">Save changes</button></div></div>
- <div><div class="card" style="position:sticky;top:90px"><h3>Storefront strength</h3><div class="comp" style="margin:12px 0">${ring(cp.p)}<div style="font-size:13.5px;color:var(--mute)">Complete storefronts get up to 3 times more quote requests.</div></div>
+ <div><div class="card" style="position:sticky;top:90px"><h3>Storefront strength</h3><div class="comp" style="margin:12px 0">${ring(cp.p)}<div style="font-size:13.5px;color:var(--mute)">A complete page gives homeowners more reasons to choose you.</div></div>
   ${cp.miss.length?`<div class="list">${cp.miss.map(m=>`<div><span class="pill p-warn">To do</span><b style="font-size:13.5px">${esc(m)}</b></div>`).join('')}</div>`:'<p style="color:var(--ok);font-weight:700">Your storefront is complete.</p>'}
   <div style="margin-top:14px;padding-top:14px;border-top:1px solid #F0EEEB"><h3 style="font-size:14px">Quote branding</h3><div class="fl" style="margin-top:8px"><label>Quote colour ${D.can('premium')?'':'(Premium)'}</label><input type="color" data-s="quoteColor" value="${esc(s.quoteColor||'#5C1A2E')}" ${D.can('premium')?'':'disabled'} style="height:44px;padding:4px"></div></div></div></div></div>`;
  const v=$('#view');
@@ -261,7 +106,7 @@ V.storefront=()=>{const s=S().store,cp=completeness();const chk=(arr,sel,name)=>
 };
 /* ---------------- PORTFOLIO ---------------- */
 V.portfolio=()=>{const P=S().projects,cap=PROJ_CAP[D.plan];
- $('#view').innerHTML=`<div class="row" style="margin-bottom:14px;flex-wrap:wrap"><span style="color:var(--mute)">${P.length} project${P.length===1?'':'s'}${cap!==Infinity?` · your plan shows up to ${cap}`:''}. Projects with 5+ photos get the most views.</span><a class="btn sm" style="margin-left:auto" data-act="newproj">${D.ic('plus')}Add project</a></div>
+ $('#view').innerHTML=`<div class="row" style="margin-bottom:14px;flex-wrap:wrap"><span style="color:var(--mute)">${P.length} project${P.length===1?'':'s'}${cap!==Infinity?` · your plan shows up to ${cap}`:''}</span><a class="btn sm" style="margin-left:auto" data-act="newproj">${D.ic('plus')}Add project</a></div>
  <div class="pp">${P.map(p=>`<div class="pj" data-act="proj" data-id="${p.id}"><div class="im" style="background-image:url(${esc(p.photos[0]||'')})"><span>${p.photos.length} photo${p.photos.length===1?'':'s'}</span></div><div class="bd"><b>${esc(p.title)}</b><small>${esc(p.cat)} · ${esc(p.loc)} · ${esc(p.year)}</small>${p.views?`<div style="font-size:12.5px;margin-top:6px;color:var(--mute)">${D.ic('eye','vt')} ${p.views.toLocaleString()} views</div>`:''}</div></div>`).join('')}<div class="pj add" data-act="newproj">${D.ic('plus')} Add a project</div></div>`;
 };
 ACT.newproj=()=>{if(S().projects.length>=PROJ_CAP[D.plan])return D.toast(`Your plan shows up to ${PROJ_CAP[D.plan]} projects. Upgrade to add more.`);projSheet({id:uid(),title:'',cat:'Kitchen',loc:'',year:String(new Date().getFullYear()),budget:'',desc:'',photos:[]},true)};
@@ -290,34 +135,10 @@ V.reviews=()=>{const R=S().reviews,avg=R.length?(sum(R.map(r=>r.rating))/R.lengt
 };
 ACT.reply=id=>{const r=S().reviews.find(x=>x.id===id);const sh=D.sheet('Reply to '+r.name,`<p style="margin-top:0;color:var(--mute)">"${esc(r.text)}"</p><div class="fl"><label>Your public reply</label><textarea id="rr" placeholder="Thank the client, mention something specific about their project"></textarea></div>`,`<button class="btn" id="rs">Post reply</button>`);
  sh.querySelector('#rs').onclick=()=>{const t=sh.querySelector('#rr').value.trim();if(!t)return;r.reply=t;D.save('Reply posted');D.close();render()}};
-/* ---------------- INSIGHTS ---------------- */
-let per=30;
-V.insights=()=>{const r=range(per),s=S(),search=(s.stats.search||[]).slice(-per),SR=sum(search);
- const funnel=[['Seen in search',SR],['Viewed your storefront',r.V],['Asked for a quote',r.R],['Became a project',s.deals.filter(d=>d.stage==='won'&&Date.now()-new Date(d.at)<per*864e5).length]];
- const src=[['Decora search',.42],['Explore Studios page',.21],['Amwi recommendations',.14],['Your Instagram link',.12],['Google',.11]];
- const kw=[['kitchen dubai hills',412,38,6],['walnut kitchen',268,29,4],['handleless kitchen',201,22,3],['wardrobes jvc',176,14,2],['villa interior design dubai',150,18,1],['quartz worktop',98,6,0]];
- const ems=[['Dubai',.64],['Sharjah',.14],['Abu Dhabi',.12],['Ajman',.06],['Other',.04]];
- $('#view').innerHTML=`<div class="row" style="margin-bottom:14px"><div class="tabs" style="margin:0;border:0">${[7,30,90].map(n=>`<button data-per="${n}" class="${per===n?'on':''}">Last ${n} days</button>`).join('')}</div></div>
- <div class="g g4"><div class="kpi"><small>Search appearances</small><b>${kfmt(SR)}</b></div><div class="kpi"><small>Storefront views</small><b>${kfmt(r.V)}</b><span class="d ${r.dV>=0?'up':'dn'}">${r.dV>=0?'▲':'▼'} ${Math.abs(r.dV)}%</span></div><div class="kpi"><small>Click-through rate</small><b>${SR?(r.V/SR*100).toFixed(1):0}%</b></div><div class="kpi"><small>View to request</small><b>${r.V?(r.R/r.V*100).toFixed(1):0}%</b></div></div>
- <div class="g g21" style="margin-top:16px"><div class="card"><h3>Storefront views and requests</h3><p class="hs">Daily, last ${per} days</p>${D.line([{v:r.v,c:'#5C1A2E',fill:1},{v:r.r.map(x=>x*10),c:'#1e9b55'}],labels(per))}<div class="leg"><span><i style="background:#5C1A2E"></i>Views</span><span><i style="background:#1e9b55"></i>Quote requests ×10</span></div></div>
- <div class="card"><h3>From search to project</h3><p class="hs">Where homeowners drop off</p><div class="fun">${funnel.map((f,i)=>`<div><span class="bx" style="width:${Math.max(30,100-i*20)}%;background:${['#5C1A2E','#7a2840','#a13d5c','#1e9b55'][i]}">${kfmt(f[1])}</span><small>${f[0]}</small></div>`).join('')}</div></div></div>
- <div class="g g3" style="margin-top:16px" id="adv">
-  <div class="card"><h3>Where visitors come from</h3><p class="hs">Traffic sources</p>${src.map(x=>`<div class="bar"><span>${x[0]}</span><span class="t"><i style="width:${x[1]*100/.42}%"></i></span><b>${Math.round(x[1]*100)}%</b></div>`).join('')}</div>
-  <div class="card"><h3>Searches that found you</h3><p class="hs">Keywords homeowners used</p><table class="kw"><tr><th>Keyword</th><th>Seen</th><th>Views</th><th>Leads</th></tr>${kw.map(k=>`<tr><td>${k[0]}</td><td>${k[1]}</td><td>${k[2]}</td><td>${k[3]}</td></tr>`).join('')}</table></div>
-  <div class="card"><h3>Top projects</h3><p class="hs">Most viewed in your portfolio</p><div class="list">${s.projects.slice().sort((a,b)=>(b.views||0)-(a.views||0)).slice(0,5).map(p=>`<div><span class="av2" style="background-image:url(${esc(p.photos[0]||'')})"></span><span><b style="font-size:13.5px">${esc(p.title)}</b><small>${(p.views||0).toLocaleString()} views</small></span></div>`).join('')||'<div class="empty" style="padding:14px">Add projects to see this.</div>'}</div></div>
-  <div class="card"><h3>Visitors by emirate</h3><p class="hs">Where your audience lives</p>${ems.map(x=>`<div class="bar"><span>${x[0]}</span><span class="t"><i style="width:${x[1]*100/.64}%;background:#1D72D8"></i></span><b>${Math.round(x[1]*100)}%</b></div>`).join('')}</div>
-  <div class="card"><h3>Response speed</h3><p class="hs">Homeowners hire the first good reply</p><div style="font-size:32px;font-weight:800">1 h 40 m</div><p class="hs">Average first reply. Top studios reply in under 30 minutes.</p><div class="prog"><i style="width:62%"></i></div></div>
-  <div class="card" id="bench"><h3>You vs similar studios</h3><p class="hs">Kitchen studios in Dubai, last ${per} days</p>${[['Storefront views',r.V,Math.round(r.V*.78)],['Quote requests',r.R,Math.max(1,Math.round(r.R*.9))],['Reply time (min)',100,74],['Win rate (%)',38,31]].map(x=>`<div style="margin:10px 0"><div style="display:flex;justify-content:space-between;font-size:13px"><span>${x[0]}</span><span><b>${x[1]}</b> <span style="color:var(--mute)">vs ${x[2]}</span></span></div><div class="prog"><i style="width:${Math.min(100,x[1]/Math.max(x[1],x[2])*100)}%;background:${x[1]>=x[2]&&x[0]!=='Reply time (min)'?'#1e9b55':'#E0A100'}"></i></div></div>`).join('')}</div>
- </div>`;
- $$('[data-per]').forEach(b=>b.onclick=()=>{per=+b.dataset.per;V.insights()});
- if(!D.can('pro'))D.lock($('#adv'),'pro','Full insights are on Pro','See traffic sources, the keywords that found you, top projects and where your visitors live.');
- else if(!D.can('premium'))D.lock($('#bench'),'premium','Benchmarks are on Premium','Compare your views, leads, reply time and win rate with similar studios.');
- if(D.demo===false&&!sum(S().stats.views))$('#view').insertAdjacentHTML('afterbegin','<div class="card" style="margin-bottom:14px;background:#FFFBF2;border-color:#F1E3C2">Your numbers start filling in as homeowners find your storefront. Complete your storefront and add 3+ projects to appear in search.</div>');
-};
 /* ---------------- PLAN ---------------- */
-V.plan=()=>{const P=[['listed','Free Listing','0','10%',['A page with services and prices','Up to 5 projects','Clients can ask for you by name','3 quotes a month (Decora branding)'],['Client enquiries from us','Instagram reels and posts','Pipeline']],
- ['pro','Pro','499','5%',['Up to 5 client enquiries a month','1 Instagram reel and 2 posts a month','Up to 40 projects','Pipeline and follow-ups','Unlimited quotes with your logo','Monthly report'],['Business introductions']],
- ['premium','Premium','999','5%',['Up to 10 client enquiries a month, sent first','2 reels and 4 posts a month','2 business introductions a month','Top of search and homepage','Dedicated account manager','Unlimited projects'],[]]];
+V.plan=()=>{const ds=(D.user||{}).role==='designer',P=[['listed','Free Listing','0',ds?'40%':'10%',['A page with services and prices','Up to 5 projects','Clients can ask for you by name','3 quotes a month'],['Client enquiries from us','Instagram reels and posts']],
+ ['pro','Pro',ds?'250':'499',ds?'20%':'5%',['Up to 5 client enquiries a month','1 Instagram reel and 2 posts a month','Up to 40 projects','Leads and follow-ups','Unlimited quotes with your logo','Monthly report'],['Business introductions']],
+ ['premium','Premium',ds?'500':'999',ds?'20%':'5%',['Up to 10 client enquiries a month, sent first','2 reels and 4 posts a month','2 business introductions a month','Top of search and homepage','Dedicated account manager','Unlimited projects'],[]]];
  $('#view').innerHTML=`<div class="card" style="margin-bottom:16px;display:flex;gap:16px;align-items:center;flex-wrap:wrap"><div><small style="color:var(--mute);font-weight:700">CURRENT PLAN</small><div style="font-size:24px;font-weight:800">${D.PLANS[D.plan].n} <span class="pill p-m">Founding member</span></div><div style="color:var(--mute)">First month of Pro or Premium free</div></div><a class="btn wa" style="margin-left:auto" target="_blank" rel="noopener" href="${D.wa('971502933886','Hi Decora, I would like to change my Decora Pro plan.')}">Talk to us on WhatsApp</a></div>
  <div class="plans">${P.map(p=>`<div class="pl${D.plan===p[0]?' cur':''}">${p[0]==='pro'?'<span class="badge">Best choice</span>':''}<b style="font-size:17px">${p[1]}</b><div class="pr">AED ${p[2]}<small> /month</small></div><div style="font-size:12.5px;color:var(--mute)">${p[3]} Decora fee when you sell</div><ul>${p[4].map(x=>`<li>${x}</li>`).join('')}${p[5].map(x=>`<li class="no">${x}</li>`).join('')}</ul>${D.plan===p[0]?'<span class="btn g" style="width:100%">Your plan</span>':`<a class="btn${D.PLANS[p[0]].r>D.PLANS[D.plan].r?'':' o'}" style="width:100%" ${D.demo?`data-plan="${p[0]}"`:`href="${D.wa('971502933886','Hi Decora, I would like to switch to the '+p[1]+' plan.')}" target="_blank" rel="noopener"`}>${D.PLANS[p[0]].r>D.PLANS[D.plan].r?'Upgrade':'Switch'} to ${p[1]}</a>`}</div>`).join('')}</div>
  <div class="card" style="margin-top:16px"><h3>Billing history</h3><div class="empty" style="padding:20px">No invoices yet. Your first month is free.</div></div>`;
@@ -333,7 +154,8 @@ V.settings=()=>{const se=S().settings,u=D.user||{};
  if(!D.can('premium'))D.lock($('#team'),'premium','Team seats are on Premium','Add up to 5 team members to reply to leads and send quotes.');
 };
 
-window.__pro={D,S,V,ACT,render,go,STAGES,SM,qTotal,range,labels,sum,completeness,ring,LEAD_CAP,PROJ_CAP,QUOTE_CAP};
-PJ=window.PROJECTS&&window.PROJECTS.mount({D,S,V,ACT,NAV,TITLES,openQuote,qTotal,rerender:render});
+window.__pro={D,S,V,ACT,render,go,sum,completeness,ring,LEAD_CAP,PROJ_CAP,QUOTE_CAP};
+const DX={D,S,V,ACT,TITLES,go,render,QUOTE_CAP,route:()=>route,rid:()=>rid,newProject:(o,f)=>PJ.create(o,f)};DK=window.DESK&&window.DESK.mount(DX);
+PJ=window.PROJECTS&&window.PROJECTS.mount({D,S,V,ACT,NAV,TITLES,go,openQuote:DK.openQuote,desk:DK,rerender:render});V.pipeline=V.leads;TITLES.pipeline=TITLES.leads;if(route==='projects')PJ.open(rid);
 render();
 })();

@@ -25,6 +25,15 @@ export default async (req, context) => {
     return json({ error: 'Wrong admin key.' }, 401);
   }
   const store = getStore('decora-intake');
+  const docs = getStore({ name: 'decora-docs', consistency: 'strong' });
+
+  // quotations that professionals prepared for Decora's own clients, waiting for approval
+  if (req.method === 'GET' && new URL(req.url).searchParams.get('quotes')) {
+    const { blobs } = await docs.list({ prefix: 'review/' });
+    const items = (await Promise.all(blobs.slice(0, 100).map(b => docs.get('doc/' + b.key.slice(7), { type: 'json' })))).filter(r => r && r.state === 'review');
+    items.sort((a, b) => String(a.at).localeCompare(String(b.at)));
+    return json({ items: items.map(r => ({ token: r.token, at: r.at, from: r.ownerName, email: r.owner, doc: r.doc })) });
+  }
 
   if (req.method === 'GET') {
     const { blobs } = await store.list({ prefix: 'sub/' });
@@ -34,6 +43,19 @@ export default async (req, context) => {
   }
   if (req.method === 'POST') {
     let b; try { b = await req.json(); } catch { return json({ error: 'bad request' }, 400); }
+    if (b.quote) {
+      if (!/^[A-Za-z0-9_-]{32}$/.test(b.quote)) return json({ error: 'bad request' }, 400);
+      const cur = await docs.getWithMetadata('doc/' + b.quote, { type: 'json' });
+      if (!cur || cur.data.state !== 'review') return json({ error: 'This quote was changed or already decided.' }, 409);
+      const r = cur.data, now = new Date().toISOString();
+      r.state = b.approve === true ? 'sent' : 'returned';
+      r.note = String(b.note ?? '').replace(/[<>]/g, '').slice(0, 800);
+      (r.log = r.log || []).push({ at: now, what: b.approve === true ? 'approved by Decora' : 'returned by Decora' });
+      const res = await docs.setJSON('doc/' + b.quote, r, { onlyIfMatch: cur.etag });
+      if (res && res.modified === false) return json({ error: 'Please try again.' }, 409);
+      await docs.delete('review/' + b.quote);
+      return json({ ok: true, state: r.state });
+    }
     const id = String(b.id || '').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 64);
     if (!id || !STATUSES.includes(b.status)) return json({ error: 'bad request' }, 400);
     const rec = await store.get('sub/' + id, { type: 'json' });

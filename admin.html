@@ -6,7 +6,10 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Decora Admin · Approvals</title>
 <link rel="icon" href="favicon.ico">
+<link rel="stylesheet" href="doc.css">
 <style>
+@font-face{font-family:DecoraSans;src:url(Bricolage-400.woff2) format("woff2");font-weight:400}@font-face{font-family:DecoraSans;src:url(Bricolage-600.woff2) format("woff2");font-weight:500 700}@font-face{font-family:DecoraSerif;src:url(serif.woff2) format("woff2")}
+
 :root{--m:#5C1A2E;--d:#2B1B20;--g:#F3F1EE;--l:#E6DFDA;--s:#6A5E62;--ok:#1E7A46;--gold:#C9A253}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--g);color:var(--d)}
 header{background:#fff;border-bottom:1px solid var(--l);padding:14px 20px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:5}
@@ -45,21 +48,22 @@ details summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--m);mar
   <button class="btn" style="width:100%;justify-content:center">Open approvals</button>
  </form>
 </main>
+<script src="doc-calc.js"></script><script src="doc-render.js"></script>
 <script>
 (()=>{
 const app=document.getElementById('app'),LBL={'designer-intake':'Designer','studio-registration':'Studio','account-signup':'Account','quote-request':'Quote request','consultation':'Consultation'};
-let KEY='',ITEMS=[],F='new',seen=0;
+let KEY='',ITEMS=[],QT=[],F='new',seen=0;
 try{KEY=sessionStorage.getItem('dk')||''}catch(e){}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fileUrl=v=>v&&typeof v==='object'?v.url:(typeof v==='string'&&/^https:\/\//.test(v)?v:'');
 const name=d=>d.name||d.full_name||d.studio||d.business||d.company||d.email||'No name';
 const phone=d=>String(d.whatsapp||d.phone||d.mobile||'').replace(/[^\d+]/g,'');
-async function api(method,body){
- const r=await fetch('/api/admin',{method,headers:{'x-admin-key':KEY,'content-type':'application/json'},body:body?JSON.stringify(body):undefined});
+async function api(method,body,qs){
+ const r=await fetch('/api/admin'+(qs||''),{method,headers:{'x-admin-key':KEY,'content-type':'application/json'},body:body?JSON.stringify(body):undefined});
  const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||('Error '+r.status));return j;
 }
 async function load(first){
- try{const j=await api('GET');ITEMS=j.items||[];try{sessionStorage.setItem('dk',KEY)}catch(e){}
+ try{const j=await api('GET');ITEMS=j.items||[];QT=(await api('GET',null,'?quotes=1')).items||[];try{sessionStorage.setItem('dk',KEY)}catch(e){}
   document.getElementById('out').hidden=false;
   const nNew=ITEMS.filter(i=>i.status==='new').length;
   document.title=(nNew?'('+nNew+') ':'')+'Decora Admin · Approvals';
@@ -86,16 +90,19 @@ function card(i){
   ${d.email?`<a class="btn gh" href="mailto:${esc(d.email)}">Email</a>`:''}
  </div></div>`;
 }
+function qcard(i){const t=DecoraCalc.total(i.doc);return `<div class="card"><div class="top"><span class="tag">Quotation for a Decora client</span><h3>${esc(i.from)} for ${esc(i.doc.client.name)}</h3><b>${DecoraCalc.money(t.total,t.cur)}</b></div><div class="meta">${esc(i.doc.title)}, ${esc(i.doc.no)}, from ${esc(i.email)}. The client cannot open it until you approve.</div><details><summary>Read the quotation</summary>${DecoraDoc.html(i.doc)}</details><label style="display:block;margin:10px 0 12px;font-size:14px">Note for the professional (if you send it back)<input data-qn="${esc(i.token)}" style="margin-top:6px"></label><div class="act"><button class="btn ok" data-q="${esc(i.token)}" data-ok="1">Approve</button><button class="btn no" data-q="${esc(i.token)}">Send back</button></div></div>`}
 function render(){
  const c=s=>ITEMS.filter(i=>i.status===s).length,list=F==='all'?ITEMS:ITEMS.filter(i=>i.status===F);
  app.innerHTML=`<div class="kpis"><div class="kpi"><b>${c('new')}</b><span>Waiting for approval</span></div><div class="kpi"><b>${c('approved')}</b><span>Approved</span></div><div class="kpi"><b>${c('live')}</b><span>Live on site</span></div><div class="kpi"><b>${ITEMS.length}</b><span>All submissions</span></div></div>
  ${'Notification'in window&&Notification.permission==='default'?'<div class="msg">Keep this page open and get a pop-up when someone new applies. <button class="btn gh" id="nt" style="margin-left:6px">Turn on pop-ups</button></div>':''}
+ ${QT.length?`<h2 style="font-size:18px">Quotations to approve (${QT.length})</h2>${QT.map(qcard).join('')}<h2 style="font-size:18px">Applications and requests</h2>`:''}
  <div class="bar">${['new','approved','live','rejected','all'].map(s=>`<button data-f="${s}" class="${F===s?'on':''}">${s[0].toUpperCase()+s.slice(1)}</button>`).join('')}</div>
  ${list.length?list.map(card).join(''):'<div class="empty">Nothing here yet. New form submissions appear here by themselves.</div>'}`;
 }
 app.addEventListener('click',async e=>{
  const f=e.target.closest('[data-f]');if(f){F=f.dataset.f;render();return}
  if(e.target.id==='nt'){Notification.requestPermission().then(render);return}
+ const q=e.target.closest('[data-q]');if(q){q.disabled=true;const n=app.querySelector(`[data-qn="${q.dataset.q}"]`).value;try{await api('POST',{quote:q.dataset.q,approve:!!q.dataset.ok,note:n});QT=QT.filter(x=>x.token!==q.dataset.q);render()}catch(err){alert(err.message);q.disabled=false}return}
  const b=e.target.closest('[data-s]');if(!b)return;b.disabled=true;
  try{const j=await api('POST',{id:b.dataset.id,status:b.dataset.s});ITEMS=ITEMS.map(i=>i.id===j.item.id?j.item:i);seen=ITEMS.filter(i=>i.status==='new').length;render()}catch(err){alert(err.message);b.disabled=false}
 });

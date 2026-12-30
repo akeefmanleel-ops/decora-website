@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your document · Decora</title><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta property="og:title" content="Your document is ready"><meta property="og:description" content="Open it to read, download or reply."><meta property="og:image" content="https://decorastudio.space/og-pro.jpg">
+<link rel="icon" href="favicon.png"><link rel="stylesheet" href="doc.css">
+<style>
+@font-face{font-family:DecoraSans;src:url(Bricolage-400.woff2) format("woff2");font-weight:400}@font-face{font-family:DecoraSans;src:url(Bricolage-500.woff2) format("woff2");font-weight:500}@font-face{font-family:DecoraSans;src:url(Bricolage-600.woff2) format("woff2");font-weight:600}@font-face{font-family:DecoraSerif;src:url(serif.woff2) format("woff2");font-weight:300 700}
+*{box-sizing:border-box}body{margin:0;background:#F4F4F3;color:#262223;font:15px/1.5 DecoraSans,system-ui,sans-serif}
+.tp{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid #E4E2E2}.tp>div{max-width:860px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:12px}.tp b{font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tp button{margin-left:auto}
+.b{font:600 14.5px/1 DecoraSans,sans-serif;border:1.5px solid #5C1A2E;background:#5C1A2E;color:#fff;border-radius:10px;padding:13px 18px;cursor:pointer;text-decoration:none;display:inline-block;white-space:nowrap}.b.o{background:#fff;color:#5C1A2E}.b:disabled{opacity:.5}.b:focus-visible,input:focus-visible,textarea:focus-visible{outline:2.5px solid #5C1A2E;outline-offset:2px}
+main{padding:24px 20px 60px}.bx{max-width:860px;margin:18px auto 0;background:#fff;border:1px solid #E4E2E2;padding:26px 28px}.bx h2{margin:0 0 6px;font-size:20px;font-weight:600}.bx p{margin:0 0 16px;color:#5f585b}.bx label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
+input[type=text],textarea{width:100%;font:inherit;border:1.5px solid #CFCBCC;border-radius:10px;padding:12px}textarea{min-height:100px}.ck{display:flex!important;gap:10px;align-items:flex-start;font-weight:400!important}.ck input{width:20px;height:20px;margin:1px 0 0;flex-shrink:0;accent-color:#5C1A2E}
+.ac{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.er{color:#b3261e;min-height:22px;margin-top:10px}.ms{max-width:520px;margin:12vh auto;text-align:center}.ms h1{font:400 32px/1.2 DecoraSerif,Georgia,serif;color:#5C1A2E;margin:0 0 10px}.st{max-width:860px;margin:0 auto 14px;background:#fff;border:1px solid #E4E2E2;border-left:0;padding:13px 18px;font-weight:600}
+@media(max-width:640px){main{padding:12px 10px 40px}.bx{padding:20px 16px}.ac .b{flex:1;text-align:center}}@media print{.tp,.bx,.st{display:none!important}main{padding:0}body{background:#fff}}
+</style></head><body><div id="a"><div class="ms"><p>Opening your document…</p></div></div>
+<script src="doc-calc.js"></script><script src="doc-render.js"></script>
+<script>
+(async()=>{const A=document.getElementById('a'),R=window.DecoraDoc,C=window.DecoraCalc,esc=R.esc,q=new URLSearchParams(location.search),t=q.get('t')||'',demo=q.get('demo');
+const msg=(h,p)=>{A.innerHTML=`<div class="ms"><h1>${h}</h1><p>${p}</p><p><a class="b o" href="https://wa.me/971502933886" rel="noopener">Contact Decora</a></p></div>`};
+const demoDoc=()=>{try{const s=JSON.parse(localStorage.getItem('decoraDemo_pro')),r=(s.shared||{})[demo];return r?{s,r}:null}catch(e){return null}};
+let X;
+if(demo){const d=demoDoc();if(!d)return msg('This sample has closed','Open it again from the demo dashboard.');X={doc:d.r.doc,state:d.r.state,answer:d.r.answer,expired:false,decora:d.r.via==='decora'}}
+else{try{const r=await fetch('/api/docs?t='+encodeURIComponent(t));X=await r.json()}catch(e){return msg('We could not open this','Please check your internet and try again.')}
+ if(X.error==='review')return msg('Almost ready','Decora is checking this quotation. The same link will open once it is approved.');
+ if(X.error)return msg('This link is not active','It may have been replaced by a newer one. Please ask for the latest link.')}
+const send=async b=>{if(!demo){const r=await fetch('/api/docs',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({token:t,...b})});return r.json()}
+ const d=demoDoc();if(b.action==='seen'){d.r.seen=new Date().toISOString()}else{if((b.name||'').trim().length<2)return{error:'Please type your full name.'};if(b.type==='accepted'&&!b.agree)return{error:'Please tick the box to accept.'};if(b.type==='change'&&!(b.message||'').trim())return{error:'Please tell us what to change.'};d.r.state=b.type;d.r.answer={type:b.type,name:b.name,message:b.message,at:new Date().toISOString()};if(b.type==='accepted')d.r.doc.signed={name:b.name,at:d.r.answer.at}}
+ localStorage.setItem('decoraDemo_pro',JSON.stringify(d.s));return{ok:true}};
+const d=X.doc,kind={quote:'Quotation',invoice:'Invoice',receipt:'Receipt'}[d.kind],due=C.total(d).total-(d.paid||0);document.title=`${kind} ${d.no} · ${d.issuer.name}`;
+const ST={accepted:'Accepted',declined:'You declined this quotation',change:'You asked for a change. A new version will follow.'};
+let host='';try{host=new URL(d.payLink).hostname}catch(e){}
+A.innerHTML=`<div class="tp"><div><b>${esc(kind)} from ${esc(d.issuer.name)}</b><button class="b o" id="pdf">Download PDF</button></div></div><main>
+${ST[X.state]?`<div class="st" role="status">${ST[X.state]}${X.state==='accepted'&&X.answer?` by ${esc(X.answer.name)} on ${R.day(X.answer.at)}`:''}</div>`:X.expired?'<div class="st" role="status">This quotation has expired. Please ask for a new one.</div>':''}${R.html(d)}
+${d.kind==='quote'&&X.state==='sent'&&!X.expired?`<form class="bx" id="f"><h2>Your answer</h2><p>${X.decora?'Your answer goes to Decora and your designer.':`Your answer goes straight to ${esc(d.issuer.name)}.`}</p><label for="n">Your full name</label><input type="text" id="n" autocomplete="name" maxlength="80"><label for="m">Message (needed only if you want a change)</label><textarea id="m" maxlength="1500"></textarea><label class="ck"><input type="checkbox" id="g"><span>I accept the scope, price, payment stages and terms in this quotation.</span></label><div class="er" id="e" role="alert"></div><div class="ac"><button class="b" data-t="accepted">Accept quotation</button><button class="b o" data-t="change">Ask for a change</button><button class="b o" data-t="declined">Decline</button></div></form>`:''}
+${d.kind==='invoice'&&host&&due>0?`<div class="bx"><h2>Pay ${C.money(due,d.cur)}</h2><p>The payment page belongs to ${esc(d.issuer.name)} and opens on <b>${esc(host)}</b>. Decora does not collect or hold this payment.</p><a class="b" href="${esc(d.payLink)}" target="_blank" rel="noopener noreferrer">Pay online</a></div>`:''}
+${X.decora?'<div class="bx"><h2>Questions?</h2><p style="margin-bottom:14px">Decora is your contact for this project.</p><a class="b o" href="https://wa.me/971502933886" target="_blank" rel="noopener">WhatsApp Decora</a></div>':''}</main>`;
+document.getElementById('pdf').onclick=()=>print();
+if(!X.answer&&X.state==='sent')send({action:'seen'}).catch(()=>{});
+const f=document.getElementById('f');if(f){let ty='accepted';f.onclick=e=>{const b=e.target.closest('[data-t]');if(b)ty=b.dataset.t};
+ f.onsubmit=async e=>{e.preventDefault();const E=document.getElementById('e'),B=[...f.querySelectorAll('button')];E.textContent='';B.forEach(b=>b.disabled=true);
+  let r;try{r=await send({action:'answer',type:ty,name:document.getElementById('n').value,message:document.getElementById('m').value,agree:document.getElementById('g').checked})}catch(x){r={error:'No internet. Your answer was not sent. Please try again.'}}
+  if(r.ok){scrollTo(0,0);location.reload()}else{E.textContent=r.error||'Something went wrong. Please try again.';B.forEach(b=>b.disabled=false)}}}
+})();
+</script></body></html>
