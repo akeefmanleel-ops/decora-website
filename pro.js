@@ -59,6 +59,7 @@ const SM=Object.fromEntries(STAGES.map(s=>[s[0],s]));
 const LEAD_CAP={listed:5,pro:Infinity,premium:Infinity},PROJ_CAP={listed:5,pro:40,premium:Infinity},QUOTE_CAP={listed:3,pro:Infinity,premium:Infinity};
 const NAV=[['home','Home','home'],['leads','Leads','inbox'],['pipeline','Pipeline','pipe'],['quotes','Quotations','doc'],['storefront','Storefront','store'],['portfolio','Portfolio','grid'],['reviews','Reviews','star'],['insights','Insights','chart'],['plan','Plan and billing','card'],['settings','Settings','gear']];
 const MIN={pipeline:'pro',insights:'listed'};
+let PJ=null;
 let route=(location.hash.slice(1)||'home').split('?')[0];
 function newLeads(){return S().leads.filter(l=>l.status==='new').length}
 function shell(){
@@ -68,16 +69,16 @@ function shell(){
  <nav>${NAV.map(n=>`<a data-r="${n[0]}" class="${route===n[0]?'on':''}">${D.ic(n[2])}${n[1]}${n[0]==='leads'&&newLeads()?`<span class="ct">${newLeads()}</span>`:''}${MIN[n[0]]&&!D.can(MIN[n[0]])?'<span class="lock">🔒</span>':''}</a>`).join('')}</nav>
  ${D.plan!=='premium'?`<div class="upg"><b>${D.plan==='listed'?'Get client enquiries':'Go Premium'}</b>${D.plan==='listed'?'Pro sends you up to 5 client enquiries a month, with a pipeline and quotes with your logo.':'Premium puts you in featured spots and shows how you compare with similar studios.'}<br><a href="pricing.html">See plans</a></div>`:''}
  <div class="bot"><nav><a href="studio.html?studio=sample" target="_blank">${D.ic('eye')}View my storefront</a><a data-out>${D.ic('out')}Sign out</a></nav></div>`;
- $('#bn').innerHTML=[['home','Home','home'],['leads','Leads','inbox'],['pipeline','Pipeline','pipe'],['quotes','Quotes','doc'],['more','More','more']].map(n=>`<a data-r="${n[0]}" class="${route===n[0]||(n[0]==='more'&&!['home','leads','pipeline','quotes'].includes(route))?'on':''}">${D.ic(n[2])}${n[1]}${n[0]==='leads'&&newLeads()?`<span class="ct">${newLeads()}</span>`:''}</a>`).join('');
+ $('#bn').innerHTML=[['home','Home','home'],['projects','Projects','folder'],['leads','Leads','inbox'],['quotes','Quotes','doc'],['more','More','more']].map(n=>`<a data-r="${n[0]}" class="${route===n[0]||(n[0]==='more'&&!['home','projects','leads','quotes'].includes(route))?'on':''}">${D.ic(n[2])}${n[1]}${n[0]==='leads'&&newLeads()?`<span class="ct">${newLeads()}</span>`:''}</a>`).join('');
  $('#tbr').innerHTML=`<a class="icb" data-r="leads" title="New leads">${D.ic('bell')}${newLeads()?'<span class="dt"></span>':''}</a><a class="btn sm hm2" data-act="newq">${D.ic('plus')}New quote</a>`;
  if(D.demo){$('#demoBar').innerHTML=`<div class="demo"><span><b>Demo dashboard</b> with sample data. Switch plans to see what each one unlocks.</span><div class="sw">${Object.entries(D.PLANS).map(([k,v])=>`<button data-plan="${k}" class="${D.plan===k?'on':''}">${v.n}</button>`).join('')}</div><a href="join.html?pro=1" style="color:#fff;font-weight:700">Create my real account →</a></div>`}
 }
-document.addEventListener('click',e=>{const r=e.target.closest('[data-r]');if(r){e.preventDefault();const k=r.dataset.r;if(k==='more')return more();go(k)}
+document.addEventListener('click',e=>{const r=e.target.closest('[data-r]');if(r){e.preventDefault();const k=r.dataset.r;if(k==='more')return more();if(k==='projects'&&PJ)PJ.reset();go(k)}
  const pl=e.target.closest('[data-plan]');if(pl){D.plan=pl.dataset.plan;try{localStorage.setItem('decoraDemoPlan',JSON.stringify(D.plan))}catch(x){}render()}
  if(e.target.closest('[data-out]'))D.signout();
  const a=e.target.closest('[data-act]');if(a)ACT[a.dataset.act]&&ACT[a.dataset.act](a.dataset.id,a)});
 function go(r){route=r;history.replaceState(null,'','#'+r);render();window.scrollTo({top:0})}
-function more(){D.sheet('More',`<div class="list">${NAV.filter(n=>!['home','leads','pipeline','quotes'].includes(n[0])).map(n=>`<div data-r="${n[0]}" style="cursor:pointer" onclick="DD.close()"><span class="av2" style="background:#ECEDEE;color:var(--m)">${D.ic(n[2])}</span><b>${n[1]}</b><span class="end">›</span></div>`).join('')}<div style="cursor:pointer" onclick="location.href='studio.html?studio=sample'"><span class="av2" style="background:#ECEDEE;color:var(--m)">${D.ic('eye')}</span><b>View my storefront</b><span class="end">›</span></div><div data-out style="cursor:pointer"><span class="av2" style="background:#F1EFEC;color:#555">${D.ic('out')}</span><b>Sign out</b></div></div>`)}
+function more(){D.sheet('More',`<div class="list">${NAV.filter(n=>!['home','projects','leads','quotes'].includes(n[0])).map(n=>`<div data-r="${n[0]}" style="cursor:pointer" onclick="DD.close()"><span class="av2" style="background:#ECEDEE;color:var(--m)">${D.ic(n[2])}</span><b>${n[1]}</b><span class="end">›</span></div>`).join('')}<div style="cursor:pointer" onclick="location.href='studio.html?studio=sample'"><span class="av2" style="background:#ECEDEE;color:var(--m)">${D.ic('eye')}</span><b>View my storefront</b><span class="end">›</span></div><div data-out style="cursor:pointer"><span class="av2" style="background:#F1EFEC;color:#555">${D.ic('out')}</span><b>Sign out</b></div></div>`)}
 const TITLES={home:['Home','Your business at a glance'],leads:['Leads','Homeowners asking for your quote'],pipeline:['Pipeline','Track every project from first call to handover'],quotes:['Quotations','Branded quotes with your logo'],storefront:['Storefront','What homeowners see on Decora'],portfolio:['Portfolio','Your projects and photos'],reviews:['Reviews','What clients say about you'],insights:['Insights','How your storefront performs'],plan:['Plan and billing','Your Decora Pro plan'],settings:['Settings','Account and notifications']};
 function render(){if(!TITLES[route])route='home';shell();const t=TITLES[route];$('#ttl').textContent=t[0];$('#sttl').textContent=t[1];document.title=t[0]+' · Decora Pro';V[route]();}
 /* ---------------- helpers ---------------- */
@@ -184,7 +185,7 @@ ACT.newq=()=>openQuote(null,{});
 ACT.openq=id=>openQuote(S().quotes.find(q=>q.id===id));
 const TPL={kitchen:[['Base cabinets',3.4,'m',2000],['Wall cabinets',3.4,'m',1300],['Quartz worktop, 20 mm',3.4,'m',1650],['Tall pantry unit',1,'nos',8400],['Backsplash',3.4,'m',700],['Installation',1,'lot',3500]],wardrobe:[['Sliding wardrobe, 2.4 m',1,'nos',9500],['Hinged wardrobe, 1.8 m',1,'nos',7200],['Internal LED lighting',2,'nos',450],['Installation',1,'lot',1500]],design:[['Concept design and mood board',1,'lot',3500],['3D photo-real views',3,'nos',450],['Working drawings',1,'lot',2500]],appl:[['Built-in oven',1,'nos',2900],['Gas hob, 4 burner',1,'nos',1650],['Hood, built-under',1,'nos',1900]]};
 function openQuote(q,pre){const isNew=!q;if(isNew){const month=S().quotes.filter(x=>Date.now()-new Date(x.at)<30*864e5).length;if(month>=QUOTE_CAP[D.plan])return D.toast(`The free Listing includes ${QUOTE_CAP[D.plan]} quotes a month. Upgrade for unlimited.`);
-  q={id:uid(),no:'Q-'+new Date().getFullYear()+'-'+String(S().qn||1).padStart(3,'0'),client:pre.client||'',phone:pre.phone||'',email:'',project:pre.project||'',date:new Date().toISOString(),valid:30,items:[{d:'',q:1,u:'nos',r:0}],disc:0,vat:true,status:'draft',at:new Date().toISOString(),dealId:pre.dealId}}
+  q={id:uid(),no:'Q-'+new Date().getFullYear()+'-'+String(S().qn||1).padStart(3,'0'),client:pre.client||'',phone:pre.phone||'',email:'',project:pre.project||'',date:new Date().toISOString(),valid:30,items:[{d:'',q:1,u:'nos',r:0}],disc:0,vat:true,status:'draft',at:new Date().toISOString(),dealId:pre.dealId,workId:pre.workId}}
  const w=JSON.parse(JSON.stringify(q));
  const sh=D.sheet(isNew?'New quotation':w.no,`<div class="tabs" id="qtab" style="display:none"><button class="on" data-q="e">Edit</button><button data-q="p">Preview</button></div><div class="qb"><div id="qe">
  <div class="f f2"><div class="fl"><label>Client</label><input data-k="client" value="${esc(w.client)}"></div><div class="fl"><label>Mobile / WhatsApp</label><input data-k="phone" value="${esc(w.phone)}" placeholder="+971"></div></div>
@@ -333,5 +334,6 @@ V.settings=()=>{const se=S().settings,u=D.user||{};
 };
 
 window.__pro={D,S,V,ACT,render,go,STAGES,SM,qTotal,range,labels,sum,completeness,ring,LEAD_CAP,PROJ_CAP,QUOTE_CAP};
+PJ=window.PROJECTS&&window.PROJECTS.mount({D,S,V,ACT,NAV,TITLES,openQuote,qTotal,rerender:render});
 render();
 })();
