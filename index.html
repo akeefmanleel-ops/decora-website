@@ -111,7 +111,7 @@ nav.main{gap:16px}nav.main a,.hd-r .btn{white-space:nowrap}@media(max-width:1280
 </style>
 <link rel="stylesheet" href="nav.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Decora", "alternateName": "Decora Interior Design Studio", "url": "https://decorastudio.space/", "logo": "https://decorastudio.space/logo-maroon.svg", "sameAs": ["https://instagram.com/decorastudio_co"], "areaServed": "United Arab Emirates", "contactPoint": {"@type": "ContactPoint", "telephone": "+971502933886", "contactType": "customer support", "availableLanguage": ["English"]}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Decora", "url": "https://decorastudio.space/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Decora free for homeowners?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Searching, sending a brief, getting quotes and designing your kitchen with Amwi are all free. You never pay Decora. Professionals pay us for their plan and a fee when they win work."}}, {"@type": "Question", "name": "How do you verify professionals?", "acceptedAnswer": {"@type": "Answer", "text": "We check each professional's trade licence, confirm the owner, and review real projects before they get the Verified badge. Reviews can only come from confirmed hires."}}, {"@type": "Question", "name": "How fast will I get quotes?", "acceptedAnswer": {"@type": "Answer", "text": "We aim to send your quotes on WhatsApp within 48 hours. You can get up to 5, depending on your project and area."}}, {"@type": "Question", "name": "I'm a designer. How do leads reach me?", "acceptedAnswer": {"@type": "Answer", "text": "When a homeowner's brief matches your services, area and budget, it's sent to you with their space, size, budget and timing. Decora sends you the brief on WhatsApp and passes your quote to the client."}}, {"@type": "Question", "name": "What does Decora Pro cost?", "acceptedAnswer": {"@type": "Answer", "text": "You can list for free. Paid plans start at AED 250 a month for designers and AED 499 for studios and makers, and founding members get their first month free. When a Decora client hires you, a fee applies, also in the free month: designers pay 40% on the free Listing or 20% on Pro and Premium, and studios and makers pay 10% on the free Listing or 5% on Pro and Premium. See plans."}}, {"@type": "Question", "name": "Can I visit a studio before hiring?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Tell us which studio you like and we arrange the visit for you."}}]}</script>
-<link rel="stylesheet" href="ux.css"><style>.whg{list-style:none;margin:34px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0 34px}.whg li{border-top:2px solid var(--m);padding-top:16px;color:var(--mute);font-size:16px;line-height:1.55}.whg b{display:block;color:var(--ink);font-size:18px;line-height:1.35;margin-bottom:6px;font-weight:600}@media(max-width:980px){.whg{grid-template-columns:1fr 1fr;gap:26px 26px}}@media(max-width:560px){.whg{grid-template-columns:1fr;gap:22px}}</style></head>
+<link rel="stylesheet" href="ux.css"><style>@media(max-width:820px){.whys{display:none}}.whg{list-style:none;margin:34px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0 34px}.whg li{border-top:2px solid var(--m);padding-top:16px;color:var(--mute);font-size:16px;line-height:1.55}.whg b{display:block;color:var(--ink);font-size:18px;line-height:1.35;margin-bottom:6px;font-weight:600}@media(max-width:980px){.whg{grid-template-columns:1fr 1fr;gap:26px 26px}}@media(max-width:560px){.whg{grid-template-columns:1fr;gap:22px}}</style></head>
 <body><a class="skip" href="#main">Skip to main content</a>
 <div class="topbar" role="region" aria-label="Offers and account">Founding studio offer · 1 month free for the first 50 professionals<a href="register-studio.html">Register →</a></div>
 
@@ -584,7 +584,7 @@ nav.main{gap:16px}nav.main a,.hd-r .btn{white-space:nowrap}@media(max-width:1280
 </div></section>
 <section><div class="w">
  <div class="sh"><div><div class="ey">Independent talent</div><h2>Designers, architects and 3D visualisers</h2><p class="lede">Fixed-price packages, from a single render to a full apartment. See the price before you ask.</p></div><a class="lk" href="freelancers.html">Explore all designers</a></div>
- <div class="sld" data-auto><button type="button" class="arw l" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="arw r" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 5l7 7-7 7"/></svg></button><div class="trk" id="dg"></div><div class="pg"></div></div>
+ <div class="dgrid" id="dg"></div>
 </div></section>
 
 <section class="cats grey"><div class="w">
@@ -592,7 +592,7 @@ nav.main{gap:16px}nav.main a,.hd-r .btn{white-space:nowrap}@media(max-width:1280
  <div class="cg" id="rail"></div>
 </div></section>
 
-<section><div class="w">
+<section class="whys"><div class="w">
  <div class="ey">Why use Decora</div>
  <h2 class="wh2">Know who you are hiring, and what it costs</h2>
  <ul class="whg">
@@ -793,11 +793,9 @@ let sf='';const ST=['Interior design studio','Kitchen and joinery maker','Archit
 $('sf').querySelectorAll('button').forEach(x=>x.onclick=()=>{$('sf').querySelectorAll('button').forEach(y=>y.classList.toggle('on',y===x));sf=x.dataset.f;drawS()});drawS();
 // designers
 const AV={now:['Available now',''],'2w':['Available in 2 weeks','w'],'1m':['Available next month','w']};
-$('dg').innerHTML=P.slice().sort((a,b)=>(a.real?-1:a.tier==='Premium'?0:1)-(b.real?-1:b.tier==='Premium'?0:1)||b.rating-a.rating).map(p=>{const a=AV[p.avail]||AV.now;const pf=p.href||'freelancer.html?p='+p.id;return `<article class="dc" data-href="${pf}" style="cursor:pointer"><div class="cv" style="background-image:url(${p.cover})">${p.top?'<span class="tg">Top rated</span>':''}<span class="pr2">${p.from?'From AED '+p.from.toLocaleString('en'):'Custom quote'}</span></div>
- <div class="bd"><div class="me">${avImg(p)}<span><b>${esc(p.name)} ${p.demo?DEMO_TAG:p.verified?tick:''}</b><small>${esc(p.role)} · ${esc(p.real?p.city:p.em)}</small></span></div>
- <p>${esc(p.title)}</p><div class="rw"><span class="sr">★ ${p.rating?p.rating.toFixed(1)+' <em>('+p.rev+')</em>':p.demo?'Client rating':'New'}</span>${p.demo?'':`<span>${p.yrs?p.yrs+' years experience':'New on Decora'}</span>`}</div>
- <div class="av ${a[1]}"><i></i>${a[0]}</div>
- <div class="ft"><div><small>${p.startFrom?'Starting from':p.rate?'Hourly':'Pricing'}</small><b>${p.startFrom?'AED '+p.startFrom.toLocaleString('en'):p.rate?'AED '+p.rate:'Custom quote'}</b></div><a href="${pf}">View profile</a></div></div></article>`}).join('');
+$('dg').innerHTML=P.filter(p=>p.real).slice(0,6).map(p=>{const pf=p.href||'freelancer.html?p='+p.id;return `<article class="dc" data-href="${pf}" style="cursor:pointer"><div class="cv" style="background-image:url(${p.cover})"></div>
+ <div class="bd">${avImg(p,'hs')}<h3>${esc(p.name)}</h3><small class="wh">${esc(p.role)}, ${esc(p.city)}</small><p>${esc(p.title.split(' · ')[0])}</p>
+ <div class="ft"><div><small>Packages from</small><b>${p.startFrom?'AED '+p.startFrom.toLocaleString('en'):p.from?'AED '+p.from.toLocaleString('en'):'On request'}</b></div><a href="${pf}" aria-label="View ${esc(p.name)}'s profile">View profile</a></div></div></article>`}).join('');
 $('dg').querySelectorAll('.dc').forEach(c=>c.addEventListener('click',e=>{if(!e.target.closest('a'))location.href=c.dataset.href}));
 $('sg').addEventListener('click',e=>{if(e.target.closest('a,button'))return;const c=e.target.closest('.st');if(c){const a=c.querySelector('.bt .a');if(a)location.href=a.href}});
 // gallery
