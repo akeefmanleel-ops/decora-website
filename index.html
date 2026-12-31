@@ -589,32 +589,38 @@ nav.main{gap:16px}nav.main a,.hd-r .btn{white-space:nowrap}@media(max-width:1280
 
 <section class="cats grey"><div class="w">
  <div class="sh"><div><div class="ey">Everything for your interior</div><h2>From the first sketch to the last light fitting</h2><p class="lede">Designers, makers and suppliers for every part of your home, in one place.</p></div><a class="lk" href="request-quote.html">Tell us what you need</a></div>
- <div class="cg" id="rail"></div>
+ <div class="sld cs" data-auto><button type="button" class="arw l" aria-label="Previous categories"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="arw r" aria-label="Next categories"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 5l7 7-7 7"/></svg></button><div class="trk" id="rail"></div><div class="pg"></div></div>
 </div></section>
 
-<section class="whys"><div class="w">
- <div class="ey">Why use Decora</div>
- <h2 class="wh2">Know who you are hiring, and what it costs</h2>
- <ul class="whg">
-  <li><b>A clear Verified badge</b>The badge means we checked the trade licence, the owner and real projects.</li>
-  <li><b>Prices before you call</b>See a starting price or fixed packages on the profile.</li>
-  <li><b>One brief, up to 5 quotes</b>Describe your space once. We match you and send the quotes on WhatsApp.</li>
-  <li><b>Free for homeowners</b>You never pay Decora. Compare, then decide.</li>
- </ul>
-</div></section>
-<section class="grey"><div class="w">
+<section><div class="w">
  <div class="sh"><div><div class="ey">Fresh work</div><h2>Work by designers and studios on Decora</h2></div><a class="lk" href="studio-projects.html?studio=coreal">Browse projects</a></div>
  <div class="sld" data-auto><button type="button" class="arw l" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="arw r" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 5l7 7-7 7"/></svg></button><div class="trk" id="gal"></div><div class="pg"></div></div>
  <div style="text-align:center;margin-top:18px"><a class="b o" href="studio-projects.html?studio=coreal">See more projects</a></div>
 </div></section>
 
-<section><div class="w">
- <div style="text-align:center;max-width:720px;margin:0 auto" id="how"><div class="ey">How it works for homeowners</div><h2>From idea to the right team in three steps</h2><p class="lede" style="margin:0 auto">No calling around. No guessing. Free, with no obligation.</p></div>
- <div class="vid"><video id="hv" src="how-decora-works.mp4" poster="how-poster.jpg" preload="none" playsinline></video><button type="button" class="pl" id="hvp" aria-label="Play: How Decora works"><i><svg viewBox="0 0 24 24" fill="#fff"><path d="M6 4l14 8-14 8z"/></svg></i><b>How Decora works</b><small>30 seconds · with sound</small></button></div>
- <div style="text-align:center;margin-top:34px"><a class="b p" href="request-quote.html">Start my free brief</a></div>
-</div></section>
+<section class="grey hiw" id="how"><div class="w hiwg">
+ <div class="hiwl">
+  <div class="ey">How it works for homeowners</div>
+  <h2>From idea to the right team in three steps</h2>
+  <ol class="hiws" id="hws">
+   <li class="on"><button type="button"><i>1</i><span><b>Show us your space</b><em>Tell us the room, size and budget. It takes about two minutes.</em></span></button></li>
+   <li><button type="button"><i>2</i><span><b>Compare designs and quotes</b><em>We match you with up to 5 studios and designers. Their quotes come to you on WhatsApp.</em></span></button></li>
+   <li><button type="button"><i>3</i><span><b>Choose, and watch it change</b><em>Hire the team you like. You never pay Decora.</em></span></button></li>
+  </ol>
+  <div class="hiwb"><a class="b p" href="request-quote.html">Start my free brief</a><button type="button" class="hiwf" id="hvp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>Watch the 30-second film</button></div>
+ </div>
+ <figure class="hiwr" id="hwr" data-s="0">
+  <img src="how-1.webp" width="1400" height="933" loading="lazy" alt="An old red and white kitchen"><img class="l2" src="how-2.webp" width="1400" height="933" loading="lazy" alt="The new kitchen as a designer's drawing"><img class="l3" src="how-3.webp" width="1400" height="933" loading="lazy" alt="The finished kitchen in sage green and cream">
+  <div class="hiwc c1"><small>Your brief</small><b>Kitchen, villa in Dubai</b><span>12 sq m, starting next month</span></div>
+  <div class="hiwc c2"><small>Your matches</small><div class="fc3"><img src="amwal/headshot.webp" alt=""><img src="nagaraj-photo/headshot.webp" alt=""><img src="ashham/headshot.webp" alt=""></div><b>Designs and prices, side by side</b></div>
+  <div class="hiwc c3"><small>Your new kitchen</small><b>Same room, new life</b></div>
+  <figcaption>Example project</figcaption>
+ </figure>
+</div>
+<dialog class="hiwd" id="hwd" aria-label="How Decora works, film"><button type="button" aria-label="Close film">×</button><video id="hv" src="how-decora-works.mp4" poster="how-poster.jpg" preload="none" playsinline controls></video></dialog>
+</section>
 
-<section class="grey"><div class="w am">
+<section><div class="w am">
  <div>
   <div class="ey">Meet Amwi, your AI kitchen designer</div>
   <h2>Design and price your kitchen in 5 minutes</h2>
@@ -814,9 +820,14 @@ document.querySelectorAll('.sld').forEach(sd=>{const t=sd.querySelector('.trk'),
  t.addEventListener('scroll',()=>requestAnimationFrame(dots),{passive:true});dots();window.addEventListener('resize',dots);
  setInterval(()=>{if(Date.now()>paused&&!document.hidden){const r=t.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)go(1)}},3600)});
 
-// how-it-works film
-{const v=$('hv'),pb=$('hvp');const play=()=>{pb.style.display='none';v.controls=true;v.play().catch(()=>{})};pb.onclick=play;v.addEventListener('ended',()=>{v.controls=false;pb.style.display='';v.load()});
- $('wlink').onclick=e=>{e.preventDefault();document.getElementById('how').scrollIntoView({behavior:'smooth'});setTimeout(play,700)}}
+// how it works: the room changes with each step, film opens in a window
+{const v=$('hv'),dl=$('hwd'),r=$('hwr'),L=[...$('hws').children];let k=0,hold=0;
+ const show=n=>{k=n;r.dataset.s=n;L.forEach((l,i)=>{l.classList.toggle('on',i===n);l.firstElementChild.setAttribute('aria-expanded',i===n)})};
+ L.forEach((l,i)=>l.firstElementChild.onclick=()=>{hold=Date.now()+15000;show(i)});show(0);
+ let seen=false;new IntersectionObserver(e=>{seen=e[0].isIntersecting},{threshold:.35}).observe(r);
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{if(seen&&!document.hidden&&Date.now()>hold)show((k+1)%3)},4500);
+ const play=()=>{dl.showModal();v.play().catch(()=>{})};$('hvp').onclick=play;$('wlink').onclick=e=>{e.preventDefault();play()};
+ dl.querySelector('button').onclick=()=>dl.close();dl.onclick=e=>{if(e.target===dl)dl.close()};dl.addEventListener('close',()=>v.pause())}
 // snow
 const sn=$('snow');if(sn&&!matchMedia('(prefers-reduced-motion: reduce)').matches){let h='';for(let i=0;i<46;i++){const z=2+Math.random()*4;h+=`<i style="left:${Math.random()*100}%;width:${z}px;height:${z}px;opacity:${.4+Math.random()*.5};animation-duration:${7+Math.random()*9}s;animation-delay:-${Math.random()*14}s"></i>`}sn.innerHTML=h}
 
