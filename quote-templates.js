@@ -105,6 +105,5 @@ Curtains and blinds|Fabric, lining and track|l
 Decor and artwork||job
 Kitchen appliances||set
 Delivery and assembly||job`]];
-window.QTPL={sections:T.map(([name,t])=>({name,items:t.split('\n').map(x=>{const [n,s,u]=x.split('|');return{n,s,m:u==='a'?'area':u==='l'?'len':'qty',u:u.length>1?u:''}})})),
- start:[['design','Design only','Drawings and 3D views, no building work',['Design work']],['kitchen','Kitchen','Cabinets, worktop, fittings and installation',['Kitchen']],['wardrobe','Wardrobes and bedrooms','Wardrobes, beds and study areas',['Bedroom']],['full','Full home','Choose the rooms you need',null],['blank','Empty quote','Type everything yourself',[]]]};
+window.QTPL={sections:T.map(([name,t])=>({name,items:t.split('\n').map(x=>{const [n,s,u]=x.split('|');return{n,s,m:u==='a'?'area':u==='l'?'len':'qty',u:u.length>1?u:''}})}))};
 })();

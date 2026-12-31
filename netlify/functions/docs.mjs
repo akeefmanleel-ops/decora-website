@@ -23,14 +23,14 @@ export function snapshot(d, viaDecora) {
   if (!kind) return null;
   const o = {
     kind, no: S(d.no, 40), rev: Math.max(1, Math.min(99, parseInt(d.rev) || 1)), title: S(d.title, 140), date: iso(d.date), valid: iso(d.valid), due: iso(d.due),
-    cur: CUR.includes(d.cur) ? d.cur : 'AED', meas: d.meas === 'ft' ? 'ft' : 'm',
+    cur: CUR.includes(d.cur) ? d.cur : 'AED', meas: ['ft', 'in', 'cm', 'mm'].includes(d.meas) ? d.meas : 'm',
     issuer: { name: S(I.name, 100), logo: pic(I.logo), color: /^#[0-9a-f]{6}$/i.test(I.color || '') ? I.color : '#5C1A2E', trn: S(I.trn, 40),
       ...(viaDecora ? {} : { address: S(I.address, 200), phone: S(I.phone, 30), email: S(I.email, 120), web: S(I.web, 120) }) },
-    client: { name: S(K.name, 100), company: S(K.company, 100), site: S(K.site, 160) },
-    sections: (Array.isArray(d.sections) ? d.sections : []).slice(0, 40).map(s => ({ name: S(s.name, 80), items: (Array.isArray(s.items) ? s.items : []).slice(0, 80).map(i => ({ n: S(i.n, 140), s: S(i.s, 400), m: ['qty', 'len', 'area'].includes(i.m) ? i.m : 'qty', u: S(i.u, 12), l: N(i.l), w: N(i.w), h: N(i.h), q: N(i.q), r: N(i.r), opt: !!i.opt })) })),
+    client: { name: S(K.name, 100), company: S(K.company, 100), site: S(K.site, 160), ...(viaDecora ? {} : { phone: S(K.phone, 30), email: S(K.email, 120), address: S(K.address, 200), extra: (Array.isArray(K.extra) ? K.extra : []).slice(0, 8).map(x => ({ l: S(x && x.l, 40), v: S(x && x.v, 160) })).filter(x => x.v) }) },
+    sections: (Array.isArray(d.sections) ? d.sections : []).slice(0, 40).map(s => ({ name: S(s.name, 80), t: S(s.t, 12), items: (Array.isArray(s.items) ? s.items : []).slice(0, 80).map(i => ({ n: S(i.n, 140), s: S(i.s, 400), m: ['qty', 'len', 'area', 'dim'].includes(i.m) ? i.m : 'qty', u: S(i.u, 12), l: N(i.l), w: i.m === 'dim' ? S(i.w, 40) : N(i.w), h: i.m === 'dim' ? S(i.h, 40) : N(i.h), d: S(i.d, 40), p: N(i.p), qm: i.qm ? 1 : 0, q: N(i.q), r: N(i.r), opt: !!i.opt })) })),
     disc: N(d.disc), discT: d.discT === '%' ? '%' : 'amt', tax: { name: S(d.tax && d.tax.name, 12), rate: N(d.tax && d.tax.rate), idName: S(d.tax && d.tax.idName, 12) },
     plan: (Array.isArray(d.plan) ? d.plan : []).slice(0, 12).map(p => ({ name: S(p.name, 60), when: S(p.when, 120), pct: N(p.pct) })),
-    inc: S(d.inc, 3000), exc: S(d.exc, 3000), terms: S(d.terms, 6000), photo: pic(d.photo)
+    inc: S(d.inc, 3000), exc: S(d.exc, 3000), terms: S(d.terms, 6000), spec: S(d.spec, 4000), home: S(d.home, 40), photo: pic(d.photo)
   };
   if (kind !== 'quote') Object.assign(o, { bank: S(d.bank, 800), payLink: link(d.payLink), paid: Math.max(0, Math.round(Number(d.paid) || 0)), invoiceNo: S(d.invoiceNo, 40) });
   if (kind === 'receipt') { const p = d.payment || {}; o.payment = { amt: Math.max(0, Math.round(Number(p.amt) || 0)), left: Math.max(0, Math.round(Number(p.left) || 0)), date: iso(p.date), method: S(p.method, 40), ref: S(p.ref, 80) }; }
