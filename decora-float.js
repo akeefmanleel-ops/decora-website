@@ -30,6 +30,7 @@
   '.dfl-f button{background:#5C1A2E;color:#fff;border:0;border-radius:50%;width:42px;height:42px;cursor:pointer;font-size:18px}'+
   '.dfl-stack,.amf{transition:transform .28s ease,opacity .2s}@media(max-width:820px){.amf .amhi{display:none!important}.dfl-away .dfl-stack,.dfl-away .amf{transform:translateY(170px)}}@media(prefers-reduced-motion:reduce){.dfl-stack,.amf{transition:none}}@media(max-width:640px){.dfl-stack{left:14px}.dfl-stack a[href*="instagram"]{display:none}.dfl-stack a{width:38px;height:38px}.dfl-fab{right:14px;bottom:16px}.dfl-hi{display:none}.dfl-dr{right:0;bottom:0;width:100vw;max-width:100vw;height:100%;max-height:100%;border-radius:0}}';
   var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
+  var top0=function(){document.documentElement.classList.toggle('dfl-top',scrollY<500)};top0();addEventListener('scroll',top0,{passive:true});
   if(!document.querySelector('link[href*="Sacramento"]')){var l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Sacramento&display=swap';document.head.appendChild(l)}
   var old=document.querySelector('.fwa');if(old)old.remove();
   /* phones: slide the buttons away while reading down, bring them back on scroll up */

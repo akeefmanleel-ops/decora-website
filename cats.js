@@ -1,10 +1,10 @@
 /* Decora categories and sample supplier listings (sample data, clearly labelled on every page) */
 window.CATS=[
  {id:'studios',n:'Interior design studios',s:'Full design and fit-out',g:'Design',ic:'studio',href:'studios.html?type=Interior%20design%20studio'},
- {id:'kitchens',n:'Kitchens',s:'From AED 30,000',g:'Design',ic:'kitchen',href:'studios.html?q=Kitchens'},
- {id:'designers',n:'Interior designers',s:'From AED 120/hr',g:'Design',ic:'designers',href:'freelancers.html?role=Interior%20designer'},
+ {id:'kitchens',n:'Kitchens',s:'Design, supply and install',g:'Design',ic:'kitchen',href:'studios.html?q=Kitchens'},
+ {id:'designers',n:'Interior designers',s:'Work online or near you',g:'Design',ic:'designers',href:'freelancers.html?role=Interior%20designer'},
  {id:'architects',n:'Architects',s:'Villas, extensions, permits',g:'Design',ic:'architect',href:'freelancers.html?role=Architect'},
- {id:'3d',n:'3D visualisers',s:'Renders from AED 300',g:'Design',ic:'viz',href:'freelancers.html?role=3D%20visualiser'},
+ {id:'3d',n:'3D visualisers',s:'See it before you build',g:'Design',ic:'viz',href:'freelancers.html?role=3D%20visualiser'},
  {id:'joinery',n:'Joinery and wardrobes',s:'Made to measure',g:'Build and make',ic:'joinery',href:'studios.html?q=Joinery'},
  {id:'gypsum',n:'Gypsum and ceilings',s:'False ceilings, partitions',g:'Build and make',ic:'ceiling'},
  {id:'glass',n:'Glass and aluminium',s:'Doors, partitions, showers',g:'Build and make',ic:'glass'},

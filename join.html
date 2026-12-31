@@ -132,9 +132,9 @@ body{background:#F4F4F2;margin:0}
 .dots{display:flex;gap:8px;margin-bottom:26px}
 .dots span{flex:1;height:4px;border-radius:3px;background:#E1E1DE;position:relative}
 .dots span.on,.dots span.dn{background:var(--m)}
-.dots small{position:absolute;top:10px;left:0;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#9a9590;white-space:nowrap}
+.dots small{position:absolute;top:10px;left:0;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#6E6066;white-space:nowrap}
 .dots span.on small,.dots span.dn small{color:var(--m)}
-.card h1{font-family:var(--serif);font-weight:500;font-size:clamp(28px,2.6vw,36px);line-height:1.15;margin:22px 0 6px;color:var(--ink)}
+.card h1,.card h2.h1{font-family:var(--serif);font-weight:500;font-size:clamp(28px,2.6vw,36px);line-height:1.15;margin:22px 0 6px;color:var(--ink)}
 .card .sub{color:var(--mute);margin:0 0 24px;font-size:15px;line-height:1.55}
 .fl{margin-bottom:15px}
 .fl label,.lb{display:block;font-size:13.5px;font-weight:700;margin-bottom:7px;color:var(--ink)}
@@ -146,7 +146,7 @@ body{background:#F4F4F2;margin:0}
 .pw{position:relative}.pw button{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:none;font:inherit;font-size:13px;font-weight:700;color:var(--m);cursor:pointer;padding:8px}
 .meter{display:flex;gap:5px;margin-top:8px}.meter i{flex:1;height:4px;border-radius:3px;background:#E4E4E1}
 .meter.s1 i:nth-child(1){background:#c0392b}.meter.s2 i:nth-child(-n+2){background:#E0A100}.meter.s3 i{background:#1e9b55}
-.rules{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:7px;font-size:12.5px;color:#8b8580}.rules span.ok{color:#1e7a46;font-weight:600}.rules span.ok:before{content:"✓ "}
+.rules{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:7px;font-size:12.5px;color:#6E6066}.rules span.ok{color:#1e7a46;font-weight:600}.rules span.ok:before{content:"✓ "}
 .ck{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.5;color:var(--mute);margin:12px 0}
 .ck input{width:18px;height:18px;accent-color:var(--m);margin-top:1px;flex-shrink:0}
 .ck a{color:var(--m);font-weight:600}
@@ -154,8 +154,8 @@ body{background:#F4F4F2;margin:0}
 .btn:hover{background:#3E0F1E}.btn[hidden]{display:none}.btn.ol{background:#fff;color:var(--m);border:1.5px solid var(--m)}.btn.ol:hover{background:#F8F9FA}
 .err{color:#b3261e;font-size:13.5px;font-weight:600;min-height:18px;margin:6px 0}
 .alt{text-align:center;color:var(--mute);font-size:14px;margin-top:18px}.alt a{color:var(--m);font-weight:700}
-.sep{display:flex;align-items:center;gap:12px;color:#9a9590;font-size:12.5px;margin:20px 0}.sep:before,.sep:after{content:"";flex:1;height:1px;background:#E1E1DE}
-.trust{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 18px;margin-top:22px;font-size:12.5px;color:#8b8580}
+.sep{display:flex;align-items:center;gap:12px;color:#6E6066;font-size:12.5px;margin:20px 0}.sep:before,.sep:after{content:"";flex:1;height:1px;background:#E1E1DE}
+.trust{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 18px;margin-top:22px;font-size:12.5px;color:#6E6066}
 .trust span{display:flex;align-items:center;gap:6px}.trust svg{width:14px;height:14px}
 .grp{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:20px 0 10px}
 .roles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -188,28 +188,28 @@ body{background:#F4F4F2;margin:0}
 .go a:hover{border-color:var(--m);transform:translateY(-2px)}
 .go a i{display:block;height:96px;background:#ddd center/cover}.go a b{display:block;padding:11px 13px 2px;font-size:14.5px}.go a small{display:block;padding:0 13px 12px;color:var(--mute);font-size:12.5px}
 .badge{display:inline-flex;align-items:center;gap:8px;background:#EAF6EE;color:#1e7a46;font-weight:700;font-size:13px;border-radius:20px;padding:7px 13px}
-.note{font-size:12.5px;color:#8b8580;text-align:center;margin-top:14px;line-height:1.5}
+.note{font-size:12.5px;color:#6E6066;text-align:center;margin-top:14px;line-height:1.5}
 .info{background:#fff;border:1px solid #E6E6E3;border-radius:12px;padding:12px 14px;font-size:13.5px;color:var(--mute);line-height:1.5;margin:10px 0}
 .info a{color:var(--m);font-weight:700}
 @media(max-width:980px){.au{grid-template-columns:1fr}.au-v{display:none}.au-top{justify-content:space-between;padding:16px 20px}.au-top .ml{display:block}.au-top .ml img{height:34px}.au-c{padding:0 20px 40px}}
-@media(max-width:520px){.roles{grid-template-columns:1fr}.two{grid-template-columns:1fr}.sty{grid-template-columns:1fr 1fr}.go{grid-template-columns:1fr}.au-top .hl{font-size:13px}.dots small{display:none}.card h1{margin-top:8px}}
+@media(max-width:520px){.roles{grid-template-columns:1fr}.two{grid-template-columns:1fr}.sty{grid-template-columns:1fr 1fr}.go{grid-template-columns:1fr}.au-top .hl{font-size:13px}.dots small{display:none}.card h1,.card h2.h1{margin-top:8px}}
 </style>
-</head>
+<link rel="stylesheet" href="ux.css"></head>
 
-<body>
+<body><a class="skip" href="#main">Skip to main content</a>
 <div class="au">
  <aside class="au-v" id="vis">
   <div class="bg" id="vbg" style="background-image:url(hero-1.jpg)"></div>
   <a class="lg" href="index.html"><img src="logo-white.svg" alt="Decora"></a>
   <div>
    <h2 id="vh">The UAE's marketplace for interiors</h2>
-   <p class="lead" id="vl">One account for everything Decora: find verified studios and designers, get free quotes, and design your kitchen with Amwi.</p>
+   <p class="lead" id="vl">One account for everything Decora: find studios and designers, get free quotes, and design your kitchen with Amwi.</p>
    <ul id="vul"></ul>
    <div class="nums" id="vn"></div>
   </div>
  </aside>
 
- <section class="au-r">
+ <main class="au-r" id="main" tabindex="-1">
   <div class="au-top"><a class="ml" href="index.html"><img src="logo-maroon.svg" alt="Decora"></a><span class="hl">Already have an account? <a href="signin.html" id="siL">Sign in</a></span></div>
   <div class="au-c"><div class="card">
    <div class="dots" id="dots"><span><small>Account</small></span><span><small>About you</small></span><span><small>Details</small></span><span><small>Done</small></span></div>
@@ -222,19 +222,19 @@ body{background:#F4F4F2;margin:0}
     <div class="st on" data-s="1">
      <h1>Create your Decora account</h1>
      <p class="sub">Free for homeowners and professionals. Takes about two minutes.</p>
-     <div class="fl"><label for="fn">Full name</label><input id="fn" name="full_name" autocomplete="name" required placeholder="As it appears on your ID"></div>
+     <div class="fl"><label for="fn">Full name</label><input id="fn" name="full_name" autocomplete="name" required placeholder="Your name"></div>
      <div class="fl"><label for="em">Email</label><input id="em" name="email" type="email" autocomplete="email" required placeholder="you@example.com"></div>
      <div class="fl"><label for="ph">Mobile / WhatsApp</label><div class="ph"><select name="dial" id="dl" aria-label="Country code"><option>+971</option></select><input id="ph" name="phone" type="tel" autocomplete="tel-national" required placeholder="50 123 4567"></div></div>
      <div class="fl"><label for="co">Country</label><select id="co" name="country" required><option>United Arab Emirates</option></select></div>
      <div class="fl"><label for="pw">Create a password</label><div class="pw"><input id="pw" type="password" autocomplete="new-password" required placeholder="At least 8 characters"><button type="button" data-eye="pw">Show</button></div>
       <div class="meter" id="mtr"><i></i><i></i><i></i></div><div class="rules" id="rul"><span data-r="len">8+ characters</span><span data-r="num">A number</span><span data-r="case">Upper and lower case</span></div></div>
      <label class="ck"><input type="checkbox" id="tc" name="agreed_terms" value="yes" required><span>I agree to Decora's <a href="terms.html">Terms of use</a> and <a href="privacy.html">Privacy policy</a>.</span></label>
-     <label class="ck"><input type="checkbox" name="whatsapp_updates" value="yes" checked><span>Send me project updates and offers on WhatsApp. You can stop any time.</span></label>
+     <label class="ck"><input type="checkbox" name="whatsapp_updates" value="yes"><span>Send me project updates and offers on WhatsApp. You can stop any time.</span></label>
     </div>
 
     <!-- 2 role -->
     <div class="st" data-s="2">
-     <h1>How will you use Decora?</h1>
+     <h2 class="h1">How will you use Decora?</h2>
      <p class="sub">We'll set up your account to match. You can add more later.</p>
      <div class="grp">I'm planning a space</div>
      <div class="roles" data-req="role">
@@ -253,7 +253,7 @@ body{background:#F4F4F2;margin:0}
 
     <!-- 3a client -->
     <div class="st" data-s="3c">
-     <h1>Tell us about your plans</h1>
+     <h2 class="h1">Tell us about your plans</h2>
      <p class="sub">We use this to show you the right studios and designers. Nothing is shared without your permission.</p>
      <span class="lb">What are you planning?</span>
      <div class="chips" data-req="plans">
@@ -276,7 +276,7 @@ body{background:#F4F4F2;margin:0}
 
     <!-- 3b pro -->
     <div class="st" data-s="3p">
-     <h1 id="ph1">Your business at a glance</h1>
+     <h2 class="h1" id="ph1">Your business at a glance</h2>
      <p class="sub">The basics of your storefront. Verification and photos come next.</p>
      <div class="fl"><label for="bn" id="bnl">Business name</label><input id="bn" name="business_name" required placeholder="e.g. Atelier Noor Interiors"></div>
      <div class="two">
@@ -292,7 +292,7 @@ body{background:#F4F4F2;margin:0}
     <!-- 4 client done -->
     <div class="st" data-s="4c">
      <span class="badge">✓ Account created</span>
-     <h1 id="wh">Welcome to Decora</h1>
+     <h2 class="h1" id="wh">Welcome to Decora</h2>
      <p class="sub" id="wsub">Here's where to start, based on your plans.</p>
      <div class="go" id="go"></div>
      <div class="next"><div class="d"><i>✓</i><span><b>Account ready</b><small id="wem"></small></span></div><div class="t"><i>2</i><span><b>Save studios and designers you like</b><small>Tap the heart on any profile</small></span></div><div class="t"><i>3</i><span><b>Send one brief, get up to 5 quotes</b><small>Free, no obligation</small></span></div></div>
@@ -302,7 +302,7 @@ body{background:#F4F4F2;margin:0}
     <!-- 4 pro done -->
     <div class="st" data-s="4p">
      <span class="badge">✓ Account created</span>
-     <h1 id="pwh">Next, verify your business</h1>
+     <h2 class="h1" id="pwh">Next, verify your business</h2>
      <p class="sub">Verified profiles get the blue badge and appear in search. Have these ready:</p>
      <div class="next">
       <div class="d"><i>✓</i><span><b>Account and business basics</b><small id="pem"></small></span></div>
@@ -320,14 +320,14 @@ body{background:#F4F4F2;margin:0}
    <div id="after1"><div class="sep">or</div><a class="btn ol" href="request-quote.html">Just get quotes without an account</a>
     <div class="trust"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Secure sign-up</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/></svg>We never sell your data</span><span>Free for homeowners</span></div></div>
   </div></div>
- </section>
+ </main>
 </div>
 <script src="decora-auth.js"></script><script src="place.js"></script><script src="cats.js"></script>
 <script>
 (()=>{const $=id=>document.getElementById(id),f=$('jf');
-const VIS={def:['hero-1.jpg',"One place for interiors",'One account for everything Decora: find verified studios and designers, get free quotes, and design your kitchen with Amwi.',['Verified studios, designers and kitchen makers','Up to 5 free quotes from one brief','Design your kitchen online with Amwi','Free for homeowners'],[['Free','For homeowners'],['2','Countries: UAE and India'],['48 hrs','To first quotes']]],
- client:['req-villa.jpg','Design your home with people you can trust','Every studio and designer on Decora is checked: licence, owner and real projects.',['Get up to 5 quotes in 48 hours','Compare portfolios, prices and reviews','Save favourites and come back any time','Free for homeowners, no obligation'],[['Free','For homeowners'],['Up to 5','Quotes per brief'],['48 hrs','To first quotes']]],
- pro:['pro-studio.webp','Win more projects','Join the marketplace homeowners use to find verified studios, joinery makers and designers.',['Your own storefront with projects and reviews','Verified badge that builds trust','Client enquiries from Decora on WhatsApp','Designers can list for free','Founding members: first month free'],[['1 month','Free for founders'],['Up to 10','Enquiries a month'],['50','Founding places']]]};
+const VIS={def:['hero-1.jpg',"One place for interiors",'One account for everything Decora: find studios and designers, get free quotes, and design your kitchen with Amwi.',['Studios, designers and kitchen makers','Up to 5 free quotes from one brief','Design your kitchen online with Amwi','Free for homeowners'],[['Free','For homeowners'],['Up to 5','Quotes per brief'],['2','Countries: UAE and India']]],
+ client:['req-villa.jpg','Design your home with people you can trust','See real projects and starting prices. The Verified badge shows who we have checked.',['Get up to 5 free quotes from one brief','Compare portfolios, prices and reviews','Save favourites and come back any time','Free for homeowners, no obligation'],[['Free','For homeowners'],['Up to 5','Quotes per brief'],['No','Obligation to hire']]],
+ pro:['pro-studio.webp','Win more projects','Join the marketplace homeowners use to find studios, joinery makers and designers.',['Your own storefront with projects and reviews','Verified badge that builds trust','Client enquiries from Decora on WhatsApp','Designers can list for free','Founding members: first month free'],[['1 month','Free for founders'],['Up to 10','Enquiries a month'],['50','Founding places']]]};
 function vis(k){const v=VIS[k];$('vbg').style.backgroundImage=`url(${v[0]})`;$('vh').textContent=v[1];$('vl').textContent=v[2];$('vul').innerHTML=v[3].map(x=>`<li><i>✓</i>${x}</li>`).join('');$('vn').innerHTML=v[4].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}
 const PRO=['studio','joinery','designer','architect','visualiser'],SV={studio:['Full interior design','Kitchens','Wardrobes','Fit-out','Villa renovation','Commercial interiors','3D design'],joinery:['Kitchens','Wardrobes','Vanities','Doors','TV units','Custom furniture','Installation'],designer:['Space planning','Concept design','Mood boards','3D renders','Joinery drawings','Styling'],architect:['Villa design','Extensions','Authority drawings','Commercial buildings','Interior architecture','Site supervision'],visualiser:['Interior renders','Exterior renders','Animations','VR walkthroughs','Floor plan renders']};
 const REG={studio:'studio',joinery:'joinery',designer:'designer',architect:'architect',visualiser:'designer'};
@@ -389,8 +389,8 @@ function done(){const u=DecoraAuth.user()||{},first=(u.name||'').split(' ')[0];
   $('toReg').href=solo?'designer-form.html?from=join'+(r==='visualiser'?'&title=3D+visualiser':r==='architect'?'&title=Architect':''):'register-studio.html?as='+(k||REG[r])+'&from=join';$('pwh').textContent='Thanks '+first+'. Next, verify your business'}
  else{$('wh').textContent='Welcome to Decora, '+first;$('wem').textContent=u.email||'';const pl=u.plans||'',em=u.emirate||'Dubai',G=[];
   if(/Kitchen/.test(pl))G.push(['design-my-kitchen.html','k1-1.jpg','Design your kitchen with Amwi','Layout, finishes and an estimate']);
-  G.push(['request-quote.html?need='+encodeURIComponent(/Kitchen/.test(pl)?'Kitchen':/Wardrobe/.test(pl)?'Wardrobes':'Full interior'),'req-apartment.jpg','Get up to 5 quotes','One brief, verified pros, 48 hours']);
-  G.push(['studios.html','pro-studio.webp','Studios in '+em,'Verified studios near you']);G.push(['freelancers.html','hero-2.jpg','Designers and 3D visualisers','Fixed-price packages']);
+  G.push(['request-quote.html?need='+encodeURIComponent(/Kitchen/.test(pl)?'Kitchen':/Wardrobe/.test(pl)?'Wardrobes':'Full interior'),'req-apartment.jpg','Get up to 5 quotes','One brief, free, no obligation']);
+  G.push(['studios.html','pro-studio.webp','Studios in '+em,'Studios near you']);G.push(['freelancers.html','hero-2.jpg','Designers and 3D visualisers','Fixed-price packages']);
   $('go').innerHTML=G.slice(0,4).map(g=>`<a href="${g[0]}"><i style="background-image:url(${g[1]})"></i><b>${g[2]}</b><small>${g[3]}</small></a>`).join('')}}
 function choose(role,kind){const w=WORK.find(x=>x.id===(kind||role)),des=kind==='designer'||!kind&&['designer','architect','visualiser'].includes(role),r=f.querySelector(`input[name=role][value="${des?'designer':w?'studio':role}"]`);if(!r)return;r.checked=true;if(des)$('wd').value=['architect','visualiser'].includes(role)?role:'designer';else if(w)$('wk').value=w.v;r.dispatchEvent(new Event('change',{bubbles:true}))}
 const pre=qp.get('as');if(pre)choose(pre);
