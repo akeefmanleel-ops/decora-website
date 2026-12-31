@@ -308,7 +308,7 @@ window.AMWI_QA=['Who is good for a kitchen?','I need 3D renders','Architect for 
 window.AMWI_CTX='Page: Decora freelancer directory (Explore designers). Profiles marked REAL are real designers you can recommend. Profiles marked DEMO are examples, not real people: never recommend them.\n'+P.map(p=>`${p.demo?'DEMO':'REAL'}: ${p.name} — ${p.role}, ${p.city}; ${p.startFrom?'starting from AED '+p.startFrom:'AED '+p.rate+'/hr, packages from AED '+p.from}; rating ${p.rating} (${p.rev}); work: ${p.work.join(', ')}; software: ${p.skills.join(', ')}; profile: freelancer.html?p=${p.id}`).join('\n');
 })();
 </script>
-<script src="decora-float.js" defer></script><script src="currency.js" defer></script>
+<script src="decora-float.js" defer></script><script src="stats.js" defer></script><script src="currency.js" defer></script>
 <script src="founding.js" defer></script>
 </body>
 </html>

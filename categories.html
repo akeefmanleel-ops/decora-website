@@ -224,5 +224,5 @@ const G={};CATS.forEach(c=>(G[c.g]=G[c.g]||[]).push(c));
 const cnt=id=>{const r=studiosIn(id).length;if(r)return r+(r===1?' studio':' studios');const n=(window.SUPPLIERS||[]).filter(x=>x.cat===id).length;return n?'':['designers','architects','3d'].includes(id)&&(window.PROS||[]).length?'Designers available':'Now open'};
 rsg.innerHTML=studiosIn().map(studioCard).join('');
 document.getElementById('groups').innerHTML=Object.keys(G).map(g=>`<div class="grp"><h2>${g}</h2><div class="cg">${G[g].map(c=>`<a href="${c.href}"><img src="ic-${c.ic}.webp" alt="" loading="lazy"><b>${c.n}</b><small>${c.s}</small><em>${cnt(c.id)}</em></a>`).join('')}</div></div>`).join('');
-</script><script src="spons.js"></script><script src="decora-float.js" defer></script><script src="currency.js" defer></script><script src="founding.js" defer></script>
+</script><script src="spons.js"></script><script src="decora-float.js" defer></script><script src="stats.js" defer></script><script src="currency.js" defer></script><script src="founding.js" defer></script>
 </body></html>

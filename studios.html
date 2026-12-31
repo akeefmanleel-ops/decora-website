@@ -422,7 +422,7 @@ window.AMWI_QA=['Find a kitchen maker in Dubai','Who designs full villas?','Stud
 window.AMWI_CTX='Studios on Decora. Listings marked REAL are real businesses you can recommend. Listings marked DEMO are examples, not real businesses: never recommend them, offer the quote form instead.\n'+D.map(d=>`${d.demo?'DEMO':'REAL'+(d.verified?', verified by Decora':', verification in progress')} | ${d.name} | ${d.type} | ${d.area}, ${d.em} | ${d.svc.join(', ')} | from ${fmt(d.from)} | rating ${d.rating||'new'} (${d.rev} reviews) | ${d.tier}`).join('\n');
 })();
 </script>
-<script src="spons.js" defer></script><script src="decora-float.js" defer></script><script src="currency.js" defer></script>
+<script src="spons.js" defer></script><script src="decora-float.js" defer></script><script src="stats.js" defer></script><script src="currency.js" defer></script>
 <script src="founding.js" defer></script>
 </body>
 </html>
